@@ -1,0 +1,37 @@
+slug: 1701Halley
+id: 53
+date: 1701
+tag: 1st contour map?
+description: Contour maps showing curves of equal value (an isogonic map, lines of
+  equal magnetic declination for the world, possibly the first contour map of a data-based
+  variable)
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - isogonic
+  - contour map
+authors:
+  - Halley, Edmond
+references:
+  - Halley:1701
+  - Abbott:1884
+media:
+  - type: link
+    url: http://www.nmm.ac.uk/collections/explore/object.cfm?ID=G201%3A1%2F1
+    title: National maritime museum, Halley magnetic chart
+  - type: image
+    file: palsky/halley-map.jpg
+    title: Halley isogonic map
+  - type: link
+    url: http://galileo.rice.edu/Catalog/NewFiles/halley.html
+    title: Halley biography
+  - type: link
+    url: http://gsc.nrcan.gc.ca/geomag/nmp/early_nmp_e.php
+    title: 'Geomagnetism: early concept of the North Magnetic Pole'
+    caption: The concept of the North Magnetic Pole arose from the desire of early
+      European navigators to explain the directional properties of the compass. Chines
+      used compass at least as early as the 1st century and it was imported to Europe
+      in the 12th century.
+status: published
+added: 2008-07-17
+modified: 2009-11-10

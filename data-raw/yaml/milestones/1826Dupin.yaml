@@ -1,0 +1,34 @@
+slug: 1826Dupin
+id: 99
+date: 1826
+tag: Choropleth map
+description: Choropleth map with shadings from black to white (distribution and intensity
+  of illiteracy in France), the first (unclassed) choropleth map, and perhaps the
+  first modern statistical map
+location: France
+aspect: Cartography
+subject: Human
+keywords:
+  - choropleth map
+  - map!cartogram
+  - map!choropleth
+authors:
+  - Dupin, Baron Pierre Charles
+references:
+  - Dupin:1826
+media:
+  - type: image
+    file: dupin1826-map_200.jpg
+    title: Dupin choropleth map of literacy in France
+  - type: image
+    file: dupin2.gif
+    title: Dupin cartogram map of France
+  - type: image
+    file: portraits/dupin-portrait.jpg
+    title: Dupin portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Dupin.html
+    title: Dupin biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

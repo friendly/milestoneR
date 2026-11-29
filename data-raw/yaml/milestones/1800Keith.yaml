@@ -1,0 +1,18 @@
+slug: 1800Keith
+id: 88
+date: 1800
+tag: Automatic time-series graph
+description: Idea for continuous log of automatically recorded time series graphs
+  (of temperature and barometric pressure), also recording the maximum and minimum
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - time series
+authors:
+  - Keith, Alexander
+references:
+  - Keith:1800
+status: published
+added: 2008-07-17
+modified: 2008-07-17

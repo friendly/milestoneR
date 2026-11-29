@@ -1,0 +1,33 @@
+slug: 1892Geddes
+id: 172
+date: 1892
+tag: Social data in museum
+description: Social data, diagrams, including regional survey, incorporated in museum
+location: Outlook Tower, Edinburgh, Scotland
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - social statistics
+  - survey
+  - exhibition
+authors:
+  - Geddes, Patrick
+media:
+  - type: link
+    url: http://www.cce.ed.ac.uk/geddes/Deeds.gif
+    title: Notation of Life diagram
+  - type: image
+    file: portraits/geddes.gif
+    title: Geddes portrait
+  - type: link
+    url: http://visitkilliecrankie.com/patrick-geddes.htm
+    title: Geddes biography
+  - type: link
+    url: http://www.hodgers.com/mike/patrickgeddes/feature_fifteen.html
+    title: Outlook Tower as an anamorphosis of the world
+  - type: link
+    url: http://www.tardis.ed.ac.uk/~lorna/geddes/exhibition.html
+    title: Patrick Geddes Exhibition
+status: published
+added: 2008-07-17
+modified: 2008-07-17

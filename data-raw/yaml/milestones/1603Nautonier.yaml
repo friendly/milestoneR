@@ -1,0 +1,35 @@
+slug: 1603Nautonier
+id: 28
+date: 1603
+tag: 1st world map with isogons
+description: Tables, and first world map showing lines of geomagnetism (isogons),
+  used in work on finding longitude by means of magnetic variation. The tables give
+  the world distribution of the variation, by latitude, along each of the meridians
+location: France
+aspect: Cartography
+subject: Physical
+keywords:
+  - geomagnetism
+  - isogon
+  - longitude
+authors:
+  - Le Nautonier, Guillaume
+references:
+  - Nautonier:1602
+  - MandeaMayaud:2004
+media:
+  - type: image
+    file: nautonier1.jpg
+    title: Le Nautonier's geomagentic map
+  - type: image
+    file: nautonier2.gif
+    title: Modern re-creation of the magnetic equator after Le Nautonier
+  - type: image
+    file: portraits/nautonier.png
+    title: Le Nautonier portrait
+  - type: link
+    url: http://assoc.wanadoo.fr/planetarn/lenautonnier.htm
+    title: Biographical sketch
+status: published
+added: 2007-02-01
+modified: 2008-07-17

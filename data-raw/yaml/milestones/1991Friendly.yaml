@@ -1,0 +1,33 @@
+slug: 1991Friendly
+id: 269
+date: 1991
+tag: Enhanced mosaic display
+description: Mosaic display developed as a visual analysis tool for log-linear models
+  (beginning general methods for visualizing categorical data)
+location: Canada
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - categorical data
+  - mosaic plot
+authors:
+  - Friendly, Michael
+references:
+  - FriendlyFox:1991
+  - Friendly:1994a
+media:
+  - type: link
+    url: http://www.math.yorku.ca/SCS/Online/mosaics/mosaic34.gif
+    title: Two-way mosaic of hair color and eye color
+  - type: link
+    url: http://www.math.yorku.ca/SCS/Online/mosaics/mosaic35.gif
+    title: Three-way mosaic of hair color, eye color, and sex
+  - type: link
+    url: http://www.math.yorku.ca/SCS/Online/mosaics/about.html
+    title: Tutorial description of mosaic displays
+  - type: link
+    url: http://www.math.yorku.ca/SCS/Papers/moshist.pdf
+    title: Brief history of the mosaic display
+status: published
+added: 2008-07-17
+modified: 2008-07-17

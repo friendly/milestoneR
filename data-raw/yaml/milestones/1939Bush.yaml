@@ -1,0 +1,26 @@
+slug: 1939Bush
+id: 212
+date: 1939
+tag: Memex
+description: Description of a memex, an associative information retrieval system which
+  would help someone find information based in association and context rather than
+  strict categorical indexing; conceptual creation of "hyperlink'' and the ''World
+  Wide Web''
+location: USA
+aspect: Technology
+subject: Mathematical
+authors:
+  - Bush, Vannevar
+media:
+  - type: link
+    url: http://www.boxesandarrows.com/archives/foreseeing_the_future_the_legacy_of_vannevar_bush.php
+    title: Bush biography (with links and images)
+  - type: link
+    url: http://www.ps.uni-sb.de/~duchier/pub/vbush/vbush-all.shtml
+    title: 'As We May Think (e-text):'
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: He foresaw this operating on an electric analog computer, which was completed
+  in 1942.  His description was published in the Atlantic Monthly, "As We May Think''
+  July, 1945

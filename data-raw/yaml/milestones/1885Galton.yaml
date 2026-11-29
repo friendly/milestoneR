@@ -1,0 +1,36 @@
+slug: 1885Galton
+id: 167
+date: 1885
+tag: Correlation
+description: Normal correlation surface and regression, the idea that in a bivariate
+  normal distribution, contours of equal frequency formed concentric ellipses, with
+  the regression line connecting points of vertical tangents
+location: England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - regression
+  - correlation surface
+authors:
+  - Galton, Francis
+references:
+  - Galton:1885
+media:
+  - type: image
+    file: galton-corr.jpg
+    title: Galton diagram of bivariate normal distribution
+  - type: image
+    file: portraits/galton.jpg
+    title: Galton portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Galton.html
+    title: Galton biography
+  - type: link
+    url: http://galton.org
+    title: A comprehensive Galton web site, with many publications and images
+  - type: link
+    url: http://galton.org/pearson/
+    title: Karl Pearson's biography of Galton, online
+status: published
+added: 2008-07-17
+modified: 2009-04-13

@@ -1,0 +1,29 @@
+slug: 1843Lalanne
+id: 117
+date: 1843
+tag: Contour map of 3D table
+description: Contour map of a 3D table, temperature x hour x month (published in 1845)
+location: France
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - contour map
+  - table!contour map
+  - map!contour
+authors:
+  - Lalanne, Léon
+references:
+  - Lalanne:1845
+media:
+  - type: image
+    file: isis/fg14b.gif
+    title: Lalanne contour diagram
+  - type: image
+    file: icons/isis/fg14b-t.gif
+    title: Lalanne contour diagram
+  - type: link
+    url: http://perso.wanadoo.fr/roger.leveque/lalanne.htm
+    title: Lalanne biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

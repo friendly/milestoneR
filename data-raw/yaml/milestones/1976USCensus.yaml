@@ -1,0 +1,27 @@
+slug: 1976USCensus
+id: 243
+date: 1975
+tag: Chartbook
+description: Monthly chartbook (eventually computer-generated) to brief U.S. President,
+  Vice President on economic and social matters (StatUS)
+location: USA
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - chartbook
+  - status
+authors:
+  - U.S. Bureau of the Census
+  - Office of Management and Budget
+references:
+  - USCensus:1976
+media:
+  - type: link
+    url: http://www.census.gov/
+    title: US Bureau of Census home page
+  - type: link
+    url: http://www.census.gov/prod/3/98pubs/p60-203.pdf
+    title: Measuring 50 years of economic change
+status: published
+added: 2008-07-17
+modified: 2012-08-16

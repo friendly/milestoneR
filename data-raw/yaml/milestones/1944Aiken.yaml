@@ -1,0 +1,40 @@
+slug: 1944Aiken
+id: 213
+date: 1944
+tag: 1st digital computer
+description: Harvard's Mark I, the first digital computer, put in service. Officially
+  known as the "IBM Automatic Sequence Controlled Calculator'' (ASCC), the Mark I
+  was 50 feet long and weighed about 5 tons.
+location: USA
+aspect: Technology
+subject: Mathematical
+keywords:
+  - mark i
+authors:
+  - Aiken, Howard H.
+  - Hopper, Grace
+media:
+  - type: image
+    file: hstfig18.gif
+    title: The "Mark I'' IBM ASCC
+  - type: link
+    url: http://www.maxmon.com/images/hstfig17.gif
+    title: Howard Aiken portrait
+  - type: link
+    url: http://www-gap.dcs.st-and.ac.uk/~history/Mathematicians/Aiken.html
+    title: Aiken biography
+  - type: link
+    url: http://www.eingang.org/Lecture/hmark1.html
+    title: 'History of Computing: Harvard Mark I'
+  - type: link
+    url: http://www.maxmon.com/1939ad.htm
+    title: Howard Aiken's Harvard Mark I
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: 'The first official record of the use of the word "bug'''' in the context of
+  computing is associated with a relay-basedHarvard Mark II computer, which was in
+  service at the Naval Weapons Center in Dahlgren, Virginia. On September 9th, 1945,
+  a mothflew into one of the relays and jammed it. The offending moth was taped into
+  the log book alongside the official report, whichstated: "First actual case of a
+  bug being found.'''''

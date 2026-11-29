@@ -1,0 +1,37 @@
+slug: 1877Bowditch
+id: 152
+date: 1877
+tag: Correlation
+description: Extensive statistical study of 24,500 children to improve school practice;
+  early ideas of correlation and regression by quoting the "measure of stoutness'',
+  the ratio of annual increase in pounds weight to annual increase in inches height.
+  Includes six charts, showing curvilinear regresions.
+location: Boston MA, USA
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - correlation
+  - regression
+  - chart!correlation
+  - chart!regression
+  - regression!curvilinear
+authors:
+  - Bowditch, Henry Pickering
+references:
+  - Bowditch:1877
+  - Walker:1929
+media:
+  - type: image
+    file: bowditch_boston.gif
+    title: Early regression of height on weight for English schoolboys
+  - type: image
+    file: bowditch_english.gif
+    title: Early regression curves of height on weight for Boston schoolboys
+  - type: link
+    url: http://www.cerebromente.org.br/n17/history/bowditch.jpg
+    title: Bowditch portrait
+status: published
+added: 2007-02-01
+modified: 2009-12-17
+note: Separate series of graphs showing the regression of height (or weight) on age
+  and weight on height

@@ -1,0 +1,25 @@
+slug: 1760Lambert
+id: 68
+date: 1760
+tag: Empirical interpolation
+description: Curve-fitting and interpolation from empirical data points
+location: Germany
+aspect: Other
+subject: Mathematical
+keywords:
+  - interpolation
+  - curve fitting
+authors:
+  - Lambert, Johann Heinrich
+references:
+  - Lambert:1760
+media:
+  - type: image
+    file: portraits/lambert.gif
+    title: Lambert portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Lambert.html
+    title: Lambert biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

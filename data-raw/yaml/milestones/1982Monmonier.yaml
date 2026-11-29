@@ -1,0 +1,25 @@
+slug: 1982Monmonier
+id: 253
+date: 1982
+tag: Visibility base map
+description: Visibiltiy Base Map, a map of the United States where areas are adjusted
+  to provide a readily readable platform for area symbols for smaller states, such
+  as Delaware and Rhode Island, with compensating reductions in the size of larger
+  states
+location: USA
+aspect: Cartography
+subject: Mathematical
+authors:
+  - Monmonier, Mark
+references:
+  - MonmonierSchnell:1983
+media:
+  - type: image
+    file: usvismap.gif
+    title: US Visibility Map
+  - type: image
+    file: people/MarkMonmonier.jpg
+    title: Monmonier portrait
+status: published
+added: 2007-02-01
+modified: 2008-07-17

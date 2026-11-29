@@ -1,0 +1,26 @@
+slug: 1795Pouchet
+id: 83
+date: 1795
+tag: Proto-nomogram
+description: 'Multi-number graphical calculation (proto-nomogram: contours applied
+  to multiplication table, later rectified by Lalanne cite{Lalanne:1846})'
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - nomogram
+  - contour
+  - table!multiplication
+authors:
+  - Pouchet, Louis Ézéchiel
+references:
+  - Pouchet:1795
+media:
+  - type: link
+    url: http://dekstop.de/weblog/2006/01/visualization_of_numeric_data/pouchet_multiplication.png
+    title: Pouchet's chart of the multiplication table
+  - type: image
+    file: icons/isis/fg8b-t.gif
+    title: Pouchet chart icon
+status: published
+added: 2008-07-17
+modified: 2009-08-05

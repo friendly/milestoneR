@@ -1,0 +1,29 @@
+slug: 1798Senefelder
+id: 85
+date: 1798
+tag: Lithography invented
+description: Invention of lithographic technique for printing of maps and diagrams
+  ("At the time the effect of lithography ... was as great as has been the introduction
+  [of the Xerox machine]'' cite[p. 57]{Robinson:1982}) (published in several translations,
+  1818--19)
+location: Germany
+aspect: Technology
+subject: Other
+keywords:
+  - printing
+  - lithography
+references:
+  - Abbott:1884
+media:
+  - type: image
+    file: portraits/senefelder.jpg
+    title: Senefelder portrait
+  - type: link
+    url: http://www.newadvent.org/cathen/13714b.htm
+    title: Senefelder biography
+  - type: link
+    url: http://www.nga.gov.au/FirstImpressions/index.cfm
+    title: History of lithography and portrait
+status: published
+added: 2007-02-01
+modified: 2008-11-06

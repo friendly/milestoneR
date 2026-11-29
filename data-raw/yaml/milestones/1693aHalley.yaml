@@ -1,0 +1,28 @@
+slug: 1693aHalley
+id: 52
+date: 1693
+tag: rectangles for probabilities
+description: First use of areas of rectangles to display probabilities of independent
+  binary events
+location: England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Halley, Edmond
+references:
+  - Halley:1693
+  - key: Hald:1990
+    extra: Fig. 9.3.3
+media:
+  - type: image
+    file: halley1893-fig7.jpg
+    title: Halley 1893 2D diagram
+  - type: image
+    file: halley1893-fig8.jpg
+    title: Halley 1893 3D diagram
+  - type: image
+    file: Halley.gif
+    title: Halley's diagram
+status: published
+added: 2008-07-17
+modified: 2008-07-17

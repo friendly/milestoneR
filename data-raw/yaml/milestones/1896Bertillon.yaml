@@ -1,0 +1,25 @@
+slug: 1896Bertillon
+id: 174
+date: 1896
+tag: Area rectangles
+description: Use of area rectangles on a map to display two variables and their product
+  (population of arrondisements in Paris, percent foreigners; area = absolute number
+  of foreigners)
+location: France
+aspect: Cartography
+subject: Human
+keywords:
+  - population density
+authors:
+  - Bertillon, Jacques
+references:
+  - Bertillon:1896
+  - key: Palsky:1996
+    extra: Fig. 85
+media:
+  - type: image
+    file: palsky/bertillon.jpg
+    title: Bertillon map
+status: published
+added: 2008-07-17
+modified: 2008-07-17

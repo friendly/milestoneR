@@ -1,0 +1,21 @@
+slug: 1765Lambert
+id: 70
+date: 1765
+tag: Measurement error
+description: Theory of measurement error as deviations from regular graphed line.
+  (Lambert made the observation that "a diagram does incomparably better service here
+  than a table.''cite[p. 204]{Tilling:1975}
+location: Germany
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - measurement error
+  - errors of measurement
+authors:
+  - Lambert, Johann Heinrich
+references:
+  - key: Lambert:1765
+    extra: Vol. 1
+status: published
+added: 2008-07-17
+modified: 2008-07-17

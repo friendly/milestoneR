@@ -1,0 +1,25 @@
+slug: 1654Pascal
+id: 40
+date: 1654
+tag: Theory of probability
+description: Initial statements of the theory of probability
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - probability theory
+authors:
+  - Pascal, Blaise
+  - Fermat, Pierre de
+references:
+  - Ball:1908
+media:
+  - type: image
+    file: portraits/pascal.jpg
+    title: Pascal portrait
+  - type: link
+    url: http://www.maths.tcd.ie/pub/HistMath/People/Pascal/RouseBall/RB_Pascal.html
+    title: Pascal biography, extract from
+status: published
+added: 2008-07-17
+modified: 2008-07-17

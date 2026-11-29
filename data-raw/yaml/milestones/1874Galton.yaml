@@ -1,0 +1,29 @@
+slug: 1874Galton
+id: 147
+date: 1874
+date_label:
+  - '1874'
+  - c. 1874
+tag: Semi-graphic scatterplot
+description: Galton's first semi-graphic scatterplot and correlation diagram, of head
+  size and height, from his notebook on Special Peculiarities
+location: England, UK
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - scatterplot
+  - correlation diagram
+authors:
+  - Galton, Francis
+references:
+  - Hilts:1975
+media:
+  - type: image
+    file: scatter_galton.gif
+    title: Galton correlation diagram, from
+  - type: link
+    url: http://galton.org
+    title: 'Comprehensive Galton site: biography, papers, images'
+status: published
+added: 2008-06-03
+modified: 2009-03-30

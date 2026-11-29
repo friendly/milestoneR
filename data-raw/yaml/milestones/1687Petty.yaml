@@ -1,0 +1,21 @@
+slug: 1687Petty
+id: 50
+date: 1687
+tag: International statistics
+description: Use of statistics for international comparisons, e.g., London vs. Rome
+  and London vs. Paris, compared in people, housing, hospitals, etc.
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+authors:
+  - Petty, William
+references:
+  - Petty:1687a
+  - Petty:1687b
+media:
+  - type: image
+    file: portraits/petty.gif
+    title: Petty portrait
+status: published
+added: 2008-07-17
+modified: 2008-07-17

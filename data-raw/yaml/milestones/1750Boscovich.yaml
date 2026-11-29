@@ -1,0 +1,35 @@
+slug: 1750Boscovich
+id: 63
+date:
+  - 1750
+  - 1755
+tag: Empirical estimation
+description: Beginnings of the estimation of $m$ unknown quantities from $n$ emipirical
+  equations (where $n > m$), taking account of the possibility of errors in the observations
+  (later supplanted by the method of least squares)
+location: Germany
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - least squares
+authors:
+  - Boscovich, Rogerius Josephus
+  - Mayer, Johanes Tobias
+references:
+  - Farebrother:1999
+  - MarieBoscovich:1755
+  - Mayer:1750
+media:
+  - type: image
+    file: portraits/boscovich-Croatian_dinar.jpg
+    title: Boscovich portrait
+    caption: on the Croatian dinar
+  - type: link
+    url: http://reference.allrefer.com/encyclopedia/M/Mayer-Jo.html
+    title: Mayer biography
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Boscovich.html
+    title: Boscovich biography
+status: published
+added: 2008-05-02
+modified: 2012-11-21

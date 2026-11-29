@@ -1,0 +1,38 @@
+slug: 2005Rosling
+id: 285
+date: 2005
+tag: Gapminder
+description: The moving buble chart.
+location: Sweden
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - buble chart
+authors:
+  - Rosling, Hans
+references:
+  - Rosling:2009
+media:
+  - type: image
+    file: rosling/gapminder_hiv_chart_feb09_a-1s.jpg
+    title: Buble chart for HIV
+    caption: Number of people living with HIV.
+  - type: image
+    file: rosling/gapminder_world_chart_2006.jpg
+    title: Buble chart for the World
+    caption: What a world map should convey.
+  - type: image
+    file: rosling/Hans-Rosling.jpg
+    title: Hans Rosling
+  - type: link
+    url: http://www.gapminder.org/
+    title: Gapminder home page
+status: published
+added: 2010-01-26
+modified: 2012-09-14
+note: |-
+  "The main innovation from Gapminder is so far 'the
+  moving bubble chart' in the form of the Trendalyzer
+  software that was acquired by Google in 2007. Google
+  has made a 2008 version freely available as Google
+  Motion Chart. Gapminder is a non-profit foundation founded in 2005 with a goal of '&hellip;increase use and understanding of statistics and other information about social, economic and environmental development at local, national and global levels.” (Rosling and Johansson, 2009).

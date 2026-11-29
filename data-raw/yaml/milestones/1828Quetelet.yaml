@@ -1,0 +1,25 @@
+slug: 1828Quetelet
+id: 101
+date: 1828
+tag: Mortality curves
+description: Mortality curves drawn from empirical data (for Belgium and France)
+location: Belgium
+aspect: Statistics & Graphics
+subject: Human
+authors:
+  - Quetelet, Adolphe
+references:
+  - Quetelet:1828
+media:
+  - type: image
+    file: portraits/quetelet.jpg
+    title: Quetelet portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Quetelet.html
+    title: Quetelet biography
+  - type: link
+    url: http://www.maps.jcu.edu.au/course/hist/stats/quet/
+    title: Quetelet web site
+status: published
+added: 2008-07-17
+modified: 2008-07-17

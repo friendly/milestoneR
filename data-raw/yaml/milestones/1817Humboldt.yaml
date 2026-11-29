@@ -1,0 +1,35 @@
+slug: 1817Humboldt
+id: 93
+date: 1817
+tag: 1st graph of isotherms
+description: First graph of isotherms, showing mean temperature around the world by
+  latitude and longitude. Recognizing that temperature depends more on latitude and
+  altitude, a subscripted graph shows the direct relation of temperature on these
+  two variables
+location: Germany
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - isotherm
+  - latitude
+  - longitude
+authors:
+  - Humboldt, Alexander von
+references:
+  - Humboldt:1817
+media:
+  - type: image
+    file: humboldt-isothermes1817.jpg
+    title: von Humboldt isotherms, Annals de Chemie et de physique, 1817
+  - type: image
+    file: isis/fg16.gif
+    title: von Humboldt isotherm
+  - type: image
+    file: rumsey/berghaus-vonhumbolt.jpg
+    title: von Humboldt isotherms from Berghaus' 1849 Atlas
+  - type: image
+    file: icons/isis/fg16-t.gif
+    title: von Humboldt isotherm icon
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,26 @@
+slug: 1837Harness
+id: 113
+date: 1837
+tag: 1st flow map
+description: First published flow maps, showing transportation by means of shaded
+  lines, widths proportional to amount (passengers)
+location: Ireland
+aspect: Cartography
+subject: Physical
+keywords:
+  - flow map
+authors:
+  - Harness, Henry Drury
+references:
+  - Harness:1837
+  - Robinson:1955
+media:
+  - type: image
+    file: harness-flow.gif
+    title: Harness flow map of transportation of passengers in Ireland
+  - type: image
+    file: portraits/harness.jpg
+    title: Harness portrait
+status: published
+added: 2008-07-17
+modified: 2008-07-17

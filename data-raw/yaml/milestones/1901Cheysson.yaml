@@ -1,0 +1,67 @@
+slug: 1901Cheysson
+id: 176
+date: 1901
+tag: Graphical standards
+description: |-
+  This work by Cheysson and Fontaine, reported by Bertillon, was the first proposal of standards for graphical presentation. The paper "Proposals to bring uniformity in the preparation of charts" discusses some key recommendations, including cautious use of symbols and hieroglyphs, and sparing use of comparison by areas.
+  It is proposed that x and y scales be constructed so that the average behaviour corresponds to a curve of 45 degrees. Other attempts to formulate standards for graphical procedures at the  International Statistical Congress are discussed in detail.
+location: Budapest, Hungary
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - standards!graphical
+  - graph!shape
+authors:
+  - Cheysson, Émile
+  - Fontaine, M.
+  - Bertillon, Jacques
+references:
+  - Funkhouser:1937
+  - vonHuhn:1931
+media:
+  - type: link
+    url: http://www.math.yorku.ca/SCS/Gallery/images/portraits/cheysson.jpg
+    title: Cheysson portrait
+  - type: image
+    file: cheysson/chart_uni_en_1.JPG
+    title: On Chart Uniformity (pg. 1) - English Translation
+    caption: 'Proposals to bring uniformity in the preparation of charts: Bertillon,
+      J., Cheysson, E., &amp; Fontaine, M.'
+  - type: link
+    url: http://132.187.98.10:8080/encyclopedia/en/cheyssonJean.pdf
+    title: Biographt of Emile Cheysson
+  - type: link
+    url: http://www.britannica.com/EBchecked/topic/62829/Jacques-Bertillon
+    title: Biography of Jacques Bertillon
+  - type: image
+    file: cheysson/chart_uni_en_2.JPG
+    title: On Chart Uniformity (pg. 2) - English Translation
+    caption: 'Proposals to bring uniformity in the preparation of charts: Bertillon,
+      J., Cheysson, E., &amp; Fontaine, M.'
+  - type: image
+    file: cheysson/chart_uni_en_3.JPG
+    title: On Chart Uniformity (pg. 3) - English Translation
+    caption: 'Proposals to bring uniformity in the preparation of charts: Bertillon,
+      J., Cheysson, E., &amp; Fontaine, M.'
+  - type: image
+    file: cheysson/chart_uni_en_4.JPG
+    title: On Chart Uniformity (pg. 4) - English Translation
+    caption: |2-
+
+      Proposals to bring uniformity in the preparation of charts: Bertillon, J., Cheysson, E., &amp; Fontaine, M.
+  - type: image
+    file: cheysson/chart_uni_en_5.JPG
+    title: On Chart Uniformity (pg. 5) - English Translation
+    caption: 'Proposals to bring uniformity in the preparation of charts: Bertillon,
+      J., Cheysson, E., &amp; Fontaine, M.'
+  - type: image
+    file: cheysson/chart_uni_en_6.JPG
+    title: On Chart Uniformity (pg. 6) - English Translation
+    caption: 'Proposals to bring uniformity in the preparation of charts: Bertillon,
+      J., Cheysson, E., &amp; Fontaine, M.'
+status: published
+added: 2007-02-01
+modified: 2012-11-07
+note: '"We must be careful in wanting, in a graphic translation, to say too much at
+  once. The main merit, one might say, the real purpose of the statistical chart,
+  is the clarity." - Bertillon on Chart Uniformity'

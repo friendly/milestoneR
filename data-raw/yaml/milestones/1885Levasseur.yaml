@@ -1,0 +1,36 @@
+slug: 1885Levasseur
+id: 168
+date: 1885
+tag: Review of graphics
+description: Comprehensive review of all available statistical graphics presented
+  to the Statistical Society of London, classified as figures, maps, and solids (3D),
+  perhaps the first mature attempt at a systematic classification of graphical forms
+location: France
+aspect: Statistics & Graphics
+subject: Human
+authors:
+  - Levasseur, Émile
+references:
+  - Levasseur:1885
+media:
+  - type: image
+    file: enpc/fourfigures.gif
+    title: Four type of graphs illustrated by Levasseur
+  - type: image
+    file: levasseur/fig-d.png
+    title: Area diagram comparing populations of countries to their colonies
+  - type: image
+    file: levasseur/fig-k.png
+    title: Circle diagram of Infant mortality by month in Brussels
+  - type: image
+    file: levasseur/fig-s.png
+    title: Population density in France in 1866
+  - type: link
+    url: http://homepage.newschool.edu/~het/profiles/levasseur.htm
+    title: Link to Levasseur's e-texts
+  - type: link
+    file: uploads/files/levasseur/Levasseur-StatistiqueGraphique.pdf
+    title: Hi-res scan of Levasseur's La Statistique Graphique (15.6M)
+status: published
+added: 2002-01-05
+modified: 2008-07-17

@@ -32,7 +32,7 @@ A data frame with 352 rows and 17 variables:
 \usage{
 reference()
 
-reference
+data(reference)
 }
 \value{
 Returns a tibble of the \code{reference} table

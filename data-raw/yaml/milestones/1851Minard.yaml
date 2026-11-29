@@ -1,0 +1,20 @@
+slug: 1851Minard
+id: 123
+date: 1851
+tag: Map with diagrams
+description: 'Map incorporating statistical diagrams: circles proportional to coal
+  production (published in 1861)'
+location: France
+aspect: Cartography
+subject: Physical
+authors:
+  - Minard, Charles Joseph
+references:
+  - Minard:1861
+media:
+  - type: image
+    file: Robinson/viandes.jpg
+    title: Pie-map showing origin of meats consumed in Paris
+status: published
+added: 2008-07-17
+modified: 2008-07-17

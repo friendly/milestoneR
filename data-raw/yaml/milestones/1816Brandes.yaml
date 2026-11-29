@@ -1,0 +1,24 @@
+slug: 1816Brandes
+id: 298
+date: 1816
+tag: The first weather map
+description: The first weather map was invented by physicist Heinrich Wilhelm Brandes
+  in 1816, based on data collected over several decades.
+location: Europe
+aspect: Cartography
+subject: Physical
+keywords:
+  - weather map
+authors:
+  - Brandes, Heinrich Wilhelm
+references:
+  - Brandes:1819
+media:
+  - type: image
+    file: Trabert1905-weather.jpg
+    title: The first weather map
+    caption: Brandes describes how the isobars and wind arrows revealed a counter-clockwise
+      circulation over the English Channel on March 6, 1783.
+status: published
+modified: 2013-05-08
+note: published

@@ -1,0 +1,28 @@
+slug: 1623Schickard
+id: 34
+date: 1623
+tag: 1st adding machine
+description: The first known adding machine, a mechanical calculator called the "Calculating
+  Clock.'' It could add and subtract up to six-digit numbers, based on the movement
+  of six dented wheels geared through a "mutilated" wheel which with every full turn
+  allowed the wheel located at the right to rotate 1/10th of a full turn
+aspect: Technology
+subject: Mathematical
+keywords:
+  - adding machine
+  - calculator!mechanical
+authors:
+  - Schickard, Wilhelm
+media:
+  - type: image
+    file: pic_schickard.gif
+    title: reproduction of Schickard's calculating clock
+  - type: link
+    url: http://www-history.mcs.st-andrews.ac.uk/history/Mathematicians/Schickard.html
+    title: Schickard biography
+  - type: link
+    url: http://www.xnumber.com/xnumber/mechanical1.htm
+    title: History of mechanical calculators - Part 1
+status: published
+added: 2004-06-05
+modified: 2009-08-04

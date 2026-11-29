@@ -1,0 +1,23 @@
+slug: 1979Monmonier
+id: 248
+date: 1979
+tag: Geographic correlation diagram
+description: Geographic correlation diagram, showing the bivariate relation between
+  two spatially referenced variables using vectors to represent geographic covariation
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - correlation diagram
+  - diagram!correlation
+authors:
+  - Monmonier, Mark
+references:
+  - Monmonier:1979
+media:
+  - type: link
+    url: http://www.markmonmonier.com/
+    title: Monmonier bio
+status: published
+added: 2008-04-04
+modified: 2008-07-17

@@ -1,0 +1,35 @@
+slug: 1637Fermat
+id: 37
+date: 1637
+tag: Coordinate system
+description: Coordinate system reintroduced in mathematics, analytic geometry; relationship
+  established between graphed line and equation
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - analytic geometry
+authors:
+  - Fermat, Pierre de
+  - Descartes, René
+references:
+  - Descartes:1637
+media:
+  - type: image
+    file: portraits/descartes.jpg
+    title: Descartes portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Descartes.html
+    title: Biographical sketch - Rene Descartes
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Fermat.html
+    title: Biographical sketch - Pierre de Fermat
+status: published
+added: 2008-07-17
+modified: 2008-07-17
+note: About 1629, Pierre de Fermat discovered that the equation $f(x,y)=0$ represents
+  a curve in the xy-plane.  This is the fundamental principle of analytic geometry,
+  and was first published by Descartes in 1637. He also formulated a method for determining
+  the maximim and minimum values which give single solutions for problems which in
+  general have two solutions.  This procedure is "almost precisely that now given
+  in the differential calculus''" ''(Boyer 1949:156).

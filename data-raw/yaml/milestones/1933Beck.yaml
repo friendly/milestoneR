@@ -1,0 +1,38 @@
+slug: 1933Beck
+id: 209
+date: 1933
+tag: London Underground map
+description: Re-design of the routes of the London underground rail system to favor
+  usability
+location: London, England, UK
+aspect: Cartography
+subject: Human
+keywords:
+  - map!usability
+  - map!underground
+authors:
+  - Beck, Henry C.
+media:
+  - type: link
+    url: http://diagrams.org/images/png/medium/f00022.png
+    title: Modern London tube map following Beck
+  - type: image
+    file: beck1933-undergroundmap.jpg
+    title: Beck's initial underground map
+  - type: image
+    file: portraits/henry-beck.jpg
+    title: Beck portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Harry_Beck
+    title: Wikipedia on Henry (Harry) Beck
+  - type: link
+    url: http://www.ursasoft.com/maps/London/london-post-1933.htm
+    title: Catalog of London Underground maps 1933-
+status: published
+added: 2005-01-07
+modified: 2008-07-17
+note: Beck, an engineering draughtsman, designed the map like an electrical circuit
+  board, using only vertical, horizontal and 45 degree angled lines. He located stations
+  according to available space.  The resulting map was geographically inaccurate,
+  but easier to use to determine how to get from point A to B. Beck's idea was soon
+  copied by most subway (and bus) companies around the world.

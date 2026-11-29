@@ -1,0 +1,29 @@
+slug: 1958Phillips
+id: 217
+date: 1958
+tag: Phillips curve
+description: The "Phillips Curve,'' a scatterplot of inflation vs. unemployment over
+  time shows a strong inverse relation, leading to important developments in macroeconomic
+  theory
+location: NZ
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - scatterplot
+authors:
+  - Phillips, Alban William Housego
+references:
+  - Phillips:1958
+media:
+  - type: image
+    file: phillipscurve2.jpg
+    title: The Phillips Curve
+  - type: image
+    file: phillipscurve.gif
+    title: The Phillips Curve
+  - type: link
+    url: http://cepa.newschool.edu/het/profiles/phillips.htm
+    title: Phillips biography
+status: published
+added: 2006-03-04
+modified: 2010-01-07

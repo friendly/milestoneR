@@ -1,0 +1,33 @@
+slug: 1572Brahe
+id: 25
+date: 1572
+tag: Positions of stars and planets
+description: Improvements in instruments for accurately measuring positions of stars
+  and planets, providing the most accurate catalog on which later discoveries (e.g.,
+  Kepler's laws) would be based
+aspect: Technology
+subject: Physical
+authors:
+  - Brahe, Tycho
+media:
+  - type: image
+    file: brahe/DeNovaStellaC3-parallax.jpg
+    title: Parallax diagram
+  - type: image
+    file: brahe/Wall_Quadrant_290.jpg
+    title: Tycho Brahe's wall quadrant
+  - type: image
+    file: portraits/Tyge_Brahe_HPHansen_280.jpg
+    title: Tycho Brahe portrait
+  - type: link
+    url: http://galileo.rice.edu/sci/brahe.html
+    title: Galileo project summary of Brahe
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Brahe.html
+    title: Tycho Brahe biography
+  - type: link
+    url: http://www.nada.kth.se/~fred/tycho/index.html
+    title: Tycho Brahe "home page''
+status: published
+added: 2007-02-01
+modified: 2009-08-05

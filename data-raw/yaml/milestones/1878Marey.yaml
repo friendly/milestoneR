@@ -1,0 +1,35 @@
+slug: 1878Marey
+id: 153
+date: 1878
+tag: Description of graphic methods
+description: First attempt to survey, describe, and illustrate available graphic methods
+  for experimental data
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Marey, Etienne-Jules
+references:
+  - Marey:1878
+media:
+  - type: image
+    file: portraits/marey.jpg
+    title: Marey portrait
+  - type: link
+    url: http://web.inter.nl.net/users/anima/chronoph/marey/index.htm
+    title: Chronophotographical Projections
+  - type: link
+    url: http://www.anotherscene.com/cinema/firsts/marey.html
+    title: 'Cinema firsts: Marey'
+  - type: link
+    url: http://www.ctie.monash.edu.au/hargrave/marey.html
+    title: 'Pioneers in Aeromodeling: E. J. Marey'
+  - type: link
+    url: http://www.expo-marey.com/ANGLAIS/indexGB.htm
+    title: Etienne Jules Marey - Movement in Light (english)
+  - type: link
+    url: http://books.google.ca/books?id=JnsAAAAAMAAJ
+    title: 'Google Books: La M''ethode Graphique'
+status: published
+added: 2008-07-17
+modified: 2009-04-13

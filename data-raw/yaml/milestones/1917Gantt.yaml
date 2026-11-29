@@ -1,0 +1,28 @@
+slug: 1917Gantt
+id: 192
+date: 1917
+tag: Gantt chart
+description: Gantt chart, designed to show scheduled and actual progress of projects
+location: Maryland, USA
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - chart!gantt
+  - gantt chart
+authors:
+  - Gantt, Henry Laurence
+references:
+  - Gantt:1919
+media:
+  - type: link
+    url: http://www.ganttchart.com/History.html
+    title: Gantt chart history
+  - type: image
+    file: ganttwhite.gif
+    title: Gantt Project
+status: published
+added: 2007-02-01
+modified: 2012-06-14
+note: As a mechanical engineer and management consultant, Gantt also designed the
+  'task and bonus' system of wage payment and developed methods of measuring worker
+  efficiency and productivity.

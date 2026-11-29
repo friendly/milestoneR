@@ -1,0 +1,27 @@
+slug: 1779Lambert
+id: 75
+date: 1779
+tag: 1st semi-graphic display
+description: Graphical analysis of periodic variation (in soil temperature), and the
+  first semi-graphic display combining tabular and graphical formats
+location: Germany
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - periodic variation
+  - semi-graphic display
+authors:
+  - Lambert, Johann Heinrich
+references:
+  - Lambert:1779
+  - Hankins:1999
+media:
+  - type: image
+    file: lambert1779-table.jpg
+    title: Lambert graphical table of temperatures
+  - type: image
+    file: lambert1779-graph.jpg
+    title: Lambert graph of solar warming vs. lattitude
+status: published
+added: 2008-07-17
+modified: 2009-04-06

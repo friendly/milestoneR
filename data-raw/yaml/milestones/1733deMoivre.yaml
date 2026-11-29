@@ -1,0 +1,36 @@
+slug: 1733deMoivre
+id: 59
+date: 1733
+tag: Normal distribution
+description: The normal distribution, derived as the limit of the binomial distribution
+aspect: Other
+subject: Mathematical
+keywords:
+  - normal distribution
+  - binomial distribution
+  - central limit theorem
+  - distribution!normal
+  - distribution!binomial
+authors:
+  - de Moivre, Abraham
+references:
+  - deMoivre:1733
+  - deMoivre:1738
+  - Laplace:1812
+media:
+  - type: link
+    url: http://en.wikipedia.org/wiki/Image:Abraham_de_moivre.jpg
+    title: de Moivre portrait
+  - type: link
+    url: http://archimede.mat.ulaval.ca/pages/genest/publi/StatSci-2007.pdf
+    title: Maty's (1755) biography of Abraham De Moivre
+  - type: link
+    url: http://en.wikipedia.org/wiki/Normal_distribution
+    title: 'Wikipedia: Normal distribution'
+status: published
+added: 2007-02-01
+modified: 2009-08-05
+note: The normal distribution was first introduced by de Moivre in an article  in
+  1733 (reprinted in the second edition of his The Doctrine of Chances, 1738). Laplacelater
+  extended this in his book Analytical Theory of Probabilities.A further generalization,
+  to the central limit theorem occurred later.

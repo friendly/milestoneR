@@ -1,0 +1,32 @@
+slug: 1930vonFoerster
+id: 206
+date: 1930
+tag: Timeline on log scale
+description: Table of historical events drawn on logarithmic paper
+location: Austria
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - timeline!log scale
+authors:
+  - Von Foerster, Heinz
+media:
+  - type: image
+    file: log-timeline.gif
+    title: Table of historical events drawn on logarithmic paper
+  - type: link
+    url: http://www.answers.com/topic/logarithmic-timeline
+    title: Tabular representation of logarithic timeline
+  - type: link
+    url: http://www.stanford.edu/group/SHR/4-2/text/interviewvonf.html
+    title: von Foerster interview and logarithmic timeline
+  - type: link
+    url: http://www.univie.ac.at/constructivism/HvF.htm
+    title: von Foerster biography
+status: published
+added: 2007-02-01
+modified: 2010-01-07
+note: von Foerster observed that the closer to the present, the more densely filled
+  the paper was with historical events; conversely, the further you went back the
+  thinner the table. Plotting the data using a logarithmic time scale allowed the
+  history of time to be plotted on one table.

@@ -1,0 +1,31 @@
+slug: 1827Niepce
+id: 100
+date: 1827
+tag: 1st photograph
+description: First successful photograph produced (an 8-hour exposure). [A type of
+  asphalt (bitumen of Judea) was coated on metal plates. After exposure it was washed
+  in solvents, the light areas were shown by the bitumen, dark areas by bare metal.
+  Exposed to iodine, the plate darkened in the shadowed areas.]
+location: France
+aspect: Technology
+subject: Other
+keywords:
+  - photograph
+authors:
+  - Niepce, Joseph Nicephore
+media:
+  - type: image
+    file: icons/niepce-photo.jpg
+    title: Niepce photo, Point de vue du Gras
+  - type: image
+    file: portraits/niepce.jpg
+    title: Niepce portrait
+  - type: link
+    url: http://www.hrc.utexas.edu/exhibitions/permanent/wfp/
+    title: 'University of Texas exhibition: The first photo'
+  - type: link
+    url: http://www.nicephore-niepce.com/pagus/catalus1.html
+    title: Catalog of Niepce heliographies
+status: published
+added: 2008-07-17
+modified: 2008-07-17

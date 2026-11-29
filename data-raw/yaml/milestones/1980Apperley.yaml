@@ -1,0 +1,25 @@
+slug: 1980Apperley
+id: 286
+date: 1980
+tag: Bifocal display
+description: An initial, modern suggestion of a method for viewing a large database
+  by the use of selective focus around a central region, using distortion to provide
+  a context.
+location: London, England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - bifocal display
+authors:
+  - Apperley, Mark D.
+  - Spence, Robert
+references:
+  - ApperleySpence:1980
+  - ApperleyTzvarasSpence:1982
+media:
+  - type: link
+    url: http://www.youtube.com/watch?v=IaTIMhCbhFo
+    title: Bifocal display
+status: published
+added: 2010-08-09
+modified: 2012-09-14

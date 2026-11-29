@@ -1,0 +1,37 @@
+slug: 1545Gemma-Frisius
+id: 19
+date: 1545
+tag: camera obscura
+description: The first published illustration of a camera obscura, used to record
+  an eclipse of the sun, on January 24, 1544.
+location: Leuven, Belgium
+aspect: Technology
+subject: Physical
+keywords:
+  - camera obscura
+authors:
+  - Gemma-Frisius, Regnier
+references:
+  - GemmaFrisius:1545
+media:
+  - type: link
+    url: http://www.acmi.net.au/AIC/CAM_OBS_LOUVAIN_1544.GIF
+    title: Camera obscura
+  - type: link
+    url: http://www.acmi.net.au/AIC/CAM_OBS_LOUVAIN_1544_s.GIF
+    title: Camera obscura
+  - type: link
+    url: http://www.acmi.net.au/AIC/CAMERA_OBSCURA.html
+    title: 'Adventures in Cybersound: The Camera Obscura'
+  - type: link
+    url: http://www.microscopy.fsu.edu/optics/timeline/1000-1599.html
+    title: Science, Optics and You - Timeline, 1000-1599
+  - type: link
+    url: http://en.wikipedia.org/wiki/Camera_obscura
+    title: Camera Obscura in Wikipedia
+    caption: The first camera obscura was built by the scientist Abu Ali Al-Hasan
+      Ibn al-Haitham, born in Basra (965&ndash;1039 AD), known in the West as Alhacen
+      or Alhazen, who carried out practical experiments on optics in his Book of Optics.
+status: published
+added: 2007-02-01
+modified: 2009-11-09

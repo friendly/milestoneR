@@ -1,0 +1,27 @@
+slug: 1810Laplace
+id: 291
+date: 1810
+tag: Central Limit Theorem
+description: The central limit theorem explains why many distributions tend to be
+  close to the normal distribution. The key ingredient is that the random variable
+  being observed should be the sum or mean of many  independent identically distributed
+  random variables.
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - (clt [
+  - laplace [
+  - limit theorem[
+  - probability]]])
+authors:
+  - Laplace, Pierre-Simon, Marquis de
+references:
+  - Laplace:1812
+media:
+  - type: link
+    url: http://www.math.csusb.edu/faculty/stanton/probstat/clt.html
+    title: The Central Limit Theorem
+status: published
+added: 2012-06-12
+modified: 2012-09-14

@@ -1,0 +1,33 @@
+slug: 1990Wegman
+id: 268
+date: 1990
+tag: Parallel coordinates plot theory
+description: Statistical theory and methods for parallel coordinates plots
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - parallel coordinates plot
+  - coordinates!parallel
+authors:
+  - Wegman, Edward
+references:
+  - Wegman:1990
+media:
+  - type: image
+    file: people/EdWegman.jpg
+    title: Wegman portrait
+  - type: image
+    file: Wegman-1990-Fig3.jpg
+    title: Wegman 1990 - Fig3.
+    caption: Parallel coordinate plot of six-dimensional data illustrating correlations
+      of 1, .8, .2, 0, -.2, -.8, and -1.
+  - type: image
+    file: Wegman-1990-Fig8.jpg
+    title: Wegman 1990 - Fig8
+    caption: The second permutation of the five-dimensional presentation of the automobile
+      data. There are two classes of linear relationships between gear ratio and miles
+      per gallon.
+status: published
+added: 2007-02-01
+modified: 2012-11-21

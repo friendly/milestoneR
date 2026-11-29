@@ -1,0 +1,39 @@
+slug: 1873Loua
+id: 143
+date: 1873
+tag: Semi-graphic table
+description: First-known use of a semi-graphic table to display a data table by shading
+  levels
+location: France
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - table!semi-graphic
+  - scalogram
+authors:
+  - Loua, Toussaint
+references:
+  - Bertin:1967
+  - Loua:1873
+media:
+  - type: link
+    url: http://books.google.ca/books?id=yVDkyoNPZEwC
+    title: 'Google Books: Atlas Statistique de Paris'
+  - type: image
+    file: loua/loua1873-scalogram.jpg
+    title: Loua scalogram of 40 characteristics of 20 Paris districts (2422 x 1932;
+      1386K)
+  - type: image
+    file: loua/loua1873-scalogram-c.jpg
+    title: Loua scalogram, color version (1212 x 960; 318K)
+  - type: image
+    file: loua/loua1873-carte5.jpg
+    title: Shaded map of Paris showing number of inhabitants per house (935 x 615;
+      77K)
+status: published
+added: 2008-07-17
+modified: 2009-04-13
+note: |-
+  Loua used this as a graphic summary of 40 maps of Paris, each showing some feature of the population by arrondisement.
+
+  This device was later used by Bertin who also considered ways of reordering the rows and columns (the "reorderable matrix'') to make the pattern of high/low values more apparent.

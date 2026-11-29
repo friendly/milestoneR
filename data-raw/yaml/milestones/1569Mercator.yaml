@@ -1,0 +1,32 @@
+slug: 1569Mercator
+id: 23
+date: 1569
+tag: Cylindrical projection
+description: Invention of cylindrical projection for portraying the globe on maps,
+  to preserve straightness of rhumb lines
+aspect: Cartography
+subject: Other
+keywords:
+  - cylindrical projection
+  - rhumb lines
+  - projection!cylindrical
+authors:
+  - Mercator, Gerardus
+references:
+  - Mercator:1569
+media:
+  - type: link
+    url: http://www.henry-davis.com/MAPS/Ren/Ren1/406A.jpg
+    title: Mercator's 1569 Nova et Aucta Orbis Terrae map
+  - type: image
+    file: portraits/mercator.jpg
+    title: Mercator portrait
+  - type: link
+    url: http://www-history.mcs.st-andrews.ac.uk/history/Mathematicians/Mercator_Gerardus.html
+    title: Mercator biography, with images
+  - type: link
+    url: http://www.encyclopedia.com/topic/Gerardus_Mercator.aspx
+    title: Mercator biography, with related links
+status: published
+added: 2007-02-01
+modified: 2009-08-05

@@ -1,0 +1,35 @@
+slug: 1991Shneiderman
+id: 270
+date: 1991
+tag: Treemaps
+description: Treemaps, for space-constrained visualization of hierarchies, using nested
+  rectangles (size proportional to some numerical measure of the node)
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - treemap
+authors:
+  - Shneiderman, Ben
+references:
+  - Shneiderman:1991
+  - JohnsonShneiderman:1991
+media:
+  - type: image
+    file: treeviz.gif
+    title: TreeViz image of files on the HCIL server
+  - type: image
+    file: people/BenShneiderman.jpg
+    title: Ben Shneiderman portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Ben_Shneiderman
+    title: 'Wikipedia: Ben Shneiderman biography'
+  - type: link
+    url: http://www.cs.umd.edu/hcil/treemap-history/
+    title: Treemaps description and images
+  - type: link
+    url: http://www.cs.umd.edu/hcil/treemap/
+    title: Treemap homepage
+status: published
+added: 2008-07-17
+modified: 2008-07-17

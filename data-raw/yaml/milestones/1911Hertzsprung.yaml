@@ -1,0 +1,47 @@
+slug: 1911Hertzsprung
+id: 182
+date:
+  - 1911
+  - 1913
+tag: Hertzsprung-Russell diagram
+description: The Hertzsprung-Russell diagram, a log-log plot of luminosity as a function
+  of temperature for stars, used to explain the changes as a star evolves. It provided
+  an entirely new way to look at stars, and laid the groundwork for modern stellar
+  physics and evolution, developed independently by
+location: Denmark
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - hertzsprung-russell diagram
+  - log-log plot
+authors:
+  - Hertzsprung, Ejnar
+  - Russell, Henry Norris
+references:
+  - Hertzsprung:1911
+  - SpenceGarrison:1993
+media:
+  - type: image
+    file: hertz2.gif
+    title: Hertzprung's first 1911 graphs
+  - type: image
+    file: hr-diagram.gif
+    title: early Hertzsprung-Russell diagram
+  - type: image
+    file: main_sequence.jpg
+    title: modern Hertzsprung-Russell diagram
+  - type: link
+    url: http://www.phys-astro.sonoma.edu/BruceMedalists/Russell/russell.jpg
+    title: Russell portrait
+  - type: link
+    url: http://cassfos01.ucsd.edu/public/tutorial/HR.html
+    title: HR Diagram tutorial
+  - type: link
+    url: http://etc.princeton.edu/CampusWWW/Companion/russell_henry.html
+    title: Russell biography
+  - type: link
+    url: http://www.rundetaarn.dk/engelsk/observatorium/hertz.html
+    title: Hertzsprung biography
+status: published
+added: 2002-12-02
+modified: 2008-07-17

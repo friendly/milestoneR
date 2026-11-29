@@ -1,0 +1,37 @@
+slug: 1994Rao
+id: 273
+date: 1994
+tag: Table lens
+description: 'Table lens: Focus and context technique for viewing large tables; user
+  can expand rows or columns to see the details, while keeping surrounding context'
+location: Xerox Parc, USA
+aspect: Technology
+subject: Mathematical
+keywords:
+  - table lens
+  - interactive graphics
+authors:
+  - Rao, Ramana
+  - Card, Stuart K.
+references:
+  - RaoCard:1994
+media:
+  - type: image
+    file: tlens01-s.gif
+    title: Table lens screen shot
+  - type: link
+    url: http://www.acm.org/sigchi/chi95/proceedings/videos/rr_bdy.htm
+    title: 'ACM SigChi paper: Exploring Large Tables with the Table Lens, Rao and
+      Card'
+  - type: link
+    url: http://www.ramanarao.com/papers/rao-infoviz-nextgen-workspace-1995.pdf
+    title: Information visualization and the next generation workspace (pdf)
+  - type: link
+    url: http://www.ramanarao.com/papers/tablelens-chi94.pdf
+    title: 'The Table Lens: Merging Graphical ... (CHI, 1994) paaper'
+  - type: link
+    url: http://www.tablelens.com/
+    title: Interactive table lens demonstrations, from InXight
+status: published
+added: 2008-07-17
+modified: 2008-07-17

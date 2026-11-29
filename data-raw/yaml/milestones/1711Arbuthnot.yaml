@@ -1,0 +1,31 @@
+slug: 1711Arbuthnot
+id: 55
+date: 1711
+tag: Statistical significance
+description: First test of statistical significance based on deviation between observed
+  data and a null hypothesis (used to show that the guiding hand of a devine being
+  could be discerned in the nearly constant ratio of male to female births in London
+  over 1629--1710)
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - significance test
+authors:
+  - Arbuthnot, John
+references:
+  - Arbuthnot:1710
+  - Bellhouse:1989
+media:
+  - type: image
+    file: arbuthnot11.gif
+    title: Graph of the sex ratio from 1620--1710
+  - type: image
+    file: portraits/arbuthnot.jpg
+    title: Arbuthnot portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Arbuthnot.html
+    title: Arbuthnot biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

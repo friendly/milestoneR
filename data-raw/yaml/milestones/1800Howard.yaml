@@ -1,0 +1,26 @@
+slug: 1800Howard
+id: 87
+date: 1800
+tag: Coordinate paper
+description: Use of coordinate paper in published research (graph of barometric variations)
+aspect: Technology
+subject: Physical
+keywords:
+  - coordinate paper
+authors:
+  - Howard, Luke
+references:
+  - Howard:1800
+media:
+  - type: link
+    url: http://www.cloudman.com/luke/041-luke.jpg
+    title: Luke Howard portrait
+  - type: link
+    url: http://www.cloudman.com/luke_howard.htm
+    title: Luke Howard biography
+  - type: link
+    url: http://www.islandnet.com/~see/weather/history/howard.htm
+    title: 'Luke Howard: The man who named clouds'
+status: published
+added: 2008-07-17
+modified: 2009-07-08

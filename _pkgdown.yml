@@ -43,7 +43,9 @@ reference:
   - get_milestone_subjects
   - get_milestone_aspects
   - get_milestone_media
-  - epochs
+  - define_epochs
+  - epoch_boundaries
+  - get_epoch
 
 - title: "Search Functions"
   desc: "Functions for searching and filtering milestones"
@@ -59,6 +61,12 @@ reference:
   - print_milestone_cli
   - print_reference
   - print_author
+
+- title: "YAML Files"
+  desc: "Export the database to editable YAML files, and read them back"
+  contents:
+  - export_milestones_yaml
+  - read_milestones_yaml
 
 - title: "Datasets"
   desc: "Database tables included in the package"

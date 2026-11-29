@@ -1,0 +1,26 @@
+slug: 1882Marey
+id: 159
+date: 1882
+tag: Motion
+description: Invention of precursor of motion-picture camera, recording a series of
+  photographs to study fight of birds, running and walking
+location: France
+aspect: Technology
+subject: Physical
+authors:
+  - Marey, Etienne-Jules
+references:
+  - Marey:1873
+media:
+  - type: image
+    file: icons/marey1.jpg
+    title: Somersault icon
+  - type: image
+    file: somersault.jpg
+    title: Somersault image sequence
+  - type: link
+    url: http://www.expo-marey.com/
+    title: 'Expo-Marey: Movement in Light'
+status: published
+added: 2008-07-17
+modified: 2008-07-17

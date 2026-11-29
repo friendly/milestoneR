@@ -1,0 +1,38 @@
+slug: 1825Gompertz
+id: 98
+date: 1825
+tag: Gompertz curve
+description: Gompertz curve, derived to describe expected mortality statistics for
+  a population of organisms whose probability of death increases as a function of
+  time
+location: England, UK
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - statistics!mortality
+  - law!mortality
+  - curve!gompertz
+  - progression!geometric
+authors:
+  - Gompertz, Benjamin
+references:
+  - Gompertz:1832
+media:
+  - type: image
+    file: portraits/Gompertz.jpg
+    title: Gompertz portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Gompertz.html
+    title: Gompertz biography
+  - type: link
+    url: http://www.weibull.com/RelGrowthWeb/the_gompertz_model.htm
+    title: The Gompertz model
+status: published
+added: 2007-02-01
+modified: 2009-10-13
+note: Gompertz showed that the mortality rate increases in a geometric progression.
+  Hence, when death rates are plotted on a logarithmic scale, a straight line known
+  as the Gompertz function is obtained. The slope of the Gompertz function line indicates
+  the rate of actuarial ageing. The differences in longevity between species are the
+  result primarily of differences in the rate of ageing and are therefore expressed
+  in differences in slope of the Gompertz function.

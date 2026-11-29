@@ -1,0 +1,28 @@
+slug: 1829Guerry
+id: 102
+date: 1829
+tag: Polar-area charts
+description: Polar-area charts (predating those by Florence Nightingale cite{Nightingale:1857}),
+  showing frequency of events for cyclic phenomena
+location: France
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - chart!polar
+  - coxcomb
+authors:
+  - Guerry, André Michel
+references:
+  - Guerry:1829
+media:
+  - type: image
+    file: guerry/guerry_1829-coxcombs.jpg
+    title: Guerry's polar diagrams
+  - type: image
+    file: guerry/guerry_1829.jpg
+    title: Guerry barcharts and polar diagrams
+status: published
+added: 2008-07-17
+modified: 2012-06-05
+note: 'The plate shows six polar diagrams for daily phenomena: direction of the wind
+  in 8 sectors, births and deaths by hour of theday.'

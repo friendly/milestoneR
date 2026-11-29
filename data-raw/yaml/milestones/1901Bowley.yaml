@@ -1,0 +1,29 @@
+slug: 1901Bowley
+id: 282
+date: 1901
+tag: Smoothing time series
+description: In one of the first statistical textbooks, Arthur Bowley (1901) illustrated
+  an arithmetic and graphical analysis of time-series data using the total value of
+  British and Irish exports from 1855-1899. He presented a line graph of the time-series
+  data, supplemented by overlaid line graphs of 3-, 5- and 10-year moving averages.
+  His goal was to show that while the initial series showed wide variability, moving
+  averages made the series progressively smoother.
+location: London, England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - line graph
+authors:
+  - Bowley, Arthur L.
+references:
+  - Bowley:1901
+media:
+  - type: image
+    file: bowley/bowley1901c.jpg
+    title: Exports from England and Ireland
+    caption: A multiple line graph showing the value of British and Irish produce
+      exported to other countries from 1855 to 1898 with a smoothing curve to show
+      the average every year.
+status: published
+added: 2009-11-02
+modified: 2012-09-14

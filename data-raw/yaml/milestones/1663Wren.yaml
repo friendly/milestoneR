@@ -1,0 +1,33 @@
+slug: 1663Wren
+id: 43
+date: 1663
+tag: Weather clock
+description: Automatic recording device (the weather clock) producing a moving graph
+  of temperature and wind direction (in polar coordinates)
+aspect: Technology
+subject: Physical
+keywords:
+  - weather clock
+  - coordinates!polar
+  - graph!temperature
+authors:
+  - Wren, Christopher
+references:
+  - Bennett:1982
+  - Wren:1750
+media:
+  - type: link
+    url: http://www-history.mcs.st-and.ac.uk/~history/BigPictures/Wren.jpeg
+    title: Wren portrait
+  - type: image
+    file: portraits/wren.jpg
+    title: Wren portrait
+  - type: link
+    url: http://galileo.rice.edu/Catalog/NewFiles/wren.html
+    title: Wren catalog entry from the Galileo Project
+  - type: link
+    url: http://www-history.mcs.st-and.ac.uk/~history/Mathematicians/Wren.html
+    title: Wren biography (St. Andrews)
+status: published
+added: 2008-07-17
+modified: 2009-08-04

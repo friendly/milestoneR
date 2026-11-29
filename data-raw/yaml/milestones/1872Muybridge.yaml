@@ -1,0 +1,38 @@
+slug: 1872Muybridge
+id: 141
+date: 1872
+tag: Recording of motion
+description: Recording of motion (of a running horse) by means of a set of glass-plate
+  cameras, triggered by strings
+location: USA
+aspect: Technology
+subject: Other
+keywords:
+  - motion
+authors:
+  - Muybridge, Eadweard
+media:
+  - type: image
+    file: muybridge_galloping_horse.jpg
+    title: Galloping Horse, 1878
+  - type: image
+    file: muybridge_galloping_horse_s.jpg
+    title: Galloping Horse, 1878
+  - type: link
+    url: http://213.48.46.171/museum/muybridge/Machinery.htm
+    title: Muybridge's zoopraxiscope
+  - type: link
+    url: http://americanhistory.si.edu/muybridge/index.htm
+    title: Eadweard Muybridge's photography of motion
+  - type: link
+    url: http://www.photo.ucr.edu/photographers/muybridge/
+    title: UCR Museum of Photography, animated Muybridge Gallery
+  - type: link
+    url: http://www.precinemahistory.net/index.html
+    title: Complete history of cinematography
+  - type: link
+    url: http://www.temple.edu/photo/photographers/muybridge/photos.html
+    title: Muybridge photos, with timeline and bio
+status: published
+added: 2007-02-01
+modified: 2008-07-17

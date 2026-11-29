@@ -1,0 +1,48 @@
+slug: 1889Booth
+id: 171
+date: 1889
+tag: Social mapping
+description: Street maps of London, showing poverty and wealth by color coding, transforming
+  existing methods of social survey and poverty mapping towards the end of the nineteenth
+  century
+location: London, England, UK
+aspect: Cartography
+subject: Human
+keywords:
+  - urban studies
+  - poverty
+  - mapping!social
+  - survey!social
+authors:
+  - Booth, Charles
+references:
+  - Booth:1889
+  - Booth:1889a
+media:
+  - type: image
+    file: booth.gif
+    title: Booth's poverty map, larger
+  - type: image
+    file: df-booth_map.jpg
+    title: Portion of Booth's poverty map
+  - type: image
+    file: portraits/Booth.jpg
+    title: Booth portrait
+  - type: link
+    url: http://booth.lse.ac.uk/static/a/index.html
+    title: Charles Booth Online Archive at LSE
+  - type: link
+    url: http://mubs.mdx.ac.uk/Staff/Personal_pages/Ifan1/Booth/
+    title: Charles Booth and poverty mapping in late nineteenth century London
+  - type: link
+    url: http://www.csiss.org/classics/content/45
+    title: 'Charles Booth: Mapping London''s Poverty, 1885-1903'
+  - type: link
+    url: http://www.umich.edu/~risotto/home.html
+    title: Booth's 1889 London Poverty Map (digitized, zoomable)
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: Charles Booth's work is a classic in several fields of social science, including
+  sociology, urban studies, public administration, policy research, social surveys,
+  demography and geography

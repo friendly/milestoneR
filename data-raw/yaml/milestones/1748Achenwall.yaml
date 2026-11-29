@@ -1,0 +1,28 @@
+slug: 1748Achenwall
+id: 62
+date: 1748
+tag: Statistics
+description: First use of the term "statistik.'' The word "statistics'' was first
+  used by Zimmerman in 1787. (For the earlier use of "statist'', "statista'' and other
+  terms, see cite{John:1883}.)
+location: Germany
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - statistik
+authors:
+  - Achenwall, Gottfried
+references:
+  - Achenwall:1748
+  - Zimmerman:1787
+  - Walker:1929
+media:
+  - type: link
+    url: http://en.wikipedia.org/wiki/Gottfried_Achenwall
+    title: Achenwall Wikipedia entry
+  - type: link
+    url: http://www.achenwall.de/
+    title: Achenwall biography
+status: published
+added: 2007-02-01
+modified: 2010-02-24

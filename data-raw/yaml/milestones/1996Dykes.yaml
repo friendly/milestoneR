@@ -1,0 +1,32 @@
+slug: 1996Dykes
+id: 274
+date: 1996
+tag: Cartographic data visualiser
+description: 'Cartographic Data Visualiser: a map visualization toolkit with graphical
+  tools for viewing data, including a wide range of mapping options for exploratory
+  spatial data analysis'
+location: UK
+aspect: Technology
+subject: Mathematical
+keywords:
+  - spatial data
+authors:
+  - Dykes, Jason
+references:
+  - Dykes:1996
+media:
+  - type: link
+    url: http://www.agocg.ac.uk/train/review/fig12.jpg
+    title: CDV screen shot
+  - type: image
+    file: people/JasonDykes.jpg
+    title: Jason Dykes portrait
+  - type: link
+    url: http://www.geog.le.ac.uk/jad7/BCS/paper.html
+    title: CDV paper
+  - type: link
+    url: http://www.soi.city.ac.uk/~jad7/
+    title: Dykes home page
+status: published
+added: 2008-07-17
+modified: 2008-07-17

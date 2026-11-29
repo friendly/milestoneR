@@ -1,0 +1,33 @@
+slug: 1884Mulhall
+id: 163
+date: 1884
+tag: Pictogram
+description: Pictogram, used to represent data by icons proportional to a number
+location: England, UK
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - pictogram
+authors:
+  - Mulhall, Michael George
+references:
+  - Mulhall:1884
+media:
+  - type: image
+    file: pictogram.gif
+    title: Mulhall pictogram image
+  - type: image
+    file: mulhall1884-pictogram-p424.jpg
+    title: Mulhall pictogram image, steam power (730 x 457; 52K)
+  - type: image
+    url: http://web.utk.edu/~glenn/Man-Animal.gif
+    title: Man, animal and machine pictogram
+  - type: link
+    url: http://books.google.com/books?id=vnbXZIGW5RsC
+    title: 'Google Books: Mulhall''s Dictionary of Statistics'
+  - type: image
+    file: mulhall1884-pictogram-p379.jpg
+    title: Mulhall pictogram image, railways (726 x 456; 58K)
+status: published
+added: 2008-07-17
+modified: 2009-04-13

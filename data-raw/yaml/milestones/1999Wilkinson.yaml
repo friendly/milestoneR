@@ -1,0 +1,31 @@
+slug: 1999Wilkinson
+id: 275
+date: 1999
+tag: Grammar of Graphics
+description: 'Grammar of Graphics: A comprehensive systematization of grammatical
+  rules for data and graphs and graph algebras within an object-oriented, computational
+  framework'
+location: Chicago, USA
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Wilkinson, Leland
+references:
+  - Wilkinson:1999
+  - Wilkinson:2005
+media:
+  - type: image
+    file: minard/gogfig15_1.jpg
+    title: Minard's March on Moscow graphic
+  - type: link
+    url: http://www.cs.uic.edu/~wilkinson/TheGrammarOfGraphics/fig8_11.jpg
+    title: 3D Contour map, Fig 8-11
+  - type: link
+    url: http://www.cs.uic.edu/~wilkinson/TheGrammarOfGraphics/fig1_1.jpg
+    title: Contour plot of death rate vs. birth rate
+  - type: image
+    file: portraits/LeeWilkinson.jpg
+    title: Wilkinson Portrait
+status: published
+added: 2007-02-01
+modified: 2012-11-21

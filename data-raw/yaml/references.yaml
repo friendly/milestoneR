@@ -1,0 +1,3487 @@
+- key: Llull:1280
+  id: 261
+  type: article
+  author: LLull, Ramon
+  title: Artifitium Electionis Personarum
+  year: 1274-1283
+  note: Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v
+- key: Oresme:1482
+  id: 262
+  type: article
+  author: Oresme, Nicole
+  title: Tractatus De Latitudinibus Formarum
+  year: '1482'
+  address: Padova
+  note: 'Loc{BL: IA 3Q024}'
+- key: daVinci:1500
+  id: 263
+  type: book
+  author: da Vinci, Leonardo
+  title: Notebooks
+  year: '1500'
+  volume: M, Verso 40
+  publisher: Manuscripts of the Institute of France
+  address: Paris
+  booktitle: Notebooks
+  note: (c. 1500)
+- key: Frisius:1530
+  id: 264
+  type: article
+  author: Frisius, R. Gemma
+  title: Principiis Astronomiae Cosmographicae
+  year: '1530'
+- key: Frisius:1533
+  id: 265
+  type: article
+  author: Frisius, R. Gemma
+  title: Libellus de Locorum Describendorum Ratione
+  year: '1533'
+  address: Antwerp
+- key: GemmaFrisius:1545
+  id: 266
+  type: book
+  author: Gemma-Frisius, Reinerus
+  title: De Radio Astronomica et Geometrica
+  year: '1545'
+  publisher: (n.p.)
+  address: Louvain
+  booktitle: De Radio Astronomica et Geometrica
+- key: Tartaglia:1556
+  id: 267
+  type: book
+  author: Tartaglia, Niccolo Fontana
+  title: General Trattato di Numeri et Misure
+  year: '1556'
+  publisher: Vinegia
+  address: Venice
+  booktitle: General Trattato di Numeri et Misure
+  note: 'Loc{BL: 531.n.7-9; 47.e.4}'
+- key: Mercator:1569
+  id: 268
+  type: article
+  author: Rupelmonde, Gerard Mercator van
+  title: Nova et Aucta Orbis Terrae Descriptio ad Usum Navigantum Emendate Accomodata
+  year: '1569'
+- key: Ortelius:1570
+  id: 269
+  type: book
+  author: Ortelius, Abraham
+  title: Theatrum Orbis Terrarum
+  month: May
+  year: '1570'
+  publisher: Coppenium Diesth
+  address: Antwerp
+  booktitle: Theatrum Orbis Terrarum
+  note: 53 maps in coperplate, 41 x 29 cm.
+- key: Galilei:1610
+  id: 270
+  type: book
+  author: Galelei, Galileo
+  title: Sidereus Nuncius [The Starry Messenger]
+  year: '1610'
+  publisher: (n.p.)
+  address: Venice, Italy
+  booktitle: Sidereus Nuncius [The Starry Messenger]
+- key: Snell:1617
+  id: 272
+  type: article
+  author: Snell, Willebrord van Roijen (Snellius)
+  title: Eratosthenes Batavus
+  year: '1617'
+- key: Gunter:1624
+  id: 273
+  type: article
+  author: Gunter, Edmund
+  title: Description and Use of the Sector, the Crosse-staffe and other Instruments
+  year: '1624'
+- key: Scheiner:1626
+  id: 274
+  type: book
+  author: Scheiner, Christophe
+  title: Rosa Ursina sive Sol ex Admirando Facularum & Macularum Suarum Phoenomeno
+    Varius
+  year: 1626-1630
+  publisher: Andream Phaeum
+  address: Bracciano, Italy
+  booktitle: Rosa Ursina sive Sol ex Admirando Facularum & Macularum Suarum Phoenomeno
+    Varius
+  note: 'Loc{BL: 532.l.6}'
+- key: Galileo:1632
+  id: 275
+  type: book
+  author: Galilei, Galileo
+  title: Dialogo sopra i due massimi sistemi del mondo, Tolemaico, e Copernicano (Dialog
+    concerning the Two Chief World Systems - Ptolemaic and Copernican)
+  year: '1632'
+  publisher: n.p.
+  address: Pisa
+  booktitle: Dialogo sopra i due massimi sistemi del mondo, Tolemaico, e Copernicano
+    (Dialog concerning the Two Chief World Systems - Ptolemaic and Copernican)
+  note: '(English translation by S. Drake, 1953 (2nd ed., 1967), Berkeley, CA: Univ.
+    California Press)'
+- key: Descartes:1637
+  id: 276
+  type: incollection
+  author: Descartes, Réne
+  title: La Géométrie
+  year: '1637'
+  publisher: Essellier
+  address: Paris
+  booktitle: Discours de la Méthode
+  note: (Appendix)
+- key: Langren:1644
+  id: 277
+  type: article
+  author: van Langren, Michael Florent
+  title: La Verdadera Longitud por Mar y Tierra
+  year: '1644'
+  publisher: (n.p.)
+  address: Antwerp
+  note: 'Loc{BL: 716.i.6}'
+- key: Kirscher:1646
+  id: 278
+  type: book
+  author: Kirscher, Athanasius
+  title: Ars Magna Lucis et Umbrae
+  year: '1646'
+  publisher: (n.p.)
+  address: Germany
+  booktitle: Ars Magna Lucis et Umbrae
+- key: Huygens:1657
+  id: 279
+  type: incollection
+  author: Huygens, Christiaan
+  title: De Ratiociniis in Ludo Aleae
+  year: '1657'
+  publisher: Elsevirii
+  address: Amsterdam
+  booktitle: Exercitationum mathematicarum libri quinque
+  note: Reprinted in Oeuvres Complétes, Société Hollandais des Sciences, Nijhoff,
+    La Haye, Vol. 14 (1920)
+- key: Graunt:1662
+  id: 280
+  type: book
+  author: Graunt, John
+  title: Natural and Political Observations Mentioned in a Following Index and Made
+    Upon the Bills of Mortality
+  year: '1662'
+  publisher: Martin, Allestry, and Dicas
+  address: London
+  booktitle: Natural and Political Observations Mentioned in a Following Index and
+    Made Upon the Bills of Mortality
+- key: Cardano:1663
+  id: 281
+  type: book
+  author: Cardano, Gerolamo
+  title: Liber de Ludo Alaea
+  year: '1663'
+  publisher: n.p.
+  address: Milan
+  booktitle: Liber de Ludo Alaea
+  note: 'Trans. Sidney Henry Gould, 1961, New York: Holt, Rinehart & Winston'
+- key: Petty:1665
+  id: 282
+  type: book
+  author: Petty, William
+  title: 'The Economic Writings of Sir William Petty: Together with the Observations
+    upon the Bills of Mortality'
+  year: '1665'
+  publisher: The University Press
+  address: Cambridge
+  booktitle: 'The Economic Writings of Sir William Petty: Together with the Observations
+    upon the Bills of Mortality'
+  note: C. H. Hall (ed.) (more probably by Captain John Graunt)
+- key: deWitt:1671
+  id: 283
+  type: book
+  author: Witt, Jan de
+  title: The Worth of Life Annuities Compared to Redemption Bonds
+  year: '1671'
+  publisher: n.p.
+  address: Leiden
+  booktitle: The Worth of Life Annuities Compared to Redemption Bonds
+- key: Halley:1686a
+  id: 284
+  type: article
+  author: Halley, Edmund
+  title: An Historical Account of the Trade Winds, and Monsoons, Observable in the
+    Seas between and Near the Tropicks, with an Attempt to Assign the Phisical Cause
+    of the Said Wind
+  journal: Philosophical Transactions
+  year: '1686'
+  volume: '16'
+  pages: 153-168
+- key: Halley:1686
+  id: 285
+  type: article
+  author: Halley, Edmund
+  title: On the Height of the Mercury in the Barometer At Different Elevations Above
+    the Surface of the Earth, and On the Rising and Falling of the Mercury on the
+    Change of Weather
+  journal: Philosophical Transactions
+  year: '1686'
+  volume: '16'
+  pages: 104-115
+- key: Petty:1687b
+  id: 286
+  type: book
+  author: Petty, William
+  title: Two Essays in Political Arithmetick, Concerning the People, Housing Hospitals
+    &c. of London and Paris
+  year: '1687'
+  publisher: H. Mortlock and F. Lloyd
+  address: London
+  booktitle: Two Essays in Political Arithmetick, Concerning the People, Housing Hospitals
+    &c. of London and Paris
+  note: Tries to show that London has more people and housing than Paris and Rouen
+    put together; more people die in hospitals in Paris than in London
+- key: Petty:1687a
+  id: 287
+  type: book
+  author: Petty, William
+  title: Observations upon the Cities of London and Rome
+  year: '1687'
+  publisher: H. Mortlock and F. Lloyd
+  address: London
+  booktitle: Observations upon the Cities of London and Rome
+  note: Tries to show that, though Rome at the birth of Christ was the greatest city
+    of the world, London at the coronation of James II was nearly six times as great
+    as Rome
+- key: Petty:1690
+  id: 288
+  type: book
+  author: Petty, William
+  title: Politicak Arithmetick
+  year: '1690'
+  publisher: Robert Clavel
+  address: London
+  booktitle: Politicak Arithmetick
+- key: Halley:1693
+  id: 289
+  type: article
+  author: Halley, Edmund
+  title: An Estimate of the Degrees of Mortality of Mankind, Drawn from Curious Tables
+    of the Births and Funerals At the City of Breslaw, with an Attempt to Ascertain
+    the Price of Annuities on Lives
+  journal: Philosophical Transactions
+  year: '1693'
+  volume: '17'
+  pages: 596-610
+- key: Halley:1701
+  id: 290
+  type: article
+  author: Halley, Edmund
+  title: The Description and Uses of a New, and Correct Sea-Chart of the Whole World,
+    Shewing Variations of the Compass
+  year: '1701'
+  publisher: Author
+  address: London
+- key: Hauksbee:1712
+  id: 291
+  type: article
+  author: Hauksbee, Francis
+  title: Account of the Experiment on the Ascent of Water Between Two Glass Planes
+    in an Hyperbolick Figure
+  journal: Philosophical Transactions
+  year: '1712'
+  volume: '27'
+  pages: 539-540
+  note: (Read to Royal Society 13 Nov., 1712
+- key: Cruquius:1724
+  id: 292
+  type: article
+  author: Cruquius, Nicolaus Samuel
+  title: Observationes Accuratae Captae ... Circa Mediam Barometri Altitudinem, Mediam
+    Thermometri Elevationem, Tum Et Hydrometri Varietatem Mediam, Etc.
+  journal: Philosophical Transactions
+  year: '1724'
+  pages: 07-Apr
+- key: deMoivre:1733
+  id: 293
+  type: article
+  author: De Moivre, Abraham
+  title: Approximatio ad Summam Terminorum Binomii a $(a+b)^n$ in Seriem expansi
+  year: '1733'
+  note: Reproduced in Archibald, 1926
+- key: deMoivre:1738
+  id: 294
+  type: book
+  author: De Moivre, Abraham
+  title: The Doctrine of Chances
+  year: '1738'
+  publisher: Woodfall
+  address: London
+  booktitle: The Doctrine of Chances
+  note: 3rd ed. online at http://www.ibiblio.org/chance/
+- key: Achenwall:1748
+  id: 295
+  type: book
+  author: Achenwall, Gottfried
+  title: Staatsverfassung der heutigen vornehmsten europäischen Reiche und Völker
+    im Grundrisse
+  year: '1749'
+  publisher: n.p.
+  booktitle: Staatsverfassung der heutigen vornehmsten europäischen Reiche und Völker
+    im Grundrisse
+- key: Mayer:1750
+  id: 296
+  type: article
+  author: Mayer, Johannes Tobias
+  title: Abhandlung über die Umwälzung des Monds um seine Axe
+  journal: Kosmographische Nachrichten un Sammlungen
+  year: '1750'
+  volume: '1'
+  pages: 52-183
+  note: English translation of pages 146--159 by Trenkler (1986)
+- key: Wren:1750
+  id: 297
+  type: book
+  author: Wren, Christopher
+  title: 'Parentalia: Or, Memoirs of the Family of the Wrens'
+  year: '1750'
+  publisher: T. Osborn and R. Dodsley
+  address: London
+  booktitle: 'Parentalia: Or, Memoirs of the Family of the Wrens'
+- key: MarieBoscovich:1755
+  id: 298
+  type: book
+  author: Marie, C. & Boscovich, J. T.
+  title: De Litteraria Expeditione per Pontificiam Ditionem
+  year: '1755'
+  publisher: N. and M. Palearini
+  address: Rome
+  booktitle: De Litteraria Expeditione per Pontificiam Ditionem
+  note: French translation by Fr. Hugon, M. Tillard, Paris, 1770
+- key: Mayer:1758
+  id: 299
+  type: article
+  author: Mayer, Jophannes Tobias
+  title: De affinitate colorum commentatio
+  year: '1758'
+  volume: Farbendreieck
+  publisher: n.p.
+  note: edited by Lichtenberg, 1775
+- key: Lambert:1760
+  id: 300
+  type: book
+  author: Lambert, Johann Heinrich
+  title: Photometria sive de mensura et gradibus luminis colorum et umbrae
+  year: '1760'
+  publisher: Vidvae Eberhardi Klett
+  address: Augustae Vindelicorum
+  booktitle: Photometria sive de mensura et gradibus luminis colorum et umbrae
+- key: Bayes:1763
+  id: 301
+  type: article
+  author: Bayes, Thomas
+  title: Essay Towards Solving a Problem in the Doctrine of Chances
+  journal: Philosophical Transactions
+  year: '1763'
+  volume: '53'
+  pages: 370-418
+- key: Lambert:1765
+  id: 302
+  type: incollection
+  author: Lambert, Johann Heinrich
+  title: Theorie Der Zuverlässigkeit
+  year: '1765'
+  volume: '1'
+  pages: 424-488
+  publisher: Verlage des Buchladens der Realschule
+  address: Berlin
+  booktitle: Beyträge zum Gebrauche der Mathematik and Deren Anwendungen
+- key: Priestley:1765
+  id: 303
+  type: book
+  author: Priestley, Joseph
+  title: A Chart of Biography
+  year: '1765'
+  publisher: (n.p.)
+  address: London
+  booktitle: A Chart of Biography
+  note: 'Loc{BL: 611.I.19}'
+- key: Harris:1766
+  id: 304
+  type: article
+  author: Harris, Moses
+  title: The natural system of colours
+  year: '1766'
+  volume: Prismatic color mixture system
+  publisher: Laidler
+  address: Licester-Fields
+- key: Lambert:1772
+  id: 305
+  type: book
+  author: Lambert, Johann Heinrich
+  title: Beschreibung einer mit dem Calauschen Wachse ausgemalten Farbenpyramide
+  year: '1772'
+  publisher: n.p.
+  address: Berlin
+  booktitle: Beschreibung einer mit dem Calauschen Wachse ausgemalten Farbenpyramide
+- key: Charpentier:1778
+  id: 306
+  type: book
+  author: von Charpentier, Johann F. W. T.
+  title: Mineralogische Geographie Der Chursachsischen Lande
+  year: '1778'
+  publisher: Crusius
+  address: Leipzig
+  booktitle: Mineralogische Geographie Der Chursachsischen Lande
+- key: Lambert:1779
+  id: 307
+  type: article
+  author: Lambert, Johann Heinrich
+  title: Pyrometrie; oder, Vom Maasse des Feuers und der Wärme mit acht Kupfertafeln
+  year: '1779'
+  publisher: Bey Haude & Spener
+  address: Berlin
+- key: Crome:1782
+  id: 308
+  type: book
+  author: Crome, August F. W.
+  title: Producten-Karte von Europa
+  year: '1782'
+  publisher: (self published)
+  address: Dessau
+  booktitle: Producten-Karte von Europa
+- key: Crome:1785
+  id: 309
+  type: book
+  author: Crome, August F. W.
+  title: Über die Grösse and Bevölkerung der Sämtlichen Europäschen Staaten
+  year: '1785'
+  publisher: Weygand
+  address: Leipzig
+  booktitle: Über die Grösse and Bevölkerung der Sämtlichen Europäschen Staaten
+- key: Chladni:1787
+  id: 310
+  type: book
+  author: Chladni, Ernest Florens Friedrich
+  title: Entdeckungen uber die Theorie des Klanges
+  year: '1787'
+  publisher: Bey Weidmanns Erben und Reich
+  address: Leipzig
+  booktitle: Entdeckungen uber die Theorie des Klanges
+- key: Zimmerman:1787
+  id: 311
+  type: book
+  author: Zimmerman, E. A. W.
+  title: Political Survey of the Present State of Europe
+  year: '1787'
+  publisher: London
+  booktitle: Political Survey of the Present State of Europe
+- key: Howard:1800
+  id: 312
+  type: article
+  author: Howard, Luke
+  title: On a Periodical Variation of the Barometer, Apparently Due to the Influence
+    of the Sun and Moon on the Atmosphere
+  journal: Philosophical Magazine
+  year: '1800'
+  volume: '7'
+  pages: 355-363
+- key: Keith:1800
+  id: 313
+  type: article
+  author: Keith, Alexander
+  title: Description of a Thermometer, Which Marks the Greatest Degree of Heat and
+    Cold from One Time of Observation to Another, and May Also Register Its Own Height
+    At Every Instant
+  journal: Journal of Natural Philosophy, Chemistry and the Arts
+  year: '1800'
+  volume: '3'
+  pages: 266-268
+  note: Reprinted in Fulford, Tim (ed.) 2002, Romanticism and Science, 1773-1833,
+    Routledge. ISBN:0415219523, pp. 95-101.
+- key: Playfair:1801
+  id: 314
+  type: book
+  author: Playfair, William
+  title: Statistical Breviary; Shewing, on a Principle Entirely New, the Resources
+    of Every State and Kingdom in Europe
+  year: '1801'
+  publisher: Wallis
+  address: London
+  booktitle: Statistical Breviary; Shewing, on a Principle Entirely New, the Resources
+    of Every State and Kingdom in Europe
+  note: Re-published in Wainer, H. and Spence, I. (eds.), The Commercial and Political
+    Atlas and Statistical Breviary, 2005, Cambridge University Press, ISBN 0-521-85554-3
+- key: Playfair:1805
+  id: 315
+  type: book
+  author: Playfair, W.
+  title: A Statistical Account of the United States of America by D. F. Donnant
+  year: '1805'
+  publisher: J. Whiting
+  address: London
+  booktitle: A Statistical Account of the United States of America by D. F. Donnant
+  note: William Playfair, Trans.
+- key: Gauss:1809
+  id: 316
+  type: book
+  author: Gauss, Johann Carl Friedrich
+  title: Theoria motus corporum coelestium in sectionibus conicis solem ambientum
+  year: '1809'
+  publisher: n.p.
+  address: Hamburg
+  booktitle: Theoria motus corporum coelestium in sectionibus conicis solem ambientum
+- key: Humboldt:1811
+  id: 317
+  type: book
+  author: von Humboldt, Alexander
+  title: Atlas Géographique et Physique du Royaume de la Nouvelle-Espagne
+  year: '1811'
+  publisher: F. Schoell
+  address: Paris
+  booktitle: Atlas Géographique et Physique du Royaume de la Nouvelle-Espagne
+- key: Smith:1815
+  id: 318
+  type: book
+  author: Smith, William
+  title: A delineation of the strata of England and Wales, with part of Scotland;
+    exhibiting the collieries and mines, the marshes and fenlands originally overflowed
+    by the sea, and the varieties of soil according to the substrata, illustrated
+    by the most descript
+  month: February
+  year: '1815'
+  publisher: John Cary
+  address: London
+  booktitle: A delineation of the strata of England and Wales, with part of Scotland;
+    exhibiting the collieries and mines, the marshes and fenlands originally overflowed
+    by the sea, and the varieties of soil according to the substrata, illustrated
+    by the most descript
+  note: 'Loc{BL: Maps 1180.(19)}'
+- key: Humboldt:1817
+  id: 319
+  type: article
+  author: von Humboldt, Alexander
+  title: Sur les lignes isothermes
+  journal: Annales de Chimie et de Physique
+  year: '1817'
+  volume: '5'
+  pages: 102-112
+- key: Senefelder:1819
+  id: 320
+  type: book
+  author: Senefelder, Aloys
+  title: 'A Complete Course of Lithography: Containing Clear and Explicit Instructions...'
+  year: '1819'
+  publisher: Ackermann
+  address: London
+  booktitle: 'A Complete Course of Lithography: Containing Clear and Explicit Instructions...'
+  note: (English translation)
+- key: Fourier:1821
+  id: 321
+  type: article
+  author: Fourier, Jean Baptiste Joseph
+  title: Notions Generales, Sur La Population
+  journal: Recherches Statistiques sur la Ville de Paris et le Departement de la Seine
+  year: '1821'
+  volume: '1'
+  pages: 1-70
+- key: Gompertz:1832
+  id: 322
+  type: article
+  author: Gompertz, Benjamin
+  title: On the Nature of the Functions Expressive of the Law of Human Mortality,
+    and on a New Mode of Determining the Value of Life Contingencies
+  journal: Philosophical Transactions
+  year: '1825'
+  volume: '115'
+  pages: 513-585
+- key: Dupin:1827
+  id: 323
+  type: book
+  author: Dupin, Charles
+  title: Forces productives et commerciales de la France
+  year: '1827'
+  publisher: Bachelier
+  booktitle: Forces productives et commerciales de la France
+- key: Quetelet:1828
+  id: 324
+  type: book
+  author: Quetelet, Adolphe
+  title: Instructions Populaires sur le Calcul des Probabilités
+  year: '1828'
+  publisher: M. Hayez
+  address: Brussels
+  booktitle: Instructions Populaires sur le Calcul des Probabilités
+- key: Montizon:1830
+  id: 325
+  type: article
+  author: Frère de Montizon, Armand Joseph
+  title: Carte philosophique figurant la population de la France
+  year: '1830'
+  publisher: (s.p.)
+  address: Paris
+  note: Loc{BNF}
+- key: Quetelet:1831
+  id: 326
+  type: book
+  author: Quetelet, Adolphe
+  title: Recherches sur le penchant au crime aux différents âges
+  year: '1831'
+  publisher: Hayez
+  address: Brussels
+  booktitle: Recherches sur le penchant au crime aux différents âges
+  note: 'English translation by Sawyer F. Sylvester. Cincinnati, OH: Anderson Publishing
+    Company, 1984'
+- key: Guerry:1833
+  id: 327
+  type: book
+  author: Guerry, André-Michel
+  title: Essai sur la statistique morale de la France
+  year: '1833'
+  publisher: Crochard
+  address: Paris
+  booktitle: Essai sur la statistique morale de la France
+  note: 'English translation: Hugh P. Whitt and Victor W. Reinking, Lewiston, N.Y.
+    : Edwin Mellen Press, 2002'
+- key: Herschel:1833
+  id: 328
+  type: article
+  author: Herschel, John F. W.
+  title: On the Investigation of the Orbits of Revolving Double Stars
+  journal: Memoirs of the Royal Astronomical Society
+  year: '1833'
+  volume: '5'
+  pages: 171-222
+- key: Scrope:1833
+  id: 329
+  type: book
+  author: Scrope, George P.
+  title: Principles of Political Economy, Deduced from the Natural Laws of Social
+    Welfare, and Applied to the Present State of Britain
+  year: '1833'
+  publisher: Longmans
+  booktitle: Principles of Political Economy, Deduced from the Natural Laws of Social
+    Welfare, and Applied to the Present State of Britain
+- key: Parent-Duchatelet:1836
+  id: 330
+  type: book
+  author: Parent-Duchâtelet & Alexandre Jean Baptiste
+  title: De la prostitution dans la ville de Paris
+  year: '1836'
+  publisher: Dumont
+  address: Bruxelles
+  booktitle: De la prostitution dans la ville de Paris
+- key: Berghaus:1838
+  id: 331
+  type: book
+  author: Berghaus, Heinrich
+  title: Physikalischer Atlas
+  year: '1838'
+  publisher: Justus Perthes
+  address: Gotha
+  booktitle: Physikalischer Atlas
+  note: 2 vols., published 1845--48
+- key: Harness:1837
+  id: 332
+  type: book
+  author: Harness, Henry D.
+  title: Atlas to Accompany the Second Report of the Railway Commissioners, Ireland
+  year: '1838'
+  publisher: H.M.S.O.
+  address: Dublin
+  booktitle: Atlas to Accompany the Second Report of the Railway Commissioners, Ireland
+  note: (a) Map showing the relative number of passengers in different directions
+    by regular public conveyances, 80 x 64 cm; (b) map showing the relative quantities
+    of traffic in different directions, 80 x 64 cm; (c) map showing by varieties of
+    shading the comparative density of the population, 80 x 64 cm
+- key: Quetelet:1838
+  id: 333
+  type: article
+  author: Quetelet, Adolphe
+  title: Notice sur la loi que la population suit dans son accroissement
+  journal: Corrrespondence mathématique et physique
+  year: '1838'
+  volume: '10'
+  pages: 113-121
+- key: Johnston:1843
+  id: 334
+  type: book
+  author: Johnston, Alexander Keith
+  title: The National Atlas of Historical, Commercial, and Political Geography
+  year: '1843'
+  publisher: William Blackwood and Sons
+  address: London
+  booktitle: The National Atlas of Historical, Commercial, and Political Geography
+- key: Prichard:1843
+  id: 335
+  type: book
+  author: Prichard, James Cowles
+  title: Researches Into the Physical History of Man
+  year: '1843'
+  publisher: Houlston & Stoneman
+  address: London
+  booktitle: Researches Into the Physical History of Man
+- key: Minard:1844
+  id: 336
+  type: article
+  author: Minard, Charles Joseph
+  title: Tableaux figuratifs de la circulation de quelques chemins de fer
+  month: May
+  year: '1844'
+  publisher: Clouet
+  address: Paris
+  note: 'Loc{ENPC: 5860/C351, 5299/C307}'
+- key: Quetelet:1846
+  id: 337
+  type: book
+  author: Quetelet, Adolphe
+  title: Lettres sur la Théorie des Probabilités, Appliquée aux Sciences Morales et
+    Politiques
+  year: '1846'
+  publisher: M. Hayez
+  address: Brussels
+  booktitle: Lettres sur la Théorie des Probabilités, Appliquée aux Sciences Morales
+    et Politiques
+- key: Snow:1855
+  id: 338
+  type: book
+  author: Snow, John
+  title: On the Mode of Communication of Cholera
+  year: '1855'
+  publisher: (n.p.)
+  address: London
+  booktitle: On the Mode of Communication of Cholera
+- key: Nightingale:1857
+  id: 339
+  type: book
+  author: Nightingale, Florence
+  title: Mortality of the British Army
+  year: '1857'
+  publisher: Harrison and Sons
+  address: London
+  booktitle: Mortality of the British Army
+- key: Congress:1858
+  id: 340
+  type: incollection
+  author: International Statistical Congress
+  title: Emploi De La Cartographic Et De La Méthode Graphique En Général Pour Les
+    Besoins Spéciaux De La Statistique
+  year: '1858'
+  pages: 192-197
+  address: Vienna
+  booktitle: Proceedings
+  note: 3rd Session, August 31-September 5, 1857
+- key: Galton:1861
+  id: 341
+  type: article
+  author: Galton, Francis
+  title: Meteorological charts
+  journal: Philosophical Magazine
+  year: '1861'
+  volume: '22'
+  pages: 34-35
+- key: Minard:1861
+  id: 342
+  type: book
+  author: Minard, Charles Joseph
+  title: Des Tableaux Graphiques et des Cartes Figuratives
+  year: '1861'
+  publisher: E. Thunot et Cie
+  address: Paris
+  booktitle: Des Tableaux Graphiques et des Cartes Figuratives
+  note: 'Loc{ENPC: 3386/C161; BNF: V-16168}'
+- key: Levasseur:1868
+  id: 344
+  type: article
+  author: Levasseur, Émile
+  title: La France, Avec Ses Colonies
+  year: '1868'
+  address: Paris
+- key: Zeuner:1869
+  id: 345
+  type: article
+  author: Zeuner, Gustav
+  title: Abhandlungen aus der Mathematischen Statistik
+  year: '1869'
+  address: Leipzig
+  note: 'Loc{BL: 8529.f.12}'
+- key: Galton:1870
+  id: 346
+  type: article
+  author: Galton, Francis
+  title: Barometric predictions of weather
+  journal: Nature
+  year: '1870'
+  volume: '2'
+  pages: 501-503
+- key: Census:1872
+  id: 347
+  type: book
+  author: U. S. Bureau of the Census
+  title: Statistics of Wealth and Public Indebtedness
+  year: '1872'
+  publisher: U.S. Government Printing Office
+  address: Washington, D.C.
+  booktitle: Statistics of Wealth and Public Indebtedness
+- key: Schwabe:1872
+  id: 348
+  type: article
+  author: Schwabe, Hermann
+  title: Theorie Der Graphischen Darstellungen
+  year: '1872'
+  pages: 61-73
+  publisher: Trenké & Fusnot
+  address: St. Petersburg
+  booktitle: Proceedings of the International Statistical Congress
+- key: Gibbs:1873a
+  id: 349
+  type: article
+  author: Gibbs, Josiah Willard
+  title: Graphical Methods in the Thermodynamics of Fluids
+  journal: Transactions of the Connecticut Academy of Arts and Sciences
+  year: '1873'
+  volume: '2'
+  pages: 309-342
+  note: reprinted in Bumstead:1961
+- key: Gibbs:1873b
+  id: 350
+  type: article
+  author: Gibbs, Josiah Willard
+  title: A Method of Geometrical Representation of the Thermodynamic Properties of
+    Substances by Means of Surfaces
+  journal: Transactions of the Connecticut Academy of Arts and Sciences
+  year: '1873'
+  volume: '2'
+  pages: 382-404
+  note: reprinted in Bumstead:1961
+- key: Loua:1873
+  id: 351
+  type: book
+  author: Loua, Toussaint
+  title: Atlas statistique de la population de Paris
+  year: '1873'
+  publisher: J. Dejey
+  address: Paris
+  booktitle: Atlas statistique de la population de Paris
+- key: Marey:1873
+  id: 352
+  type: article
+  author: Marey, Etienne-Jules
+  title: La Machine Animale, Locomotion Terestre et Aérienne
+  year: '1873'
+- key: vonMayr:1874
+  id: 353
+  type: book
+  author: Mayr, Georg von
+  title: Gutachten Über die Anwendung der Graphischen und Geographischen Methoden
+    in der Statistik
+  year: '1874'
+  publisher: (n.p.)
+  booktitle: Gutachten Über die Anwendung der Graphischen und Geographischen Methoden
+    in der Statistik
+- key: Walker:1874
+  id: 354
+  type: book
+  author: Walker, Francis A.
+  title: Statistical Atlas of the United States, Based on the Results of Ninth Census,
+    1870, with Contributions from Many Eminent Men of Science and Several Departments
+    of the Federal Government
+  year: '1874'
+  publisher: Julius Bien
+  address: New York
+  booktitle: Statistical Atlas of the United States, Based on the Results of Ninth
+    Census, 1870, with Contributions from Many Eminent Men of Science and Several
+    Departments of the Federal Government
+- key: Lexis:1875
+  id: 355
+  type: article
+  author: Lexis, Wilhelm
+  title: Einleitung in der Theorie der Bevölkerungsstatistik
+  year: '1875'
+  address: Strassburg
+- key: Ravenstein:1875
+  id: 356
+  type: article
+  author: Ravenstein, Ernest G.
+  title: Statistics at the Paris Geographical Congress
+  journal: Journal of the Statistical Society of London
+  month: December
+  year: '1875'
+  volume: '38'
+  pages: 422-429
+- key: vonMayr:1877
+  id: 357
+  type: book
+  author: Mayr, Georg von
+  title: Die Gesetzmässigkeit im Gesellschaftsleben
+  year: '1877'
+  publisher: Oldenbourg
+  booktitle: Die Gesetzmässigkeit im Gesellschaftsleben
+- key: Marey:1878
+  id: 358
+  type: book
+  author: Marey, Etienne-Jules
+  title: La Méthode Graphique dans les Sciences Expérimentales et Principalement en
+    Physiologie et en Médecine
+  year: '1878'
+  publisher: G. Masson
+  address: Paris
+  booktitle: La Méthode Graphique dans les Sciences Expérimentales et Principalement
+    en Physiologie et en Médecine
+- key: Sylvester:1878
+  id: 359
+  type: article
+  author: Sylvester, James Joseph
+  title: On an Application of the New Atomic Theory to the Graphical Representation
+    of the Invariants and Covariants of Binary Quantics, With Three Appendices
+  journal: American Journal of Mathematics
+  year: '1878'
+  volume: '1'
+  pages: 64-128
+  note: http://www.jstor.org/cgi-bin/jstor/viewitem/00029327/di994050/99p0010a/0
+- key: Album:1879
+  id: 360
+  type: book
+  author: Ministère des Travaux Publics
+  title: Album de Statistique Graphique
+  year: 1879--1899
+  publisher: Imprimerie Nationale
+  address: Paris
+  booktitle: Album de Statistique Graphique
+  note: Cheysson, director
+- key: Perozzo:1880
+  id: 361
+  type: article
+  author: Perozzo, Luigi
+  title: Della Rappresentazione Graphica di una Collettività di Individui nella Successione
+    del Tempo
+  journal: Annali di Statistica
+  year: '1880'
+  volume: '12'
+  pages: 16-Jan
+  note: 'Loc{BL: S.22}'
+- key: Venn:1880
+  id: 362
+  type: article
+  author: Venn, John
+  title: On the diagrammatic and mechanical representation of propositions and reasonings
+  journal: The London, Edinburgh, and Dublin Philosophical Magazine and Journal of
+    Science
+  year: '1880'
+  volume: '9'
+  pages: 18-Jan
+- key: Venn:1881
+  id: 363
+  type: book
+  author: Venn, John
+  title: Symbolic Logic
+  year: '1881'
+  publisher: MacMillan
+  address: London
+  booktitle: Symbolic Logic
+- key: John:1883
+  id: 364
+  type: article
+  author: John, V.
+  title: Statistik - Eine Etymologisch Skizze
+  journal: Journal of the Statistical Society of London
+  year: '1883'
+  volume: '46'
+  number: '4'
+  pages: 656-679
+- key: Abbott:1884
+  id: 365
+  type: book
+  author: Abbott, Edwin A
+  title: 'Flatland: A Romance of Many Dimensions'
+  year: '1884'
+  publisher: Buccaneer Books
+  address: Cutchogue, NY
+  booktitle: 'Flatland: A Romance of Many Dimensions'
+  note: (1976 reprint of the 1884 edition)
+- key: Mulhall:1884
+  id: 366
+  type: article
+  author: Mulhall, Michael George
+  title: Dictionary of Statistics
+  year: '1884'
+  address: London
+- key: Levasseur:1885
+  id: 367
+  type: article
+  author: Levasseur, Émile
+  title: La statistique graphique
+  journal: Journal of the Statistical Society of London
+  year: '1885'
+  volume: 50?
+  pages: 218-250
+- key: Marey:1885
+  id: 368
+  type: book
+  author: Marey, Etienne-Jules
+  title: La méthode graphique
+  year: '1885'
+  publisher: Paris
+  booktitle: La méthode graphique
+- key: Galton:1885
+  id: 369
+  type: article
+  author: Galton, Francis
+  title: Regression Towards Mediocrity in Hereditary Stature
+  journal: Journal of the Anthropological Institute
+  year: '1886'
+  volume: '15'
+  pages: 246-263
+- key: Booth:1889a
+  id: 370
+  type: book
+  author: Booth, Charles
+  title: Labour and Life of the People
+  year: '1889'
+  publisher: Macmillan and Co
+  address: London
+  booktitle: Labour and Life of the People
+  note: (2 volumes, plus maps under separate cover; expanded to 17 volumes in 1902
+    edition)
+- key: Galton:1899
+  id: 371
+  type: article
+  author: Galton, Francis
+  title: A Geometric Determination of the Median Value of a System of Normal Variants
+    from Two of Its Centiles
+  journal: Nature
+  year: '1899'
+  volume: '16'
+  pages: 102-104
+- key: Lorenz:1905
+  id: 372
+  type: article
+  author: Lorenz, M. O.
+  title: Methods of Measuring the Concentration of Wealth
+  journal: Publications of the American Statisical Association
+  year: '1905'
+  volume: '9'
+  pages: 209-219
+- key: Ball:1908
+  id: 373
+  type: book
+  author: Ball, W. W. Rouse
+  title: A Short Account of the History of Mathematics
+  year: '1908'
+  publisher: Macmillan & Co.
+  address: London
+  booktitle: A Short Account of the History of Mathematics
+  note: '(re-published in 1960, N.Y.: Dover)'
+- key: Peddle:1910
+  id: 374
+  type: book
+  author: Peddle, John B.
+  title: The Construction of Graphical Charts
+  year: '1910'
+  publisher: McGraw-Hill
+  address: New York
+  booktitle: The Construction of Graphical Charts
+- key: Hertzsprung:1911
+  id: 375
+  type: article
+  author: Hertzsprung, Elnar
+  title: Publikationen des Astrophysikalischen Observatorium zu Potsdam
+  year: '1911'
+  note: Num. 63
+- key: Roesle:1911
+  id: 376
+  type: book
+  author: Roesle, Emil Eugen
+  title: Sonderkatalog für die Gruppe Statistik der wissenschaftlichen Abteilung der
+    Internationalen Hygiene-Ausstellung
+  year: '1911'
+  publisher: Verlag der Internationelen Hygiene-Ausstellung
+  address: Dresden, Germany
+  booktitle: Sonderkatalog für die Gruppe Statistik der wissenschaftlichen Abteilung
+    der Internationalen Hygiene-Ausstellung
+  note: (15 colored reproductions of posters from the exhibition)
+- key: Moseley:1913
+  id: 377
+  type: article
+  author: Moseley, Henry
+  title: The high frequency spectra of the elements
+  journal: Philosophical Magazine
+  year: '1913'
+  volume: '26'
+  pages: 1024-1034
+  note: (Part II, 27:1914, pp. 703--)
+- key: Roesle:1913
+  id: 378
+  type: article
+  author: Roesle, Emil Eugen
+  title: Graphische-statistische Darstellungen, ihre Technik, Methodik und wissenschaftliche
+    Bedeutung
+  journal: Archiv für soziale Hygiene
+  year: '1913'
+  volume: '8'
+  pages: 369-406
+- key: Brinton:1914
+  id: 379
+  type: book
+  author: Brinton, Willard C.
+  title: Graphic Methods for Presenting Facts
+  year: '1914'
+  publisher: The Engineering Magazine Company
+  address: New York
+  booktitle: Graphic Methods for Presenting Facts
+  note: 'xi, 371 p. : ill. ; 24 cm.; reprinted: Arno Press, NY, 1980'
+- key: Hazen:1914
+  id: 380
+  type: article
+  author: Hazen, Allen
+  title: Storage to Be Provided in Impounding Reservoirs for Municipal Water Supply
+  journal: Transactions of the American Society of Civil Engineers
+  year: '1914'
+  volume: '77'
+  pages: 1529-1669
+  note: read December 17, 1913.
+- key: JCSGP:1914
+  id: 381
+  type: article
+  author: Joint Committee on Standards for Graphic Presentation
+  title: Preliminary Report Published for the Purpose of Inviting Suggestions for
+    the Benefit of the Committee
+  journal: Publications of the American Statistical Association
+  year: '1914'
+  volume: '14'
+  number: '112'
+  pages: 790-797
+- key: Pearson:1914
+  id: 382
+  type: book
+  author: Pearson, Karl
+  title: The life, letters and labours of Francis Galton
+  year: 1914-1930
+  publisher: 'Cambridge: University Press'
+  booktitle: The life, letters and labours of Francis Galton
+- key: Costelloe:1915
+  id: 383
+  type: article
+  author: Costelloe, Martin F. P.
+  title: Graphic Methods and the Presentation of this Subject to First Year College
+    Students
+  journal: Nebraska Blue Print
+  month: April
+  year: '1915'
+- key: Fisher:1925
+  id: 384
+  type: article
+  author: Fisher, Ronald Alymer
+  title: Theory of Statistical Estimation
+  journal: Proceedings of the Cambridge Philosophical Society
+  year: '1915'
+  volume: '22'
+  pages: 700-725
+- key: Fisher:1915
+  id: 385
+  type: article
+  author: Fisher, Ronald Alymer
+  title: Frequency Distribution of the Values of the Correlation Coefficient in Samples
+    from an Indefinitely Large Population
+  journal: Biometrika
+  year: '1915'
+  volume: '10'
+  pages: 507-521
+- key: Gilman:1917
+  id: 386
+  type: article
+  author: Gilman, S.
+  title: Graphic Charts for the Business Man
+  year: '1917'
+  address: Chicago
+- key: Godfrey:1918
+  id: 387
+  type: incollection
+  author: Godfrey, Ernest H.
+  title: History and Development of Statistics in Canada
+  year: '1918'
+  pages: 179-198
+  publisher: Macmillan
+  address: New York
+  booktitle: History of Statistics, their Development and Progress in Many Countries
+- key: Ayres:1919
+  id: 388
+  type: book
+  author: Ayres, Leonard Porter
+  title: The War with Germany, A Statistical Summary
+  year: '1919'
+  publisher: U.S. Government Printing Office
+  address: Washington, D.C.
+  booktitle: The War with Germany, A Statistical Summary
+  note: 'Commonly known as the Ayres report; reprinted: Arno Press, NY, 1979'
+- key: Gantt:1919
+  id: 389
+  type: book
+  author: Gantt, Henry L.
+  title: Organizing for work
+  year: '1919'
+  publisher: Harcourt, Brace & Rowe
+  address: New York
+  booktitle: Organizing for work
+- key: Haskell:1919
+  id: 390
+  type: book
+  author: Haskell, A. C.
+  title: How to Make and Use Graphic Charts
+  year: '1919'
+  publisher: Codex
+  address: New York
+  booktitle: How to Make and Use Graphic Charts
+- key: Wright:1920
+  id: 391
+  type: article
+  author: Wright, Sewall
+  title: The relative importance of heredity and environment in determining the piebald
+    pattern of guinea-pigs
+  journal: Proceedings of the National Academy of Sciences
+  year: '1920'
+  volume: '6'
+  pages: 320-332
+- key: Palmer:1921
+  id: 392
+  type: book
+  author: Palmer, A. R.
+  title: The Use of Graphs in Commerce and Industry
+  year: '1921'
+  publisher: (n.p.)
+  address: London, U.K.
+  booktitle: The Use of Graphs in Commerce and Industry
+  note: Palsky, 2000, p. 73
+- key: Karsten:1925
+  id: 393
+  type: book
+  author: Karsten, K. G.
+  title: Charts and Graphs. An Introduction to Graphic Methods in the Control and
+    and Analysis of Statistics
+  year: '1925'
+  publisher: Prentice Hall
+  address: New York
+  booktitle: Charts and Graphs. An Introduction to Graphic Methods in the Control
+    and and Analysis of Statistics
+- key: Smith:1925
+  id: 394
+  type: book
+  author: Smith, David Eugene
+  title: History of Mathematics, vol. II
+  year: '1925'
+  publisher: Ginn and Co.
+  address: Boston
+  booktitle: History of Mathematics, vol. II
+- key: Eells:1926
+  id: 395
+  type: article
+  author: Eells, W. C.
+  title: The Relative Merits of Circles and Bars for Representing Component Parts
+  journal: Journal of the American Statistical Association
+  year: '1926'
+  volume: '21'
+  pages: 119-132
+- key: Croxton:1927
+  id: 396
+  type: article
+  author: Croxton, F. E.
+  title: Further Studies in the Graphic Use of Circles and Bars
+  journal: Journal of the American Statistical Association
+  year: '1927'
+  volume: '22'
+  pages: 36-39
+- key: CroxtonStryker:1927
+  id: 397
+  type: article
+  author: Croxton, F. E. & Stryker, R. E.
+  title: Bar Charts Versus Circle Diagrams
+  journal: Journal of the American Statistical Association
+  year: '1927'
+  volume: '22'
+  pages: 473-482
+- key: Thurstone:1927
+  id: 398
+  type: article
+  author: Thurstone, Louis Leon
+  title: A law of comparative judgement
+  journal: Psychological Review
+  year: '1927'
+  volume: '34'
+  pages: 278-286
+- key: Washburne:1927
+  id: 399
+  type: article
+  author: Washburne, J. N.
+  title: An Experimental Study of Various Graphic, Tabular and Textual Methods of
+    Presenting Quantitative Material
+  journal: Journal of Educational Psychology
+  year: '1927'
+  volume: '18'
+  pages: 361-376, 465-476
+- key: Anderson:1928
+  id: 400
+  type: article
+  author: Anderson, Edgar
+  title: The Problem of Species in the Northern Blue Flags, Iris versicolor L. and
+    Iris virginica L.
+  journal: Annals of the Missouri Botanical Garden
+  year: '1928'
+  volume: '13'
+  pages: 241-313
+- key: Henderson:1928
+  id: 401
+  type: book
+  author: Henderson, Lawrence J.
+  title: 'Blood: A Study in General Physiology'
+  year: '1928'
+  publisher: Yale University Press
+  address: New Haven, CT
+  booktitle: 'Blood: A Study in General Physiology'
+- key: Walker:1929
+  id: 402
+  type: book
+  author: Walker, Helen M.
+  title: Studies in the History of the Statistical Method
+  year: '1929'
+  publisher: Williams & Wilkinson Co.
+  address: Baltimore, MD
+  booktitle: Studies in the History of the Statistical Method
+- key: MartinLeavens:1931
+  id: 403
+  type: article
+  author: Martin, F. C. & Leavens, D. H.
+  title: A New Grid for Fitting a Normal Probability Curve to a Given Frequency Distribution
+  journal: Journal of the American Statistical Association
+  year: '1931'
+  volume: '26'
+  pages: 178-183
+- key: Shewhart:1931
+  id: 404
+  type: book
+  author: Shewhart, Walter A.
+  title: Economic control of quality of manufactured product
+  year: '1931'
+  publisher: American Society for Quality Control
+  address: Milwaukee, WI
+  booktitle: Economic control of quality of manufactured product
+- key: vonHuhn:1931
+  id: 405
+  type: article
+  author: von Huhn, R.
+  title: A trigonometrical method for computing the scales of statistical charts to
+    improve visualization
+  journal: Journal of the American Statistical Association
+  year: '1931'
+  volume: '26'
+  pages: 319-324
+- key: CroxtonStein:1932
+  id: 406
+  type: article
+  author: Croxton, F. E. & Stein, H.
+  title: Graphic Comparisons by Bars, Squares, Circles and Cubes
+  journal: Journal of the American Statistical Association
+  year: '1932'
+  volume: '27'
+  pages: 54-60
+- key: Thurstone:1934
+  id: 407
+  type: article
+  author: Thurstone, Louis Leon
+  title: The Vectors of the Mind
+  journal: Psychological Review
+  year: '1934'
+  volume: '41'
+  pages: 1-32
+  note: Presidential address to American Psychological Association, 1933; published
+    as a book in 1935 by University of Chicago Press
+- key: Funkhouser:1936
+  id: 408
+  type: article
+  author: Funkhouser, H. Gray
+  title: A Note on a Tenth Century Graph
+  journal: Osiris
+  year: '1936'
+  volume: '1'
+  pages: 260-262
+- key: Funkhouser:1937
+  id: 409
+  type: article
+  author: Funkhouser, H. Gray
+  title: Historical Development of the Graphical Representation of Statistical Data
+  journal: Osiris
+  month: November
+  year: '1937'
+  volume: '3'
+  number: '1'
+  pages: 269-405
+  note: 'reprinted Brugge, Belgium: St. Catherine Press, 1937'
+- key: Shields:1937
+  id: 410
+  type: article
+  author: Shields, M. C.
+  title: The Early History of Graphs in Physical Literature
+  journal: American Journal of Physics
+  year: '1937'
+  volume: '5'
+  number: '2'
+  pages: 68-71
+- key: Boyer:1947
+  id: 411
+  type: article
+  author: Boyer, Carl B.
+  title: Note on an Early Graph of Statistical Data (Huygens 1669)
+  journal: Isis
+  year: '1947'
+  volume: '37'
+  number: 04-Mar
+  pages: 148-149
+  publisher: The University of Chicago Press
+- key: Taton:1950
+  id: 412
+  type: book
+  author: Taton, R.
+  title: Gaspard Monge
+  year: '1950'
+  publisher: Basel
+  booktitle: Gaspard Monge
+- key: Robinson:1955
+  id: 413
+  type: article
+  author: Robinson, Arthur H.
+  title: The 1837 Maps of Henry Drury Harness
+  journal: Geographical Journal
+  year: '1955'
+  volume: '121'
+  pages: 440-450
+- key: Anderson:1957
+  id: 414
+  type: article
+  author: Anderson, Edgar
+  title: A Semigraphical Method for the Analysis of Complex Problems
+  journal: Proceedings of the National Academy of Sciences
+  year: '1957'
+  volume: '13'
+  number: '3'
+  pages: 923-927
+  note: reprinted in Technometrics, 2:387--391 (August 1960)
+- key: Gilbert:1958
+  id: 415
+  type: article
+  author: Gilbert, E. W.
+  title: Pioneer maps of health and disease in England
+  journal: Geographical Journal
+  year: '1958'
+  volume: '124'
+  pages: 172-183
+- key: Phillips:1958
+  id: 416
+  type: article
+  author: Phillips, Alban W. H.
+  title: The Relation between Unemployment and the Rate of Change of Money Wage Rates
+    in the United Kingdom, 1861-1957
+  journal: Economica
+  year: '1958'
+  volume: New Series, 25
+  number: '2'
+  pages: 283-299
+- key: Bumstead:1961
+  id: 417
+  type: book
+  title: The Scientific Papers of J. Willard Gibbs
+  year: '1961'
+  publisher: Dover Publications, Inc.
+  address: New York
+  editor: H. A. Bumstead
+  booktitle: The Scientific Papers of J. Willard Gibbs
+  note: (an unabridged republication of the work originally published by Longmans,
+    Green and Company in 1906)
+- key: HoffGeddes:1962
+  id: 418
+  type: article
+  author: Hoff, Hebbel E. & Geddes, L. A.
+  title: The Beginnings of Graphic Recording
+  journal: Isis
+  year: '1962'
+  volume: '53'
+  pages: 287-324
+  note: Pt. 3
+- key: Tukey:1962
+  id: 419
+  type: article
+  author: Tukey, John Wilder
+  title: The future of data analysis
+  journal: Annals of Mathematical Statistics
+  year: '1962'
+  volume: '33'
+  pages: 1-67 and 81
+- key: Sutherland:1963
+  id: 420
+  type: article
+  author: Sutherland, I.
+  title: 'John Graunt: A tercentenary tribute'
+  journal: Journal of the Royal Statistical Society, Series A
+  year: '1963'
+  volume: '126'
+  pages: 537-556
+- key: Tukey:1965
+  id: 421
+  type: incollection
+  author: Tukey, John Wilder
+  title: The Future of Processes of Data Analysis
+  year: '1965'
+  pages: 691-729
+  publisher: U.S. Army Research Office
+  address: Durham, NC
+  booktitle: Proceedings of the Tenth Conference on the Design of Experiment in Army
+    Research Development and Testing
+  note: ARO-D Report 65-3
+- key: PickettWhite:1966
+  id: 422
+  type: incollection
+  author: Pickett, R. & White, B. W.
+  title: Constructing Data Pictures
+  year: '1966'
+  pages: 75-81
+  booktitle: Proceedings of the 7th National Symposium of the Society for Information
+    Display
+- key: Bertin:1967
+  id: 423
+  type: book
+  author: Bertin, Jacques
+  title: 'Sémiologie Graphique: Les diagrammes, les réseaux, les cartes'
+  year: '1967'
+  publisher: Gauthier-Villars
+  address: Paris
+  booktitle: 'Sémiologie Graphique: Les diagrammes, les réseaux, les cartes'
+- key: Robinson:1967
+  id: 424
+  type: article
+  author: Robinson, Arthur H.
+  title: The Thematic Maps of Charles Joseph Minard
+  journal: Imago Mundi
+  year: '1967'
+  volume: '21'
+  pages: 95-108
+- key: Bachi:1968
+  id: 425
+  type: book
+  author: Bachi, Roberto
+  title: Graphical Rational Patterns, A New Approach to Graphical Presentation of
+    Statistics
+  year: '1968'
+  publisher: Israel Universities Press
+  address: Jerusalem
+  booktitle: Graphical Rational Patterns, A New Approach to Graphical Presentation
+    of Statistics
+- key: Oresme:1968
+  id: 426
+  type: book
+  author: Oresme, Nicole
+  title: 'Nicole Oresme and the Medieval Geometry of Qualities and Motions: A Treatise
+    on the Uniformity and Difformity Known as Tractatus de Configrationibus Qualitatum
+    et Motuum'
+  year: '1968'
+  publisher: University of Wisconsin Press
+  address: Madison WI
+  booktitle: 'Nicole Oresme and the Medieval Geometry of Qualities and Motions: A
+    Treatise on the Uniformity and Difformity Known as Tractatus de Configrationibus
+    Qualitatum et Motuum'
+  note: 'tr.: M. Clagget'
+- key: Robinson:1968
+  id: 427
+  type: book
+  author: Robinson, J. M.
+  title: An Introduction to Early Greek Philosophy
+  year: '1968'
+  publisher: Houghton Mifflin
+  address: New York
+  booktitle: An Introduction to Early Greek Philosophy
+- key: Barnard:1969
+  id: 428
+  type: incollection
+  author: Barnard, George
+  title: Summary Remarks
+  year: '1969'
+  pages: 696-711
+  publisher: Wiley-Interscience
+  address: New York
+  booktitle: New Developments in Survey Sampling
+- key: Royston:1970
+  id: 429
+  type: article
+  author: Royston, E.
+  title: Studies in the History of Probability and Statistics, III. A Note on the
+    History of the Graphical Presentation of Data
+  journal: Biometrika
+  year: '1970'
+  volume: '43'
+  pages: 241-247
+  note: 'Pts. 3 and 4 (December 1956); reprinted In Studies in the History Of Statistics
+    and Probability Theory, eds. E. S. Pearson and M. G. Kendall, London: Griffin.'
+- key: Biderman:1971
+  id: 430
+  type: article
+  author: Biderman, Albert D.
+  title: Kinostatistics for Social Indicators
+  journal: Educational Broadcasting Review
+  year: '1971'
+  volume: '5'
+  pages: 13-19
+- key: Gabriel:1971
+  id: 431
+  type: article
+  author: Gabriel, K. Rubin
+  title: The Biplot Graphic Display of Matrices with Application to Principal Components
+    Analysis
+  journal: Biometrics
+  year: '1971'
+  volume: '58'
+  number: '3'
+  pages: 453-467
+- key: Siegel-etal:1971
+  id: 432
+  type: article
+  author: Siegel, J. H. & Goldwyn, R. M. & Friedman, H. P.
+  title: Pattern and Process of the Evolution of Human Septic Shock
+  journal: Surgery
+  year: '1971'
+  volume: '70'
+  pages: 232-245
+- key: Andrews:1972
+  id: 433
+  type: article
+  author: Andrews, David F
+  title: Plots of High Dimensional Data
+  journal: Biometrics
+  year: '1972'
+  volume: '28'
+  pages: 125-136
+- key: Tukey:1972
+  id: 434
+  type: incollection
+  author: Tukey, John Wilder
+  title: Some Graphic and Semigraphic Displays
+  year: '1972'
+  pages: 293-316
+  publisher: Iowa State University Press
+  address: Ames, IA
+  booktitle: Statistical Papers in Honor of George W. Snedecor
+  note: presented at the Annual Meeting of the American Statistical Association, August
+    1969.
+- key: Chernoff:1973
+  id: 435
+  type: article
+  author: Chernoff, Herman
+  title: The Use of Faces to Represent Points in k-Dimensional Space Graphically
+  journal: Journal of the American Statistical Association
+  year: '1973'
+  volume: '68'
+  pages: 361-368
+- key: Neurath:1973
+  id: 436
+  type: incollection
+  author: Neurath, Otto
+  title: From Vienna Method to Isotype
+  year: '1973'
+  pages: 214-248
+  publisher: Reidel
+  address: Dordrecht, NL
+  booktitle: Empiricism and Sociology
+  note: (papers written 1925-45)
+- key: PresidentBudget:1973
+  id: 437
+  type: book
+  author: Executive Office of the President, Office of Management, Budget
+  title: Social Indicators 1973
+  year: '1973'
+  publisher: U.S. Government Printing Office
+  address: Washington, D.C.
+  booktitle: Social Indicators 1973
+- key: USCensus:1974
+  id: 438
+  type: book
+  author: U. S. Bureau of the Census
+  title: Urban Atlas
+  year: '1974'
+  publisher: U.S. Government Printing Office
+  address: Washington, D.C.
+  booktitle: Urban Atlas
+  note: Series GE-80
+- key: Fishkeller-etal:1974
+  id: 439
+  type: incollection
+  author: Fishkeller, M. A. & Friedman, J. H. & Tukey, John Wilder
+  title: 'PRIM-9: An interactive multidimensional data display and analysis system'
+  year: '1974'
+  number: SLAC-PUB-1408
+  address: Stanford, CA
+- key: Fishkeller-etal:1974b
+  id: 440
+  type: article
+  author: Fishkeller, M. A. & Friedman, J. H. & Tukey, John Wilder
+  title: PRIM-9, an Interactive Multidimensional Data Display and Analysis System
+  year: '1974'
+  booktitle: Proceedings of the Pacific ACM Regional Conference
+- key: Friis:1974
+  id: 441
+  type: article
+  author: Friis, H. R.
+  title: Statistical Cartography in the United States Prior to 1870 and the Role of
+    Joseph C. G. Kennedy and the U.S. Census Office
+  journal: American Cartographer
+  year: '1974'
+  volume: '1'
+  pages: 131-157
+- key: Wainer:1974
+  id: 442
+  type: article
+  author: Wainer, Howard
+  title: 'The Suspended Rootogram and Other Visual Displays: An Empirical Validation'
+  journal: American Statistician
+  year: '1974'
+  volume: '28'
+  pages: 143-145
+- key: ChernoffRizvi:1975
+  id: 443
+  type: article
+  author: Chernoff, Herman & Rizvi, M. H.
+  title: Effect on Classification Error of Random Permutations of Features in Representing
+    Multivariate Data by Faces
+  journal: Journal of the American Statistical Association
+  year: '1975'
+  volume: '70'
+  pages: 548-554
+- key: ClevelandKleiner:1975
+  id: 444
+  type: incollection
+  author: Cleveland, William S. & Kleiner, Beat
+  title: A Graphical Technique for Enhancing Scatterpiots with Moving Statistics
+  year: '1975'
+  address: Atlanta, GA
+  booktitle: Proceedings of the Annual Meeting
+- key: Ehrenberg:1975
+  id: 445
+  type: article
+  author: Ehrenberg, A. S. C.
+  title: Numerical Information Processing Project, London Graduate School of Business
+    Studies
+  year: '1975'
+  note: unpublished personal communication
+- key: Fienberg:1975
+  id: 446
+  type: article
+  author: Fienberg, Stephen E.
+  title: Perspective Canada As a Social Report
+  year: '1975'
+  note: unpublished paper
+- key: Hartigan:1975
+  id: 447
+  type: article
+  author: Hartigan, John A.
+  title: Printer Graphics for Clustering
+  journal: Journal of Statistical Computing and Simulation
+  year: '1975'
+  volume: '4'
+  pages: 187-213
+- key: Tilling:1975
+  id: 448
+  type: article
+  author: Tilling, Laura
+  title: Early Experimental Graphs
+  journal: British Journal for the History of Science
+  year: '1975'
+  volume: '8'
+  pages: 193-213
+- key: USCensus:1976
+  id: 449
+  type: book
+  author: U. S. Bureau of the Census
+  title: StatUS
+  year: '1976'
+  publisher: U.S. Government Printing Office
+  address: Washington, D.C.
+  booktitle: StatUS
+- key: WainerReiser:1976
+  id: 450
+  type: incollection
+  author: Wainer, Howard & Reiser, M.
+  title: Assessing the Efficacy of Visual Displays
+  year: '1976'
+  volume: '19'
+  pages: 89-92
+  publisher: American Statistical Association
+  booktitle: Proceedings of the Social Statistics Section
+  note: Part 1
+- key: Ehrenberg:1977
+  id: 451
+  type: article
+  author: Ehrenberg, A.S.C
+  title: The Rudiments of Numeracy
+  journal: Journal of the Royal Statistical Society, Series A
+  year: '1977'
+  volume: '140'
+  pages: 277-297
+- key: Kruskal:1977
+  id: 452
+  type: incollection
+  author: Kruskal, William
+  title: Visions of Maps and Graphs
+  year: '1977'
+  pages: 27-36
+  booktitle: Proceedings of the International Symposium on Computer- Assisted Cartography,
+    Auto-Carto II
+  note: '1975'
+- key: Tukey:1977
+  id: 453
+  type: book
+  author: Tukey, John Wilder
+  title: Exploratory Data Analysis
+  year: '1977'
+  publisher: Addison-Wesley
+  address: Reading, MA
+  booktitle: Exploratory Data Analysis
+  note: Chapters from what would become this book were circulated privately 1971--75
+- key: Pearson:1978
+  id: 454
+  type: book
+  title: The History of Statistics in the 17th and 18th Centuries Against the Changing
+    Background of Intellectual, Scientific and Religeous Thought
+  year: '1978'
+  publisher: Griffin & Co. Ltd.
+  address: London
+  editor: Egon S. Pearson
+  booktitle: The History of Statistics in the 17th and 18th Centuries Against the
+    Changing Background of Intellectual, Scientific and Religeous Thought
+  note: Lectures by Karl Pearson given at University College London during the academic
+    sessions 1921--1933
+- key: BenigerRobyn:1978
+  id: 455
+  type: article
+  author: Beniger, J. R. & Robyn, D. L.
+  title: 'Quantitative Graphics in Statistics: A Brief History'
+  journal: The American Statistician
+  year: '1978'
+  volume: '32'
+  pages: 11-Jan
+- key: Newton:1978
+  id: 456
+  type: incollection
+  author: Newton, Carol M.
+  title: 'Graphics: From Alpha to Omega in Data Analysis'
+  year: '1978'
+  publisher: Academic Press
+  address: New York, NY
+  booktitle: Graphical Representation of Multivariate Data
+  note: Proc. of the Symp. on Graphical Representation of Multivariate Data, Naval
+    Postgraduate School, Monterey CA, Feb 24, 1978
+- key: Riddell:1980
+  id: 457
+  type: article
+  author: Riddell, R. C.
+  title: Parameter disposition in pre-Newtonain planetary theories
+  journal: Archives Hist. Exact Sci.
+  year: '1980'
+  volume: '23'
+  pages: 87-157
+- key: Thrower:1981
+  id: 458
+  type: book
+  title: The Three Voyages of Edmond Halley in the Paramore 1698 - 1701
+  year: '1981'
+  publisher: Hakluyt Society
+  address: London
+  editor: Thrower, N. J. W.
+  booktitle: The Three Voyages of Edmond Halley in the Paramore 1698 - 1701
+  note: 2nd series, vol 156-157 (2 vols)
+- key: Furnas:1981
+  id: 459
+  type: article
+  author: Furnas, George W.
+  title: 'The Fisheye View: A New Look at Structured Files'
+  year: '1981'
+  number: Technical Memorandum 81-11221-9
+- key: HartiganKleiner:1981
+  id: 460
+  type: incollection
+  author: Hartigan, John A. & Kleiner, Beat
+  title: Mosaics for Contingency Tables
+  year: '1981'
+  pages: 268-273
+  publisher: Springer-Verlag
+  address: New York, NY
+  booktitle: 'Computer Science and Statistics: Proceedings of the 13th Symposium on
+    the Interface'
+- key: TukeyTukey:1981
+  id: 461
+  type: incollection
+  author: Tukey, Paul A. & Tukey, John Wilder
+  title: Graphical Display of Data Sets in 3 Or More Dimensions
+  year: '1981'
+  publisher: Wiley and Sons
+  address: Chichester, U.K.
+  booktitle: Interpreting Multivariate Data
+- key: Bennett:1982
+  id: 462
+  type: book
+  author: Bennett, J. A.
+  title: The Mathematical Science of Christopher Wren
+  year: '1982'
+  publisher: Cambridge University Press
+  address: Cambridge, UK
+  booktitle: The Mathematical Science of Christopher Wren
+- key: McDonald:1982
+  id: 463
+  type: article
+  author: McDonald, John A.
+  title: Interactive Graphics for Data Analysis
+  year: '1982'
+- key: Robinson:1982
+  id: 464
+  type: book
+  author: Robinson, Arthur H.
+  title: Early Thematic Mapping in the History of Cartography
+  year: '1982'
+  publisher: University of Chicago Press
+  address: Chicago
+  booktitle: Early Thematic Mapping in the History of Cartography
+- key: Wheeler:1982
+  id: 465
+  type: incollection
+  author: Wheeler, John Archibald
+  title: Bohr, Einstein, and the Strange Lesson of the Quantum
+  year: '1982'
+  publisher: Harper and Row
+  address: San Francisco
+  editor: R. Q. Elvee
+  booktitle: Mind in Nature
+- key: Bertin:1983
+  id: 466
+  type: book
+  author: Bertin, Jacques
+  title: Semiology of Graphics
+  year: '1983'
+  publisher: University of Wisconsin Press
+  address: Madison, WI
+  booktitle: Semiology of Graphics
+  note: (trans. W. Berg)
+- key: MonmonierSchnell:1983
+  id: 467
+  type: book
+  author: Monmonier, Mark & Schnell, George
+  title: 'The Study of Population: Elements, Patterns, Processes'
+  year: '1983'
+  publisher: Charles E. Merrill
+  address: Columbus, OH
+  booktitle: 'The Study of Population: Elements, Patterns, Processes'
+- key: RiedwylSchupbach:1983
+  id: 468
+  type: article
+  author: Riedwyl, Hans & Schüpbach, Michel
+  title: 'Siebdiagramme: Graphische Darstellung von Kontingenztafeln'
+  year: '1983'
+  number: '12'
+- key: Tufte:1983
+  id: 469
+  type: book
+  author: Tufte, Edward R.
+  title: The Visual Display of Quantitative Information
+  year: '1983'
+  publisher: Graphics Press
+  address: Cheshire, CT
+  booktitle: The Visual Display of Quantitative Information
+- key: BeckerChambers:1984
+  id: 470
+  type: book
+  author: Becker, Richard A. & Chambers, J. M.
+  title: An Interactive Environment for Data Analysis and Graphics
+  year: '1984'
+  publisher: Wadsworth
+  address: Bellmont, CA
+  booktitle: An Interactive Environment for Data Analysis and Graphics
+- key: Asimov:1985
+  id: 471
+  type: article
+  author: Asimov, D
+  title: Grand Tour
+  journal: SIAM Journal of Scientific and Statistical Computing
+  year: '1985'
+  volume: '6'
+  number: '1'
+  pages: 128-143
+- key: Porter:1986
+  id: 473
+  type: book
+  author: Porter, T. M.
+  title: The Rise of Statistical Thinking 1820--1900
+  year: '1986'
+  publisher: Princeton University Press
+  address: Princeton, NJ
+  booktitle: The Rise of Statistical Thinking 1820--1900
+- key: Stigler:1986
+  id: 474
+  type: book
+  author: Stigler, S. M.
+  title: 'The History of Statistics: The Measurement of Uncertainty before 1900'
+  year: '1986'
+  publisher: Harvard University Press
+  address: Cambridge, MA
+  booktitle: 'The History of Statistics: The Measurement of Uncertainty before 1900'
+- key: BeckerCleveland:1987
+  id: 475
+  type: article
+  author: Becker, Richard A. & Cleveland, William S.
+  title: Brushing Scatterplots
+  journal: Technometrics
+  year: '1987'
+  volume: '29'
+  pages: 127-142
+- key: Hecht:1987
+  id: 476
+  type: article
+  author: Hecht, Jacqueline
+  title: 'Johann Peter Sussmilch: a German prophet in foreign countries'
+  journal: Population Studies
+  year: '1987'
+  volume: '41'
+  number: '1'
+  pages: 31-58
+  abstract: The life and work of the eighteenth-century demographer, Johann Peter
+    Sussmilch, are examined. His role as a pioneer of demographic studies, in both
+    Germany and the rest of Europe, is described. Consideration is given to his work
+    concerning the natural order governing vital events, as well as the relationship
+    between mortality on the one hand and fertility and nuptiality on the other.
+- key: WallisRobinson:1987
+  id: 477
+  type: book
+  author: Wallis, Helen M. & Robinson, Arthur H.
+  title: 'Cartographical Innovations: An International Handbook of Mapping Terms to
+    1900'
+  year: '1987'
+  publisher: Map Collector Publications
+  address: Tring, Herts
+  booktitle: 'Cartographical Innovations: An International Handbook of Mapping Terms
+    to 1900'
+- key: Tomlinson:1988
+  id: 478
+  type: book
+  title: 'Reflections on a Revolution: The Transition from Analogue to Digital Representations
+    of Space, 1958-1988'
+  year: '1988'
+  volume: 15 (3)
+  publisher: The American Cartographer
+  editor: R. Tomlinson & B. Petchenik
+  booktitle: 'Reflections on a Revolution: The Transition from Analogue to Digital
+    Representations of Space, 1958-1988'
+  note: (Special issue)
+- key: Buja-etal:1988
+  id: 479
+  type: incollection
+  author: Buja, Andreas & Asimov, Daniel & Hurley, Catherine & McDonald, John A.
+  title: Elements of a viewing pipeline for data analysis
+  year: '1988'
+  publisher: Brooks/Cole
+  address: Pacific Grove, CA
+  booktitle: Dynamic Graphics for Statistics
+- key: Chrisman:1988
+  id: 480
+  type: article
+  author: Chrisman, N.
+  title: 'The risks of software innovation: A case study of the Harvard Lab'
+  journal: The American Cartographer
+  year: '1988'
+  volume: '15'
+  number: '3'
+  pages: 291-300
+- key: UnwinWills:1988
+  id: 481
+  type: incollection
+  author: Unwin, Antony R. & Wills, Graham
+  title: Eyeballing Time Series
+  journal: Proceedings of the 1988 ASA Statistical Computing Section
+  year: '1988'
+  pages: 263-268
+- key: Bennett:1989
+  id: 482
+  type: book
+  title: 'Statistical Inference and Analysis : Selected Correspondence of R. A. Fisher'
+  year: '1989'
+  publisher: Oxford University Press
+  address: Oxford, UK
+  editor: J. H. Bennett
+  booktitle: 'Statistical Inference and Analysis : Selected Correspondence of R. A.
+    Fisher'
+- key: Bellhouse:1989
+  id: 483
+  type: article
+  author: Bellhouse, D. R
+  title: A manuscript on chance written by John Arbuthnot
+  journal: International Statistical Review
+  year: '1989'
+  volume: '57'
+  number: '3'
+  pages: 249-259
+- key: Dahlke:1989
+  id: 484
+  type: article
+  author: Dahlke, Richard & Fakler, Robert A. & Morash, Ronald P.
+  title: A sketch of the history of probability theory
+  journal: Mathematics Education
+  year: '1989'
+  volume: '4'
+  pages: 218-232
+- key: Inselberg:1989
+  id: 485
+  type: incollection
+  author: Inselberg, Alfred
+  title: Discovering Multi-Dimensional Structure using Parallel Coordinates
+  year: '1989'
+  pages: 16-Jan
+  publisher: American Statistical Association
+  booktitle: Proc. Amer. Stat. Assoc, Sec. on Stat.Graphics
+- key: Mihalisin-etal:1989
+  id: 486
+  type: article
+  author: Mihalisin, Ted & Gawlinski, E. & Timlin, J. & Schwegler, J.
+  title: Multi-Dimensional Graphing in Two Dimensional Spaces
+  journal: Scientific Computing and Automation
+  month: October
+  year: '1989'
+  volume: '6'
+  pages: 15-20
+- key: Monmonier:1989
+  id: 487
+  type: article
+  author: Monmonier, Mark
+  title: 'Geographic Brushing: Enhancing Exploratory Analysis of the Scatterplot Matrix'
+  journal: Geographical Analysis
+  year: '1989'
+  volume: '21'
+  number: '1'
+  pages: 81-84
+- key: Monmonier:1979
+  id: 488
+  type: article
+  author: Monmonier, Mark
+  title: An Alternative Isomorphism for Mapping Correlation
+  journal: International Yearbook of Cartography
+  year: '1989'
+  volume: '19'
+  pages: 77-89
+- key: Wills-etal:1989
+  id: 489
+  type: incollection
+  author: Wills, Graham & Haslett, J. & Unwin, Antony R. & Craig, P.
+  title: Dynamic Interactive Graphics for Spatially Referenced Data
+  year: '1989'
+  pages: 278-287
+  publisher: Gustav Fischer Verlag
+  address: Stuttgart
+  booktitle: Fortschritte der Statistik-Software 2
+- key: Hald:1990
+  id: 490
+  type: book
+  author: Hald, A.
+  title: A History of Probability and Statistics and their Application before 1750
+  year: '1990'
+  publisher: John Wiley and Sons
+  address: New York
+  booktitle: A History of Probability and Statistics and their Application before
+    1750
+- key: HurleyBuja:1990
+  id: 491
+  type: article
+  author: Hurley, Catherine & Buja, Andreas
+  title: Analyzing High-Dimensional Data with Motion Graphics
+  journal: SIAM Journal on Scientific and Statistical Computing
+  year: '1990'
+  volume: '11'
+  number: '6'
+  pages: 1193-1211
+- key: Keiding:1990
+  id: 492
+  type: article
+  author: Keiding, M.
+  title: Statistical inference in the Lexis diagram
+  journal: Philosophical transactions of the Royal Society of London, series A
+  year: '1990'
+  volume: '332'
+  pages: 487-509
+- key: Tierney:1990
+  id: 493
+  type: book
+  author: Tierney, Luke
+  title: 'LISP-STAT: An Object-Oriented Environment for Statistical Computing and
+    Dynamic Graphics'
+  year: '1990'
+  publisher: John Wiley and Sons
+  address: New York
+  booktitle: 'LISP-STAT: An Object-Oriented Environment for Statistical Computing
+    and Dynamic Graphics'
+- key: Tufte:1990
+  id: 494
+  type: book
+  author: Tufte, Edward R.
+  title: Envisioning Information
+  year: '1990'
+  publisher: Graphics Press
+  address: Cheshire, CT
+  booktitle: Envisioning Information
+- key: TukeyTukey:1990
+  id: 495
+  type: article
+  author: Tukey, John Wilder & Tukey, Paul A.
+  title: 'Strips Displaying Empirical Distributions: I. Textured Dot Strips'
+  year: '1990'
+- key: Wegman:1990
+  id: 496
+  type: article
+  author: Wegman, Edward J.
+  title: Hyperdimensional data analysis using parallel coordinates
+  journal: Journal of the American Statistical Association
+  year: '1990'
+  volume: '85'
+  number: '411'
+  pages: 664-675
+- key: Ferguson:1991
+  id: 497
+  type: article
+  author: Ferguson, S.
+  title: The 1753 Carte Chronographique of Jacques Barbeu-Dubourg
+  journal: Princeton University Library Chronicle
+  year: '1991'
+  volume: '52'
+  pages: 190-230
+- key: FriendlyFox:1991
+  id: 498
+  type: article
+  author: Friendly, Michael & Fox, John
+  title: 'Interpreting Higher Order Interactions in Loglinear Analysis: A Picture
+    is Worth 1000 Words'
+  month: December
+  year: '1991'
+  address: Toronto, CA
+- key: JohnsonShneiderman:1991
+  id: 499
+  type: incollection
+  author: Johnson, Brian & Shneiderman, Ben
+  title: 'Treemaps: A space-filling approach to the visualization of hierarchical
+    information structures'
+  year: '1991'
+  pages: 284-291
+  address: San Diego, CA
+  booktitle: Proc. of the 2nd International IEEE Visualization Conference
+  abstract: This research concerns a novel method for the visualization of hierarchically
+    structured information called Tree-Maps. The visualization technique makes use
+    of 100% of the available display space, mapping the full hierarchy onto a rectangular
+    window in a space-filling manner. This efficient use of space allows very large
+    hierarchies to be displayed in their entirety and facilitates the presentation
+    of semantic information. It is hoped that this approach to the visualization of
+    hierarchical information will produce benefits similar to those achieved by visualization
+    in other areas.
+- key: Neurath:1991
+  id: 500
+  type: book
+  author: Neurath, Otto
+  title: Gesammelte Bildpaedagogische Schriften
+  year: '1991'
+  publisher: Verlag Hoelder-Pichler-Tempsky
+  address: Vienna
+  booktitle: Gesammelte Bildpaedagogische Schriften
+  note: Rudolf Haller and Robin Kinross (eds.)
+- key: Shneiderman:1991
+  id: 501
+  type: article
+  author: Shneiderman, Ben
+  title: 'Tree visualization with treemaps: A 2-D space-filling approach'
+  year: '1991'
+  number: TR 91-03
+  abstract: The traditional approach to representing tree structures is as a rooted,
+    directed graph with the root node at the top of the page and children nodes below
+    the parent node with lines connecting them has a long discussion about this standard
+    representation, especially why the root is at the top and he offers several alternatives
+    including brief mention of a space-fillling approach. However, the remainder of
+    his presentation and most other discussions of trees focus on various node and
+    edge representiation. By contrast, this paper deals with a two-dimensional (2-D)
+    space-filling approach in which each node is a rectangle whose area is proportional
+    to some attribute such as node size.
+  note: '(Published in ACM Transactions on Graphics, vol. 11(1): 92--99, 1992).'
+- key: Mihalisin-etal:1992
+  id: 502
+  type: incollection
+  author: Mihalisin, Ted & Schwegler, J. & Timlin, J.
+  title: Hierarchical Multivariate Visualization
+  year: '1992'
+  volume: '24'
+  pages: 141-149
+  booktitle: 'Computing Science and Statistics: Proceedings of the 24th Symposium
+    on the Interface'
+- key: Morton:1992
+  id: 503
+  type: book
+  author: Morton, John L.
+  title: 'Strata: How William Smith drew the First map of the Earth in 1801 and inspired
+    the Science of Geology'
+  year: '1992'
+  publisher: Tempus Publishing
+  address: Stroud, England
+  booktitle: 'Strata: How William Smith drew the First map of the Earth in 1801 and
+    inspired the Science of Geology'
+- key: Swayne-etal:1991
+  id: 504
+  type: incollection
+  author: Swayne, Deborah F. & Cook, Di & Buja, Andreas
+  title: 'XGobi: Interactive Dynamic Graphics in the X Window System with a Link to
+    S'
+  year: '1992'
+  pages: ??-??
+  publisher: American Statistical Association
+  booktitle: Proceedings of the 1991 American Statistical Association Meetings
+- key: SpenceGarrison:1993
+  id: 505
+  type: article
+  author: Spence, Ian & Garrison, R. F.
+  title: A Remarkable Scatterplot
+  journal: The American Statistician
+  year: '1993'
+  volume: '47'
+  number: '1'
+  pages: 19-Dec
+- key: Becker:1994
+  id: 506
+  type: incollection
+  author: Becker, Richard A.
+  title: A Brief History of S
+  year: '1994'
+  pages: 81-110
+  publisher: Physica Verlag
+  address: Heidleberg
+  booktitle: Computational Statistics
+- key: Eick:1994
+  id: 507
+  type: article
+  author: Eick, S. G.
+  title: Graphically Displaying Text
+  journal: Journal of Computational and Graphical Statistics
+  year: '1994'
+  volume: '3'
+  pages: 127-142
+- key: Friendly:1994b
+  id: 508
+  type: article
+  author: Friendly, Michael
+  title: A Fourfold Display for 2 by 2 by K Tables
+  year: '1994'
+  number: '217'
+- key: Friendly:1994a
+  id: 509
+  type: article
+  author: Friendly, Michael
+  title: Mosaic Displays for Multi-way Contingency Tables
+  journal: Journal of the American Statistical Association
+  year: '1994'
+  volume: '89'
+  pages: 190-200
+- key: Young:1994
+  id: 510
+  type: article
+  author: Young, Forrest W.
+  title: 'ViSta: The Visual Statistics System'
+  year: '1994'
+  number: RM 94-1
+- key: Buja-etal:1996
+  id: 511
+  type: article
+  author: Buja, Andreas, Cook & Di, Swayne & Deborah F.
+  title: Interactive High-Dimensional Data Visualization
+  journal: Journal of Computational and Graphical Statistics
+  year: '1996'
+  volume: '5'
+  number: '1'
+  pages: 78-99
+- key: Dykes:1996
+  id: 512
+  type: incollection
+  author: Dykes, J. A.
+  title: Dynamic maps for spatial science, a unified approach to cartographic visualization
+  year: '1996'
+  pages: 177-187
+  publisher: Taylor & Francis
+  address: London
+  booktitle: Innovations in GIS 3
+- key: Palsky:1996
+  id: 513
+  type: book
+  author: Palsky, G.
+  title: 'Des Chiffres et des Cartes: Naissance et développement de la cartographie
+    quantitative française au XIX siècle'
+  year: '1996'
+  publisher: Comité des Travaux Historiques et Scientifiques (CTHS)
+  address: Paris
+  booktitle: 'Des Chiffres et des Cartes: Naissance et développement de la cartographie
+    quantitative française au XIX siècle'
+- key: JohnsonKotz:97
+  id: 514
+  type: book
+  title: Leading Personalities in Statistical Science
+  year: '1997'
+  publisher: John Wiley and Sons
+  address: New York
+  editor: N. L. Johnson & S. Kotz
+  booktitle: Leading Personalities in Statistical Science
+- key: Tufte:1997
+  id: 515
+  type: book
+  author: Tufte, Edward R.
+  title: Visual Explanations
+  year: '1997'
+  publisher: Graphics Press
+  address: Cheshire, CT
+  booktitle: Visual Explanations
+- key: Swayne-etal:1998
+  id: 516
+  type: article
+  author: Swayne, Deborah F. & Cook, Di & Buja, Andreas
+  title: 'XGobi: Interactive Dynamic Data Visualization in the X Window System'
+  journal: Journal of Computational and Graphical Statistics
+  year: '1998'
+  volume: '7'
+  number: '1'
+  pages: 113-130
+- key: Wainer:1998
+  id: 517
+  type: article
+  author: Wainer, Howard
+  title: 'The graphical inventions of Dubourg and Ferguson: Two precursors to William
+    Playfair'
+  journal: Chance
+  year: '1998'
+  volume: '11'
+  number: '4'
+  pages: 39-41
+- key: Farebrother:1999
+  id: 518
+  type: book
+  author: Farebrother, R. W.
+  title: 'Fitting Linear Relationships: A History of the Calculus of Observations
+    1750--1900'
+  year: '1999'
+  publisher: Springer
+  address: New York
+  booktitle: 'Fitting Linear Relationships: A History of the Calculus of Observations
+    1750--1900'
+- key: Hankins:1999
+  id: 519
+  type: article
+  author: Hankins, Thomas L.
+  title: 'Blood, Dirt, and Nomograms: A Particular History of Graphs'
+  journal: Isis
+  year: '1999'
+  volume: '90'
+  pages: 50-80
+- key: Ostermann:1999
+  id: 520
+  type: article
+  author: Ostermann, Rüdiger
+  title: Georg von Mayrs Beiträge zur statistichen Graphik
+  journal: Algemeines Statistiches Archiv
+  year: '1999'
+  volume: '83'
+  number: '3'
+  pages: 350-362
+- key: Wilkinson:1999
+  id: 521
+  type: book
+  author: Wilkinson, Leland
+  title: The Grammar of Graphics
+  year: '1999'
+  publisher: Springer
+  address: New York
+  booktitle: The Grammar of Graphics
+- key: Friendly:2000:VCD
+  id: 522
+  type: book
+  author: Friendly, Michael
+  title: Visualizing Categorical Data
+  year: '2000'
+  publisher: SAS Institute
+  address: Cary, NC
+  booktitle: Visualizing Categorical Data
+- key: FriendlyDenis:2001:valois
+  id: 523
+  type: article
+  author: Friendly, Michael & Denis, Dan
+  title: The roots and branches of statistical graphics
+  journal: Journal de la Société Française de Statistique
+  year: '2000'
+  volume: '141'
+  number: '4'
+  pages: 51-60
+  note: (published in 2001)
+- key: Heiser:2000
+  id: 524
+  type: incollection
+  author: Heiser, Willem J.
+  title: Early Roots of Statistical Modelling
+  month: October
+  year: '2000'
+  publisher: TT-Publikaties
+  address: Amsterdam
+  booktitle: 'Social Science Methodology in the New Millenium: Proceedings of the
+    Fifth International Conference on Logic and Methodology'
+- key: Wainer:2000
+  id: 525
+  type: book
+  author: Wainer, Howard
+  title: 'Visual Revelations: Graphical Tales of Fate and Deception from Napoleon
+    Bonaparte to Ross Perot'
+  year: '2000'
+  publisher: Lawrence Erlbaum and Associates
+  address: Hillsdale, NJ
+  booktitle: 'Visual Revelations: Graphical Tales of Fate and Deception from Napoleon
+    Bonaparte to Ross Perot'
+- key: Ostermann:01
+  id: 526
+  type: article
+  author: Ostermann, R.
+  title: Emil Eugen Roesle - Grafikpionier im Bereich der Medizinstatistik und Epidemiologie
+  journal: Informatik, Biometrie und Epidemiologie in Medizin und Biologie
+  year: '2001'
+  volume: '244'
+- key: Vandeschrick:2001
+  id: 527
+  type: article
+  author: Vandeschrick, Christophe
+  title: The Lexis diagram, a misnomer
+  journal: Demographic Research
+  year: '2001'
+  volume: '4'
+  number: '3'
+  pages: 97-124
+- key: Winchester:2001
+  id: 528
+  type: book
+  author: Winchester, Simon
+  title: 'The Map That Changed the World: William Smith and the Birth of Modern Geology'
+  year: '2001'
+  publisher: Harper Collins
+  address: New York
+  booktitle: 'The Map That Changed the World: William Smith and the Birth of Modern
+    Geology'
+- key: Friendly:2002:mosahist
+  id: 529
+  type: article
+  author: Friendly, Michael
+  title: A Brief History of the Mosaic Display
+  journal: Journal of Computational and Graphical Statistics
+  year: '2002'
+  volume: '11'
+  number: '1'
+  pages: 89-107
+- key: Tucker:2002
+  id: 530
+  type: article
+  author: Tucker, Ledyard
+  title: e5df5efb835d43a8556c3468858727b7
+  month: January
+  year: '2002'
+- key: Spence:2005
+  id: 531
+  type: article
+  author: Spence, Ian
+  title: 'No Humble Pie: The Origins and Usage of a Statistical Chart'
+  journal: Journal of Educational and Behavioral Statistics
+  year: '2005'
+  volume: '30'
+  number: '4'
+  pages: 353-368
+- key: Tufte:2006
+  id: 532
+  type: book
+  author: Tufte, Edward
+  title: Beautiful Evidence
+  year: '2006'
+  publisher: Graphics Press
+  address: Cheshire, CT
+  booktitle: Beautiful Evidence
+- key: Friendly:2006:hbook
+  id: 533
+  type: incollection
+  author: Friendly, M.
+  title: A Brief History of Data Visualization
+  year: '2007'
+  volume: III
+  pages: 1-34
+  publisher: Springer-Verlag
+  address: Heidelberg
+  booktitle: 'Handbook of Computational Statistics: Data Visualization'
+- key: FriendlyPalsky:2007
+  id: 534
+  type: incollection
+  author: Friendly, Michael & Palsky, Gilles
+  title: Visualizing Nature and Society
+  year: '2007'
+  pages: 205-251
+  publisher: University of Chicago Press
+  address: Chicago, IL
+  booktitle: 'Maps: Finding Our Place in the World'
+- key: Jevons:1879
+  id: 535
+  type: incollection
+  author: Jevons, William Stanley
+  title: Graphical Method
+  year: '[1879] 1958'
+  pages: 492-496
+  publisher: Dover
+  address: New York
+  booktitle: 'Principles of Science: A Treatise on Logic and Scientific Method'
+  note: 'First ed.: 1874; page numbers from 3rd Ed. Dover reprint (1958)'
+- key: Montigny:1869
+  id: 536
+  type: book
+  author: Montigny, Léon
+  title: Les élections parisiennes de mai et juin 1869, application de la géométrie
+    à la statistique
+  year: n.d.
+  publisher: Lanée
+  address: Imprimerie Monrocq, 3 rue Suger, Paris
+  booktitle: Les élections parisiennes de mai et juin 1869, application de la géométrie
+    à la statistique
+- key: Courrier:2005
+  id: 537
+  type: article
+  author: Courrier International
+  title: L'atlas des atlas
+  year: '2005'
+  volume: Mars-Avril-Mai
+  note: Table de Peutinger, pg. 19
+- key: Nautonier:1602
+  id: 538
+  type: book
+  author: Nautonier, Guillaume de
+  title: Mecometrie de l'eymant, c'est a dire la maniere de mesurer les longitudes
+    par le moyen de l'eymant
+  year: 1602-1604
+  publisher: R. Colomies
+  booktitle: Mecometrie de l'eymant, c'est a dire la maniere de mesurer les longitudes
+    par le moyen de l'eymant
+- key: MandeaMayaud:2004
+  id: 539
+  type: article
+  author: Mandea, Mioara & Mayaud, Pierre-Noël
+  title: Guillaume Le Nautonier, un precurseur dans l\'histoire du géomagnétisme magnetism
+  journal: Revue d'Histoire des Sciences
+  year: '2004'
+  volume: '57'
+  number: '1'
+  pages: 161-174
+- key: Babcock:1994
+  id: 540
+  type: article
+  author: Babcock, B. E.
+  title: Some notes on the history and use of Gunter's scale
+  journal: Journal of the Oughtred Society
+  year: '1994'
+  volume: '3'
+  pages: 14-20
+- key: Wilcox:1937
+  id: 541
+  type: article
+  author: W. F. Wilcox
+  title: The founder of statistics
+  journal: Revue de l'institute international de statistique
+  year: '1937'
+  volume: V
+  number: 321-328
+- key: Arbuthnot:1710
+  id: 542
+  type: article
+  author: Arbuthnot, John
+  title: An argument for Devine Providence, taken from the constant Regularity observ'd
+    in the Births of both Sexes
+  journal: Philosophical Transactions
+  year: '1710'
+  volume: '27'
+  pages: 186-190
+- key: Laplace:1812
+  id: 543
+  type: book
+  author: Laplace, Pierre Simon
+  title: Théorie analytique des probabilités
+  year: '1812'
+  publisher: Courcier
+  address: Paris
+  booktitle: Théorie analytique des probabilités
+- key: Sussmilch:1741
+  id: 544
+  type: book
+  author: Süssmilch, Johann Peter
+  title: Die göttliche Ordnung in den Veränderungen des menschlichen Geschlechts,
+    aus der Geburt, Tod, und Fortpflantzung
+  year: '1741'
+  publisher: n.p.
+  address: Germany
+  booktitle: Die göttliche Ordnung in den Veränderungen des menschlichen Geschlechts,
+    aus der Geburt, Tod, und Fortpflantzung
+  note: '(published in French translation as \\emph{L''ordre divin. dans les changements
+    de l''esp\\`ece humaine, démontré par la naissance, la mort et la propagation
+    de celle-ci}, trans: Jean-Marc Rohrbasser, Paris: INED, 1998, ISBN 2-7332-1019-X)'
+- key: Euler:1752
+  id: 545
+  type: article
+  author: Euler, Leonhard
+  title: Decouverte d'un nouveau principe de Mecanique
+  journal: Mémoires de l'académie des sciences de Berlin
+  year: '1752'
+  volume: '6'
+  pages: 185-217
+- key: Buache:1752
+  id: 546
+  type: article
+  author: Buache, Phillippe
+  title: Essai De Géographie Physique
+  journal: Mémoires de L'Académie Royale des Sciences
+  year: '1752'
+  pages: 399-416
+  note: 'Loc{BNF: Ge.FF-8816-8822}'
+- key: Taton:1951
+  id: 548
+  type: book
+  author: Taton, René
+  title: L'oeuvre scientifique de Monge
+  year: '1951'
+  publisher: Presses universitaires de France
+  address: Paris
+  booktitle: L'oeuvre scientifique de Monge
+- key: Marcellin:1782
+  id: 549
+  type: book
+  author: Carla-Boniface, Marcellin du
+  title: Expression des nivellements; ou, Méthode nouvelle pour marquer sur les cartes
+    terrestres et marines les hauteurs et les configurations du terrain
+  year: '1782'
+  address: Paris
+  booktitle: Expression des nivellements; ou, Méthode nouvelle pour marquer sur les
+    cartes terrestres et marines les hauteurs et les configurations du terrain
+  note: In François de Dainville, "From the Depths to the Heights" translated by Arthur
+    H. Robinson, "Surveying and Mapping", 1970, 30:389-403, on page 396
+- key: Fourcroy:1782
+  id: 550
+  type: book
+  author: Fourcroy, Charles de
+  title: Essai d'une table poléométrique, ou amusement d'un amateur de plans sur la
+    grandeur de quelques villes
+  year: '1782'
+  publisher: Dupain-Triel
+  address: Paris
+  booktitle: Essai d'une table poléométrique, ou amusement d'un amateur de plans sur
+    la grandeur de quelques villes
+- key: Nikolow:2001
+  id: 551
+  type: incollection
+  author: Nikolow, Sybilla
+  title: 'A.F.W. Crome''s Measurements of the Strength of the State: Statistical Representations
+    in Central Europe around 1800'
+  year: '2001'
+  publisher: Duke University Press
+  address: Raleigh, NC
+  editor: Klein, J.L. & Morgan, M.S.
+  booktitle: The Age of Economic Measurement
+- key: Playfair:1786
+  id: 552
+  type: book
+  author: Playfair, William
+  title: 'Commercial and Political Atlas: Representing, by Copper-Plate Charts, the
+    Progress of the Commerce, Revenues, Expenditure, and Debts of England, during
+    the Whole of the Eighteenth Century'
+  year: '1786'
+  publisher: Corry
+  address: London
+  booktitle: 'Commercial and Political Atlas: Representing, by Copper-Plate Charts,
+    the Progress of the Commerce, Revenues, Expenditure, and Debts of England, during
+    the Whole of the Eighteenth Century'
+  note: |-
+    3rd edition, London: Stockdale, 1801; French edition, Tableaux d'arithmétique linéaire, du commerce, des finances, et de la dette nationale de l'Angleterre (Paris: Chez Barrois l'Aé, 1789)
+
+    Re-published in Wainer, H. and Spence, I. (eds.), \\emph{The Commercial and Political Atlas and Statistical Breviary}, 2005, Cambridge University Press, ISBN 0-521-85554-3
+- key: Pouchet:1795
+  id: 553
+  type: incollection
+  author: Pouchet, Louis 'Ezéchiel
+  title: Arithmétique Linéaire
+  year: '1795'
+  publisher: Seyer
+  address: Rouen
+  booktitle: Echelle Graphique des Nouveaux Poids, Mesures et Monnaies de la République
+    Française
+  note: (Appendix)
+- key: Dupin:1826
+  id: 554
+  type: book
+  author: Dupin, Charles
+  title: Carte figurative de l'instruction populaire de la France
+  year: '1826'
+  publisher: Jobard
+  booktitle: Carte figurative de l'instruction populaire de la France
+  note: 'Loc{BNF: Ge C 6588} (Funkhouser (1937, p. 300) incorrectly dates this as
+    1819)'
+- key: Guerry:1829
+  id: 556
+  type: article
+  author: Balbi, Adriano & Guerry, André-Michel
+  title: Tableau des Variations météorologique comparées aux phénomènes physiologiques,
+    d'aprés les observations faites à l'Obervatoire royal, et les recherches statistique
+    les plus récentes
+  journal: Annales d'Hygiène Publique et de Médecine Légale
+  year: '1829'
+  volume: '1'
+  pages: 228-
+- key: BalbiGuerry:1829
+  id: 557
+  type: book
+  author: Balbi, Adriano & Guerry, André-Michel
+  title: Statistique comparé de l'état de l'instruction et du nombre des crimes dans
+    les divers arrondissements des Académies et des Cours Royales de France
+  year: '1829'
+  publisher: Jules Renouard
+  address: Paris
+  booktitle: Statistique comparé de l'état de l'instruction et du nombre des crimes
+    dans les divers arrondissements des Académies et des Cours Royales de France
+  note: 'Loc{BL:Tab.597.b.(38); BNF: Ge C 9014 }'
+- key: Guerry:1832
+  id: 558
+  type: book
+  author: Guerry, André-Michel
+  title: Statistique comparée de l'état de l'instruction et du nombre des crimes
+  year: '1832'
+  address: Paris
+  booktitle: Statistique comparée de l'état de l'instruction et du nombre des crimes
+- key: Hankins:2006
+  id: 559
+  type: article
+  author: Hankins, Thomas L.
+  title: 'A "Large and Graceful Sinuosity": {John Herschel''s} Graphical Method'
+  journal: Isis
+  year: '2006'
+  pages: 605-633
+- key: BrockPrice:1980
+  id: 560
+  type: article
+  author: Brock, William H. & Price, Michael H.
+  title: 'Squared Paper in the Nineteenth Century: Instrument of Science and'
+  journal: Educational Studies in Mathematics
+  year: '1980'
+  volume: '11'
+  number: '4'
+  pages: 365-381
+  publisher: Springer
+  abstract: The paper traces the gradual adoption of squared paper from its exclusive
+    use as a research tool in the early 19th century to its universal use for a variety
+    of purposes in mathematical education by the end of the first decade of this century.
+    Three underlying causal factors are explored - the growth of new educational philosophies;
+    the development of science teaching and the associated need for mathematics correlation;
+    and the growing demands of engineering and technical education. Whilst the focus
+    on squared paper is a narrow one, it is argued that its adoption in education
+    generally was symptomatic of a much wider transformation of mathematical curricula
+    in response to various demands which, significantly, arose outside the academic
+    mathematical community.
+  note: November
+- key: Angeville:1836
+  id: 561
+  type: book
+  author: d'Angeville, Adolphe
+  title: Essai sur la Statistique de la Population francaise
+  year: '1836'
+  publisher: F. Doufour
+  address: Bourg-en-Bresse
+  booktitle: Essai sur la Statistique de la Population francaise
+  note: '(Reprinted: Paris, Maison des Sciences de l''Homme, vol. VI. Mouton, Paris-La
+    Haye, 1969.)'
+- key: Dainville:1970
+  id: 562
+  type: article
+  author: Dainville, François de
+  title: Les bases d'une cartographie industrielle de L'Europe au XIX$^e$ siècle
+  journal: Centre National de la Recherch Scientifique
+  month: October
+  year: '1970'
+  number: '540'
+  publisher: Colloques Internationaux du C.N.R.S.
+  address: Lyon
+- key: GribbinGribbin:2000
+  id: 563
+  type: book
+  author: Gribbin, John and Mary Gribbin
+  title: 'Stardust: Supernovae and Life: The Cosmic Connection'
+  year: '2000'
+  publisher: Yale University Press
+  address: New Haven
+  booktitle: 'Stardust: Supernovae and Life: The Cosmic Connection'
+- key: Lalanne:1845
+  id: 564
+  type: incollection
+  author: Lalanne, L'eon
+  title: Appendice Sur La Representation Graphique Des Tableaux Météorologiques Et
+    Des Lois Naturelles En Général
+  year: '1845'
+  pages: 1-35
+  publisher: Paulin
+  editor: L. F. Kaemtz
+  booktitle: Cours Complet de Météorologie
+- key: Lalanne:1846
+  id: 567
+  type: article
+  author: Lalanne, L'eon
+  title: Mémoire Sur Les Tables Graphiques Et Sur La Géométrie Anamorphique Appliquées
+    a Diverses Questions Qui Se Rattachent a L'Art De L'Ingénieur
+  journal: Annales des Ponts et Chausées
+  year: '1846'
+  volume: 2e series, 11
+  pages: 1-69
+  note: read 1843
+- key: Lalanne:1844
+  id: 568
+  type: book
+  author: Lalanne, Léon
+  title: Abaque, ou Compteur univsersel, donnant à vue à moins de  1/200 près les
+    résultats de tous les calculs d'arithmétique, de geometrie et de mécanique practique
+  year: '1844'
+  publisher: Carilan-Goery et Dalmont
+  address: Paris
+  booktitle: Abaque, ou Compteur univsersel, donnant à vue à moins de  1/200 près
+    les résultats de tous les calculs d'arithmétique, de geometrie et de mécanique
+    practique
+- key: Tournes:2000
+  id: 569
+  type: article
+  author: Tournés, D.
+  title: Pour une histoire du calcul graphique
+  journal: Revue d'Histoire des Mathématiques
+  year: '2000'
+  volume: '6'
+  number: '1'
+  pages: 127-161
+- key: Minard:1869a
+  id: 570
+  type: article
+  author: Minard, Charles Joseph
+  title: Carte figurative des pertes successives en hommes de l'armée qu'{A}nnibal
+    conduisit d'{E}spagne en {I}talie en traversant les {G}aules (selon {P}olybe).
+    {C}arte figurative des pertes successives en hommes de l'armée fran{\\c{
+  journal: Régnier et Dourdet
+  month: 20-Nov
+  year: '1869'
+  publisher: lith. (624 x 207, 624 x 245)
+  address: Paris
+  note: |-
+    Loc{ENPC: Fol 10975, 10974/C612}
+
+    P55, R50--51
+- key: Cheysson:1878
+  id: 571
+  type: article
+  author: Cheysson, Émile
+  title: Les méthodes de statistique graphique à l'exposition universelle de 1878
+  journal: Journal de la Société de Statistique de Paris
+  month: December
+  year: '1878'
+  volume: '12'
+  pages: 323-333
+- key: Vauthier:1874
+  id: 572
+  type: article
+  author: Vauthier, L. L.
+  title: Note sur une Carte Statistique Figurant La Répartition de la Population de
+    {Paris}
+  year: '1874'
+  volume: '78'
+  pages: 264-267
+- key: Hilts:1975
+  id: 573
+  type: book
+  author: Hilts, V. L.
+  title: A Guide to {Francis Galton's English Men of Science}
+  year: '1975'
+  volume: '65'
+  number: '4'
+  publisher: American Philosophical Society
+  address: Philadelphia, PA
+  booktitle: A Guide to {Francis Galton's English Men of Science}
+- key: Bowditch:1877
+  id: 574
+  type: article
+  author: Bowditch, Henry Pickering
+  title: The growth of children
+  journal: Board of Health of Massachusetts
+  year: '1877'
+  number: '8'
+  note: Reprinted in "Papers on Anthropometry", Boston, 1894
+- key: Vincent:1898
+  id: 575
+  type: incollection
+  author: Vincent, J. H.
+  title: On the use of logarithmic coordinates
+  year: '1898'
+  address: Bristol
+  booktitle: Report of the sixty-eighth meeting of the British Association  for the
+    Advancement of Science
+  note: September
+- key: Lallemand:1885
+  id: 576
+  type: book
+  author: Lallemand, Charles
+  title: 'Les abaques héxagonaux: Nouvelle méthode générale de calcul graphique, avec
+    de nombreux exemples d''application'
+  year: '1885'
+  publisher: Ministère des travaux publics, Comité du nivellement général de la France
+  address: Paris
+  booktitle: 'Les abaques héxagonaux: Nouvelle méthode générale de calcul graphique,
+    avec de nombreux exemples d''application'
+- key: Ocagne:1885
+  id: 577
+  type: book
+  author: d'Ocagne, Maurice
+  title: 'Coordonnées Parallèles et Axiales: Méthode de transformation géométrique
+    et procédé nouveau de calcul graphique déduits de la considération des coordonnées
+    parallèlles'
+  year: '1885'
+  publisher: Gauthier-Villars
+  address: Paris
+  booktitle: 'Coordonnées Parallèles et Axiales: Méthode de transformation géométrique
+    et procédé nouveau de calcul graphique déduits de la considération des coordonnées
+    parallèlles'
+- key: Ocagne:1899
+  id: 578
+  type: book
+  author: d'Ocagne, Maurice
+  title: 'Traité de nomographie: Théorie des Abaques, Applications Pratiques'
+  year: '1899'
+  address: Paris
+  booktitle: 'Traité de nomographie: Théorie des Abaques, Applications Pratiques'
+- key: Ocagne:1885-579
+  bibtexkey: Ocagne:1885
+  id: 579
+  type: book
+  author: d'Ocagne, Maurice
+  title: 'Coordonnées Parallèles et Axiales: Méthode de transformation géométrique
+    et procédé nouveau de calcul graphique déduits de la considération des coordonnées
+    parallèlles'
+  year: '1885'
+  publisher: Gauthier-Villars
+  booktitle: 'Coordonnées Parallèles et Axiales: Méthode de transformation géométrique
+    et procédé nouveau de calcul graphique déduits de la considération des coordonnées
+    parallèlles'
+- key: Booth:1889
+  id: 580
+  type: book
+  author: Booth, Charles
+  title: Charles Booth's descriptive map of London poverty 1889 by Charles Booth;
+    introduction by David A. Reeder.
+  year: '1889'
+  publisher: London Topographical Society, 1984
+  booktitle: Charles Booth's descriptive map of London poverty 1889 by Charles Booth;
+    introduction by David A. Reeder.
+  note: |-
+    Loc{BL: Maps 182.c.1} Facsimile of maps published in Labour and Life of the People, Appendix to vol. II, 1891
+
+    1 map on 4 sheets : col ; sheets 47x59cm
+- key: Bertillon:1896
+  id: 581
+  type: incollection
+  author: Bertillon, Jacques
+  title: Fréquence des Étrangers à {P}aris en 1891
+  year: '1896'
+  publisher: Societé d'éditions scientifiques
+  address: Paris
+  booktitle: Cours élementaire de statistique administrative
+  note: (map)
+- key: Warne:1916
+  id: 582
+  type: book
+  author: Warne, Frank J.
+  title: Warne's Book of Charts, A Special Feature of Warne's Elementary Course in
+    Chartograph
+  year: '1916'
+  publisher: F. J. Warne
+  address: Washington, D.C.
+  booktitle: Warne's Book of Charts, A Special Feature of Warne's Elementary Course
+    in Chartograph
+  note: 3 p. l., 106 charts. 31 x 41 cm.
+- key: Huhn:1927
+  id: 583
+  type: article
+  author: von Huhn, R.
+  title: A Discussion of the {E}ells' Experiment
+  journal: Journal of the American Statistical Association
+  year: '1927'
+  volume: '22'
+  pages: 31-36
+- key: Kleinman:2002
+  id: 584
+  type: article
+  author: Kleinman, Kim
+  title: How Graphical Innovations Assisted {Edgar Anderson's} Discoveries in Evolutionary
+    Biology
+  journal: Chance
+  year: '2002'
+  volume: '15'
+  number: '3'
+  pages: 17-21
+- key: Fowlkes:1969
+  id: 585
+  type: article
+  author: Fowlkes, E. B.
+  title: User's Manual for a System for Interactive Probability Plotting on {Graphic-2}",
+  year: '1969'
+  publisher: Bell Laboratories
+- key: BeckerChambers:1978
+  id: 586
+  type: article
+  author: Becker, Richard A. & Chambers, John M.
+  title: '''S'': A Language and System for Data Analysis'
+  journal: Bell Laboratories
+  month: September
+  year: '1978'
+  note: (described version 2 of S)
+- key: InselbergDimsdale:1990
+  id: 587
+  type: incollection
+  author: Inselberg, Alfred & Dimsdale, Bernard
+  title: 'Parallel coordinates: a tool for visualizing multi-dimensional geometry'
+  year: '1990'
+  pages: 361-378
+  publisher: IEEE Computer Society Press
+  address: Los Alamitos, CA, USA
+  booktitle: 'VIS ''90: Proceedings of the 1st conference on Visualization ''90'
+- key: Friendly:1992
+  id: 588
+  type: article
+  author: Friendly, Michael
+  title: Graphical Methods for Categorical Data
+  journal: Proceedings of the {SAS} User's Group International Conference
+  year: '1992'
+  volume: '17'
+  pages: 1367-1373
+- key: RaoCard:1994
+  id: 589
+  type: incollection
+  author: Rao, Ramaana & Card, Stuart K.
+  title: 'The Table Lens: Merging Graphical and Symbolic Representations in an Interactive
+    Focus+Context Visualization for Tabular Information'
+  year: '1994'
+  publisher: ACM
+  address: Boston, Massachusetts
+  booktitle: Proc. CHI'94
+- key: '123456'
+  id: 591
+  type: article
+  author: Test, A
+  title: Test Article
+  journal: Journal
+  month: '01'
+  year: '2008'
+  volume: '1'
+  number: '1'
+  pages: 06-Mar
+- key: HartiganKleiner:1984
+  id: 592
+  type: article
+  author: Hartigan, John A. & Kleiner, Beat
+  title: A Mosaic of Television Ratings
+  journal: The American Statistician
+  year: '1984'
+  volume: '38'
+  pages: 32-35
+- key: Wilkinson:2005
+  id: 593
+  type: book
+  author: Wilkinson, Leland
+  title: The Grammar of Graphics, 2nd ed.
+  year: '2005'
+  publisher: Springer
+  address: New York
+  booktitle: The Grammar of Graphics, 2nd ed.
+- key: Martonne:1920
+  id: 594
+  type: article
+  author: de Martonne, Emmanuel
+  title: Essai de carte ethnographique des pays Roumains
+  journal: Annales de G'eographie
+  year: '1920'
+  volume: '29'
+  pages: 81-98
+- key: Martonne:1919:map
+  id: 596
+  type: misc
+  author: de Martonne, Emmanuel
+  title: R'epartition de Nationalities dans les Pays o'u dominant les Roumains
+  year: '1919'
+- key: Adams:1679
+  id: 598
+  type: book
+  author: Adams, John
+  title: |-
+    Angliae totius tabula cum distancii notoribus in itinerantium usum
+    accommodata
+  year: '1679'
+  publisher: na
+  booktitle: |-
+    Angliae totius tabula cum distancii notoribus in itinerantium usum
+    accommodata
+  note: '\Loc{RGS: S0012110}'
+- key: Jevons:1863
+  id: 599
+  type: book
+  author: Jevons, W. S.
+  title: A Serious Fall in the Value of Gold Ascertained, and Its Social Effects Set
+    Fourth.
+  year: '1863'
+  publisher: Edward Stanford
+  address: London
+  booktitle: A Serious Fall in the Value of Gold Ascertained, and Its Social Effects
+    Set Fourth.
+- key: Napier:1614
+  id: 600
+  type: book
+  author: Napier, John
+  title: |-
+    Mirifici Logarithmorum Canonis descriptio,
+    Ejusque usus, in utraque Trigonometria
+  year: '1614'
+  publisher: Andre Hart
+  address: Edinburgh
+  booktitle: |-
+    Mirifici Logarithmorum Canonis descriptio,
+    Ejusque usus, in utraque Trigonometria
+- key: Bowley:1901
+  id: 601
+  type: book
+  author: Bowley, Arthur L.
+  title: Elements of Statistics
+  year: '1901'
+  publisher: P. S. King and Son
+  address: London
+  booktitle: Elements of Statistics
+- key: Funkhouser
+  id: 602
+  type: article
+  author: Funkhouser, H. Gray
+  title: Historical Development of the Graphical Representation of Statistical Data
+  journal: Osiris
+  month: November
+  year: '1937'
+  volume: '3'
+  number: '1'
+  pages: 269--405
+- key: Freeth:2006
+  id: 603
+  type: article
+  author: Freeth, T., Bitsakis, Y., Moussas, X., Seiradakis, J. H., Tselikas, A.,
+    Mangou, H., Zafeiropoulou, M., Hadland, R., Bate, D., Ramsey, A., Allen, M., Crawley,
+    A., Hockley, P., Malzbender, T., Gelb, D., Ambrisco, W., Edmunds, M.G.
+  title: Decoding the ancient Greek astronomical calculator known as the Antikythera
+    Mechanism
+  journal: Nature
+  month: November
+  year: '2006'
+  number: '444'
+  pages: 587-591
+- key: Helmholtz:1850
+  id: 604
+  type: article
+  author: Helmholtz, Herman
+  title: Messungen uber den zeitlichen Verlauf der Zuckung animalischer Muskeln und
+    die Frotpflanzungsgechwindigkeit der Reizung in den Nerven
+  journal: Archive fur Anatomie, Physiologie, und wissensshaftliche Medizin
+  year: '1850'
+  pages: 276-77
+- key: Helmholtz:1852
+  id: 605
+  type: article
+  author: Helmholtz, Herman
+  title: Messungen uber den zeitlichen Verlauf der Zuckung animalischer Muskeln und
+    die Frotpflanzungsgechwindigkeit der Reizung in den Nerven. Zweite Reihe
+  journal: Archive fur Anatomie, Physiologie, und wissensshaftliche Medizin
+  year: '1852'
+  pages: 201-211
+- key: HolmesOlesko:1995
+  id: 607
+  type: book
+  author: Holmes, F., L. and Olesko, K. M.
+  title: '"The Images of Precision: Helmholtz and the Graphical Method in Physiology"
+    in The Values of Precision'
+  year: '1995'
+  publisher: Princeton Unversity Press
+  address: Princeton, New Jersy
+  editor: Wise, M. N.
+  booktitle: '"The Images of Precision: Helmholtz and the Graphical Method in Physiology"
+    in The Values of Precision'
+- key: Rosling:2009
+  id: 608
+  type: article
+  author: Rosling, H., and Johansson, C.
+  title: 'Gapminder: Liberating the x-axis from the burden of time'
+  journal: Statistical Computing and Graphics
+  month: June
+  year: '2009'
+  volume: '20'
+  number: '1'
+  pages: 07-Apr
+- key: Farr1852:report
+  id: 609
+  type: book
+  author: Farr, William
+  title: Report on the Mortality from Cholera in England, 1848-1849
+  year: '1852'
+  publisher: HMSO
+  address: London
+  booktitle: Report on the Mortality from Cholera in England, 1848-1849
+- key: Inselberg:2009
+  id: 610
+  type: book
+  author: Inselberg, Alfred
+  title: 'Parallel Coordinates: Visual Multidimensional Geometry and Its Applications'
+  year: '2009'
+  publisher: Springer
+  address: Secaucus
+  booktitle: 'Parallel Coordinates: Visual Multidimensional Geometry and Its Applications'
+- key: ApperleySpence:1980
+  id: 612
+  type: book
+  author: Apperley, M. D and Spence, R.
+  title: 'Focus on Information: the Office of the Professional.'
+  year: '1980'
+  publisher: Imperial College Television Studio, Production No. 1009
+  address: London
+  booktitle: 'Focus on Information: the Office of the Professional.'
+  note: Videotape.
+- key: ApperleyTzvarasSpence:1982
+  id: 614
+  type: book
+  author: Apperley, M. D., Tzavaras, I., and Space, R.
+  title: A Bifocal Display Technique for Data Presentation in Eurographics'82.
+  year: '1982'
+  publisher: North-Holland
+  address: Amesterdam
+  editor: Greenaway, D.S. and Warman, E. A.
+  booktitle: A Bifocal Display Technique for Data Presentation in Eurographics'82.
+- key: Inselberg:1985
+  id: 615
+  type: article
+  author: Inselberg, A.
+  title: The Plane with Parallel Coordinates.
+  journal: The Visual Computer
+  year: '1985'
+  volume: '1'
+  pages: 69-91
+- key: Stigler:2011
+  id: 616
+  type: article
+  author: Stigler, Stephen M.
+  title: Galton Visualizing Bayesian Inference
+  journal: Chance
+  year: '2011'
+  volume: '24'
+  number: '1'
+  pages: 10-Aug
+- key: Krzywinski:2009
+  id: 617
+  type: article
+  author: krzywinski, M. I., Schein, J. E., Birol, I., Connors, J., Gascoyne, R.,
+    Horsam, D., Jones, S. J. & Marra, M. A.
+  title: 'Circos: An information aesthetic for comparative genomics'
+  journal: Genome Research
+  month: June
+  year: '2009'
+  pages: '.'
+  note: Krzywinski and colleagues have also developed what they call "hiveplots" as
+    a perceptually uniform and scalable linear layout visualization for network visualization,
+    also with applications to bioimformatics.
+- key: Wainer-Harik:2013
+  id: 619
+  type: article
+  author: Wainer, H. & Harik, P.
+  title: 'Stigler’s Law of Eponymy and Marey’s Train Schedule: Did Serjev do it before
+    Ibry, and what about Jules Petiet?'
+  journal: Chance
+  year: '2013'
+  volume: '26'
+  number: '1'
+  pages: xx-xx
+- key: LarsenMcCleary:72
+  id: 620
+  type: article
+  author: Larsen, W. A.  and McCleary, S. J.
+  title: The Use of Partial Residual Plots in Regression Analysis
+  journal: Technometrics
+  year: '1972'
+  volume: '14'
+  pages: 781-790
+- key: Ezekiel:1924
+  id: 621
+  type: article
+  author: Ezekiel, M.
+  title: A method of handling curvilinear correlation for any number of variables
+  journal: Journal of American Statistical Association
+  year: '1924'
+  volume: '19'
+  number: '148'
+  pages: 431-453
+- key: Utrilla:2009
+  id: 622
+  type: article
+  author: Utrilla, P., Mazo, C., Sopena, M.C., Martínez-Bea, M. & Domingo R.
+  title: 'A palaeolithic map from 13,660 calBP: engraved stone blocks from the Late
+    Magdalenian in Abauntz Cave (Navarra, Spain)'
+  journal: Journal of Human Evolution
+  month: August
+  year: '2009'
+  volume: '57'
+  number: '2'
+  pages: 99&ndash;111
+  abstract: 'An engraved block from the cave of Abauntz is interpreted as a Magdalenian
+    map in which the actual surrounding landscape, including mountains, rivers, and
+    ponds, is represented. Some possible routes or avenues of access to different
+    parts of the geography are also engraved on the landscape. The engraving seems
+    to reproduce the meandering course of a river crossing the upper part of side
+    A of the block, joined by two tributaries near two mountains. One of these is
+    identical to the mountain that can be seen from the cave, with herds of ibex depicted
+    on its hillsides, on both sides of the gorge in front of which the cave of Abauntz
+    is strategically located. In the southern part of the gorge, there is a completely
+    flat area where the watercourses slow down, forming meanders and flooding in springtime.
+    The following elements are also represented on the block: tangles of concentric
+    strokes and bundles of lines forming very marked meanders. In short, all of these
+    engravings could be a sketch or a simple map of the area around the cave. It could
+    represent the plan for a coming hunt or perhaps a narrative story of one that
+    had already happened. This paper is provided in the context of recent discussions
+    on early modern human capacities of spatial awareness, planning, and organized
+    hunting.'
+- key: Brandes:1819
+  id: 623
+  type: article
+  author: Brandes, H. W.
+  title: Einige Resultate aus der Witterungs-Geschichte des Jahres 1783, und Bitte
+    um Nachrichten aus jener Zeit; aus einem Schreiben des Professor Brandes an Gilbert
+  journal: Annalen der Physik
+  year: '1819'
+  volume: '61'
+  pages: 421-426
+- key: Wickham:ggplot2
+  id: 624
+  type: book
+  author: Wickham, Hadley
+  title: 'ggplot2: Elegant graphics for data analysis'
+  year: '2009'
+  publisher: Springer
+  booktitle: 'ggplot2: Elegant graphics for data analysis'
+- key: Wichham:2010
+  id: 625
+  type: article
+  author: Wickham, Hadley
+  title: A layered grammar of graphics
+  journal: Journal of Computational and Graphical Statistics
+  year: '2010'
+  volume: '19'
+  number: '1'
+  pages: 28-Mar
+- key: DuBois:1900:Georgia
+  id: 626
+  type: book
+  author: Du Bois, William Edward Burghardt
+  title: 'The Georgia Negro: A Social Study'
+  year: '1900'
+  publisher: n.p.
+  booktitle: 'The Georgia Negro: A Social Study'

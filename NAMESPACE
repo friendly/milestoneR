@@ -5,6 +5,7 @@ export(aspect)
 export(authors)
 export(define_epochs)
 export(epoch_boundaries)
+export(export_milestones_yaml)
 export(get_epoch)
 export(get_milestone_aspects)
 export(get_milestone_authors)
@@ -24,16 +25,19 @@ export(print_author)
 export(print_milestone)
 export(print_milestone_cli)
 export(print_reference)
+export(read_milestones_yaml)
 export(reference)
 export(search_authors)
 export(search_keywords)
 export(search_milestones)
 export(subject)
-importFrom(cli,cli_end)
-importFrom(cli,cli_h1)
-importFrom(cli,cli_h2)
-importFrom(cli,cli_li)
-importFrom(cli,cli_rule)
-importFrom(cli,cli_text)
-importFrom(cli,cli_ul)
+importFrom(cli,
+  cli_end,
+  cli_h1,
+  cli_h2,
+  cli_li,
+  cli_rule,
+  cli_text,
+  cli_ul
+)
 importFrom(utils,data)

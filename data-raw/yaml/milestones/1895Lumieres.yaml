@@ -1,0 +1,29 @@
+slug: 1895Lumieres
+id: 173
+date: 1895
+tag: 1st movie
+description: First movie, with the cinématographe, using the principle of intermittent
+  movement of film (16 fps), but producing smooth projection (first public film screening
+  on December 28, 1895 at the Cafe Grand)
+location: France
+aspect: Technology
+subject: Other
+authors:
+  - Lumière, Auguste
+  - Lumière, Louis
+media:
+  - type: link
+    url: http://cours.cegep-st-jerome.qc.ca/530-gjb-p.l/lumiere.htm
+    title: 'Images: Auguste et Louis Lumière, le cinématographe Lumière'
+  - type: image
+    file: portraits/lumiere.gif
+    title: Lumiere brothers portrait
+  - type: link
+    url: http://www.britannica.com/seo/a/auguste-and-louis-lumiere/
+    title: Auguste and Louis Lumiere, Encyclopedia Britannica article
+  - type: link
+    url: http://www.earlycinema.com/pioneers/lumiere_bio.html
+    title: Lumiere Biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

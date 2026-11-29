@@ -1,0 +1,27 @@
+slug: 1798Seaman
+id: 86
+date: 1798
+tag: 1st disease maps
+description: First maps of the incidence of disease (yellow fever), using dots and
+  circles to show individual occurrences in waterfront areas of New York
+aspect: Cartography
+subject: Human
+keywords:
+  - disease map
+authors:
+  - Seaman, Valentine
+references:
+  - WallisRobinson:1987
+media:
+  - type: link
+    url: http://xxi.ac-reims.fr/fig-st-die/actes/actes_2000/thouez/t6.gif
+    title: Seaman's map
+  - type: link
+    url: http://www.zevross.com/special/history/disease.html
+    title: 'Mapping disease: Seaman''s maps'
+  - type: link
+    url: http://web.archive.org/web/20070204112610/http://zappa.nku.edu/~longa/geomed/modules/av/lab/study.html
+    title: Origins of mortality mapping
+status: published
+added: 2007-02-01
+modified: 2009-08-05

@@ -1,0 +1,47 @@
+slug: 1662Graunt
+id: 44
+date: 1662
+tag: Demographic statistics
+description: 'Founding of demographic statistics: Development of the idea that vital
+  statistics (records of christenings and burials in London) could be used to construct
+  life tables. The average life expectancy in London was 27 years, with 65\% dying
+  by age 16'
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - demographic statistics
+  - vital statistics
+  - life table
+  - table!life
+authors:
+  - Graunt, John
+references:
+  - Graunt:1662
+  - Sutherland:1963
+  - Petty:1665
+  - Wilcox:1937
+media:
+  - type: image
+    file: dan/mortality_table.jpg
+    title: Mortality table, from
+  - type: image
+    file: portraits/graunt.gif
+    title: Graunt portrait
+  - type: link
+    url: http://echo.mpiwg-berlin.mpg.de/ECHOdocuView?pn=3&ws=1.5&ww=1&wh=1&mode=imagepath&url=/mpiwg/online/permanent/echo/mpi_rostock/Graunt_1665/user
+    title: Natural and Political Observations mentioned in a following Index, and
+      made upon the Bills of Mortality, 1665
+  - type: link
+    url: http://www.encyclopedia.com/topic/John_Graunt.aspx
+    title: Short biography on John Graunt
+  - type: image
+    file: Graunt1662.JPG
+    title: Cover page of "Natural and Political Observations..."
+    caption: Published in 1662.
+status: published
+added: 2008-07-17
+modified: 2012-10-26
+note: Graunt's work of 1662 is often ascribed to Sir William Petty.  The authorship
+  questionhas been discussed by Wilcoxwho concludes that although a portion ofthe
+  work was by Petty, the majority is due to Graunt.

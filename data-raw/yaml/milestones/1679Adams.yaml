@@ -1,0 +1,26 @@
+slug: 1679Adams
+id: 281
+date: 1679
+tag: Network diagram on a map
+description: A map of England showing distances between cities arranged for the use
+  of travellers.
+location: England, UK
+aspect: Cartography
+subject: Other
+keywords:
+  - distance
+  - network
+  - travel
+  - england
+authors:
+  - Adams, John
+references:
+  - Adams:1679
+media:
+  - type: image
+    file: adams/Adams1679-100dpi.png
+    title: Adams1679
+    caption: This map shows the distances between cities in England.
+status: published
+added: 2009-09-16
+modified: 2012-09-14

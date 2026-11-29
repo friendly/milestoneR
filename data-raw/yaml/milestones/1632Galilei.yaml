@@ -1,0 +1,24 @@
+slug: 1632Galilei
+id: 36
+date: 1632
+tag: Least deviations
+description: Statistical analysis of observations on location of Tycho Brahe's star
+  of 1572, based on idea that the most probable hypothesis is the one having the smallest
+  (least absolute value) deviations
+aspect: Statistics & Graphics
+subject: Physical
+authors:
+  - Galilei, Galileo
+references:
+  - Galileo:1632
+  - Hald:1990
+media:
+  - type: image
+    file: portraits/galileo.jpg
+    title: Galileo portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Galileo_Galilei
+    title: Galileo biography
+status: published
+added: 2008-07-17
+modified: 2009-08-04

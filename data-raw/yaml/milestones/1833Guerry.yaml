@@ -1,0 +1,40 @@
+slug: 1833Guerry
+id: 107
+date: 1833
+tag: Moral statistics
+description: The first comprehensive analysis of data on "moral statistics'' (crimes,
+  suicide, literacy, etc.) shown on thematic unclassed choropleth maps; bar charts
+  (of crime, by age groupings and months)
+location: France
+aspect: Cartography
+subject: Human
+keywords:
+  - suicide
+  - literacy
+  - crime
+  - histogram
+  - statistics!moral
+  - map!choropleth
+authors:
+  - Guerry, André Michel
+references:
+  - Guerry:1833
+media:
+  - type: image
+    file: palsky/guerry/carte1s.jpg
+    title: Guerry's map of crimes against persons in France
+  - type: image
+    file: palsky/guerry/carte2s.jpg
+    title: Guerry's map of crimes against property in France
+  - type: image
+    file: palsky/guerry/carte3s.jpg
+    title: Guerry's map of "instruction'' in France
+  - type: image
+    file: palsky/guerry/carte6s.jpg
+    title: Guerry's map of suicides
+  - type: link
+    url: http://library.tnstate.edu/MARION/ACK-5229
+    title: Reference to English translation
+status: published
+added: 2008-07-17
+modified: 2008-07-17

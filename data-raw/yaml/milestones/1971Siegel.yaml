@@ -1,0 +1,32 @@
+slug: 1971Siegel
+id: 227
+date: 1971
+tag: Star plot
+description: Irregular polygon ("star plot'') to represent multivariate data (with
+  vertices at equally spaced intervals, distance from center proportional to the value
+  of a variable) [but see Georg von Mayr in 1877 cite[S. 78]{vonMayr:1877} for first
+  use]
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - star plot
+  - multivariate data
+  - multivariate data!star plot
+  - glyph!multivariate
+authors:
+  - Siegel, J. H.
+  - Goldwyn, R. M.
+  - Friedman, Herman P.
+references:
+  - Siegel-etal:1971
+media:
+  - type: image
+    file: starcrim2.gif
+    title: Star plot of crime rates in US cities
+  - type: link
+    url: http://www.itl.nist.gov/div898/handbook/eda/section3/starplot.htm
+    title: Star plot, description and example
+status: published
+added: 2008-07-17
+modified: 2008-07-17

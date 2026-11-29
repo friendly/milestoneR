@@ -1,0 +1,21 @@
+slug: 1854Minard
+id: 294
+date: 1854
+tag: Bridge collapse
+description: Minard, a visual engineer, was asked to investigate the cause of the
+  collapse of the bridge at Bourg St. Andeol on the Rhone in 1840.
+location: Rhone Valley
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - rhone bridge
+authors:
+  - Minard, Charles Joseph
+references:
+  - Tufte:1983
+media:
+  - type: image
+    file: tufte/minard-rhone.jpg
+    title: Collapse of the bridge on the Rhone
+status: published
+modified: 2012-12-07

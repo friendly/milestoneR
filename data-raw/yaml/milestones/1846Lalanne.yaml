@@ -1,0 +1,34 @@
+slug: 1846Lalanne
+id: 121
+date: 1846
+tag: Logarithmic grid
+description: Logarithmic grid (the first log-log plot, as a nomogram for showing products
+  from the factors)
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - log-log plot
+  - nomogram
+  - graph!logarithmic
+authors:
+  - Lalanne, Léon
+references:
+  - Lalanne:1846
+  - Lalanne:1844
+  - Tournes:2000
+media:
+  - type: image
+    file: Lalanne.jpg
+    title: Lalanne's Universal Calculator
+  - type: image
+    file: icons/isis/fg17-t.gif
+    title: Lalanne nomogram icon
+  - type: image
+    file: nomogram.gif
+    title: Lalanne nomogram image
+status: published
+added: 2008-07-17
+modified: 2008-07-17
+note: 'See also: Lalanne''s ambitious Universal Calculatorcombining logarithmic and
+  trigonometric calculations (described by Tourn{è'

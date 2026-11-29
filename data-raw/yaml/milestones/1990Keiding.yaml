@@ -1,0 +1,27 @@
+slug: 1990Keiding
+id: 267
+date: 1990
+tag: Lexis pencil
+description: 'Lexis pencil: display of multivariate data in the context of life-history'
+location: UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - lexis pencil
+authors:
+  - Keiding, Niels
+references:
+  - Keiding:1990
+media:
+  - type: link
+    url: http://www.cas.lancs.ac.uk/alcd/visual/animate.gif
+    title: Animated 3D lexis pencil, from Brian Francis
+  - type: link
+    url: http://www.agocg.ac.uk/train/review/fig6.jpg
+    title: Lexis pencil image
+  - type: link
+    url: http://www.cybergeo.presse.fr/semiogra/brian/franjoh2.htm
+    title: Bertin, lexis, and the graphical representation of event histories
+status: published
+added: 2008-07-17
+modified: 2008-07-17

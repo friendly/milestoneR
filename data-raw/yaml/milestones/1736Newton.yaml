@@ -1,0 +1,28 @@
+slug: 1736Newton
+id: 60
+date:
+  - 1736
+  - 1755
+tag: Polar coordinates
+description: Development of the use of polar coordinates for the representation of
+  functions. Newton's Method of Fluxions was written about 1671, but not published
+  until 1736. Jacob Bernoulli published a derivation of the idea in 1691 attributes
+  the development of polar coordinates to Fontana, with no date.
+location: England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - coordinates!polar
+authors:
+  - Bernoulli, Jacob
+  - Fontana, Gregorio
+references:
+  - Smith:1925
+status: published
+added: 2006-10-05
+modified: 2012-08-16
+note: 1671 is probably too early; 1736--1755 would probably be more appropriate.  There
+  are earlier references to Hipparchus (190-120BC) regarding the use of polar coordinates
+  in establishing stellar positions, and Abu Arrayhan Muhammad ibn Ahmad al-Biruni
+  (1021) regarding the use of three rectangular coordinates to establish a point in
+  space.

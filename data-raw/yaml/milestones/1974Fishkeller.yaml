@@ -1,0 +1,27 @@
+slug: 1974Fishkeller
+id: 236
+date: 1974
+tag: PRIM-9
+description: Start of true interactive graphics in statistics; PRIM-9, the first system
+  in statistics with 3-D data rotations provided dynamic tools for projecting, rotating,
+  isolating and masking multidimensional data in up to nine dimensions
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - interactive graphics
+  - prim-9
+authors:
+  - Fishkeller, M. A.
+  - Friedman, Jerome H.
+  - Tukey, John W.
+references:
+  - Fishkeller-etal:1974
+  - Fishkeller-etal:1974b
+media:
+  - type: image
+    file: people/JeromeFriedman.jpg
+    title: Friedman portrait
+status: published
+added: 2008-07-17
+modified: 2012-11-21

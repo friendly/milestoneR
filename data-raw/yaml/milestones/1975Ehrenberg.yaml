@@ -1,0 +1,27 @@
+slug: 1975Ehrenberg
+id: 241
+date: 1975
+tag: Graphics versus tables
+description: Experimental tests of statistical graphics vs tables, findings favoring
+  latter
+location: England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - table!vs. graph
+  - graph!vs. table
+authors:
+  - Ehrenberg, Andrew S. C.
+references:
+  - Ehrenberg:1975
+  - Ehrenberg:1977
+media:
+  - type: image
+    file: portraits/ehrenberg.jpg
+    title: Ehrenberg portrait
+  - type: link
+    url: http://www.anu.edu.au/nceph/surfstat/surfstat-home/app1-1.html
+    title: Summarising and presenting data- Rules for tables
+status: published
+added: 2008-07-17
+modified: 2008-07-17

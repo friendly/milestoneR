@@ -1,0 +1,52 @@
+slug: 1850Helmholtz
+id: 284
+date:
+  - 1850
+  - 1852
+tag: Muscle action
+description: Discovery of time course of muscle action and nerve impulses by graphical
+  methods.
+location: Germany
+aspect: Technology
+subject: Physical
+keywords:
+  - muscle
+  - action
+authors:
+  - Helmholtz, Herman
+references:
+  - Helmholtz:1850
+  - Helmholtz:1852
+  - HolmesOlesko:1995
+media:
+  - type: image
+    file: helmholtz/Helmholtz1850.jpg
+    title: Hemholtz1850
+    caption: Helmholtz&#039;s graphical representation of the time course of muscle
+      action.
+  - type: image
+    file: helmholtz/Helmholtz1852-1.jpg
+    title: Helmholtz1852-1
+    caption: Comparative displacement of time course of muscle action (identical contractions).
+  - type: image
+    file: helmholtz/Helmholtz1852-2.jpg
+    title: Helmholtz1852-2
+    caption: Comparative displacement of time course of muscle action (slightly greater
+      excitability in second contraction).
+  - type: image
+    file: helmholtz/Helmholtz1852-3.jpg
+    title: Helmholtz1852-3
+    caption: Comparative displacement of time course of muscle action (decreased excitability
+      in second contraction).
+  - type: image
+    file: portraits/Hermann-von-Helmholtz-portrait.jpg
+    title: Herman Helmholtz
+status: published
+added: 2010-01-05
+modified: 2012-09-14
+note: "Helmholtz apparently used a simplified version of a recording device named
+  Kymograph (originally invented by Carl Ludwig), to obtain graphical representation
+  of muscle action after stimulation.  \n\n\"These graphs proved that 'the energy
+  of the muscle does not fully develop at the moment of an instantaneous stimulus,
+  but only gradually increases, most often only after the stimulus has ceased, reaches
+  a maximum, and again disappears\" (Holmes and Olesko, 1995)"

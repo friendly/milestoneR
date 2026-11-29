@@ -1,0 +1,33 @@
+slug: 1626Scheiner
+id: 35
+date: 1626
+tag: Sunspots
+description: Visual representations used to chart the changes in sunspots over time.
+  Also, the first known use of the idea of "small multiples'' to show a series of
+  images in a coherent display
+location: Italy
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - sunspot
+  - small multiples
+authors:
+  - Scheiner, Christopher
+references:
+  - Scheiner:1626
+media:
+  - type: link
+    url: http://cnx.rice.edu/content/m11970/latest/tres_epistolae.gif
+    title: Sunspot plate from Scheiner's "Tres Epistolae''
+  - type: image
+    file: 1626scheiner.jpg
+    title: Apparatus for recording sunspots
+  - type: image
+    file: icons/scheinersunspots1.gif
+    title: Scheiner sunspot image
+  - type: link
+    url: http://cnx.rice.edu/content/m11970/latest/
+    title: A brief history of sunspots
+status: published
+added: 2008-07-17
+modified: 2008-07-17

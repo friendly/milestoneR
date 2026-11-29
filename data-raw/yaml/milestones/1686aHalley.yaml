@@ -1,0 +1,28 @@
+slug: 1686aHalley
+id: 49
+date: 1686
+tag: 1st weather map
+description: First known weather map, showing prevailing winds on a geographical map
+  of the Earth
+location: England, UK
+aspect: Cartography
+subject: Physical
+keywords:
+  - map!weather
+authors:
+  - Halley, Edmond
+references:
+  - Halley:1686a
+media:
+  - type: image
+    file: halley1866a-1.jpg
+    title: Halley's wind map, section 1 detail
+  - type: image
+    file: halleyweathermap-1686.jpg
+    title: Halley's wind map, 1686
+  - type: image
+    file: portraits/halley.jpg
+    title: Halley portrait
+status: published
+added: 2008-07-17
+modified: 2008-07-17

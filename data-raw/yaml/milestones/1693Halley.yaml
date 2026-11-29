@@ -1,0 +1,23 @@
+slug: 1693Halley
+id: 51
+date: 1693
+tag: 1st mortality tables
+description: First real mortality tables, containing the ages at death of a stable
+  sample of individuals under stable conditions (from Breslau Bills of Mortality)
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - mortality table
+  - table!mortality
+authors:
+  - Halley, Edmond
+references:
+  - Halley:1693
+media:
+  - type: link
+    url: http://www.pierre-marteau.com/editions/1693-mortality.html
+    title: Matthias Bohne edit of Halley 1693 paper
+status: published
+added: 2008-07-17
+modified: 2008-07-17

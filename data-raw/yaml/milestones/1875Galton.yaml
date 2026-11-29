@@ -1,0 +1,26 @@
+slug: 1875Galton
+id: 149
+date: 1875
+tag: Correlation
+description: Galton's first illustration of the idea of correlation, using sizes of
+  the seeds of mother and daughter plants
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - correlation
+authors:
+  - Galton, Francis
+references:
+  - Pearson:1914
+media:
+  - type: image
+    file: galton-corr.jpg
+    title: Galton's first correlation diagram
+status: published
+added: 2007-02-01
+modified: 2010-01-07
+note: In 1875, Galton was interested in the inheritance of size in sweet-pea seeds,
+  but appears to have tried with smaller seeds first, apparently that of cress.  The
+  isograms are represented by ink lines on the sheet of glass covering the little
+  compartments which contain the ranked seeds of the daughter-plants.

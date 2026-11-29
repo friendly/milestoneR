@@ -1,0 +1,36 @@
+slug: 1888Cheysson
+id: 170
+date: 1888
+tag: 1st anamorphic maps
+description: First anamorphic maps, using a deformation of spatial size to show a
+  quantitative variable (e.g., the decrease in time to travel from Paris to various
+  places in France over 200 years)
+location: France
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - anamorphic map
+  - map!anamorphic
+authors:
+  - Cheysson, Émile
+references:
+  - Palsky:1996
+media:
+  - type: image
+    file: portraits/cheysson.jpg
+    title: Cheysson portrait
+  - type: image
+    file: cheysson/plate8a-s-PalskyF63.jpg
+    title: Several concentric versions of France representing relative travel time
+    caption: A map showing several concentric versions of France.  Each version is
+      sized according to the ratio of travel time from the center of France in that
+      time period to the time needed in 1689.
+  - type: link
+    url: http://132.187.98.10:8080/encyclopedia/en/cheyssonJean.pdf
+    title: Cheysson's Biography
+  - type: link
+    url: http://www.grida.no/prog/global/cgiar/awpack/morph.htm
+    title: Anamorphic Maps
+status: published
+added: 2007-02-01
+modified: 2012-12-05

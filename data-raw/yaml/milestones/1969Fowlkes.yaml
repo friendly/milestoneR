@@ -1,0 +1,19 @@
+slug: 1969Fowlkes
+id: 226
+date: 1969
+tag: 1st interactive system
+description: 'The first well-known direct manipulation interactive system in statistics:
+  allowed users to interactively control a power transformation in realtime for probability
+  plotting'
+location: USA
+aspect: Technology
+subject: Mathematical
+keywords:
+  - interactive graphics
+authors:
+  - Fowlkes, E. B.
+references:
+  - Fowlkes:1969
+status: published
+added: 2008-07-17
+modified: 2008-07-17

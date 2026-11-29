@@ -1,0 +1,19 @@
+slug: 1870Montigny
+id: 137
+date: 1870
+tag: Paris election map
+description: Election map of Paris, showing the breakdown of votes by parties
+location: France
+aspect: Cartography
+subject: Human
+authors:
+  - Montigny, Leon
+references:
+  - Montigny:1869
+media:
+  - type: image
+    file: montigny/mozaique.jpg
+    title: Montigny election map
+status: published
+added: 2007-02-01
+modified: 2010-01-07

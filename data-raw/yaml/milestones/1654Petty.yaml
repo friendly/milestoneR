@@ -1,0 +1,32 @@
+slug: 1654Petty
+id: 41
+date: 1654
+tag: 1st econometric survey
+description: The first large scale attempt at a scientific, economic survey (of the
+  Irish estates confiscated by Oliver Cromwell), perhaps the first econometric study,
+  leading to development of political arithmetic
+aspect: Cartography
+subject: Physical
+keywords:
+  - survey!economic
+authors:
+  - Petty, William
+references:
+  - Petty:1665
+  - Petty:1690
+media:
+  - type: link
+    url: http://www.clarelibrary.ie/eolas/library/local-studies/pettymp1.htm
+    title: Map of William Petty's Down Survey
+  - type: image
+    file: portraits/petty2.jpg
+    title: William Petty portrait
+  - type: link
+    url: http://cepa.newschool.edu/het/profiles/petty.htm
+    title: Petty - Biographical profile, with links to works and resources
+  - type: link
+    url: http://www.marxists.org/reference/subject/economics/petty/
+    title: Political Arithmetick, by Sir William Petty
+status: published
+added: 2004-11-03
+modified: 2009-08-05

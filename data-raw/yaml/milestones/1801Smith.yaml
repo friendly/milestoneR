@@ -1,0 +1,56 @@
+slug: 1801Smith
+id: 90
+date: 1801
+tag: Large-scale geological map
+description: The first large-scale geological map of England and Wales, setting the
+  pattern for geological cartography, and founding stratigraphic geology. Recently
+  called (hyperbolically) "the map that changed the world'' cite{Winchester:2001}.
+  (Smith's map was first drawn in 1801, but the final version was not published until
+  1815.)
+location: England, UK
+aspect: Cartography
+subject: Physical
+keywords:
+  - geological map
+  - map!geological
+authors:
+  - Smith, William
+references:
+  - Smith:1815
+  - Morton:1992
+media:
+  - type: link
+    url: http://www.unh.edu/esci/indexmap.html
+    title: Smith's map, in zoomable sections
+  - type: image
+    file: smithmap.jpg
+    title: Smith's 1815 map
+  - type: image
+    file: portraits/smith.jpg
+    title: William Smith portrait
+  - type: link
+    url: http://gsahist.org/biographies/002StrataOrganizedFos.htm
+    title: Transcript of pages from Smith's 1816--1824 Strata Identified By Organized
+      Fossils
+  - type: link
+    url: http://www.brlsi.org/wsmith.htm
+    title: William Smith (1769-1839), "The Father of English Geology''
+  - type: link
+    url: http://www.strangescience.net/smith.htm
+    title: William Smith, from "The Rocky Road to Modern Paleontology and Biology''
+  - type: link
+    url: http://www.ucmp.berkeley.edu/history/smith.html
+    title: William Smith, history
+  - type: link
+    url: http://www.unh.edu/esci/wmsmith.html
+    title: William "Strata'' Smith on the Web
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: The first known geological map was produced by Christopher Packe in 1743, and
+  depicts South England. Smith's map is impressivefor its size (about 6 x 9 feet---
+  printed as 15 separate copperplate engravings for a 5x3 grid), scope (all of England,
+  Wales, and part of Scotland), beauty (elaborately hand-colored)and detail.  More
+  importantly, he was the first to discover that  the strata of England were in a
+  definite order and the first to show that their fossil contents were in the same
+  order.

@@ -1,0 +1,38 @@
+slug: 1873Gibbs
+id: 142
+date: 1873
+tag: Trilinear coordinates
+description: Graphical methods applied to explain fundamental relations in thermodynamics;
+  this includes diagrams of entropy vs. temperature (where work or heat is proportional
+  to area), and the first use of trilinear coordinates (graphs of (x,y,z) where x+y+z=constant)
+location: USA
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - trilinear coordinates
+  - coordinates!trilinear
+authors:
+  - Gibbs, Josiah Willard
+references:
+  - Bumstead:1961
+  - Gibbs:1873a
+  - Gibbs:1873b
+media:
+  - type: image
+    file: fisher-trilinear.png
+    title: Plot on trilinear graph paper by R. A. Fisher, ca. 1955
+  - type: image
+    file: portraits/gibbs.jpg
+    title: Gibbs portrait
+  - type: link
+    url: http://www-gap.dcs.st-and.ac.uk/~history/Mathematicians/Gibbs.html
+    title: Gibbs biography
+  - type: link
+    url: http://www.aip.org/history/gap/PDF/gibbs.pdf
+    title: Gibbs, Elementary principles in statistical mechanics
+  - type: link
+    url: http://www.public.iastate.edu/~jolls/
+    title: Gibb's models
+status: published
+added: 2007-02-01
+modified: 2008-07-17

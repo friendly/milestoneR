@@ -1,0 +1,27 @@
+slug: 1989Craig
+id: 262
+date: 1989
+tag: Interactive maps
+description: Statistical graphics interactively linked to map displays
+location: Ireland
+aspect: Cartography
+subject: Mathematical
+authors:
+  - Craig, P.
+  - Haslett, J.
+  - Monmonier, Mark
+  - Unwin, Antony
+  - Wills, Graham
+references:
+  - Wills-etal:1989
+  - Monmonier:1989
+media:
+  - type: image
+    file: Regard2.jpg
+    title: 'REGARD image: largest annual oil flows into EU, 1977--1990'
+  - type: image
+    file: portraits/AntonyUnwin.jpg
+    title: Unwin portrait
+status: published
+added: 2007-02-01
+modified: 2012-11-30

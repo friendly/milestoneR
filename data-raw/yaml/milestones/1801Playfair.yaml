@@ -1,0 +1,37 @@
+slug: 1801Playfair
+id: 89
+date: 1801
+tag: Pie chart
+description: Invention of the pie chart, and circle graph, used to show part-whole
+  relations
+location: England, UK
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - pie chart
+  - circle graph
+authors:
+  - Playfair, William
+references:
+  - Playfair:1801
+  - Playfair:1805
+  - Spence:2005
+media:
+  - type: image
+    file: playfair1805-pie2.jpg
+    title: Playfair's 1805 Statistical Representation of the U.S.A.
+  - type: image
+    file: playfair-pie.jpg
+    title: Playfair's 1805 Statistical Representation of the U.S.A.
+  - type: image
+    file: playfair2.jpg
+    title: Playfair's diagram of population and taxes
+  - type: link
+    url: http://www.psych.utoronto.ca/~spence/Spence_2004.pdf
+    title: Oxford DNB article by Ian Spence (pdf)
+  - type: image
+    file: portraits/IanSpence.jpg
+    title: Spence portrait
+status: published
+added: 2008-07-17
+modified: 2012-11-30

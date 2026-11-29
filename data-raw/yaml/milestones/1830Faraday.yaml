@@ -1,0 +1,30 @@
+slug: 1830Faraday
+id: 104
+date:
+  - 1830
+  - 1835
+tag: Natural phenomena
+description: Graphical analysis of natural phenomena begins to appear on a regular
+  basis in scientific publications, particularly in England. For example, in 1832,
+  Faraday proposes pictorial representation of electric and magnetic lines of force.
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+authors:
+  - Faraday, Michael
+media:
+  - type: image
+    file: faraday-iron_filings.jpg
+    title: Faraday's iron filing diagrammes, the earliest ever made
+  - type: image
+    file: portraits/faraday.gif
+    title: Faraday portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Faraday.html
+    title: Faraday biography with portraits
+  - type: link
+    url: http://www.rigb.org/rimain/heritage/faradaypage.jsp
+    title: Faraday biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

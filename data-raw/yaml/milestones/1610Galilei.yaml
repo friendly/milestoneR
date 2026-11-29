@@ -1,0 +1,30 @@
+slug: 1610Galilei
+id: 30
+date: 1610
+tag: Astronomical pictures
+description: The first astronomical pictures ever printed, from observations through
+  a telescope, used to illustrate discoveries of craters on the moon, the 4 staelites
+  of Jupiter and a vast number of stars never seen by unaided eyes
+location: Italy
+aspect: Technology
+subject: Other
+keywords:
+  - telescope
+  - galilei:1610
+authors:
+  - Galilei, Galileo
+references:
+  - Galilei:1610
+media:
+  - type: image
+    file: galileo1610-9v.jpg
+    title: 'Page 9v: craters on the moon'
+  - type: image
+    file: galileo1610-cover.jpg
+    title: Cover page from Sidereus Nuncius
+  - type: link
+    url: http://hsci.cas.ou.edu/exhibits/exhibit.php?exbgrp=1&exbid=11&exbpg=1
+    title: 'Works of Galileo: Starry Messenger'
+status: published
+added: 2007-04-06
+modified: 2012-06-07

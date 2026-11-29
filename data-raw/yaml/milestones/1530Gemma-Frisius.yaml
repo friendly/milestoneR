@@ -1,0 +1,25 @@
+slug: 1530Gemma-Frisius
+id: 17
+date: 1530
+tag: longitude via clock
+description: Theoretical description of how longitude may be determined using difference
+  of times by a clock and the associated observed change in star positions (not implemented)
+location: Leuven, Belgium
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - longitude
+authors:
+  - Gemma-Frisius, Regnier
+references:
+  - Frisius:1530
+media:
+  - type: image
+    file: portraits/gemma_frisius.jpg
+    title: Gemma Frisius portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Gemma_Frisius.html
+    title: Frisius biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

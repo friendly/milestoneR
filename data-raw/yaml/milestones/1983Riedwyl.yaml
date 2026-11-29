@@ -1,0 +1,33 @@
+slug: 1983Riedwyl
+id: 255
+date: 1983
+tag: Sieve diagram
+description: Sieve diagram, for representing frequencies in a two-way contingency
+  table
+location: Switzerland
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - sieve diagram
+  - table!contingency
+authors:
+  - Riedwyl, Hans
+  - Schüpbach, Michel
+references:
+  - RiedwylSchupbach:1983
+media:
+  - type: image
+    file: icons/sieve1.gif
+    title: Sieve diagram image
+  - type: image
+    file: people/HansRiedwyl.gif
+    title: Riedwyl portrait
+  - type: link
+    url: http://www.math.yorku.ca/SCS/Online/sieve/
+    title: Sieve diagrams applet
+  - type: link
+    url: http://www.stat.unibe.ch/htm/mitarbeit/riedwyl.htm
+    title: Riedwyl bio and portrait
+status: published
+added: 2008-07-17
+modified: 2008-07-17

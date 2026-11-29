@@ -1,0 +1,29 @@
+slug: 105Lun
+id: 7
+date: 105
+tag: Invention of paper
+description: Invention of paper, replacing (somewhat later) writing and other inscriptions
+  on wood, cloth, stone, etc.
+location: China
+aspect: Technology
+subject: Other
+keywords:
+  - paper
+authors:
+  - Lun, Tsai
+media:
+  - type: image
+    file: portraits/tsailun.gif
+    title: Tsai Lun portrait
+  - type: link
+    url: http://www.paperonline.org/history-of-paper/timeline
+    title: Timeline of paper making
+  - type: link
+    url: http://www2.sjsu.edu/depts/Museum/tsailun.html
+    title: Tsai Lun, portrait and biography
+  - type: link
+    url: http://en.wikipedia.org/wiki/Cai_Lun
+    title: Cai Lun in Wikipedia
+status: published
+added: 2007-02-01
+modified: 2009-11-10

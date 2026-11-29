@@ -1,0 +1,23 @@
+slug: 1727Schulze
+id: 58
+date: 1727
+tag: Photography
+description: 'Experiments paving the way to the development of photography: Images
+  obtained by action of light on a mixture of chalk, nitric acid, and silver salts'
+location: Germany
+aspect: Technology
+subject: Other
+keywords:
+  - photography
+authors:
+  - Schulze, Johann Heinrich
+media:
+  - type: image
+    file: portraits/schultze.jpg
+    title: Schultze portrait
+  - type: link
+    url: http://www.rleggat.com/photohistory/history/schulze.htm
+    title: Schulze biographical blurb
+status: published
+added: 2008-07-17
+modified: 2008-07-17

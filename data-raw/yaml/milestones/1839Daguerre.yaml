@@ -1,0 +1,27 @@
+slug: 1839Daguerre
+id: 116
+date: 1839
+tag: Photographic process
+description: Invention of the first practical photographic process, using coated plates
+  of metal and glass
+location: France
+aspect: Technology
+subject: Other
+authors:
+  - Daguerre, Louis Jacques Mandé
+references:
+  - key: GribbinGribbin:2000
+    extra: p. 54
+media:
+  - type: image
+    file: daguerre454bg.jpg
+    title: Daguerre, Parisian Boulevard
+  - type: link
+    url: http://www.daguerre.org/resource/texts.html
+    title: The Daguerrian Society (with comprehensive links and images)
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: The first daguerrotype of the disk of the Sun was obtained by two physicists
+  in Paris in 1845 seeand subsequent improvements in emulsion speeds had enormous
+  repercussions for astronomy.

@@ -1,0 +1,40 @@
+slug: 90Ptolemy
+id: 8
+date:
+  - 90
+  - 150
+tag: Latitude/longitude
+description: Map projections of a spherical earth and use of latitude and longitude
+  to characterize position (first display of longitude)
+aspect: Cartography
+subject: Physical
+keywords:
+  - latitude
+  - longitude
+  - projection
+  - map!projection
+authors:
+  - Ptolemy, Claudius
+media:
+  - type: image
+    file: ptolemy-map.jpg
+    title: Ptolemy's world map, republished in 1482
+  - type: image
+    file: portraits/ptolemy.gif
+    title: Ptolemy portrait
+    caption: ca. 1400
+  - type: link
+    url: http://en.wikipedia.org/wiki/Ptolemy_world_map
+    title: Ptolemy world map description, with images
+  - type: link
+    url: http://www.bl.uk/learning/images/mappinghist/large2296.html
+    title: Ptolemy's world map, description and high-res image
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Ptolemy.html
+    title: Ptolemy history
+  - type: link
+    url: http://www.henry-davis.com/MAPS/AncientWebPages/119mono.html
+    title: The world according to Ptolemy
+status: published
+added: 2007-02-01
+modified: 2012-11-21

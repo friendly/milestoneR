@@ -1,0 +1,2575 @@
+- name: Abbott, Edwin A.
+  id: 2
+  lived: 1838-1926
+  born:
+    date: 1838-12-20
+    place: Marylebone, Middlesex, England
+    lat: 51.5200231
+    long: -0.1380332
+  died:
+    date: 2010-12-26
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Achenwall, Gottfried
+  id: 3
+  lived: 1719-1772
+  born:
+    date: 1719-10-20
+    place: Elbing, Germany
+    lat: 51.448578
+    long: 7.9827293
+  died:
+    date: 1772-05-01
+    place: Göttingen, Germany
+    lat: 51.538352
+    long: 9.9296899
+- name: Aiken, Howard H.
+  id: 4
+  lived: 1900-1973
+  born:
+    date: 1900-03-09
+    place: Hoboken, NJ, USA
+    lat: 40.7439905
+    long: -74.0323626
+  died:
+    place: St Louis, MO, USA
+    lat: 38.6270025
+    long: -90.1994042
+- name: American Society of Mechanical Engineers
+  id: 5
+  lived: 1880-
+  note: Founded in 1880
+- name: American Statistical Association
+  id: 6
+  lived: 1839-
+  born:
+    place: Boston, USA
+    lat: 42.3584308
+    long: -71.0597732
+  note: Founded in 1839
+- name: Anaximander of Miletus
+  id: 8
+  lived: 610BC-546BC
+  born:
+    place: Miletus, Ancient Greece
+    lat: 38.2833333
+    long: 26.1
+  died:
+    place: Miletus, Ancient Greece
+    lat: 38.2833333
+    long: 26.1
+  note: Miletus is now Aydin Province, Turkey
+- name: Anderson, Edgar
+  id: 9
+  lived: 1897-1969
+  born:
+    date: 1897-11-09
+    place: Forestville, NY, USA
+    lat: 42.4683919
+    long: -79.1769847
+  died:
+    place: St. Louis, Missouri, USA
+    lat: 38.6270025
+    long: -90.1994042
+- name: Andrews, David F.
+  id: 11
+  born:
+    place: Canada
+    lat: 56.130366
+    long: -106.346771
+- name: Angeville, Adolphe d'
+  id: 12
+  lived: 1796-1856
+  born:
+    date: 1796-05-20
+    place: Lompnes, France
+    lat: 45.9769859
+    long: 5.6017849
+  died:
+    date: 1856-05-26
+    place: Lompnes, France
+    lat: 45.9769859
+    long: 5.6017849
+- name: Arbuthnot, John
+  id: 13
+  lived: 1667-1735
+  born:
+    date: 1667-04-01
+    place: Inverbervie, Kincardine, Scotland
+    lat: 56.068958
+    long: -3.716692
+  died:
+    date: 1735-02-27
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Asimov, Daniel
+  id: 14
+- name: Ayres, Leonard Porter
+  id: 16
+  lived: 1879-1946
+  born:
+    date: 1879-09-15
+    place: Niantic, Connecticut, USA
+    lat: 41.3253756
+    long: -72.1931338
+  died:
+    place: Cleveland, Ohio, USA
+    lat: 41.4994954
+    long: -81.6954088
+- name: Babbage, Charles
+  id: 17
+  lived: 1791-1871
+  born:
+    date: 1791-12-26
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    date: 1871-10-18
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Bachi, Roberto
+  id: 18
+  lived: 1909-1995
+  born:
+    place: Rome, Italy
+    lat: 41.8905198
+    long: 12.4942486
+- name: Backus, John
+  id: 19
+  lived: 1924-2007
+  born:
+    date: 2012-03-24
+    place: Philadelphia, PA, USA
+    lat: 39.952335
+    long: -75.163789
+  died:
+    place: Ashland, OR, USA
+    lat: 42.1945758
+    long: -122.7094767
+- name: Balbi, Adriano
+  id: 20
+  lived: 1782-1884
+  born:
+    date: 1782-04-25
+    place: Venice, Italy
+    lat: 45.4408474
+    long: 12.3155151
+  died:
+    date: 1884-03-14
+    place: Padua, Italy
+    lat: 45.4064349
+    long: 11.8767611
+- name: Barabba, Vincent P.
+  id: 21
+  lived: 1934-
+  born:
+    date: 1934-09-26
+    place: Chicago, IL, USA
+    lat: 41.8781136
+    long: -87.6297982
+- name: Barbeu-Dubourg, Jacques
+  id: 22
+  lived: 1709-1779
+  born:
+    date: 1709-02-12
+    place: Mayenne, France
+    lat: 48.3061239
+    long: -0.620935
+  died:
+    date: 1779-12-14
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Barnard, George
+  id: 23
+  lived: 1915-2002
+  born:
+    date: 1915-09-23
+    place: Walthamstow, London, England
+    lat: 51.590541
+    long: -0.021407
+  died:
+    place: Brightlingsea, Essex, England
+    lat: 51.816142
+    long: 1.021399
+- name: Bayes, Thomas
+  id: 24
+  lived: 1702-1761
+  born:
+    place: London, England
+    lat: 51.5081289
+    long: -0.128005
+  died:
+    date: 1761-04-17
+    place: Tunbridge Wells, Kent, England
+    lat: 51.132377
+    long: 0.263695
+- name: Beck, Henry C.
+  id: 25
+  lived: 1902-1974
+  born:
+    date: 2006-04-02
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    place: Southampton, England
+    lat: 50.9097004
+    long: -1.4043509
+- name: Becker, Richard A.
+  id: 26
+  lived: 1887-1955
+  born:
+    date: 1887-12-03
+    place: Hamburg, Germany
+    lat: 53.5510846
+    long: 9.9936818
+  died:
+    place: Bad Schwalbach, Germany
+    lat: 50.1416283
+    long: 8.0674608
+- name: Berger, Hans
+  id: 28
+  lived: 1873-1941
+  born:
+    date: 1873-05-21
+    place: Neuses, Germany
+    lat: 50.2127628
+    long: 11.3046047
+  died:
+    place: Jena, Germany
+    lat: 50.927054
+    long: 11.5892372
+- name: Berghaus, Heinrich
+  id: 29
+  lived: 1797-1884
+  born:
+    date: 1797-05-03
+    place: Kleve, Germany
+    lat: 51.786726
+    long: 6.12954
+  died:
+    date: 1884-02-17
+    place: Stettin, Poland
+    lat: 53.4285438
+    long: 14.5528116
+- name: Bernoulli, Jacob
+  id: 30
+  lived: 1654-1705
+  born:
+    date: 1654-12-27
+    place: Basel, Switzerland
+    lat: 47.557421
+    long: 7.5925727
+  died:
+    date: 1715-08-16
+    place: Basel, Switzerland
+    lat: 47.557421
+    long: 7.5925727
+- name: Bertillon, Alphonse
+  id: 31
+  lived: 1853-1914
+  born:
+    date: 1853-04-24
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Bertillon, Jacques
+  id: 32
+  lived: 1851-1922
+  born:
+    date: 1851-11-11
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    date: 2007-07-22
+    place: Valmondois, France
+    lat: 49.097092
+    long: 2.190744
+- name: Bertin, Jacques
+  id: 34
+  lived: 1918-2010
+  born:
+    date: 1918-07-27
+    place: Maisons-Laffitte, France
+    lat: 48.947545
+    long: 2.1423899
+  died:
+    date: 2005-03-10
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Biderman, Albert D.
+  id: 35
+  lived: 1923-2003
+  born:
+    date: 2007-10-23
+    place: NJ, USA
+    lat: 40.0583238
+    long: -74.4056612
+  died:
+    place: McLean, Virginia, USA
+    lat: 38.9338676
+    long: -77.1772604
+- name: Booth, Charles
+  id: 36
+  lived: 1840-1916
+  born:
+    date: 1840-03-30
+    place: Liverpool, England
+    lat: 53.4083714
+    long: -2.9915726
+  died:
+    place: Thringstone, Leicestershire, England
+    lat: 52.755183
+    long: -1.367164
+- name: Boscovich, Rogerius Josephus
+  id: 37
+  lived: 1711-1787
+  born:
+    date: 1711-05-18
+    place: Ragusa, Dubrovnik, Croatia
+    lat: 42.5598987
+    long: 18.2629376
+  died:
+    date: 1787-02-13
+    place: Milan, Italy
+    lat: 45.463681
+    long: 9.1881714
+- name: Bowditch, Henry Pickering
+  id: 38
+  lived: 1840-1911
+  born:
+    date: 1840-04-04
+    place: Boston, USA
+    lat: 42.3584308
+    long: -71.0597732
+  died:
+    place: Boston, USA
+    lat: 42.3584308
+    long: -71.0597732
+- name: Brahe, Tycho
+  id: 39
+  lived: 1546-1601
+  born:
+    date: 1546-12-14
+    place: Knutstorp Castle, Denmark
+    lat: 56.884899
+    long: 10.13388
+  died:
+    date: 1601-10-24
+    place: Prague, Czech Republic
+    lat: 50.0755381
+    long: 14.4378005
+  note: Knutstorp  Castle is now Kagerod, Sweden
+- name: Brinton, Willard Cope
+  id: 40
+  lived: 1880-1957
+  born:
+    date: 1880-12-22
+- name: Buache, Phillippe
+  id: 41
+  lived: 1700-1733
+  born:
+    date: 1700-02-07
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    date: 1773-01-27
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Buja, Andreas
+  id: 42
+  lived: 1951-
+  born:
+    date: 1951-05-15
+    place: Zurich, Switzerland
+    lat: 47.369
+    long: 8.538
+- name: Bush, Vannevar
+  id: 46
+  lived: 1890-1974
+  born:
+    date: 1890-03-11
+    place: Everett, USA
+    lat: 47.9789848
+    long: -122.2020794
+  died:
+    place: Belmont, USA
+    lat: 37.5202145
+    long: -122.2758008
+- name: Buxton
+  id: 47
+  prefix: Dr.
+  lived: 1700s
+- name: Card, Stuart K.
+  id: 48
+- name: Cardano, Gerolamo
+  id: 49
+  lived: 1501-1576
+  born:
+    date: 1501-09-24
+    place: Pavia, Italy
+    lat: 45.1858877
+    long: 9.1565627
+  died:
+    date: 1576-09-21
+    place: Rome, Italy
+    lat: 41.8905198
+    long: 12.4942486
+- name: Carla-Boniface, Marcellin du
+  id: 50
+  lived: 1700s
+  born:
+    place: France
+    lat: 46.227638
+    long: 2.213749
+- name: Chambers, John M.
+  id: 51
+- name: Charpentier, Johann Friedrich von
+  id: 52
+  lived: 1738-1805
+  born:
+    date: 1738-06-24
+    place: Dresden, Germany
+    lat: 51.0504088
+    long: 13.7372621
+  died:
+    date: 1805-07-27
+    place: Freiberg, Germany
+    lat: 50.9128283
+    long: 13.341727
+- name: Chernoff, Herman
+  id: 53
+  lived: 1923-
+  born:
+    date: 2007-01-23
+    place: New York, USA
+    lat: 40.7143528
+    long: -74.0059731
+- name: Cheysson, Émile
+  id: 55
+  lived: 1836-1910
+  born:
+    date: 1836-05-18
+    place: Nimes, France
+    lat: 43.836699
+    long: 4.360054
+  died:
+    date: 2002-10-10
+    place: Leysin, Switzerland
+    lat: 46.345376
+    long: 7.012974
+- name: Chladni, Ernest Florens Friedrich
+  id: 58
+  lived: 1756-1827
+  born:
+    date: 1756-11-30
+    place: Wittenberg, Germany
+    lat: 51.8739831
+    long: 12.6279659
+  died:
+    date: 1827-04-03
+    place: WrocÅ‚aw, Poland
+    lat: 51.1078852
+    long: 17.0385376
+- name: Cleveland, William S.
+  id: 59
+  born:
+    place: Sussex, New Jersey, USA
+    lat: 41.2098177
+    long: -74.6076614
+- name: Cook, Di
+  id: 61
+  lived: 1960-
+  born:
+    place: Penrith, NSW, Australia
+    lat: -33.7521785
+    long: 150.6910467
+- name: Costelloe, Martin F. P.
+  id: 62
+- name: Craig, P.
+  id: 63
+- name: Cresques, Abraham
+  id: 64
+  lived: 1325-1387
+  born:
+    place: Palma, Majorca, Spain
+    lat: 39.5695059
+    long: 2.649966
+  died:
+    place: Ciutat de Mallorca, Spain
+    lat: 39.5695059
+    long: 2.649966
+- name: Crome, August Friedrich Wilhelm
+  id: 65
+  lived: 1753-1833
+  born:
+    date: 1753-06-08
+    place: Sengwarden, Germany
+    lat: 53.592279
+    long: 8.046574
+  died:
+    date: 1833-06-11
+    place: Rödelheim, Germany
+    lat: 50.123441
+    long: 8.603798
+- name: Croxton, F. E.
+  id: 67
+- name: Cruquius, Nicolaus Samuel
+  id: 68
+  lived: 1678-1754
+  born:
+    date: 1678-12-02
+    place: Vlieland, Netherlands
+    lat: 53.2501844
+    long: 4.9514271
+  died:
+    date: 1754-02-05
+    place: Spaarndam, Netherlands
+    lat: 52.414421
+    long: 4.688208
+  note: '*Changed his name to Nicolaas Kruik'
+- name: Cubberly, E. P.
+  id: 69
+  lived: 1900s
+- name: Cusa, Nicolas of
+  id: 70
+  lived: 1401-1464
+  born:
+    date: 1401-08-11
+    place: Kus, Trier, Germany
+    lat: 49.7468826
+    long: 6.6347507
+  died:
+    date: 1464-08-11
+    place: Todi, Papal States, Italy
+    lat: 42.7819352
+    long: 12.4065686
+  note: '*Birth year is approximate'
+- name: Daguerre, Louis Jacques Mandé
+  id: 71
+  lived: 1787-1851
+  born:
+    date: 1787-11-18
+    place: Cormeilles-en-Parisis, France
+    lat: 48.973526
+    long: 2.201292
+  died:
+    date: 1851-07-10
+    place: Bry-sur-Marne, France
+    lat: 48.834913
+    long: 2.5236489
+- name: Descartes, René
+  id: 72
+  lived: 1596-1650
+  born:
+    date: 1596-03-31
+    place: La Haye-Descartes, France
+    lat: 46.974369
+    long: 0.699399
+  died:
+    date: 1650-02-11
+    place: Stockholm, Sweden
+    lat: 59.32893
+    long: 18.06491
+- name: Dupin, Baron Pierre Charles
+  id: 73
+  lived: 1784-1873
+  born:
+    date: 1784-10-06
+    place: Varzy, Nievre, France
+    lat: 47.358735
+    long: 3.388036
+  died:
+    date: 1873-01-18
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Dykes, Jason
+  id: 75
+- name: Eells, Walter C.
+  id: 76
+- name: Ehrenberg, Andrew S. C.
+  id: 77
+  lived: 1926-2010
+  born:
+    date: 2005-01-26
+    place: Bochum, Germany
+    lat: 51.4818445
+    long: 7.2162363
+  died:
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Employees of New York City
+  id: 78
+  born:
+    place: New York, USA
+    lat: 40.7143528
+    long: -74.0059731
+- name: Eratosthenes
+  id: 79
+  lived: 276BC-194BC
+  born:
+    place: Cyrene, Libya
+    lat: 32.8178637
+    long: 21.8641716
+  died:
+    place: Alexandria, Egypt
+    lat: 31.2000924
+    long: 29.9187387
+  note: Cyrene is now Shahhat
+- name: Euler, Leonhard
+  id: 80
+  lived: 1707-1783
+  born:
+    date: 1707-04-15
+    place: Basel, Switzerland
+    lat: 47.557421
+    long: 7.5925727
+  died:
+    date: 1783-09-18
+    place: Saint Petersburg, Russia
+    lat: 60.0762383
+    long: 30.1213829
+- name: Faraday, Michael
+  id: 81
+  lived: 1791-1867
+  born:
+    date: 1791-09-22
+    place: Newington Butts, Surrey, England
+    lat: 52.3555177
+    long: -1.1743197
+  died:
+    date: 1867-08-25
+    place: Hampton Court, Middlesex, England
+    lat: 51.4271913
+    long: -0.3462201
+  note: Newington Butts now part of London
+- name: Fermat, Pierre de
+  id: 83
+  lived: 1601-1665
+  born:
+    date: 1601-08-17
+    place: Beaumont-de-Lomagne, France
+    lat: 43.88331
+    long: 0.988511
+  died:
+    date: 1665-01-12
+    place: Castres, France
+    lat: 43.606214
+    long: 2.241295
+- name: Fienberg, Stephen E.
+  id: 85
+  lived: 1942-
+  born:
+    place: Toronto, ON, Canada
+    lat: 43.653226
+    long: -79.3831843
+- name: Fisher, Howard Taylor
+  id: 86
+  lived: 1903-1979
+  born:
+    place: Chicago, Illinois, USA
+    lat: 41.85
+    long: -87.65
+  died:
+    place: Boston, MA, USA
+    lat: 42.3583
+    long: -71.06
+- name: Fisher, Ronald Aylmer
+  id: 87
+  lived: 1890-1962
+  born:
+    date: 1890-02-17
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    place: Adelaide, Australia
+    lat: -34.9287264
+    long: 138.5999453
+- name: Fishkeller, M. A.
+  id: 88
+  lived: 1915-2000
+- name: Fontaine, M.
+  id: 89
+  lived: 1900s
+- name: Fontana, Gregorio
+  id: 90
+  lived: 1735-1803
+  born:
+    date: 1735-12-07
+    place: Villa di Nogaredo, Italy
+    lat: 45.9149097
+    long: 11.0228409
+  died:
+    date: 1803-08-24
+    place: Milan, Italy
+    lat: 45.4654542
+    long: 9.186516
+- name: Fourcroy, Charles de
+  id: 91
+  lived: 1766-c.1810
+  born:
+    place: France
+    lat: 46.227638
+    long: 2.213749
+  note: Death year some time after 1810
+- name: Fourier, Jean Baptiste Joseph
+  id: 92
+  lived: 1768-1830
+  born:
+    date: 1768-03-21
+    place: Auxerre, Bourgogne, France
+    lat: 47.798202
+    long: 3.573781
+  died:
+    date: 1830-05-16
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Fowlkes, E. B.
+  id: 93
+- name: Frere de Montizon, Armand Joseph
+  id: 94
+  lived: 1788-
+- name: Friedman, Herman P.
+  id: 95
+  lived: c. 1930-2010
+  born:
+    place: New York, USA
+    lat: 40.7143528
+    long: -74.0059731
+  died:
+    place: New York, USA
+    lat: 40.7143528
+    long: -74.0059731
+  note: Birth year approximate
+- name: Friedman, Jerome H.
+  id: 96
+- name: Friendly, Michael
+  id: 97
+  lived: 1945-
+  born:
+    place: New York City, NY, USA
+    lat: 40.78291
+    long: -73.95899
+- name: Funkhouser, Howard Gray
+  id: 99
+  lived: 1898-1984
+  born:
+    date: 1898-04-14
+    place: Winchester,. Virginia, USA
+    lat: 39.1856597
+    long: -78.1633341
+  died:
+    place: Exeter, New Hampshire, England
+    lat: 42.9814292
+    long: -70.9477546
+- name: Furnas, George W.
+  id: 100
+- name: Gabriel, Kuno Ruben
+  id: 101
+  lived: 1929-2003
+  born:
+    place: Germany
+    lat: 51.165691
+    long: 10.451526
+  died:
+    place: Rochester, NY, USA
+    lat: 43.16103
+    long: -77.6109219
+- name: Galilei, Galileo
+  id: 102
+  lived: 1564-1642
+  born:
+    date: 1564-02-15
+    place: Pisa, Italy
+    lat: 43.7228386
+    long: 10.4016888
+  died:
+    date: 1642-01-08
+    place: Arcetri, Italy
+    lat: 43.7549007
+    long: 11.2517889
+- name: Galton, Francis
+  id: 105
+  lived: 1822-1911
+  born:
+    date: 1822-02-16
+    place: Sparkbrook, Birmingham, England
+    lat: 52.4588303
+    long: -1.8710543
+  died:
+    place: Haslemere, Surrey, England
+    lat: 51.090856
+    long: -0.713373
+- name: Gantt, Henry Laurence
+  id: 110
+  lived: 1861-1919
+  born:
+    place: Calvert County, Maryland, USA
+    lat: 38.4949503
+    long: -76.5025742
+  died:
+    place: Pine Island, NY, USA
+    lat: 41.297778
+    long: -74.459722
+- name: Gauss, Johann Carl Friedrich
+  id: 111
+  lived: 1777-1855
+  born:
+    date: 1777-04-30
+    place: Braunschweig, Germany
+    lat: 52.2688736
+    long: 10.5267696
+  died:
+    date: 1855-02-23
+    place: Göttingen, Germany
+    lat: 51.538352
+    long: 9.9296899
+- name: Geddes, Patrick
+  id: 112
+  lived: 1854-1932
+  born:
+    date: 1854-10-02
+    place: Ballatar, Scotland
+    lat: 57.05003
+    long: -3.036649
+  died:
+    place: College des Ecossais, Montpellier, France
+    lat: 43.610769
+    long: 3.876716
+- name: Gemma-Frisius, Regnier
+  id: 113
+  lived: 1508-1555
+  born:
+    date: 1508-12-08
+    place: Dokkum, Friesland, Netherlands
+    lat: 53.3255453
+    long: 6.0001461
+  died:
+    date: 1555-05-25
+    place: Louvain, Brabant, Belgium
+    lat: 50.877571
+    long: 4.704328
+- name: Gibbs, Josiah Willard
+  id: 116
+  lived: 1839-1903
+  born:
+    date: 1839-02-11
+    place: New Haven, Connecticut, USA
+    lat: 41.3081527
+    long: -72.9281577
+  died:
+    place: New Haven, Connecticut, USA
+    lat: 41.3081527
+    long: -72.9281577
+- name: Goldwyn, R. M.
+  id: 117
+  lived: 1936-1994
+- name: Gompertz, Benjamin
+  id: 118
+  lived: 1779-1865
+  born:
+    date: 1779-03-05
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    date: 1865-07-14
+    place: London, England
+    lat: 41.3081527
+    long: -72.9281577
+- name: Graunt, John
+  id: 119
+  lived: 1620-1674
+  born:
+    date: 1620-04-24
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    date: 1674-04-18
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Guerry, André Michel
+  id: 120
+  lived: 1802-1866
+  born:
+    date: 1802-12-24
+    place: Tours, France
+    lat: 47.394144
+    long: 0.68484
+  died:
+    date: 1866-04-09
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Gunter, Edmund
+  id: 124
+  lived: 1581-1626
+  born:
+    place: Hertfordshire, England
+    lat: 51.8097823
+    long: -0.2376744
+  died:
+    date: 1626-12-10
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Gutenberg, Johann
+  id: 125
+  lived: 1398-1468
+  born:
+    place: Mainz, Germany
+    lat: 49.9928617
+    long: 8.2472526
+  died:
+    date: 1468-02-03
+    place: Mainz, Germany
+    lat: 49.9928617
+    long: 8.2472526
+- name: Halley, Edmond
+  id: 126
+  lived: 1656-1742
+  born:
+    date: 1656-11-08
+    place: Haggerston, Shoreditch, England
+    lat: 51.524845
+    long: -0.0811906
+  died:
+    date: 1742-01-14
+    place: Greenwich, England
+    lat: 51.483061
+    long: -0.004151
+- name: Harmon, Harry
+  id: 131
+  lived: 1913-1976
+  born:
+    date: 2006-05-13
+    place: Poland
+    lat: 51.919438
+    long: 19.145136
+  died:
+    place: Princeton, NJ, USA
+    lat: 40.3572976
+    long: -74.6672226
+- name: Harness, Henry Drury
+  id: 132
+  lived: 1804-1883
+  born:
+    place: Ireland
+    lat: 53.41291
+    long: -8.24389
+  died:
+    date: 1883-02-10
+    place: Headington, Oxfordshire, England
+    lat: 51.761491
+    long: -1.22446
+- name: Harris, Moses
+  id: 133
+  lived: 1730-1785
+  born:
+    date: 1730-04-15
+    place: England
+    lat: 52.3555177
+    long: -1.1743197
+- name: Hartigan, John
+  id: 134
+  lived: 1937-
+  born:
+    place: Sydney, Australia
+    lat: -33.873651
+    long: 151.2068896
+- name: Haskell, A. C.
+  id: 136
+- name: Haslett, J.
+  id: 137
+- name: Hauksbee, Francis
+  id: 138
+  lived: 1666-1713
+  born:
+    place: Colchester, England
+    lat: 51.895927
+    long: 0.891874
+  died:
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Hazen, Allen
+  id: 139
+  lived: 1869-1930
+- name: Henderson, Lawrence Joseph
+  id: 140
+  lived: 1878-1942
+  born:
+    date: 1878-06-03
+    place: Lynn, MA, USA
+    lat: 42.466763
+    long: -70.9494938
+  died:
+    place: Cambridge, MA, USA
+    lat: 42.3736158
+    long: -71.1097335
+- name: Herschel, John Frederick W.
+  id: 141
+  lived: 1792-1871
+  born:
+    date: 1792-03-07
+    place: Slough, Buckinghamshire, England
+    lat: 51.5105384
+    long: -0.5950406
+  died:
+    date: 1871-05-11
+    place: Hawkhurst, Kent, England
+    lat: 51.046735
+    long: 0.50947
+- name: Hertzsprung, Ejnar
+  id: 142
+  lived: 1873-1967
+  born:
+    date: 1873-10-08
+    place: Copenhagen, Denmark
+    lat: 55.6760968
+    long: 12.5683371
+  died:
+    place: Roskilde, Denmark
+    lat: 55.64191
+    long: 12.087845
+- name: Hipparchus
+  id: 143
+  lived: 190-120BC
+  born:
+    place: Nicaea, Ancient Greece
+    lat: 37.9701123
+    long: 23.6423642
+  died:
+    place: Athens, Ancient Greece
+    lat: 37.9756899
+    long: 23.726007
+  note: Nicaea now in Iznik, Turkey
+- name: Hollerith, Herman
+  id: 144
+  lived: 1860-1929
+  born:
+    date: 1860-02-29
+    place: Buffalo, NY, USA
+    lat: 42.8864468
+    long: -78.8783689
+  died:
+    place: Washington, D.C., USA
+    lat: 38.8951118
+    long: -77.0363658
+- name: Hopper, Grace
+  id: 145
+  lived: 1906-1992
+  born:
+    date: 2012-09-06
+    place: New York, USA
+    lat: 40.7143528
+    long: -74.0059731
+  died:
+    place: Arlington, Virginia, USA
+    lat: 38.8799697
+    long: -77.1067698
+- name: Howard, Luke
+  id: 146
+  lived: 1772-1864
+  born:
+    date: 1772-11-28
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    date: 1864-03-21
+    place: Tottenham, England
+    lat: 51.603662
+    long: -0.07573
+- name: Huhn, R. von
+  id: 147
+- name: Humboldt, Alexander von
+  id: 148
+  lived: 1769-1859
+  born:
+    date: 1769-09-14
+    place: Berlin, Germany
+    lat: 52.519171
+    long: 13.4060912
+  died:
+    date: 1859-05-06
+    place: Berlin, Germany
+    lat: 52.5234051
+    long: 13.4113999
+- name: Hurley, Catherine
+  id: 150
+- name: Huygens, Christiaan
+  id: 152
+  lived: 1629-1695
+  born:
+    date: 1629-04-14
+    place: The Hague, Netherlands
+    lat: 52.0704978
+    long: 4.3006999
+  died:
+    date: 1695-07-08
+    place: The Hague, Netherlands
+    lat: 52.0704978
+    long: 4.3006999
+- name: Inselberg, Alfred
+  id: 154
+  lived: 1936-
+  born:
+    place: Athens Greece
+  note: '*lived mostly in Israel'
+- name: International Statistical Institute
+  id: 155
+  lived: 1885-
+  note: Founded in 1885
+- name: Jevons, William Stanley
+  id: 156
+  lived: 1835-1882
+  born:
+    date: 1835-09-01
+    place: Liverpool, England
+    lat: 53.4083714
+    long: -2.9915726
+  died:
+    date: 1882-08-13
+    place: Hastings, England
+    lat: 50.854259
+    long: 0.573453
+- name: Johnston, Alexander Keith
+  id: 158
+  lived: 1804-1871
+  born:
+    date: 1804-12-28
+    place: Kirkhill, Scotland
+    lat: 57.475843
+    long: -4.413941
+  died:
+    date: 1871-07-09
+    place: Ben Rhydding, Yorkshire, England
+    lat: 53.9257271
+    long: -1.7974334
+- name: Karsten, Karl G.
+  id: 159
+- name: Keiding, Niels
+  id: 160
+  lived: 1944-
+  born:
+    place: Copenhagen, Denmark
+    lat: 55.6760968
+    long: 12.5683371
+- name: Keith, Alexander
+  id: 161
+- name: Kirscher, Athanasius
+  id: 162
+  lived: 1602-1680
+  born:
+    date: 1602-05-02
+    place: Geisa, Imperial Abbey of Fulda, Germany
+    lat: 50.5558095
+    long: 9.6808449
+  died:
+    date: 1680-11-28
+    place: Rome
+    lat: 41.9015141
+    long: 12.4607737
+- name: Kleiner, Beat
+  id: 163
+- name: Kruskal, Joseph B.
+  id: 165
+  lived: 1929-2010
+  born:
+    place: New York, USA
+    lat: 40.7143528
+    long: -74.0059731
+  died:
+    date: 2009-09-10
+    place: Maplewood, NJ, USA
+    lat: 40.7299793
+    long: -74.271992
+- name: Lalanne, Léon
+  id: 166
+  lived: 1811-1892
+  born:
+    date: 1811-07-03
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    date: 1892-03-13
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Lallemand, Charles
+  id: 169
+  lived: 1857-1938
+  born:
+    date: 1857-03-07
+    place: Saint-Aubin-sur-Aire, France
+    lat: 48.706098
+    long: 5.442813
+  died:
+    date: 1839-02-01
+    place: Bussy, Haute-Marne, France
+    lat: 48.45911
+    long: 5.159301
+- name: Lambert, Johann Heinrich
+  id: 170
+  lived: 1728-1777
+  born:
+    date: 1728-08-26
+    place: Mulhausen, Alsace, France
+    lat: 47.750839
+    long: 7.335888
+  died:
+    date: 1777-09-25
+    place: Berlin, Germany
+    lat: 52.519171
+    long: 13.4060912
+- name: Langren, Michael F. van
+  id: 175
+  lived: 1598-1675
+  born:
+    date: 1598-04-27
+    place: Amsterdam, Netherlands
+    lat: 52.3702157
+    long: 4.8951679
+  died:
+    place: Brussells, Belgium
+    lat: 50.8503396
+    long: 4.3517103
+- name: Le Blon, Jacob Cristoph
+  id: 176
+  lived: 1667-1741
+  born:
+    date: 1667-05-23
+    place: Frankfurt am Main, Germany
+    lat: 50.1109221
+    long: 8.6821267
+  died:
+    date: 1741-05-15
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Le Nautonier, Guillaume
+  id: 177
+  lived: 1557-1620
+  born:
+    place: Venes, Italy
+    lat: 43.727582
+    long: 2.192043
+  died:
+    date: 1620-12-16
+    place: Castelfranc, France
+    lat: 44.50108
+    long: 1.22279
+  note: Birth year is approximate
+- name: Leavens, D. H.
+  id: 178
+- name: Levasseur, Émile
+  id: 179
+  lived: 1828-1911
+  born:
+    date: 1828-12-08
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    date: 2007-10-11
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Lexis, Wilhelm
+  id: 181
+  lived: 1837-1914
+  born:
+    date: 1837-07-17
+    place: Eschweilier, Germany
+    lat: 50.8107322
+    long: 6.263075
+  died:
+    place: Gottingen, Germany
+    lat: 51.538352
+    long: 9.9296899
+- name: Llull, Ramon
+  id: 182
+  lived: 1235-1316
+  born:
+    place: Majorca, Spain
+    lat: 39.6952629
+    long: 3.0175712
+  died:
+    place: Tunis, Tunisia
+    lat: 36.81881
+    long: 10.16596
+- name: Lorenz, Max Otto
+  id: 184
+  lived: 1876-1959
+  born:
+    date: 1876-09-19
+    place: Burlington, Iowa, USA
+    lat: 40.8080556
+    long: -91.1158333
+  died:
+    place: Sunnyvale, California, USA
+    lat: 37.36883
+    long: -122.0363496
+- name: Loua, Toussaint
+  id: 185
+  lived: 1824-1907
+- name: Lumière, Auguste
+  id: 186
+  lived: 1862-1954
+  born:
+    date: 1862-10-19
+    place: Besancon, France
+    lat: 47.237829
+    long: 6.0240539
+  died:
+    place: Lyon, France
+    lat: 45.764043
+    long: 4.835659
+- name: Lumière, Louis
+  id: 187
+  lived: 1864-1948
+  born:
+    date: 1864-10-05
+    place: Besancon, France
+    lat: 47.237829
+    long: 6.0240539
+  died:
+    place: Bandol, France
+    lat: 43.136418
+    long: 5.754186
+- name: Lun, Tsai
+  id: 188
+  lived: 50-121
+  born:
+    place: Guiyang, China
+    lat: 26.647449
+    long: 106.630143
+  died:
+    place: China
+    lat: 35.86166
+    long: 104.195397
+- name: Marey, Etienne-Jules
+  id: 189
+  lived: 1830-1904
+  born:
+    date: 1830-03-05
+    place: Beaune, France
+    lat: 47.02603
+    long: 4.840004
+  died:
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Martin, F. C.
+  id: 192
+- name: Maunder, Edward Walter
+  id: 193
+  lived: 1851-1928
+  born:
+    date: 1851-04-12
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Maxwell, James Clerk
+  id: 194
+  lived: 1831-1879
+  born:
+    date: 1831-06-13
+    place: Edinburgh, Scotland
+    lat: 55.953252
+    long: -3.188267
+  died:
+    date: 1879-11-05
+    place: Cambridge, England
+    lat: 52.205337
+    long: 0.121817
+- name: Mayer, Johanes Tobias
+  id: 195
+  lived: 1723-1762
+  born:
+    date: 1723-02-17
+    place: Marbach, Germany
+    lat: 48.939615
+    long: 9.2645971
+  died:
+    date: 1762-02-20
+    place: Gottingen, Germany
+    lat: 51.538352
+    long: 9.9296899
+- name: Mayr, Georg von
+  id: 197
+  lived: 1841-1925
+  born:
+    date: 1841-02-12
+    place: Wuerzburg, Germany
+    lat: 49.7915953
+    long: 9.9535715
+  died:
+    date: 2009-06-25
+    place: Tutzing, Germany
+    lat: 47.9125117
+    long: 11.2772666
+- name: McDonald, John A.
+  id: 200
+- name: Mendeleev, Dmitri
+  id: 202
+  lived: 1834-1907
+  born:
+    date: 1834-02-08
+    place: Tobolsk, Russia
+    lat: 58.2
+    long: 68.25
+  died:
+    date: 2002-02-07
+    place: Saint Petersburg, Russia
+    lat: 60.0762383
+    long: 30.1213829
+- name: Mercator, Gerardus
+  id: 203
+  lived: 1512-1594
+  born:
+    date: 1512-03-05
+    place: Rupelmonde, Flanders, Belgium
+    lat: 51.1274074
+    long: 4.2903448
+  died:
+    date: 1594-12-02
+    place: Duisburg, Duchy of Cleves, Germany
+    lat: 51.4344079
+    long: 6.7623293
+- name: Mihalisin, Ted
+  id: 204
+  lived: 1940-
+- name: Minard, Charles Joseph
+  id: 205
+  lived: 1781-1870
+  born:
+    date: 1781-03-27
+    place: Dijon, France
+    lat: 47.322047
+    long: 5.04148
+  died:
+    date: 1870-10-24
+    place: Bordeaux, France
+    lat: 44.837789
+    long: -0.57918
+- name: Ministere de Travaux Publics
+  id: 208
+  lived: 1830-1870
+- name: Monge, Gaspard
+  id: 209
+  suffix: Comte de P&eacute;luse
+  lived: 1746-1818
+  born:
+    date: 1746-05-09
+    place: Golden Hillside, France
+    lat: 47.5126795
+    long: 4.635412
+  died:
+    date: 1818-07-28
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  note: '*C&ocirc;te-d&#039;Or is the proper name for Golden Hillside'
+- name: Monmonier, Mark
+  id: 210
+  lived: 1943-
+  born:
+    place: Baltimore, Maryland, USA
+    lat: 39.2903848
+    long: -76.6121893
+- name: Montigny, Leon
+  id: 213
+  lived: 1847-1899
+  born:
+    place: Belgium
+    lat: 50.503887
+    long: 4.469936
+- name: Moseley, Henry Gwyn Jeffreys
+  id: 214
+  lived: 1887-1915
+  born:
+    date: 1887-11-23
+    place: Weymouth, England
+    lat: 50.6144279
+    long: -2.457621
+  died:
+    date: 2008-10-15
+    place: Gallipoli, Turkey
+    lat: 40.417447
+    long: 26.677435
+- name: Mulhall, Michael George
+  id: 215
+  lived: 1836-1900
+  born:
+    date: 1829-09-29
+    place: Dublin, Ireland
+    lat: 53.3494426
+    long: -6.2600825
+  died:
+    place: Dublin, Ireland
+    lat: 53.3494426
+    long: -6.2600825
+- name: Muybridge, Eadweard
+  id: 216
+  lived: 1830-1904
+  born:
+    date: 1830-04-09
+    place: Kingston upon Thames, England
+    lat: 51.41233
+    long: -0.300689
+  died:
+    date: 2005-08-04
+    place: Kingston upon Thames, England
+    lat: 51.41233
+    long: -0.300689
+- name: Napier, John
+  id: 217
+  lived: 1550-1617
+  born:
+    place: Merchiston Castle, Edinburgh, Scotland
+    lat: 55.9121636
+    long: -3.2537247
+  died:
+    date: 1617-04-04
+    place: Edinburgh, Scotland
+    lat: 55.953252
+    long: -3.188267
+- name: Neurath, Otto
+  id: 218
+  lived: 1882-1945
+  born:
+    date: 1882-12-10
+    place: Vienna, Austria
+    lat: 48.2081743
+    long: 16.3738189
+  died:
+    place: Oxford, England
+    lat: 51.751724
+    long: -1.255285
+- name: Newton, Carol
+  id: 219
+  lived: 1925-
+  born:
+    place: California, USA
+    lat: 36.778261
+    long: -119.4179324
+- name: Newton, Isaac
+  id: 220
+  lived: 1643-1727
+  born:
+    date: 1643-01-04
+    place: Lincolnshire, England
+    lat: 53.2178821
+    long: -0.1999702
+  died:
+    date: 1727-03-31
+    place: Kensington, London, England
+    lat: 51.505359
+    long: -0.196913
+- name: Niepce, Joseph Nicephore
+  id: 221
+  lived: 1765-1833
+  born:
+    date: 1765-03-07
+    place: Chalon-sur-Saone, France
+    lat: 46.780764
+    long: 4.853947
+  died:
+    date: 1833-07-05
+    place: Saint-Loup-de-Varennes, France
+    lat: 46.726182
+    long: 4.862518
+- name: Nightingale, Florence
+  id: 222
+  lived: 1820-1910
+  born:
+    date: 1820-05-12
+    place: Florence, Italy
+    lat: 43.7710332
+    long: 11.2480006
+  died:
+    place: East Wellow, England
+    lat: 50.979607
+    long: -1.563164
+- name: Ocagne, Maurice d'
+  id: 223
+  lived: 1862-1938
+  born:
+    date: 1862-03-25
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    place: Havre, France
+    lat: 49.49437
+    long: 0.107929
+- name: Office of Management and Budget
+  id: 224
+  lived: 1970-
+- name: Oresme, Nicole
+  id: 226
+  lived: 1320-1382
+  born:
+    place: Allemagne, France
+    lat: 43.7842621
+    long: 6.016788
+  died:
+    date: 1382-07-11
+    place: Lisieux, France
+    lat: 49.145922
+    long: 0.227849
+- name: Ortelius, Abraham
+  id: 227
+  lived: 1527-1598
+  born:
+    date: 1527-04-02
+    place: Antwerp, France
+    lat: 51.19578
+    long: 4.40201
+  died:
+    date: 1598-06-28
+    place: Antwerp, France
+    lat: 51.19578
+    long: 4.40201
+- name: Oughtred, William
+  id: 228
+  lived: 1574-1660
+  born:
+    date: 1574-03-05
+    place: Eton, England
+    lat: 51.487402
+    long: -0.607942
+  died:
+    date: 1660-06-30
+    place: Albury, Surrey, England
+    lat: 51.219731
+    long: -0.501146
+- name: Palmer, A. R.
+  id: 229
+- name: Parent-Duchatelet, Alexandre Jean Baptiste
+  id: 230
+  lived: 1790-1836
+  born:
+    date: 1790-09-29
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    date: 1836-03-07
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Pascal, Blaise
+  id: 231
+  lived: 1623-1662
+  born:
+    date: 1623-06-19
+    place: Clermont-Ferrand, Auvergne, France
+    lat: 45.777222
+    long: 3.087025
+  died:
+    date: 1662-08-19
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Peddle, John Bailey
+  id: 232
+  lived: 1868-1933
+  born:
+    date: 1868-02-27
+    place: Terre Haute, Indiana, USA
+    lat: 39.4667034
+    long: -87.4139092
+  died:
+    lat: 45.7771681
+    long: 3.0824177
+- name: Perozzo, Luigi
+  id: 233
+  lived: 1856-1916
+  born:
+    place: Italy
+    lat: 41.87194
+    long: 12.56738
+- name: Petty, William
+  id: 234
+  lived: 1623-1687
+  born:
+    date: 1623-05-26
+    place: Romsey, England
+    lat: 50.98893
+    long: -1.49658
+  died:
+    date: 1687-12-16
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Phillips, Alban William Housego
+  id: 236
+  lived: 1914-1975
+  born:
+    place: Te Rehunga, New Zealand
+    lat: -40.218736
+    long: 176.012292
+  died:
+    place: Auckland, New Zealand
+    lat: -36.8484597
+    long: 174.7633315
+- name: Pickett, R.
+  id: 237
+- name: Playfair, William
+  id: 238
+  lived: 1759-1823
+  born:
+    date: 1759-09-22
+    place: Dundee, Scotland
+    lat: 56.462018
+    long: -2.970721
+  died:
+    date: 1823-02-11
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Pouchet, Louis Ézéchiel
+  id: 240
+  lived: 1748-1809
+  born:
+    place: Gruchet, France
+    lat: 49.557459
+    long: 0.484084
+  died:
+    place: Rouen, France
+    lat: 49.443232
+    long: 1.099971
+- name: Priestley, Joseph
+  id: 241
+  lived: 1733-1804
+  born:
+    date: 1733-03-13
+    place: Leeds, England
+    lat: 53.801279
+    long: -1.548567
+  died:
+    date: 1804-02-06
+    place: Pennsylvania, USA
+    lat: 41.2033216
+    long: -77.1945247
+- name: Pritchard, James Cowles
+  id: 242
+  lived: 1786-1848
+  born:
+    date: 1786-02-11
+    place: Herefordshire, England
+    lat: 52.0765164
+    long: -2.6544182
+  died:
+    date: 1848-12-23
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Ptolemy, Claudius
+  id: 243
+  lived: c.85-c.165
+  born:
+    place: Egypt
+    lat: 26.820553
+    long: 30.802498
+  died:
+    place: Alexandria, Egypt
+    lat: 31.2000924
+    long: 29.9187387
+  note: Dates are approximate
+- name: Quetelet, Adolphe
+  id: 244
+  lived: 1796-1874
+  born:
+    date: 1796-02-22
+    place: Ghent, Flanders, Belgium
+    lat: 51.053468
+    long: 3.73038
+  died:
+    date: 1874-02-17
+    place: Brussels, Belgium
+    lat: 50.8503396
+    long: 4.3517103
+- name: Rao, Ramana
+  id: 246
+  lived: 1963-
+  born:
+    place: India
+    lat: 20.593684
+    long: 78.96288
+- name: Reiser, Mark
+  id: 247
+- name: Rheticus, Georg Joachim
+  id: 248
+  lived: 1514-1574
+  born:
+    date: 1514-02-16
+    place: Feldkirch, Austria
+    lat: 47.24128
+    long: 9.6019
+  died:
+    date: 1574-12-04
+    place: Kassa, Hungary
+    lat: 48.7222588
+    long: 21.2569865
+  note: Kassa, Hungary is now Kosice
+- name: Riedwyl, Hans
+  id: 249
+  lived: 1935-2001
+- name: Rizvi, M. H.
+  id: 250
+- name: Roesle, Emil Eugen
+  id: 251
+  lived: 1875-1962
+  born:
+    place: Germany
+    lat: 51.165691
+    long: 10.451526
+- name: Rorick, George
+  id: 252
+- name: Russell, Henry Norris
+  id: 253
+  lived: 1877-1957
+  born:
+    date: 1877-10-25
+    place: Osyter Bay, NY, USA
+    lat: 40.8656543
+    long: -73.5320685
+  died:
+    place: Princeton, NJ, USA
+    lat: 40.3572976
+    long: -74.6672226
+- name: Süssmilch, Johann Peter
+  id: 254
+  lived: 1707-1767
+  born:
+    date: 1707-09-03
+    place: Zehlendorf, Brandebourg, Germany
+    lat: 52.8
+    long: 13.4
+  died:
+    date: 1767-03-22
+    place: Berlin, Germany
+    lat: 52.519171
+    long: 13.4060912
+- name: Schüpbach, Michel
+  id: 255
+- name: Scheiner, Christopher
+  id: 256
+  lived: 1575-1650
+  born:
+    date: 1575-07-25
+    place: Wald, Swabia, Germany
+    lat: 47.7223025
+    long: 10.5564895
+  died:
+    date: 1650-07-18
+    place: Niesse, Poland
+    lat: 50.4809563
+    long: 17.335461
+- name: Schickard, Wilhelm
+  id: 258
+  lived: 1592-1635
+  born:
+    date: 1592-04-22
+    place: Herrenberg, Germany
+    lat: 48.5950369
+    long: 8.8671577
+  died:
+    date: 1635-10-24
+    place: Tübingen, Germany
+    lat: 48.5216364
+    long: 9.0576448
+- name: Schulze, Johann Heinrich
+  id: 259
+  lived: 1687-1687
+  born:
+    date: 1687-05-12
+    place: Germany
+    lat: 51.165691
+    long: 10.451526
+  died:
+    date: 1687-10-10
+    place: Germany
+    lat: 51.165691
+    long: 10.451526
+- name: Schwabe, Hermann
+  id: 260
+  lived: 1830-1875
+  born:
+    place: Germany
+    lat: 51.165691
+    long: 10.451526
+- name: Scrope, George Julius Poulett
+  id: 261
+  lived: 1797-1876
+  born:
+    date: 1797-03-10
+    place: Waverley Abbey, Surrey, England
+    lat: 51.2120223
+    long: -0.7960002
+  died:
+    date: 1876-01-19
+    place: Cobham, Surrey, England
+    lat: 51.328783
+    long: -0.410856
+- name: Seaman, Valentine
+  id: 262
+  lived: 1770-1817
+  born:
+    date: 1770-04-02
+    place: Queens Country, NY, USA
+    lat: 40.9447944
+    long: -72.9495361
+  died:
+    date: 1817-07-03
+    place: Beekman Street, NY, USA
+    lat: 40.7095975
+    long: -74.0048039
+- name: Senefelder, Aloys
+  id: 263
+  lived: 1771-1834
+  born:
+    date: 1771-11-06
+    place: Prague, Czech Republic
+    lat: 50.0755381
+    long: 14.4378005
+  died:
+    date: 1834-02-26
+    place: Munich, Germany
+    lat: 48.1366069
+    long: 11.5770851
+- name: Shewhart, Walter A.
+  id: 264
+  lived: 1891-1967
+  born:
+    date: 1891-03-18
+    place: New Canton Illinois, USA
+    lat: 39.6361576
+    long: -91.0959713
+  died:
+    place: Troy Hills, New Jersey, USA
+    lat: 40.8528773
+    long: -74.3920964
+- name: Shneiderman, Ben
+  id: 265
+  lived: 1947-
+  born:
+    place: New York, NY, USA
+    lat: 40.7143528
+    long: -74.0059731
+- name: Siegel, J. H.
+  id: 266
+- name: Smith, William
+  id: 267
+  lived: 1769-1839
+  born:
+    date: 1769-03-23
+    place: Churchill, Oxfordshire, England
+    lat: 51.916419
+    long: -1.591156
+  died:
+    date: 1839-08-28
+    place: Northampton, England
+    lat: 52.240477
+    long: -0.902656
+- name: Snell, Willebrord van Roijen
+  id: 268
+  lived: 1580-1626
+  born:
+    date: 1580-06-13
+    place: Leiden, Netherlands
+    lat: 52.1603216
+    long: 4.4939262
+  died:
+    date: 1626-10-30
+    place: Leiden, Netherlands
+    lat: 52.1603216
+    long: 4.4939262
+- name: Snow, John
+  id: 269
+  lived: 1813-1858
+  born:
+    date: 1813-03-16
+    place: Yorkshire, England
+    lat: 54.2503595
+    long: -1.4708553
+  died:
+    date: 1858-06-16
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Southern, John
+  id: 270
+- name: Swayne, Deborah
+  id: 271
+  lived: 1940-2006
+- name: Sylvester, James Joseph
+  id: 272
+  lived: 1814-1897
+  born:
+    date: 1814-09-03
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    date: 1897-03-15
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Talon, Jean
+  id: 273
+  lived: 1626-1694
+  born:
+    date: 1626-01-08
+    place: Chalons-en-Champagne, France
+    lat: 48.956682
+    long: 4.363073
+  died:
+    date: 1694-11-23
+    place: Chalons-en-Champagne, France
+    lat: 48.956682
+    long: 4.363073
+- name: Tartaglia, Niccolo Fontana
+  id: 274
+  lived: 1499-1557
+  born:
+    place: Brescia, Italy
+    lat: 45.5411875
+    long: 10.2194437
+  died:
+    date: 1557-12-13
+    place: Venice, Italy
+    lat: 45.4408474
+    long: 12.3155151
+- name: Thurstone, Louis Leon
+  id: 275
+  lived: 1887-1955
+  born:
+    date: 1887-05-29
+    place: Chicago, Illnois, USA
+    lat: 41.8781136
+    long: -87.6297982
+  died:
+    place: Chapel Hill, NC, USA
+    lat: 35.9131
+    long: -79.0561
+- name: Tierney, Luke
+  id: 276
+  lived: 1954-
+  born:
+    place: New York City, NY, USA
+    lat: 40.7143528
+    long: -74.0059731
+- name: Tufte, Edward
+  id: 277
+  lived: 1942-
+  born:
+    place: Kansas City, USA
+    lat: 39.0997265
+    long: -94.5785667
+- name: Tukey, John W.
+  id: 279
+  lived: 1915-2000
+  born:
+    place: New Bedford, Massachusetts, USA
+    lat: 41.6362152
+    long: -70.934205
+  died:
+    place: New Brunswick, New Jersey, USA
+    lat: 40.4862157
+    long: -74.4518188
+- name: Tukey, Paul A.
+  id: 284
+  note: Distantly related to L. Tukey
+- name: U.S. Bureau of the Census
+  id: 286
+  lived: 1903-
+  born:
+    date: 2007-01-03
+    place: USA
+    lat: 37.09024
+    long: -95.712891
+  note: Formed in 1903
+- name: Unwin, Antony
+  id: 289
+- name: Vauthier, Louis-Léger
+  id: 291
+  lived: 1815-1881
+  born:
+    date: 1815-04-06
+    place: Bergerac, France
+    lat: 44.853806
+    long: 0.483392
+- name: Venn, John
+  id: 292
+  lived: 1834-1923
+  born:
+    date: 1834-08-04
+    place: Hull, England
+    lat: 53.7456709
+    long: -0.3367413
+  died:
+    date: 2004-04-23
+    place: Cambridge, England
+    lat: 52.205337
+    long: 0.121817
+- name: Vinci, Leonardo da
+  id: 293
+  lived: 1452-1519
+  born:
+    date: 1452-04-15
+    place: Vinci, Italy
+    lat: 43.7178919
+    long: 10.9477782
+  died:
+    date: 1519-05-02
+    place: Cloux, Amboise, France
+    lat: 47.410412
+    long: 0.9919638
+- name: Von Foerster, Heinz
+  id: 294
+  lived: 1911-2002
+  born:
+    place: Vienna, Italy
+    lat: 43.777227
+    long: 7.348692
+  died:
+    date: 2010-02-02
+    place: Pescadero, California, USA
+    lat: 37.2551636
+    long: -122.3830152
+- name: Wainer, Howard
+  id: 295
+  lived: 1943-
+  born:
+    place: New York, NY, USA
+    lat: 40.7143528
+    long: -74.0059731
+- name: Walker, Francis Amasa
+  id: 297
+  lived: 1840-1897
+  born:
+    date: 1840-07-02
+    place: Boston, MA, USA
+    lat: 42.3584308
+    long: -71.0597732
+  died:
+    date: 1897-01-05
+    place: Boston, MA, USA
+    lat: 42.3584308
+    long: -71.0597732
+- name: Warne, Frank Julian
+  id: 298
+  lived: 1874-1948
+  born:
+    date: 1874-03-18
+  died:
+    place: USA
+    lat: 37.09024
+    long: -95.712891
+- name: Washburne, J. N.
+  id: 299
+- name: Watt, James
+  id: 300
+  lived: 1736-1819
+  born:
+    date: 1736-01-19
+    place: Greenock, Scotland
+    lat: 55.956476
+    long: -4.771983
+  died:
+    date: 1819-08-19
+    place: Handsworth, England
+    lat: 52.5094179
+    long: -1.938412
+- name: Wegman, Edward
+  id: 301
+  lived: 1943-
+  born:
+    place: Terra Haute, Indiana, USA
+    lat: 39.4667034
+    long: -87.4139092
+- name: Wheatstone, Charles
+  id: 302
+  lived: 1802-1875
+  born:
+    date: 1802-02-06
+    place: Gloucester, England
+    lat: 51.8642449
+    long: -2.238156
+  died:
+    date: 1875-10-19
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: White, B. W.
+  id: 303
+- name: Wilkinson, Leland
+  id: 304
+  lived: 1944-
+- name: Wills, Graham
+  id: 305
+- name: Witt, Jan de
+  id: 307
+  lived: 1625-1672
+  born:
+    date: 1625-09-24
+    place: Dordrecht, Netherlands
+    lat: 51.797387
+    long: 4.6734789
+  died:
+    date: 1672-08-20
+    place: The Hague, Netherlands
+    lat: 52.0704978
+    long: 4.3006999
+- name: Wren, Christopher
+  id: 308
+  lived: 1632-1723
+  born:
+    date: 1632-10-20
+    place: East Knoyle, Wiltshire, England
+    lat: 51.072333
+    long: -2.172212
+  died:
+    date: 1723-02-25
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Wright, Sewall
+  id: 309
+  lived: 1889-1988
+  born:
+    date: 1889-12-21
+    place: Melrose, MA, USA
+    lat: 42.4584292
+    long: -71.0661633
+  died:
+    place: Madison, Wisconsin, USA
+    lat: 43.0730517
+    long: -89.4012302
+- name: Young, Forrest
+  id: 310
+  lived: 1940-2006
+  born:
+    place: Los Angeles, CA, USA
+    lat: 34.0522
+    long: -118.2428
+  died:
+    place: Chapel Hill, NC, USA
+    lat: 35.9131
+    long: -79.0561
+- name: Zeuner, Gustav
+  id: 311
+  lived: 1828-1907
+  born:
+    date: 1828-11-30
+    place: Chemnitz, Germany
+    lat: 50.827845
+    long: 12.9213697
+  died:
+    place: Dresden, Germany
+    lat: 51.0504088
+    long: 13.7372621
+- name: Zworykin, Vladimir Kosma
+  id: 312
+  lived: 1889-1982
+  born:
+    date: 1889-07-20
+    place: Murom, Russia
+    lat: 55.5666667
+    long: 42.0333333
+  died:
+    place: Princeton, NJ, USA
+    lat: 40.3572976
+    long: -74.6672226
+- name: de Moivre, Abraham
+  id: 313
+  lived: 1667-1754
+  born:
+    date: 1667-05-26
+    place: Vitry le Francois, Champagne, France
+    lat: 48.7213287
+    long: 4.5816533
+  died:
+    date: 1754-11-27
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+- name: Verhulst, Pierre-François
+  id: 314
+  lived: 1804-1849
+  born:
+    date: 1804-10-28
+    place: Brussels, Belgium
+    lat: 50.8503396
+    long: 4.3517103
+  died:
+    date: 1849-02-15
+    place: Brussels, Belgium
+    lat: 50.8503396
+    long: 4.3517103
+- name: Martonne, Emmanuel de
+  id: 317
+  lived: 1873-1955
+  born:
+    date: 1873-04-01
+    place: Chabris, France
+    lat: 47.25447
+    long: 1.654295
+  died:
+    place: Sceaux, France
+    lat: 48.778016
+    long: 2.295092
+- name: Adams, John
+  id: 318
+  lived: 1650-1738
+  born:
+    place: Shropshire, England
+    lat: 52.5864845
+    long: -2.7037501
+  note: Birth year is approximate
+- name: Bowley, Arthur L.
+  id: 319
+  lived: 1869-1957
+  born:
+    date: 1869-11-06
+    place: Bristol, England
+    lat: 51.454513
+    long: -2.58791
+  died:
+    place: Surrey, England
+    lat: 51.2622513
+    long: -0.4672517
+- name: Freeth, Tony
+  id: 320
+  lived: 1947-
+- name: Helmholtz, Herman
+  id: 321
+  lived: 1821-1894
+  born:
+    date: 1821-08-31
+    place: Potsdam, Germany
+    lat: 52.3941887
+    long: 13.072691
+  died:
+    date: 1894-09-08
+    place: Charlottenburg, Germany
+    lat: 52.5167
+    long: 13.3
+- name: Rosling, Hans
+  id: 322
+  lived: 1948-
+  born:
+    place: Uppsala, Sweden
+    lat: 59.8585638
+    long: 17.6389267
+- name: Apperley, Mark D.
+  id: 323
+- name: Spence, Robert
+  id: 324
+  lived: 1933-
+  born:
+    place: Birthplace Hull, Yorkshire, England
+    lat: 52.3555177
+    long: -1.1743197
+- name: Tzavaras, I.
+  id: 325
+- name: Stigler, Stephen M.
+  id: 326
+- name: Flanagan, Jim
+  id: 327
+- name: Krzywinski, Martin. I.
+  id: 329
+  lived: '1971'
+  born:
+    place: Warsaw, Poland
+    lat: 52.2296756
+    long: 21.0122287
+- name: Laplace, Pierre-Simon, Marquis de
+  id: 330
+  lived: 1749-1827
+  born:
+    date: 1749-03-23
+    place: Beaumont-en-Auge, Normandy, France
+    lat: 49.278363
+    long: 0.111144
+  died:
+    date: 1827-02-05
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Legendre, Adrien Marie
+  id: 331
+  lived: 1752-1833
+  born:
+    date: 1752-09-18
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    date: 1833-01-10
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Simpson, Thomas
+  id: 332
+  lived: 1710-1761
+  born:
+    date: 1710-08-20
+    place: Market Bosworth, Leicestershire, England
+    lat: 52.623465
+    long: -1.40784
+  died:
+    date: 1761-05-14
+    place: Market Bosworth, Leicestershire, England
+    lat: 52.623465
+    long: -1.40784
+- name: Edgeworth, Francis Ysidro
+  id: 333
+  lived: 1845-1926
+  born:
+    date: 1845-02-08
+    place: Edgeworthstown, County Longford, Ireland
+    lat: 53.6956862
+    long: -7.608493
+  died:
+    place: Oxford, Oxfordshire, England
+    lat: 51.751724
+    long: -1.255285
+- name: Fechner, Gustav Theodor
+  id: 334
+  lived: 1801-1887
+  born:
+    date: 1801-04-19
+    place: Groß Särchen, Germany
+    lat: 51.369643
+    long: 14.31247
+  died:
+    date: 1887-11-18
+    place: Leipzig, Germany
+    lat: 51.3396955
+    long: 12.3730747
+- name: Pearson, Karl
+  id: 335
+  lived: 1857-1936
+  born:
+    date: 1857-03-27
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    place: Coldharbour, Surrey, England
+    lat: 51.181289
+    long: -0.357745
+- name: de Colmar, Charles Xavier Thomas
+  id: 336
+  lived: 1785-1870
+  born:
+    date: 1785-05-05
+    place: Colmar, France
+    lat: 48.0793589
+    long: 7.358512
+  died:
+    date: 1870-03-12
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+- name: Serjev
+  id: 338
+  prefix: Lt.
+  lived: 1800s
+- name: Ezekial, Mordecai J. B.
+  id: 339
+  lived: 1899-1974
+  born:
+    date: 1899-05-10
+    place: Richmond, Virginia, USA
+    lat: 37.5407246
+    long: -77.4360481
+  died:
+    place: Washington, D.C, USA
+    lat: 38.8951118
+    long: -77.0363658
+- name: Lovelace, Ada
+  id: 340
+  lived: 1815-1852
+  born:
+    date: 1815-02-10
+    place: London, England
+    lat: 51.5073346
+    long: -0.1276831
+  died:
+    date: 1852-11-07
+    place: Marylebone, London, England
+    lat: 51.52199
+    long: -0.158945
+- name: Utrilla, Pilar
+  id: 341
+  born:
+    place: Spain
+- name: Brandes, Heinrich Wilhelm
+  id: 342
+  lived: 1777-1834
+  born:
+    date: 1777-07-27
+    place: Groden, Germany
+    lat: 51.4039954
+    long: 13.5729398
+  died:
+    date: 1834-05-17
+    place: Leipzig, Germany
+    lat: 51.3396955
+    long: 12.3730747
+- name: Wickham, Hadley
+  id: 343
+  lived: 1979-
+  born:
+    place: Wellington, New Zealand
+    lat: -41.2889
+    long: 174.7772
+- name: Du Bois, William Edward Burghardt
+  id: 352
+  lived: 1868-1963
+  born:
+    date: 1868-02-23
+    place: Great Barrington, Massachusetts
+  died:
+    place: Accra, Ghana
+- name: Stummer, Joseph
+  id: 353
+  suffix: von Traunfels
+  lived: 1808-1891
+  born:
+    date: 1808-03-18
+    place: Korneuburg, Germany
+  died:
+    date: 1891-02-18
+    place: Vienna, Austria

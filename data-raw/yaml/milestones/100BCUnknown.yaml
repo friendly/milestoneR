@@ -1,0 +1,41 @@
+slug: 100 BCUnknown
+id: 283
+date: -100
+date_label: 100 BC
+tag: The first mechanical calculator
+description: '  Normal 0   false false false        MicrosoftInternetExplorer4       The
+  Antikythera Mechanism is a unique Greek geared device, constructed around the end
+  of the second century bc. It is known that it calculated and displayed celestial
+  information, particularly cycles such as the phases of the moon and a luni-solar
+  calendar.'
+location: Antikythera, Greece
+aspect: Technology
+subject: Physical
+keywords:
+  - antikythera
+  - calculator
+references:
+  - Freeth:2006
+media:
+  - type: image
+    file: antikythera/Antikythera.jpg
+    title: Antikythera
+    caption: An ancient mechanical calculator also described as the first known mechanical
+      computer designed to calculate astronomical positions.
+  - type: image
+    file: antikythera/Antikythera-mechanism.png
+    title: Antikythera mechanism
+    caption: Schematic depiction of Antikythera mechanism
+  - type: image
+    file: antikythera/Antikythera-front.JPG
+    title: Antikythera front view
+    caption: Antikythera front gears and dials
+status: published
+added: 2009-11-10
+modified: 2012-09-14
+note: Calendars were important to ancient societies for timing agricultural activity
+  and fixing religious festivals. Eclipses and planetary motions were often interpreted
+  as omens, while the calm regularity of the astronomical cycles must have been philosophically
+  attractive in an uncertain and violent world. Named after its place of discovery
+  in 1901 in a Roman shipwreck, the Antikythera Mechanism is technically more complex
+  than any known device for at least a millennium afterwards (Freeth et al., 2006).

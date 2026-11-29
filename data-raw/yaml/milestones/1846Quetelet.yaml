@@ -1,0 +1,22 @@
+slug: 1846Quetelet
+id: 122
+date: 1846
+tag: Normal curve
+description: Results of sampling from urns shown as symmetrical histograms, with limiting
+  "curve of possibility'' (later called the normal curve)
+location: Belgium
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - normal curve
+authors:
+  - Quetelet, Adolphe
+references:
+  - Quetelet:1846
+media:
+  - type: image
+    file: dan/quetelet-binomial.jpg
+    title: Quetelet's graph of a binomial distribution, 999 trials
+status: published
+added: 2008-07-17
+modified: 2008-07-17

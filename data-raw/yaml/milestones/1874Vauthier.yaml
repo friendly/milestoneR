@@ -1,0 +1,35 @@
+slug: 1874Vauthier
+id: 145
+date: 1874
+tag: Statistical contour map
+description: Population contour map (population density shown by contours), the first
+  statistical use of a contour map
+location: France
+aspect: Cartography
+subject: Human
+keywords:
+  - contour map
+  - population density
+authors:
+  - Vauthier, Louis-Léger
+references:
+  - Vauthier:1874
+media:
+  - type: image
+    file: vauthier-ill01.jpg
+    title: Estuaire de la Seine en 1834
+  - type: image
+    file: vauthier2.jpg
+    title: Vauthier contour map
+  - type: image
+    file: icons/vauthier.gif
+    title: Vauthier contour map
+  - type: image
+    file: portraits/vauthier.jpg
+    title: Vauthier portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Louis-L\%C3\%A9ger_Vauthier
+    title: 'Wikipedia: Louis-Léger Vauthier'
+status: published
+added: 2008-07-17
+modified: 2008-07-17

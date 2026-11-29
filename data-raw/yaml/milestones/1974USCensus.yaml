@@ -1,0 +1,23 @@
+slug: 1974USCensus
+id: 234
+date: 1974
+tag: Bivariate matrix
+description: Color-coded bivariate matrix to represent two intervally measured variables
+  in a single map (Urban Atlas series)[but see Georg von Mayr in 1874 cite[Fig. XIX]{vonMayr:1874}
+  for first use]
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - census
+authors:
+  - U.S. Bureau of the Census
+references:
+  - USCensus:1974
+media:
+  - type: image
+    file: cdcstomach.gif
+    title: CDC map of incidence of stomach cancer
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,38 @@
+slug: 1811Humboldt
+id: 92
+date: 1811
+tag: Subdivided bar graph
+description: Charts using subdivided bar graphs, and superimposed squares, showing
+  the relative size of Mexican territories and populations in the colonies
+location: Germany
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - bar graph
+authors:
+  - Humboldt, Alexander von
+references:
+  - Humboldt:1811
+media:
+  - type: image
+    file: humboldt/humboldt1805-chimborazo.jpg
+    title: Cross-section diagram of the Chimborazo, 1805--07
+  - type: image
+    file: rumsey/vonhumboldt-00173023.jpg
+    title: von Humboldt charts
+  - type: image
+    file: portraits/humboldt.jpg
+    title: Humboldt portrait
+  - type: image
+    file: portraits/humboldt1.jpg
+    title: Humboldt portrait
+    caption: young
+  - type: link
+    url: http://www.19e.org/personnages/etranger/humboldt.htm
+    title: Humboldt biography (French)
+  - type: link
+    url: http://www.humboldt.edu/~german/Alex/ALEX1.HTM
+    title: von Humboldt biography
+status: published
+added: 2008-07-17
+modified: 2012-11-21

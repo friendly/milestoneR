@@ -1,0 +1,28 @@
+slug: 1983Tufte
+id: 256
+date: 1983
+tag: Graphical esthetics
+description: 'Esthetics and information integrity for graphics defined and illustrated
+  (some concepts: "data-ink ratio'''', "lie factor'''')'
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - data-ink ratio
+  - lie factor
+authors:
+  - Tufte, Edward
+references:
+  - Tufte:1983
+  - Tufte:1990
+  - Tufte:1997
+media:
+  - type: image
+    file: portraits/tufte.gif
+    title: Tufte portrait
+  - type: link
+    url: http://www.washington.edu/computing/training/560/zz-tufte.html
+    title: Graphics and web design according to Tufte's principles
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,23 @@
+slug: 1981Tukey
+id: 251
+date: 1981
+tag: Draftsman display
+description: The "draftsman display'' for three-variables (leading soon to the "scatterplot
+  matrix'') and initial ideas for conditional plots and sectioning (leading later
+  to "coplots'' and "trellis displays'')
+location: Bell Labs, USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - draftsman display
+  - scatterplot matrix
+  - coplot
+  - trellis display
+authors:
+  - Tukey, John W.
+  - Tukey, Paul A.
+references:
+  - TukeyTukey:1981
+status: published
+added: 2001-10-02
+modified: 2008-07-17

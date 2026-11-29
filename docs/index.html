@@ -12,10 +12,10 @@
 <link rel="icon" sizes="any" href="favicon.ico">
 <link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Access the Database of the Milestones Project">
@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,11 +62,14 @@
 <img src="logo.png" class="logo" alt=""><h1 id="milestoner-">milestoneR <a class="anchor" aria-label="anchor" href="#milestoner-"></a>
 </h1>
 </div>
-<p>The goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in <a href="http://datavis.ca/milestones" class="external-link uri">http://datavis.ca/milestones</a> and other applications on this site, such as the <a href="http://www.datavis.ca/milestones-cal/" class="external-link">Milestones Calendar</a>. This project is described in Friendly et al. (2015).</p>
-<p>Another goal is to document what we have done to create a database comprised of important events in this history, combined with source images, external links, references, etc. to make this useful for further research.</p>
+<p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in <a href="http://datavis.ca/milestones" class="external-link uri">http://datavis.ca/milestones</a> and other applications on this site, such as the <a href="http://www.datavis.ca/milestones-cal/" class="external-link">Milestones Calendar</a>. The technical details are described in <a href="http://datavis.ca/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2007).</p>
+<ul>
+<li><p>To do this, I document what we have done to create a database comprised of important events in this history, combined with source images, external links, references, etc. to make this useful for further research.</p></li>
+<li><p>Another goal is to begin to explore ways to analyze and visualize this history, for example with categories for milestones events (<code>subject</code>, <code>aspect</code>) and various kinds of timelines. This part is a work in progress. <a href="https://github.com/friendly/milestoneR/issues" class="external-link">Suggestions, comments, issues</a> and collaborators are welcome!</p></li>
+</ul>
 <p>No attempt is made here to replicate the interactive features of the <a href="http://datavis.ca/milestones" class="external-link">Milestones site</a>, which include:</p>
 <ul>
-<li>overview pages for time periods, such as <a href="https://datavis.ca/milestones/index.php?group=1700s" class="external-link">1700-1799: New graphic forms</a>, or <a href="https://datavis.ca/milestones/index.php?group=1850%2B" class="external-link">1850-1899: Golden Age of data graphics</a>
+<li>overview pages for time periods, such as <a href="https://datavis.ca/milestones/index.php?group=1700s" class="external-link">1700-1799: New graphic forms</a>, or <a href="https://datavis.ca/milestones/index.php?group=1850%2B" class="external-link">1850-1899: Golden Age of data graphics</a>, or <a href="https://datavis.ca/milestones/index.php?group=1900%2B" class="external-link">1900-1949: Modern Dark Ages</a>
 </li>
 <li>A <a href="https://www.datavis.ca/milestones-cal/" class="external-link">Milestones calendar</a> listing birthdays, death days and the days of significant events associated with individuals in the history of data visualization.</li>
 <li>A <a href="https://datavis.ca/milestones/index.php?page=keyword+index" class="external-link">keyword index</a>
@@ -397,7 +400,8 @@ Milestones database schema
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <p>Friendly, M. (2005). Milestones in the History of Data Visualization: A Case Study in Statistical Historiography. In C. Weihs &amp; W. Gaul (Eds.), <em>Classification: The Ubiquitous Challenge</em> (pp. 34–52). Springer. <a href="http://datavis.ca/papers/gfkl.pdf" class="external-link uri">http://datavis.ca/papers/gfkl.pdf</a></p>
-<p>Friendly, M., Sigal, M. &amp; Harnanansingh, D. (2015). “The Milestones Project: A Database for the History of Data Visualization.” In Kimball, M. &amp; Kostelnick, C. (Eds.) <em>Visible Numbers: The History of Data Visualization</em>, Chapter 10. London, UK: Ashgate Press. <a href="http://datavis.ca/papers/MilestonesProject.pdf" class="external-link">preprint</a></p>
+<p>Friendly, M. (2007). A Brief History of Data Visualization. In C. Chen, W. Härdle, &amp; A. Unwin (Eds.), <em>Handbook of Computational Statistics: Data Visualization</em>: Vol. III (pp. 1–34). Springer-Verlag. <a href="https://www.datavis.ca/papers/hbook.pdf" class="external-link uri">https://www.datavis.ca/papers/hbook.pdf</a></p>
+<p>Friendly, M., Sigal, M. &amp; Harnanansingh, D. (2015). “The Milestones Project: A Database for the History of Data Visualization.” In Kimball, M. &amp; Kostelnick, C. (Eds.) <em>Visible Numbers: The History of Data Visualization</em>, Chapter 10. London, UK: Ashgate Press. <a href="http://datavis.ca/papers/MilestonesProject.pdf" class="external-link uri">http://datavis.ca/papers/MilestonesProject.pdf</a></p>
 </div>
 </div>
 
@@ -449,7 +453,7 @@ Milestones database schema
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

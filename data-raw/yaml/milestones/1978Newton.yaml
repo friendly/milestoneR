@@ -1,0 +1,20 @@
+slug: 1978Newton
+id: 246
+date: 1978
+tag: Linked brushing
+description: Original invention of linked brushing (highlighting of observations selected
+  in one display in another display of the same data), although in a manner different
+  from how we see it in today's systems
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - brushing
+  - interactive graphics
+authors:
+  - Newton, Carol
+references:
+  - Newton:1978
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,29 @@
+slug: 1981Hartigan
+id: 249
+date: 1981
+tag: Mosaic display
+description: Mosaic display to represent frequencies in a multiway contingency table
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - table!contingency
+  - mosaic plot
+  - contingency table
+authors:
+  - Kleiner, Beat
+  - Hartigan, John
+references:
+  - HartiganKleiner:1984
+  - Friendly:2002:mosahist
+  - HartiganKleiner:1981
+media:
+  - type: image
+    file: mosaic31.gif
+    title: Mosaic display á la Hartigan and Kleiner
+  - type: image
+    file: HartiganKleiner1984.jpg
+    title: Hartigan & Kleiner 5-way mosaic of TV ratings (629 x 663; 105K)
+status: published
+added: 2008-07-17
+modified: 2009-04-13

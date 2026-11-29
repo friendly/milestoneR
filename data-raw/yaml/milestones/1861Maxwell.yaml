@@ -1,0 +1,27 @@
+slug: 1861Maxwell
+id: 131
+date: 1861
+tag: Trichromatic process
+description: Invention of the trichromatic process for making color photographs, by
+  taking three monochrome images through red, green and blue filters
+location: England, UK
+aspect: Technology
+subject: Other
+keywords:
+  - trichromatic process
+  - photography!color
+authors:
+  - Maxwell, James Clerk
+media:
+  - type: image
+    file: portraits/maxwell.jpg
+    title: Maxwell portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Maxwell.html
+    title: Maxwell biography
+  - type: link
+    url: http://www.visitrannoch.com/james-maxwell.htm
+    title: Maxwell biography
+status: published
+added: 2007-02-01
+modified: 2012-11-21

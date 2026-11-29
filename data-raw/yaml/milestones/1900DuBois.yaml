@@ -1,0 +1,29 @@
+slug: 1900Du Bois
+id: 301
+date: 1900
+tag: American Negro Exhibit in Paris
+description: At the Paris Exposition in 1900, W. E. B. Du Bois compiled an exhibit
+  of hundreds of graphs and photographs depicting the history of Negroes in America,
+  including over 60 statistical charts, graphs and maps.
+location: Paris, France
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - ( racism [
+  - america [
+  - black [
+  - negro ]])
+authors:
+  - Du Bois, William Edward Burghardt
+references:
+  - DuBois:1900:Georgia
+media:
+  - type: link
+    url: https://blogs.loc.gov/picturethis/2014/02/du-boiss-american-negro-exhibit-for-the-1900-paris-exposition/
+    title: African American Photographs Assembled for 1900 Paris Exposition
+  - type: image
+    file: WEB_DuBois.jpg
+    title: Du Bois portrait
+status: published
+added: 2019-08-15
+modified: 2019-08-15

@@ -1,0 +1,41 @@
+slug: 1614Napier
+id: 31
+date: 1614
+tag: Logarithmic tables
+description: Invention of logarithms, and the first published tables of logarithms.
+location: Edinburgh, Scotland
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - logarithm
+authors:
+  - Napier, John
+references:
+  - Napier:1614
+media:
+  - type: image
+    file: dan/napier_logtable.jpg
+    title: Two pages from Napier's table of logarithms
+  - type: image
+    file: dan/napier_spherical_triangles.jpg
+    title: Diagram of spherical triangles from
+  - type: image
+    file: portraits/napier.jpg
+    title: Napier portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Napier.html
+    title: Biography of Napier
+  - type: image
+    file: napier/napier1614-loglin.jpg
+    title: Linear and logarithmic scales
+  - type: link
+    url: http://www.17centurymaths.com/contents/napiercontents.html
+    title: 'English translation of  John Napier : Mirifici Logarithmorum Canonis Descriptio...by
+      Ian Bruce'
+status: published
+added: 2008-07-17
+modified: 2009-10-13
+note: In 1617, the year of his death, Napier invented a calculating device, called
+  "Napier's Bones," based on logarithms to facilitate multiplication and division.
+  Napier was also the first to describe the systematic use of the decimal point in
+  representing the result of long division.

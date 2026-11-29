@@ -1,0 +1,40 @@
+slug: 1861Galton
+id: 130
+date: 1861
+tag: Modern weather map
+description: The modern weather map, a chart showing area of similar air pressure
+  and barometric changes by means of glyphs displayed on a map. These led to the discovery
+  of the anti-cyclonic movement of wind around low-pressure areas
+location: UK
+aspect: Cartography
+subject: Physical
+keywords:
+  - weather map
+  - glyph
+authors:
+  - Galton, Francis
+references:
+  - Galton:1861
+media:
+  - type: image
+    file: galton-weather-charts2.gif
+    title: Galton's 1881 weather chart
+  - type: image
+    file: portraits/galton-furse.gif
+    title: Galton portrait
+    caption: by Furse
+  - type: link
+    url: http://www.mugu.comhttp://galton.org/essays/1870-1879/galton-1870-barometric.pdfgalton/essays/1870-1879/galton-1870-barometric.pdf
+    title: Galton's 1870 Barometric Predictions of Weather
+  - type: link
+    url: http://galton.org/essays/1860-1869/galton-1861-charts.pdf
+    title: Galton's 1861 Meteorological Charts
+  - type: image
+    file: galton/galton1863-7-s.jpg
+    title: 1861, Dec.7. Morning, Afternoon, Evening.
+  - type: image
+    file: galton/galton1863-summary1-s.jpg
+    title: Charts of the temprature, wind, rain and borometer in the morning.
+status: published
+added: 2007-02-01
+modified: 2012-11-21

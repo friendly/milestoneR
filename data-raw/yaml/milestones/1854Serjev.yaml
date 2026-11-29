@@ -1,0 +1,27 @@
+slug: 1854Serjev
+id: 292
+date: 1854
+tag: Train schedule graphic
+description: An augmented graphic representation of a train schedule for 35 railways
+  stations, between St. Petersburg and Moscow. This was designed by Lt. Sergev in
+  1854.
+location: Russia
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - schedule!train
+authors:
+  - Serjev
+references:
+  - Wainer-Harik:2013
+media:
+  - type: image
+    file: sergeev/Sergeev1854-trains_small.jpg
+    title: Graphic train schedule with map
+    caption: Published in St. Petersburg in May of 1854.
+  - type: image
+    file: sergeev/Sergeev1854-trains_bottom.jpg
+    title: Graphic train schedule
+status: published
+added: 2012-08-28
+modified: 2012-09-14

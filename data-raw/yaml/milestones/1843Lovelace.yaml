@@ -1,0 +1,23 @@
+slug: 1843Lovelace
+id: 295
+date: 1843
+tag: First Programme
+description: Ada Lovelace was known as the first programmer for her work in 1843 with
+  Charles Babbage. She wrote a series of instructions for his proposed machanical
+  computer.
+location: London
+aspect: Technology
+subject: Other
+keywords:
+  - lovelace programmer
+authors:
+  - Lovelace, Ada
+media:
+  - type: image
+    file: portraits/lovelace.jpg
+    title: Lovelace portrait
+  - type: link
+    url: http://www.biography.com/people/ada-lovelace-20825323
+    title: Brief Biography
+status: published
+modified: 2012-12-08

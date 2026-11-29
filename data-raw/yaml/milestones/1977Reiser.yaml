@@ -1,0 +1,21 @@
+slug: 1977Reiser
+id: 244
+date: 1977
+tag: Cartesian rectangle
+description: '"Cartesian rectangle'''' to represent 2 x 2 table, experimentally tested
+  against other forms'
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Reiser, Mark
+  - Wainer, Howard
+references:
+  - WainerReiser:1976
+media:
+  - type: image
+    file: portraits/HowardWainer.jpg
+    title: Wainer portrait
+status: published
+added: 2008-07-17
+modified: 2012-11-30

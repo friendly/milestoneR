@@ -1,0 +1,25 @@
+slug: 1767Lambert
+id: 72
+date:
+  - 1767
+  - 1796
+tag: Graphical analysis
+description: Repeated systematic application of graphical analysis (line graphs applied
+  to empirical measurements)
+location: Germany
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - line graph
+authors:
+  - Lambert, Johann Heinrich
+media:
+  - type: image
+    file: Lambert1765-evaporation.jpg
+    title: Graph of evaporation of water vs. time
+status: published
+added: 2008-07-17
+modified: 2008-07-17
+note: Lambert was one of the first to use graphs to analyze experimental data, and
+  to use graphical calculation, e.g., computing the slopes of curves to estimate rates
+  of change.

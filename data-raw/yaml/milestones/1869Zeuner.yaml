@@ -1,0 +1,27 @@
+slug: 1869Zeuner
+id: 134
+date: 1869
+tag: Stereogram
+description: Three-dimensional population surface or "stereogram,'' with axonometric
+  projection to show curves of various "slices'' (sometimes known as a "Zeuner diagram)''
+location: Germany
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - stereogram
+  - diagram!zeuner
+  - projection!anonometric
+authors:
+  - Zeuner, Gustav
+references:
+  - Zeuner:1869
+media:
+  - type: image
+    file: portraits/Zeuner.jpg
+    title: Zeuner portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Gustav_Zeuner
+    title: 'Wiklipedia: Zeuner biography'
+status: published
+added: 2008-07-17
+modified: 2008-07-17

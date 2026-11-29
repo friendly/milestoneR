@@ -1,0 +1,33 @@
+slug: 1669Huygens
+id: 46
+date: 1669
+tag: Life table
+description: First graph of a continuous distribution function, a graph of Gaunt's
+  life table, and a demonstration of how to find the median remaining lifetime for
+  a person of given age
+location: Netherlands
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - distribution function
+  - life table
+  - median
+  - table!life
+authors:
+  - Huygens, Christiaan
+references:
+  - Boyer:1947
+media:
+  - type: image
+    file: huygens-graph.gif
+    title: Huygens graph
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Huygens.html
+    title: Huygens - Biographical sketch
+  - type: link
+    url: http://www.phys.uu.nl/~huygens/bibl_oeuvrescompletes_en.htm
+    title: Complete works of Huygens
+status: published
+added: 2008-07-17
+modified: 2008-07-17
+note: 'Source: correspondence between Huygens and his brother Lodewijk.'

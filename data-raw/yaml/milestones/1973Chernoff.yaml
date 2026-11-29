@@ -1,0 +1,31 @@
+slug: 1973Chernoff
+id: 231
+date: 1973
+tag: Chernoff faces
+description: Cartoons of human face to represent multivariate data
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - multivariate data
+  - multivariate data!faces
+authors:
+  - Chernoff, Herman
+references:
+  - Chernoff:1973
+media:
+  - type: image
+    file: faceautm.gif
+    title: Faces plot of automobile data, by origin
+  - type: image
+    file: portraits/chernoff.gif
+    title: Chernoff portrait
+  - type: link
+    url: http://people.cs.uchicago.edu/~wiseman/chernoff/
+    title: Chernoff faces Java applet
+  - type: link
+    url: http://www.stat.harvard.edu/People/Faculty/Herman_Chernoff/Herman_Chernoff_Index.html
+    title: Chernoff CV and portrait
+status: published
+added: 2008-07-17
+modified: 2008-07-17

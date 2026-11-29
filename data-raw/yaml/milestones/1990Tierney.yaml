@@ -1,0 +1,26 @@
+slug: 1990Tierney
+id: 264
+date: 1990
+tag: Lisp-Stat
+description: Lisp-Stat, an object-oriented environment for statistical computing and
+  dynamic graphics
+location: USA
+aspect: Technology
+subject: Mathematical
+authors:
+  - Tierney, Luke
+references:
+  - Tierney:1990
+media:
+  - type: image
+    file: people/LukeTierney.jpg
+    title: Luke Tierney portrait
+  - type: link
+    url: http://www.stat.umn.edu/booklet/luke/homepage.html
+    title: Tierney home page
+  - type: link
+    url: http://www.stat.umn.edu/~luke/xls/xlsinfo/xlsinfo.html
+    title: Lisp-Stat information
+status: published
+added: 2008-07-17
+modified: 2008-07-17

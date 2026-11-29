@@ -1,0 +1,26 @@
+slug: 1556Tartaglia
+id: 21
+date: 1556
+tag: Land survey
+description: Development of a method to fix position and survey land using compass-bearing
+  and distance. (Tartaglia is better known for discovering a method to solve cubic
+  equations)
+location: Italy
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - equations!cubic
+authors:
+  - Tartaglia, Niccolo Fontana
+references:
+  - Tartaglia:1556
+media:
+  - type: image
+    file: portraits/tartaglia.jpg
+    title: Tartaglia portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Tartaglia.html
+    title: Tartaglia biography
+status: published
+added: 2004-10-03
+modified: 2008-07-17

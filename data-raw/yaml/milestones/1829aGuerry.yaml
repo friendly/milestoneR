@@ -1,0 +1,23 @@
+slug: 1829aGuerry
+id: 103
+date: 1829
+tag: Comparative choropleth map
+description: The first comparative choropleth thematic maps, showing crimes against
+  persons and crimes against property in relation to level of instruction by departments
+  in France
+location: France
+aspect: Cartography
+subject: Human
+authors:
+  - Balbi, Adriano
+  - Guerry, André Michel
+references:
+  - BalbiGuerry:1829
+  - Guerry:1832
+media:
+  - type: image
+    file: guerry/guerry-balbi-600s.jpg
+    title: Balbi-Guerry maps
+status: published
+added: 2008-07-17
+modified: 2012-08-16

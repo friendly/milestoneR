@@ -1,0 +1,38 @@
+slug: 1981Furnas
+id: 250
+date: 1981
+tag: Fisheye view
+description: 'Fisheye view: an idea to provide focus and greater detail in areas of
+  interest of a large amount of information, while retaining the surrounding context
+  in much less detail'
+location: USA
+aspect: Other
+subject: Other
+keywords:
+  - fisheye view
+authors:
+  - Furnas, George W.
+references:
+  - Furnas:1981
+media:
+  - type: link
+    url: http://www.cs.indiana.edu/hyplan/tkeahey/research/nlm/images/introImage.gif
+    title: Fisheye view of central Washington, D.C.
+  - type: image
+    file: fisheye-map.gif
+    title: Fisheye view of central Washington, D.C.
+  - type: link
+    url: http://www.cs.indiana.edu/hyplan/tkeahey/research/fad/images/app-image.gif
+    title: Fisheye view of central Washington, D.C.
+  - type: link
+    url: http://www.cs.indiana.edu/hyplan/tkeahey/research/nlm/nlm.html
+    title: Nonlinear magnification home page
+  - type: link
+    url: http://www.si.umich.edu/~furnas/
+    title: Furnas home page
+  - type: link
+    url: http://www.si.umich.edu/~furnas/Papers/FisheyeCHI86.pdf
+    title: Generalised fisheye views paper (pdf)
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,26 @@
+slug: 6200BCUnknown
+id: 1
+date: -6200
+date_label:
+  - '-6200'
+  - c. 6200 BC
+tag: Oldest known map?
+description: The oldest known map? (There are several claimants for this honor.)
+location: Museum at Konya, Turkey
+aspect: Cartography
+subject: Physical
+keywords:
+  - map
+media:
+  - type: image
+    file: oldest-map.jpg
+    title: Konya town map
+  - type: link
+    url: http://www.atamanhotel.com/catalhoyuk/oldest-map.html
+    title: Town map, with an errupting volcano (Hasan Daö?) and the Konya plain
+  - type: link
+    url: http://www.henry-davis.com/MAPS/Ancient%20Web%20Pages/100mono.html
+    title: An extended description of the most ancient maps
+status: published
+added: 2005-10-01
+modified: 2008-10-01

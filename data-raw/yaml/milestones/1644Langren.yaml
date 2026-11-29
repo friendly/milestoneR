@@ -1,0 +1,22 @@
+slug: 1644Langren
+id: 38
+date: 1644
+tag: 1st data graph
+description: 'First visual representation of statistical data: variations in determination
+  of longitude between Toledo and Rome'
+location: Spain
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - longitude
+authors:
+  - Langren, Michael F. van
+references:
+  - Langren:1644
+media:
+  - type: image
+    file: tufte/langren.jpg
+    title: Langren image
+status: published
+added: 2008-07-17
+modified: 2009-03-30

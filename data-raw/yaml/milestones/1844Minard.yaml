@@ -1,0 +1,28 @@
+slug: 1844Minard
+id: 120
+date: 1844
+tag: Tableau-graphique
+description: '"Tableau-graphique'''' showing transportation of commercial traffic
+  by variable-width (distance), divided bars (height $sim$ amount), area $sim$ cost
+  of transport [An early form of the mosaic plot.]'
+location: France
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - mosaic plot
+authors:
+  - Minard, Charles Joseph
+references:
+  - Minard:1844
+  - Dainville:1970
+  - Robinson:1967
+media:
+  - type: image
+    file: enpc/img09a.jpg
+    title: Minard Tableau graphique
+  - type: link
+    file: uploads/files/minard/biography.pdf
+    title: Minard biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

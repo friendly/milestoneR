@@ -1,0 +1,24 @@
+slug: 1877Galton
+id: 287
+date: 1877
+tag: Bayesian Distributions
+description: Galton's 1877 (hypothetical) machine for visualizing Bayesian inference
+  using a prior distribution.
+location: London, England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - bayesian
+  - distributions
+authors:
+  - Galton, Francis
+references:
+  - Stigler:2011
+media:
+  - type: image
+    file: galton/Stigler2011-Figure1.jpg
+    title: Galton's 1877 machine
+    caption: Taken from Stigler (2011).
+status: published
+added: 2011-04-19
+modified: 2012-09-14

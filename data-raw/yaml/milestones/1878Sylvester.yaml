@@ -1,0 +1,37 @@
+slug: 1878Sylvester
+id: 154
+date: 1878
+tag: '"Graph'''''
+description: The term "graph'' introduced, referring to diagrams showing analogies
+  between the chemical bonds in molecules and graphical representations of mathematical
+  invariants (also coined the term "matrix'')
+location: UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - graph
+  - matrix
+  - diagram!chemical
+authors:
+  - Sylvester, James Joseph
+references:
+  - Sylvester:1878
+media:
+  - type: link
+    url: http://www.journals.uchicago.edu/Isis/journal/demo/v000n000/000000/fg3.gif
+    title: Sylvester's diagram image
+  - type: image
+    file: icons/isis/fg3-t.gif
+    title: Sylvester's diagram icon
+  - type: image
+    file: portraits/sylvester_2.jpg
+    title: Sylvester portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/James_Joseph_Sylvester
+    title: 'Wikipedia: Sylvester'
+  - type: link
+    url: http://www-gap.dcs.st-and.ac.uk/~history/Mathematicians/Sylvester.html
+    title: Sylvester biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

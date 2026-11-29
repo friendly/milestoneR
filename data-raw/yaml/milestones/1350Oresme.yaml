@@ -1,0 +1,36 @@
+slug: 1350Oresme
+id: 12
+date: 1350
+date_label:
+  - '1350'
+  - c. 1350
+tag: Proto-bar graph
+description: Proto-bar graph (of a theoretical function), and development of the logical
+  relation between tabulating values, and graphing them (pre-dating Descartes). Oresme
+  proposed the use of a graph for plotting a variable magnitude whose value depends
+  on another, and, implicitly, the idea of a coordinate system
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - coordinate system
+  - descartes
+  - rené
+authors:
+  - Oresme, Nicole
+references:
+  - Oresme:1482
+  - Oresme:1968
+media:
+  - type: image
+    file: icons/oresmekl.gif
+    title: Oresme bar graph
+  - type: image
+    file: oresme6.gif
+    title: Page from Oresme
+  - type: image
+    file: portraits/oresme.jpg
+    title: Oresme portrait
+status: published
+added: 2008-07-17
+modified: 2008-07-17

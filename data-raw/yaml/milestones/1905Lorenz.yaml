@@ -1,0 +1,27 @@
+slug: 1905Lorenz
+id: 178
+date: 1905
+tag: Lorenz curve
+description: Lorenz curve (cumulative distribution by rank order, to facilitate study
+  of concentrations, income distribution)
+location: USA
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - cumulative distribution
+  - income distribution
+  - lorenz curve
+authors:
+  - Lorenz, Max Otto
+references:
+  - Lorenz:1905
+media:
+  - type: image
+    file: lorenz-curve.gif
+    title: Lorenz Curve
+  - type: link
+    url: http://ingrimayne.saintjoe.edu/econ/AllocatingRationing/MeasuringIncomeDist.html
+    title: Description of Lorenz Curve
+status: published
+added: 2008-07-17
+modified: 2008-07-17

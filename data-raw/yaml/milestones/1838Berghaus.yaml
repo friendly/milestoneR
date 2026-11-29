@@ -1,0 +1,39 @@
+slug: 1838Berghaus
+id: 114
+date: 1838
+tag: Physical atlas
+description: Physical atlas of the distribution of plants, animals, climate, etc.,
+  one of the most extensive and detailed thematic atlases; most of the maps contained
+  tables, graphs, pictorial profiles of distributions over altitude, and other visual
+  accompanyments
+location: Germany
+aspect: Cartography
+subject: Physical
+keywords:
+  - atlas
+authors:
+  - Berghaus, Heinrich
+references:
+  - Berghaus:1838
+media:
+  - type: image
+    file: rumsey/berghaus-00163020.jpg
+    title: Charts showing temperature throughout the world
+  - type: image
+    file: rumsey/berghaus-00163022.jpg
+    title: World map showing the tradewinds
+  - type: image
+    file: rumsey/berghaus-00163054.jpg
+    title: Full colour "ideal'' geologic cross-section
+  - type: image
+    file: icons/berghaus.gif
+    title: Berghaus map icon
+  - type: link
+    url: http://64.1911encyclopedia.org/B/BE/BERGHAUS_HEINRICH.htm
+    title: Berghaus biography
+  - type: link
+    url: http://www.geography.wisc.edu/histcart/v5cap.html
+    title: Berghaus map, high-res
+status: published
+added: 2007-02-01
+modified: 2009-03-30

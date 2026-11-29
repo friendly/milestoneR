@@ -1,0 +1,22 @@
+slug: 1778Charpentier
+id: 74
+date: 1778
+tag: Geological map
+description: Geological map (distribution of soils, minerals)
+location: Germany
+aspect: Cartography
+subject: Physical
+keywords:
+  - geological map
+  - map!geological
+authors:
+  - Charpentier, Johann Friedrich von
+references:
+  - Charpentier:1778
+media:
+  - type: link
+    url: http://lexikon.freenet.de/Johann_Friedrich_Wilhelm_von_Charpentier
+    title: von Charpentier bio blurb (german)
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,21 @@
+slug: 1782Carla-Boniface
+id: 77
+date: 1782
+tag: First topographical map
+description: First topographical map
+aspect: Cartography
+subject: Physical
+keywords:
+  - topographical map
+  - map!topographical
+authors:
+  - Carla-Boniface, Marcellin du
+references:
+  - Marcellin:1782
+media:
+  - type: image
+    file: icons/isis/fg15-t.gif
+    title: du Carla-Boniface topographical map icon
+status: published
+added: 2008-07-17
+modified: 2009-08-05

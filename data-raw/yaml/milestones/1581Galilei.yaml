@@ -1,0 +1,22 @@
+slug: 1581Galilei
+id: 26
+date: 1581
+tag: Isosynchronous pendulum
+description: Discovery of isosynchronous property of the pendulum (to be used for
+  clocks and measurement)
+aspect: Technology
+subject: Mathematical
+keywords:
+  - pendulum
+authors:
+  - Galilei, Galileo
+media:
+  - type: link
+    url: http://galileo.rice.edu/lib/student_work/experiment95/galileo_pendulum.html
+    title: Galileo's pendulum experiments
+  - type: link
+    url: http://muse.tau.ac.il/museum/galileo/pendulum.html
+    title: Properties of Pendulum
+status: published
+added: 2008-07-17
+modified: 2009-08-05

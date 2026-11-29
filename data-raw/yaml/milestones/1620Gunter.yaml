@@ -1,0 +1,41 @@
+slug: 1620Gunter
+id: 33
+date:
+  - 1620
+  - 1628
+tag: Gunter's scale
+description: Invention of a mechanical device, containing a logarithmic scale of equal
+  parts and trigonomic functions which, with the aid of a pair of calipers, could
+  be used as a slide rule. This device, called "Gunter's scale,'' or the "gunter''
+  by seamen, was soon replaced by a true slide rule, containing two parallel logarithmic
+  scales
+aspect: Technology
+subject: Mathematical
+authors:
+  - Gunter, Edmund
+  - Oughtred, William
+references:
+  - Babcock:1994
+  - Gunter:1624
+media:
+  - type: image
+    file: gunterb2.jpg
+    title: Gunter's scale image
+  - type: image
+    file: logscalegunter.gif
+    title: Gunter's log scale
+  - type: image
+    file: oughtredimprove.gif
+    title: Oughtred's dual log scale
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Gunter.html
+    title: Edmund Gunter - Biographical sketch
+  - type: link
+    url: http://en.wikipedia.org/wiki/Edmund_Gunter
+    title: Edmund Gunter - Biography
+  - type: link
+    url: http://en.wikipedia.org/wiki/William_Oughtred
+    title: William Oughtred - Biography
+status: published
+added: 2004-11-03
+modified: 2009-08-04

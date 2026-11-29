@@ -1,0 +1,28 @@
+slug: 550BCMiletus
+id: 2
+date: -550
+date_label:
+  - 550 BC
+  - ca. 550 BC
+tag: 1st world map?
+description: The first world map? (No extant copies, but described in books II and
+  IV of Herodotus' "Histories'' (Robinson:1968)
+location: Turkey
+aspect: Cartography
+subject: Physical
+keywords:
+  - map!world
+authors:
+  - Anaximander of Miletus
+references:
+  - Robinson:1982
+media:
+  - type: image
+    file: worldmap.gif
+    title: The first world map
+  - type: link
+    url: http://www.utm.edu/research/iep/a/anaximan.htm
+    title: Anaximander biography
+status: published
+added: 2007-02-01
+modified: 2009-10-13

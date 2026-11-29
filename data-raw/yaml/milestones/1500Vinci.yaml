@@ -1,0 +1,29 @@
+slug: 1500Vinci
+id: 16
+date: 1500
+date_label:
+  - '1500'
+  - ca. 1500
+tag: Rectangular coordinates
+description: Use of rectangular coordinates to analyze velocity of falling objects
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - coordinates!rectangular
+authors:
+  - Vinci, Leonardo da
+references:
+  - daVinci:1500
+media:
+  - type: link
+    url: http://www.kausal.com/leonardo/arnotalg.html
+    title: The'Arnovalley', the first known and dated work of Leonardo da Vinci
+  - type: image
+    file: portraits/davinci.jpg
+    title: da Vinci portrait
+  - type: link
+    url: http://www.kausal.com/leonardo/index.shtml
+    title: biography of Leonardo da Vinci
+status: published
+added: 2008-07-17
+modified: 2009-08-05

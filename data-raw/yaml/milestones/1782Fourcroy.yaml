@@ -1,0 +1,28 @@
+slug: 1782Fourcroy
+id: 78
+date: 1782
+tag: Geometric proportional figures
+description: Use of geometric, proportional figures (squares) to compare demographic
+  quantities by superposition, an early "tableau graphique''
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - superposition
+authors:
+  - Fourcroy, Charles de
+references:
+  - Fourcroy:1782
+  - Palsky:1996
+media:
+  - type: image
+    file: palsky/defourcroy.jpg
+    title: de Fourcroy's proportional squares
+  - type: image
+    file: palsky/defourcroy3.jpg
+    title: de Fourcroy's proportional squares
+  - type: link
+    url: http://www.math.yorku.ca/SCS/Gallery/milestone/fourcroy.html
+    title: Description of de Fourcroy, from Palsky
+status: published
+added: 2008-07-17
+modified: 2012-12-05

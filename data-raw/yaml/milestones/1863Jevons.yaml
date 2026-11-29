@@ -1,0 +1,40 @@
+slug: 1863Jevons
+id: 132
+date: 1863
+tag: Semilogarithmic grid
+description: Semilogarithmic grid (showing percentage changes in commodities)
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - graph!logarithmic
+authors:
+  - Jevons, William Stanley
+references:
+  - Jevons:1879
+  - Jevons:1863
+media:
+  - type: image
+    file: dan/jevons_graphical_method1.jpg
+    title: Graphical method, from
+  - type: image
+    file: dan/jevons_graphical_method2.jpg
+    title: Quantitative induction, from
+  - type: image
+    file: portraits/jevons.jpg
+    title: Jevons portrait
+  - type: link
+    url: http://cepa.newschool.edu/het/profiles/jevons.htm
+    title: Comprehensive bibliography
+  - type: link
+    url: http://http://home.tvd.be/cr27486/Jevons.html
+    title: Jevons Home page, by Bert Mosselmans
+  - type: link
+    url: http://www.powerhousemuseum.com/exhibitions/Jevons.asp
+    title: Jevons in Sidney and the logic piano
+  - type: image
+    file: jevons/Jevons1863.jpg
+    title: The first semilog chart
+status: published
+added: 2008-07-17
+modified: 2009-10-16

@@ -1,0 +1,26 @@
+slug: 1957Anderson
+id: 215
+date: 1957
+tag: Circular glyphs
+description: Circular glyphs, with rays to represent multivariate data
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - multivariate data
+  - glyph!circular
+  - glyph!multivariate
+authors:
+  - Anderson, Edgar
+references:
+  - Anderson:1957
+media:
+  - type: image
+    file: dan/anderson_glyphs1.jpg
+    title: Use of metroglyphs in a graph
+  - type: image
+    file: dan/anderson_glyphs2.jpg
+    title: Diagramming variables in more than 3 dimensions
+status: published
+added: 2008-07-17
+modified: 2008-07-17

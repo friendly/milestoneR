@@ -1,0 +1,33 @@
+slug: 1453Gutenberg
+id: 15
+date: 1453
+tag: Movable type
+description: Invention of moveable type printing press, and printing of the Mazarin
+  bible (leads to a decline in the use of mixed text and graphics)
+location: Germany
+aspect: Technology
+subject: Other
+keywords:
+  - printing press
+  - mazarin bible
+  - press!printing
+authors:
+  - Gutenberg, Johann
+media:
+  - type: image
+    file: Gutenbrg.gif
+    title: Page from the Mazarin bible
+  - type: image
+    file: guttentype.jpg
+    title: Gutenberg type sample
+  - type: image
+    file: portraits/guttenberg.gif
+    title: Gutenberg portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Movable_type
+    title: Movable types in Wikipedia
+    caption: The first known movable type system was invented in China by Bi Sheng
+      out of ceramic between 1041 and 1048.
+status: published
+added: 2008-07-17
+modified: 2009-11-09

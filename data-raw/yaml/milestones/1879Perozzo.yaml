@@ -1,0 +1,29 @@
+slug: 1879Perozzo
+id: 155
+date: 1879
+tag: Stereogram
+description: Stereogram (three-dimensional population pyramid) modeled on actual data
+  (Swedish census, 1750--1875)
+location: Italy
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - population pyramid
+  - stereogram
+authors:
+  - Perozzo, Luigi
+references:
+  - Perozzo:1880
+media:
+  - type: image
+    file: icons/stereo1.jpg
+    title: Perozzo stereogram icon
+  - type: image
+    file: stereo2.jpg
+    title: Perozzo stereogram image
+  - type: image
+    file: stereo3.jpg
+    title: Perozzo ilustration of systems for 3D representation
+status: published
+added: 2008-07-17
+modified: 2008-07-17

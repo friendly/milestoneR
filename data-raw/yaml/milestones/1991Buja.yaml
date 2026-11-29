@@ -1,0 +1,42 @@
+slug: 1991Buja
+id: 271
+date:
+  - 1991
+  - 1996
+tag: Xgobi, ViSta
+description: A spate of development and public distribution of highly interactive
+  systems for data analysis and visualization, e.g., XGobi, ViSta
+location: USA
+aspect: Technology
+subject: Mathematical
+keywords:
+  - interactive graphics
+authors:
+  - Buja, Andreas
+  - Cook, Di
+  - Swayne, Deborah
+  - Young, Forrest
+references:
+  - Swayne-etal:1991
+  - Buja-etal:1996
+  - Swayne-etal:1998
+  - Young:1994
+media:
+  - type: link
+    url: http://www.research.att.com/~andreas/xgobi/xgobi-example.gif
+    title: XGobi screen shot
+  - type: image
+    file: people/DebbieSwayne.jpg
+    title: Swayne portrait
+  - type: link
+    url: http://forrest.psych.unc.edu/research/
+    title: ViSta - The Visual Statistics System
+  - type: link
+    url: http://www.research.att.com/areas/stat/xgobi/
+    title: XGobi - multivariate visualization
+  - type: image
+    file: portraits/ForrestYoung.gif
+    title: Young portrait
+status: published
+added: 2007-02-01
+modified: 2012-11-30

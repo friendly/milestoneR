@@ -1,0 +1,40 @@
+slug: 1967Bertin
+id: 222
+date: 1967
+tag: Theory of graphic symbols
+description: Comprehensive theory of graphical symbols and modes of graphics representation
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Bertin, Jacques
+references:
+  - Bertin:1967
+  - Bertin:1983
+media:
+  - type: image
+    file: bertin-ve.jpg
+    title: Bertin's seven visual variables
+  - type: image
+    file: permut2.gif
+    title: The reorderable matrix
+  - type: image
+    file: bertin1.gif
+    title: Bertin portrait
+  - type: image
+    file: portraits/jbertin.jpg
+    title: Bertin color portrait
+  - type: link
+    url: http://www.cybergeo.presse.fr/semiogra/semiogrf.htm
+    title: 30 ans de semiologique graphique
+  - type: link
+    url: http://www.infovis.net/printFicha.php?rec=revista&num=116&lang=2
+    title: InfoVis interview with J. Bertin
+  - type: link
+    url: http://www.sciences-po.fr/cartographie/cartographie_html/5_page5theorie/graphique_bertin2001/index.html
+    title: Jacques Bertin, Semiologie Graphique web site
+status: published
+added: 2008-07-17
+modified: 2008-07-17
+note: Among other things, Bertin introduced the idea of reordering qualitative variables
+  in graphical displaysto make relations more apparent--- the reorderable matrix.

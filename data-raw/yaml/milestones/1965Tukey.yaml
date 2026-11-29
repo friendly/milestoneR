@@ -1,0 +1,30 @@
+slug: 1965Tukey
+id: 219
+date: 1965
+tag: Exploratory data analysis
+description: 'Beginnings of EDA: improvements on histogram in analysis of counts,
+  tail values (hanging rootogram)'
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - histogram
+  - hanging rootogram
+  - eda (exploratory data analysis)
+authors:
+  - Tukey, John W.
+references:
+  - Tukey:1965
+media:
+  - type: image
+    file: madfit22.gif
+    title: Hanging rootogram for the fit of a Poisson distribution
+  - type: link
+    url: http://stat.bell-labs.com/who/tukey/index.html
+    title: Biography, tributes, images, bibliography of JWT
+  - type: image
+    file: portraits/tukey.jpg
+    title: Tukey portrait
+status: published
+added: 2008-07-17
+modified: 2012-11-21

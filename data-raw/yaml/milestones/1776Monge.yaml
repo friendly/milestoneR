@@ -1,0 +1,36 @@
+slug: 1776Monge
+id: 73
+date: 1776
+tag: Descriptive geometry
+description: Development of descriptive geometry, that leads to engineering drawing
+location: Beaune, France
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - geometry!descriptive
+authors:
+  - Monge, Gaspard
+references:
+  - Taton:1950
+  - Taton:1951
+media:
+  - type: link
+    url: http://www.fceia.unr.edu.ar/dibujo/pto-rta-plano.htm
+    title: Monge's system of multiple projections
+  - type: image
+    file: portraits/Monge-10284180.jpg
+    title: Monge portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Monge.html
+    title: Monge's biography
+  - type: link
+    url: http://www.tech.purdue.edu/Cgt/Courses/tech511/historic.html
+    title: Historical development of graphics
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: Monge's work, Descriptive geometry, was the first consciously formulated exposition
+  of the science of orthographic projection and descriptive geometry. Sylvestre Lacriux
+  discovered the principles of projection independently about the same time as Monge.
+  Jean Pierre Hackette added new material to Monge's descriptive geometry and published
+  a book on this subject in 1822.

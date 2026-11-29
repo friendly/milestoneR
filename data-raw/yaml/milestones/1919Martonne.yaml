@@ -1,0 +1,33 @@
+slug: 1919Martonne
+id: 279
+date: 1919
+tag: Ethnographic maps used at Paris Peace Conference
+description: Use of ethnographic maps, showing the distribution of mixed nationalities,
+  played an important role in redrawing national boundaries of Central Europe and
+  the Balkans following World War I
+location: France
+aspect: Cartography
+subject: Human
+authors:
+  - Martonne, Emmanuel de
+references:
+  - Martonne:1920
+  - Palsky:1996
+media:
+  - type: image
+    file: portraits/martonne.jpg
+    title: de Martonne portrait
+  - type: image
+    file: martonne1919.jpg
+    title: Distribution of nationalities in the the countries dominated by Roumanians
+      (2925 x 1959; 1026K)
+  - type: link
+    url: http://fr.wikipedia.org/wiki/Emmanuel_de_Martonne
+    title: Wikipedia entry for De Martonne (French)
+status: published
+added: 2009-04-13
+modified: 2012-11-21
+note: De Martonne was a geographical expert and secretary of the Comité d'études,
+  established by the French in 1915 to prepare guidelines for peace and the demarcation
+  of boundaries. In this work, he had to develop ways to represent mixed distributions
+  of different ethnic groups

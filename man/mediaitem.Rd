@@ -23,7 +23,7 @@ A data frame with 600 rows and 8 variables:
 \usage{
 mediaitem()
 
-mediaitem
+data(mediaitem)
 }
 \value{
 Returns a tibble of the \code{mediaitem} table

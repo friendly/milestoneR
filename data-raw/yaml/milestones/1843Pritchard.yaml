@@ -1,0 +1,40 @@
+slug: 1843Pritchard
+id: 119
+date: 1843
+tag: Ethnographic maps
+description: Ethnographic maps showing distribution of ethnic groups throughout the
+  world
+location: UK
+aspect: Cartography
+subject: Human
+authors:
+  - Pritchard, James Cowles
+  - Johnston, Alexander Keith
+references:
+  - Prichard:1843
+  - Johnston:1843
+media:
+  - type: image
+    file: ethnographical-map-1843-prichard-africa.jpg
+    title: Ethnographical map of Africa
+  - type: image
+    file: ethnographical-map-1843-prichard-europe.jpg
+    title: Ethnographical map of Europe
+  - type: image
+    file: rumsey/kombst-0372033.jpg
+    title: Ethnographical map of Europe
+  - type: image
+    file: portraits/James_Cowles_Prichard.jpg
+    title: James Cowles Prichard portrait
+  - type: link
+    url: http://james-cowles-pritchard.biography.ms/
+    title: Pritchard biography
+  - type: link
+    url: http://web.geog.gla.ac.uk/~mshand/kjohnston/cairt.pdf
+    title: Johnston bio and portrait (pdf)
+  - type: link
+    url: http://www.geo.ed.ac.uk/scotgaz/people/famousfirst1852.html
+    title: Johnston biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

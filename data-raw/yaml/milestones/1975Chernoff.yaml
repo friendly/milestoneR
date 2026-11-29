@@ -1,0 +1,24 @@
+slug: 1975Chernoff
+id: 240
+date: 1975
+tag: Chernoff faces
+description: Experiment showing random permutations of features used in Chernoff's
+  faces affect error rate of classification by about 25 percent
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - graphical perception
+  - multivariate data!faces
+authors:
+  - Chernoff, Herman
+  - Rizvi, M. H.
+references:
+  - ChernoffRizvi:1975
+media:
+  - type: link
+    url: http://kspark.kaist.ac.kr/Human\%20Engineering.files/Chernoff/Chernoff\%20Faces.htm
+    title: Chernoff faces
+status: published
+added: 2008-07-17
+modified: 2008-07-17

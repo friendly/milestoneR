@@ -1,0 +1,29 @@
+slug: 1920Wright
+id: 195
+date: 1920
+tag: Path diagram
+description: Invention of the path diagram to show relations among a network of endogenous
+  and exogenous variables forming a system of structural equations
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Wright, Sewall
+references:
+  - Wright:1920
+media:
+  - type: image
+    file: wright-path.jpg
+    title: Wright's first path diagram
+  - type: image
+    file: portraits/Wright.jpg
+    title: Wright portrait
+  - type: link
+    url: http://www.amphilsoc.org/library/mole/w/wrights.htm
+    title: Sewall Wright Papers, from the American Philosophical Society
+  - type: link
+    url: http://www.nap.edu/books/0309049784/html/438.html
+    title: Biographical memoirs
+status: published
+added: 2007-02-01
+modified: 2012-11-21

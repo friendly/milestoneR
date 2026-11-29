@@ -1,0 +1,32 @@
+slug: 1839Verhulst
+id: 115
+date: 1839
+tag: Logistic curve
+description: Development of the logistic curve, $ y = k / (1 + C e^{rt})$, to describe
+  the growth of human populations
+location: Belgium
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - curve!logistic
+  - growth!population
+authors:
+  - Verhulst, Pierre-François
+references:
+  - Quetelet:1838
+media:
+  - type: image
+    file: portraits/verhulst.jpg
+    title: Verhulst portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Verhulst.html
+    title: Verhulst bio
+  - type: link
+    url: http://www.ehess.fr/revue-msh/pdf/N167R893.pdf
+    title: Pierre-Francois Verhulst et la loi logistique de la population
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: Verhulst showed that forces which tend to prevent a population growth grow in
+  proportion to the ratio of the excess population to the total population.  (reference
+  from Funkhouser:1937, p.363 fn(46)

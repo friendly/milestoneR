@@ -1,0 +1,24 @@
+slug: 1877aMayr
+id: 151
+date: 1877
+tag: Star plot
+description: First use of polar diagrams and star plots for data representation
+location: Germany
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - polar diagram
+  - star plot
+authors:
+  - Mayr, Georg von
+references:
+  - key: vonMayr:1877
+    extra: S. 78
+  - Ostermann:1999
+media:
+  - type: image
+    file: vonmayr2.gif
+    title: von Mayr's polar diagram
+status: published
+added: 2007-02-01
+modified: 2008-07-17

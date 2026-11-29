@@ -1,0 +1,36 @@
+slug: 1666Talon
+id: 45
+date: 1666
+tag: 1st complete census
+description: First modern complete demographic census, a record of each individual
+  by name of the 3215 inhabitants of New France
+location: Canada
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - census
+authors:
+  - Talon, Jean
+references:
+  - key: Godfrey:1918
+    extra: p. 179
+  - key: JohnsonKotz:97
+    extra: p. xix
+media:
+  - type: link
+    url: http://www.gutenberg.org/etext/4971
+    title: 'The great intendant: A chronicle of Jean Talon in Canada (e-book)'
+  - type: link
+    url: http://www.statcan.ca/english/about/jt.htm
+    title: Jean Talon biography from Statistics Canada
+  - type: link
+    url: http://www.students.yorku.ca/~dand/1666.html
+    title: Commentary on first Canadian census by Dan
+status: published
+added: 2008-07-17
+modified: 2008-07-17
+note: E. H. Godfrey says that this is "a date prior to any modern census, whether
+  European or American'', seeThe returns were fairly complete, giving data on population,
+  sexes, families, conjugal condition, age, profession and trades, and they filled
+  154 pages.  The original copy is now in the Archives of Paris, and a transcript
+  in the Archives of Ottawa.

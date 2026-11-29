@@ -1,0 +1,30 @@
+slug: 1877Mayr
+id: 150
+date: 1877
+tag: Proportional square
+description: First use of proportional, divided square in the modern (mosaic) form
+  for data representation
+location: Germany
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - mosaic plot
+authors:
+  - Mayr, Georg von
+references:
+  - vonMayr:1877
+media:
+  - type: image
+    file: vonmayr1.gif
+    title: von Mayr's Area diagram
+  - type: image
+    file: portraits/mayr.jpg
+    title: von Mayr portrait
+  - type: image
+    file: mayr_mosaic.JPG
+    title: Mosaic graph by Von Mayr
+    caption: Ninetwwenth-century German concept for a mosaic (Von Mayr, 1877, p.79).
+      Courtesy University of Arkansas Library
+status: published
+added: 2008-07-17
+modified: 2013-04-12

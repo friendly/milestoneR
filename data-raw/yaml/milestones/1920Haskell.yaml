@@ -1,0 +1,22 @@
+slug: 1920Haskell
+id: 196
+date:
+  - 1920
+  - 1926
+tag: Textbooks on graphics
+description: Numerous textbooks on graphics, describing principles of graphical presentation
+  of numerical information (published at a rate of about two each year), e.g.,
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Haskell, A. C.
+  - Karsten, Karl G.
+  - Palmer, A. R.
+references:
+  - Haskell:1919
+  - Karsten:1925
+  - Palmer:1921
+status: published
+added: 2008-07-17
+modified: 2008-07-17

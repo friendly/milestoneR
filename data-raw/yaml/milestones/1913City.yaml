@@ -1,0 +1,22 @@
+slug: 1913City
+id: 184
+date: 1913
+tag: Parade of graphics
+description: Parade of statistical graphics, May 17, 1913, including large graphs
+  on horse-drawn floats, and a photograph with people arranged in a bell-shaped curve
+location: New York, USA
+aspect: Statistics & Graphics
+subject: Human
+authors:
+  - Employees of New York City
+references:
+  - Brinton:1914
+media:
+  - type: image
+    file: klein/parade1913.jpg
+    title: Photograph of the Parade of Statistical Graphics
+status: published
+added: 2008-07-17
+modified: 2008-07-17
+note: According to Brintonthe graph that most impressed people was one showing the
+  decline in death rate due to improvements in sanitation and nursing.

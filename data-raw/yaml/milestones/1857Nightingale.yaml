@@ -1,0 +1,57 @@
+slug: 1857Nightingale
+id: 129
+date: 1857
+tag: Coxcombs
+description: Polar area charts, known as "coxcombs'' (used in a campaign to improve
+  sanitary conditions of army)
+location: England, UK
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - coxcomb
+  - coordinates!polar
+  - chart!polar
+authors:
+  - Nightingale, Florence
+references:
+  - Nightingale:1857
+  - Farr1852:report
+media:
+  - type: image
+    file: icons/coxcomb.gif
+    title: re-creation of a coxcomb
+  - type: image
+    file: coxcomb3.jpg
+    title: Nightingale coxcomb
+  - type: image
+    file: portraits/nightingale.jpg
+    title: Nightingale portrait
+  - type: link
+    url: http://www.amstat.org/publications/jse/v12n1/maindonald.html
+    title: 'JSE article: A Dialogue with Florence Nightingale'
+  - type: link
+    url: http://www.florence-nightingale.co.uk/small.htm
+    title: Florence Nightingale's Statistical Diagrams
+  - type: link
+    url: http://www.unc.edu/~nielsen/soci208/cdocs/cohen.htm
+    title: Florence Nightingale by I. Bernard Cohen
+  - type: image
+    file: nightingale/coxcomb_cholera-mortality.jpg
+    title: Coxcomb of Cholera deaths by William Farr
+  - type: image
+    file: nightingale/coxcomb-plagues-london.jpg
+    title: Coxcomb of London Plague by William Farr
+  - type: link
+    url: http://datavis.ca/milestones/index.php?group=1800%2B&mid=ms102
+    title: Graphs by Andre-Michel Guerry in 1829
+  - type: image
+    file: portraits/WilliamFarr.jpg
+    title: William Farr portrait
+status: published
+added: 2008-07-17
+modified: 2012-08-22
+note: |-
+  Florence Nightingale is often credited with the invention of this form of a polar area chart,
+  however it is likely that she got the idea from William Farr.  The earliest known use of this
+  graphic form is by Andre-Michel Guerry in 1829.
+  See the link above.

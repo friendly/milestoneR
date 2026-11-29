@@ -1,0 +1,30 @@
+slug: 1971Gabriel
+id: 229
+date: 1971
+tag: Biplot
+description: Development of the biplot, a method for visualizing both the observations
+  and variables in a multivariate data set in a single display. Observations are typically
+  represented by points, variables by vectors, such that the position of a point along
+  a vector represents the data value
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - biplot
+authors:
+  - Gabriel, Kuno Ruben
+references:
+  - Gabriel:1971
+media:
+  - type: image
+    file: biplot.gif
+    title: Biplot representation of blood chemistry data
+  - type: image
+    file: pcars-biplot.gif
+    title: Biplot representation of ratings of automobiles
+  - type: link
+    url: http://forrest.psych.unc.edu/research/vista-frames/help/lecturenotes/lecture13/princomp-example.html
+    title: Description of PCA and biplot
+status: published
+added: 2007-02-01
+modified: 2008-07-17

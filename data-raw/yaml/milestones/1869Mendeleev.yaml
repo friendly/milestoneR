@@ -1,0 +1,31 @@
+slug: 1869Mendeleev
+id: 136
+date: 1869
+tag: Periodic table
+description: The periodic table used to classify chemical elements according to their
+  properties, and allowing the prediction of new elements that would be discovered
+  later.
+location: Russia
+aspect: Other
+subject: Physical
+keywords:
+  - table!periodic
+authors:
+  - Mendeleev, Dmitri
+media:
+  - type: link
+    url: http://www.bbc.co.uk/schools/gcsebitesize/img/gcsechem_61.jpg
+    title: Mendeleev portrait
+  - type: link
+    url: http://chemlab.pc.maricopa.edu/periodic/foldedtable.html
+    title: Mendeleev periodic table, and other pictorial representations
+  - type: link
+    url: http://www.corrosion-doctors.org/Biographies/MendeleevBio.htm
+    title: Mendeleev biography
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: Mendeleev arranged all of the 63 elements, then known by their atomic weights,
+  into groups possessing similar properties. Where a gap existed in the table, he
+  predicted a new element would one day be found and deduced its properties. Three
+  of those elements were found during his lifetime

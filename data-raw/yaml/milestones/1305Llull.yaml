@@ -1,0 +1,21 @@
+slug: 1305Llull
+id: 11
+date: 1305
+tag: 'Diagram: knowledge'
+description: Mechanical diagrams of knowledge, as aids to reasoning (served as an
+  inspiration to Leibnitz in the development of symbolic logic)
+location: Spain
+aspect: Statistics & Graphics
+subject: Other
+authors:
+  - Llull, Ramon
+media:
+  - type: image
+    file: llull-tree.jpg
+    title: Llull's tree of knowledge
+  - type: image
+    file: llulldisk2.jpg
+    title: Llull's mechanical disks
+status: published
+added: 2006-12-03
+modified: 2008-07-17

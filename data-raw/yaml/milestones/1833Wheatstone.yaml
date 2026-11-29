@@ -1,0 +1,32 @@
+slug: 1833Wheatstone
+id: 110
+date: 1833
+tag: Stereoscope
+description: Invention of the stereoscope, revealing the dependence of visual depth
+  perception upon binocular vision, and allowing production of stereoscopic images
+location: England, UK
+aspect: Technology
+subject: Other
+keywords:
+  - stereoscope
+  - photography!stereoscopic
+authors:
+  - Wheatstone, Charles
+media:
+  - type: image
+    file: portraits/Wheatstone_Charles.jpg
+    title: Charles Wheatstone portrait
+  - type: link
+    url: http://www.geocities.com/CapeCanaveral/8341/biograf.htm
+    title: Wheatstone biography
+  - type: link
+    url: http://www.maxmon.com/1857ad.htm
+    title: Wheatstone uses paper tape to store data
+  - type: link
+    url: http://www.rleggat.com/photohistory/history/stereosc.htm
+    title: Stereoscopic photography
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: In 1857, Wheatstone also introduced the first application of paper tapes as
+  a medium for the preparation, storage, and transmission of data.

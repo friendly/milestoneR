@@ -1,0 +1,28 @@
+slug: 1822Babbage
+id: 97
+date: 1822
+tag: Mechanical calculating device
+description: Mechanical device for calculating mathematical tables (the Difference
+  Engine) [The beginnings of computing as we know it today. The Difference Engine
+  was steam-powered, and the size of a locomotive.]
+location: England, UK
+aspect: Technology
+subject: Mathematical
+keywords:
+  - table!mathematical
+  - computing!mechanical
+authors:
+  - Babbage, Charles
+media:
+  - type: image
+    file: babbage1822.jpg
+    title: Babbage Difference Engine
+  - type: image
+    file: portraits/babbage.jpg
+    title: Babbage portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Babbage.html
+    title: Babbage biography
+status: published
+added: 2001-07-02
+modified: 2008-07-17

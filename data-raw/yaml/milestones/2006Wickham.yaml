@@ -1,0 +1,24 @@
+slug: 2006Wickham
+id: 299
+date: 2006
+tag: 'Computational graphics language: ggplot2'
+description: An influential, open source implementation of the Grammar of Graphics
+  from Wilkinson (1999) in R, together with other computational tools to make it easier
+  to produce beautiful statistical diagrams
+location: Ames, Iowa
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Wickham, Hadley
+references:
+  - Wichham:2010
+media:
+  - type: image
+    file: diamonds.png
+    title: ggplot2 plot of the diamonds dataset
+status: published
+modified: 2013-06-24
+note: |-
+  Around this time, software for producing statistical graphs progressed from limited point-and-click interfaces and low-level graphics languages to higher-level computational languages for specifying a graph.
+
+  This item recognizes the work of Hadley Wickham in the ggplot2, plyr and other R packages, but there are a number of other important contributors to this topic.

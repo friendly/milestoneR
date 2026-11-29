@@ -1,0 +1,61 @@
+slug: 1874Walker
+id: 144
+date: 1874
+tag: Age pyramid
+description: Age pyramid (bilateral histogram), bilateral frequency polygon, and the
+  use of subdivided squares to show the division of population by two variables jointly
+  (an early mosaic display) in the first true U.S. national statistical atlas
+location: USA
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - frequency polygon
+  - mosaic display
+  - atlas
+  - age pyramid
+  - histogram!bilateral
+  - census
+  - population pyramid
+  - mosaic
+authors:
+  - Walker, Francis Amasa
+references:
+  - Walker:1874
+media:
+  - type: link
+    url: http://lcweb2.loc.gov/gmd/gmd370m/g3701m/g3701gm/gct00008/ca000001.gif
+    title: Cover of the 1870 Statistical Atlas
+  - type: image
+    file: icons/pyramid.gif
+    title: Population pyramid
+  - type: link
+    url: http://cepa.newschool.edu/het/profiles/image/walker.gif
+    title: Portrait
+  - type: link
+    url: http://www.york.ac.uk/depts/maths/histstat/people/walker_f.gif
+    title: Walker portrait
+  - type: link
+    url: http://cepa.newschool.edu/het/profiles/walker.htm
+    title: detailed Walker biography
+  - type: link
+    url: http://lcweb2.loc.gov/cgi-bin/query/r?ammem/gmd:@filreq(@field(NUMBER+@band(g3701gm+gct00008))+@field(COLLID+setlmap))
+    title: Text of the Statistical Atlas of 1870
+  - type: link
+    url: http://memory.loc.gov/ammem/gmdhtml/census.html
+    title: History of US census atlases
+  - type: link
+    url: http://socserv2.socsci.mcmaster.ca/~econ/ugcm/3ll3/walkerfa/
+    title: Detailed Walker biography
+  - type: link
+    url: http://www.handsomeatlas.com/us-census-statistical-atlas-1870
+    title: Statistical Atlas of the United States (1870)
+  - type: link
+    url: http://www.handsomeatlas.com/us-census-statistical-atlas-1870/population-distribution-of-u-s-by-age-and-sex#z=3&lat=0.5397&lng=0.3220
+    title: Population distribution of U.S. by age and sex
+  - type: image
+    file: population_pyramid.JPG
+    title: Example of population pyramid
+    caption: Population distribution of U.S. by age and sex
+status: published
+added: 2008-07-17
+modified: 2012-10-12

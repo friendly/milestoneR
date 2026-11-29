@@ -1,0 +1,37 @@
+slug: 1904Maunder
+id: 177
+date: 1904
+tag: 'Butterfly diagram: sunspots'
+description: Use of the "butterfly diagram'' to study the variation of sunspots over
+  time, leading to the discovery that they were markedly reduced in frequency from
+  1645--1715 (the "Maunder minimum''). [Earlier work, started in 1843 by H. Schwabe,
+  showed that sunspots exhibit an approximately twenty-two year cycle, with each eleven-year
+  cycle of sunspots followed by a reversal of the direction of the sun's magnetic
+  field]
+location: England, UK
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - butterfly diagram
+  - sunspots
+  - schwabe h.
+authors:
+  - Maunder, Edward Walter
+media:
+  - type: image
+    file: maunder-butterfly-small.gif
+    title: Maunder's butterfly diagram
+  - type: link
+    url: http://cse.ssl.berkeley.edu/segwayed/lessons/sunspots/research4.html
+    title: The sunspot cycle
+  - type: link
+    url: http://www.windows.ucar.edu/tour/link=/sun/activity/butterfly.html
+    title: The butterfly diagram
+  - type: image
+    file: Maunder1904.jpg
+    title: '1904 Butterfly Diagram: Sunspots'
+    caption: Edward Maunder discovered that sun spots reappear regularly at certain
+      latitudes of the Sun. The cycle lasts approximately 11 years.
+status: published
+added: 2008-07-17
+modified: 2012-06-05

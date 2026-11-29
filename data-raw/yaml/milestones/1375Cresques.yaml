@@ -1,0 +1,36 @@
+slug: 1375Cresques
+id: 13
+date: 1375
+tag: Catalan Atlas
+description: Catalan Atlas, an exquisitely beautiful visual cosmography, perpetual
+  calendar, and thematic representation of the known world
+location: Majorca, Spain
+aspect: Cartography
+subject: Physical
+keywords:
+  - catalan atlas
+  - perpetual calendar
+authors:
+  - Cresques, Abraham
+media:
+  - type: link
+    url: http://www.henry-davis.com/MAPS/LMimages/235C.jpg
+    title: 'Catalan Atlas, detail: Europe, North Africa'
+  - type: image
+    file: icons/catalan08.gif
+    title: Carte de l'Europe, de l'Afrique du Nord et du Proche-Orient, BNF, ESP 30
+  - type: image
+    file: CatalanE.jpg
+    title: Carte de l'Europe, de l'Afrique du Nord et du Proche-Orient, BNF, ESP 30
+  - type: link
+    url: http://www.bnf.fr/enluminures/manuscrits/aman6.htm
+    title: BNF listing of images from the Catalan Atlas
+  - type: link
+    url: http://www.bnf.fr/enluminures/texte/tx2_07.htm
+    title: BNF description of Atlas catalan (BNF, ESP 30)
+  - type: link
+    url: http://www.henry-davis.com/MAPS/LMwebpages/235mono.html
+    title: Detailed description of Catalan Atlas and Abraham Cresques (Henry-Davis)
+status: published
+added: 2007-02-01
+modified: 2008-07-17

@@ -1,0 +1,25 @@
+slug: 1741Sussmilch
+id: 61
+date: 1741
+tag: Population statistics
+description: Beginnings of the study of population statistics (demography)
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - population statistics
+  - demography
+authors:
+  - Süssmilch, Johann Peter
+references:
+  - Hecht:1987
+  - Sussmilch:1741
+media:
+  - type: image
+    file: portraits/sussmilch.gif
+    title: Sussmilch portrait
+  - type: image
+    file: sussmilch.jpg
+    title: Image of a page from Sussmilch's book
+status: published
+added: 2008-07-17
+modified: 2009-08-05

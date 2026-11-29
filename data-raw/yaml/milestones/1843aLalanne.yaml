@@ -1,0 +1,23 @@
+slug: 1843aLalanne
+id: 118
+date: 1843
+tag: Polar coordinates
+description: Use of polar coordinates in a graph(frequency of wind directions)
+location: France
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - polar coordinates
+  - coordinates!polar
+  - wind rose
+authors:
+  - Lalanne, Léon
+references:
+  - Lalanne:1845
+media:
+  - type: image
+    file: windrose.jpg
+    title: Lalanne windrose diagram
+status: published
+added: 2008-07-17
+modified: 2008-07-17

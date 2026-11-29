@@ -1,0 +1,32 @@
+slug: 1787Chladni
+id: 81
+date: 1787
+tag: Vibration pattern
+description: Visualization of vibration patterns (by spreading a uniform layer of
+  sand on a disk, and observing displacement when vibration is applied)
+aspect: Other
+subject: Other
+keywords:
+  - figures!chladni
+  - pattern!vibration
+authors:
+  - Chladni, Ernest Florens Friedrich
+references:
+  - Chladni:1787
+media:
+  - type: link
+    url: http://www.elizabethbauerconsults.com/images/gr_illustration_chladni.gif
+    title: Chladni vibration patterns, from
+  - type: image
+    file: portraits/chladni.jpg
+    title: Chladni portrait
+  - type: link
+    url: http://9waysmysteryschool.tripod.com/sacredsoundtools/id19.html
+    title: Chladni biography
+  - type: link
+    url: http://www.chem-phys.com/Intel/MattJ.pdf
+    title: High frequency kink interaction
+status: published
+added: 2007-02-01
+modified: 2009-08-05
+note: Chladni is known as the father of acoustics; he also invented the euphonium.

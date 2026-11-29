@@ -1,0 +1,18 @@
+slug: 1820sFaraday
+id: 95
+date: 1820
+tag: Natural phenomena
+description: An increasing number of scientific publications begin to contain graphs
+  and diagrams which describe, but do not analyze, natural phenomena (magnetic variation,
+  weather, tides, etc.)
+aspect: Other
+subject: Physical
+authors:
+  - Faraday, Michael
+media:
+  - type: image
+    file: dan/faraday-image3.jpg
+    title: Faraday diagram of a magnet with lines of force
+status: published
+added: 2008-07-17
+modified: 2009-08-11

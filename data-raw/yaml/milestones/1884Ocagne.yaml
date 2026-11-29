@@ -1,0 +1,48 @@
+slug: 1884Ocagne
+id: 165
+date: 1884
+tag: Alignment diagrams
+description: The first alignment diagrams, using sets of parallel axes, rather than
+  axes at right angles; development of the essential ideas used in parallel coordinates
+  plots. [Using the principle of duality from projective geometry, d'Ocagne (1885)
+  showed that a point on a graph with Cartesian coordinates transformed into a line
+  on an alignment chart, that a line transformed into a point, and, finally, that
+  a family of lines or a surface transformed into a single line cite(Hankins:1999)]
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - alignment diagram
+  - parallel coordinates plot
+  - coordinates!parallel
+authors:
+  - Ocagne, Maurice d'
+references:
+  - Ocagne:1885
+  - Ocagne:1899
+  - Hankins:1999
+media:
+  - type: link
+    url: http://www.journals.uchicago.edu/Isis/journal/demo/v000n000/000000/fg19.gif
+    title: Traction of a locomotive in three coordinate systems
+  - type: image
+    file: icons/isis/fg19-t.gif
+    title: Traction of a locomotive in three coordinate systems
+  - type: image
+    file: ocagne-0006-sel.png
+    title: Diagram of parallel coordinates from
+  - type: link
+    url: http://historical.library.cornell.edu/cgi-bin/cul.math/docviewer?did=00620001&seq=3
+    title: Text of d'Ocagne'sbook on parallel coordinates
+  - type: link
+    url: http://www.cosmovisions.com/Ocagne.htm
+    title: D'Ocagne biography (French)
+  - type: link
+    url: http://www.handsomeatlas.com/us-census-statistical-atlas-1870/death-by-race-and-nationality
+    title: Death by Race and Rationality
+status: published
+added: 2007-02-01
+modified: 2012-10-12
+note: Diagrams with parallel axes had been used before, notably in the 1870 Statistical
+  Atlas of the United States by Francis Walker.  For example, Plate 97 shows mortality
+  of different racial and national groups according to age and disease categories.

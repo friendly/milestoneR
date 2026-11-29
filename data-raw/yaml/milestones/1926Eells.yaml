@@ -1,0 +1,24 @@
+slug: 1926Eells
+id: 200
+date: 1926
+tag: Test of graphics
+description: Experimental test of statistical graphical forms (pie vs. subdivided
+  bar charts)
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - bar chart
+  - pie chart
+  - graphical perception
+authors:
+  - Eells, Walter C.
+references:
+  - Eells:1926
+media:
+  - type: image
+    file: palsky/eells.png
+    title: Experimental stimuli
+status: published
+added: 2008-07-17
+modified: 2008-07-17

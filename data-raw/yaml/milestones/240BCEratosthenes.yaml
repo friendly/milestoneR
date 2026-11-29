@@ -1,0 +1,28 @@
+slug: 240BCEratosthenes
+id: 4
+date: -240
+date_label:
+  - '-240'
+  - 240 BC
+tag: Diameter of earth measured
+description: Calculation of the diameter of the earth by measuring noontime shadows
+  at sites 800 km. apart
+location: Libya
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - earth!diameter
+authors:
+  - Eratosthenes
+media:
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Eratosthenes.html
+    title: Eratosthenes biography
+  - type: link
+    url: http://www.eranet.gr/eratosthenes/html/eoc.html
+    title: Eratosthenes of Cyrene
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: Assuming the earth is a sphere, the measured angle between the sites is seven
+  degrees and the circumference is about 50 times 800 km., or about 40,000 km.

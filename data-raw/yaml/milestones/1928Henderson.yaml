@@ -1,0 +1,28 @@
+slug: 1928Henderson
+id: 203
+date: 1928
+tag: Nomogram
+description: Nomogram of chemical concentrations in blood, showing the relations among
+  over 20 components
+location: USA
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - nomogram
+authors:
+  - Henderson, Lawrence Joseph
+references:
+  - Henderson:1928
+media:
+  - type: link
+    url: http://www.journals.uchicago.edu/Isis/journal/demo/v000n000/000000/fg1.h.gif
+    title: Henderson nomogram image
+  - type: image
+    file: icons/isis/fg1-t.gif
+    title: Henderson nomogram icon
+  - type: link
+    url: http://www.the-aps.org/publications/tphys/legacy/1958/issue1/32.pdf
+    title: Henderson biography (pdf)
+status: published
+added: 2008-07-17
+modified: 2008-07-17

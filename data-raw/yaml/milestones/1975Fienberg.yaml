@@ -1,0 +1,31 @@
+slug: 1975Fienberg
+id: 238
+date: 1975
+tag: Circular display
+description: '"Four-Fold Circular Display'''' to represent 2 x 2 table'
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - fourfold display
+authors:
+  - Fienberg, Stephen E.
+references:
+  - Fienberg:1975
+  - Friendly:1994b
+media:
+  - type: image
+    file: pie22brk1.gif
+    title: Fourfold display
+  - type: image
+    file: people/StephenFienberg.jpg
+    title: Stephen Fienberg portrait
+  - type: link
+    url: http://euclid.psych.yorku.ca/ftp/papers/4fold.ps.gz
+    title: Friendly (1994) paper (.ps.gz format)
+  - type: link
+    url: http://www.stat.cmu.edu/~fienberg/
+    title: Fienberg CV and portrait
+status: published
+added: 2008-07-17
+modified: 2008-07-17

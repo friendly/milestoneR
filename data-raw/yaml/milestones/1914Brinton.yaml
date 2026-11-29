@@ -1,0 +1,35 @@
+slug: 1914Brinton
+id: 188
+date: 1914
+tag: Pictogram
+description: Pictograms to represent a series of numbers by icons (combining concepts
+  of the bar graph and pictogram of varying size)
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - pictogram
+  - bar graph
+authors:
+  - Brinton, Willard Cope
+references:
+  - Brinton:1914
+media:
+  - type: image
+    file: brinton1914-fig25.jpg
+    title: Comparative pictogram of copper production
+  - type: image
+    file: brinton1914-fig39.jpg
+    title: Proportion of College Graduates
+  - type: link
+    url: http://books.google.ca/books?id=x_3BFmigZZEC
+    title: 'Google Books: Brinton''s Graphic Methods for Presenting Facts'
+  - type: image
+    file: brinton1914-fig33.jpg
+    title: Ranks of states on educational features, Fig 33 (514 x 738; 112K)
+  - type: link
+    url: http://www.flickr.com/photos/mstoll/sets/72157619121678127/
+    title: Michael Stoll's Flicker page on Brinton (1939) Graphic Presentation
+status: published
+added: 2008-07-17
+modified: 2009-12-11

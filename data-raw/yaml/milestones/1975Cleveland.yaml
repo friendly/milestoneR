@@ -1,0 +1,30 @@
+slug: 1975Cleveland
+id: 239
+date: 1975
+tag: Scatterplot
+description: Enhancement of scatterplot with plots of three moving statistics (midmean
+  and lower and upper semimidmean)
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - scatterplot
+  - midmean
+authors:
+  - Cleveland, William S.
+  - Kleiner, Beat
+references:
+  - ClevelandKleiner:1975
+media:
+  - type: image
+    file: draftpl3.gif
+    title: USA 1970 Draft Lottery Data, with median and quartile traces
+  - type: image
+    file: people/WilliamCleveland.gif
+    title: Cleveland portrait
+  - type: link
+    url: http://cm.bell-labs.com/cm/ms/departments/sia/wsc/
+    title: Cleveland bio and papers
+status: published
+added: 2008-07-17
+modified: 2008-07-17

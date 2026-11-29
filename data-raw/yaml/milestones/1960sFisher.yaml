@@ -1,0 +1,40 @@
+slug: 1960sFisher
+id: 221
+date: 1960
+date_label:
+  - '1960'
+  - ca. 1960
+tag: GIS
+description: 'Initial development of geographic information systems, combining spatially-referenced
+  data, spatial models and map-based visualization. Example: Harvard Laboratory for
+  Computer Graphics (and Spatial Analysis) develops SYMAP, producing isoline, choropleth
+  and proximal maps on a line printer'
+location: USA
+aspect: Cartography
+subject: Physical
+keywords:
+  - geographic information systems
+  - symap
+  - map!isoline
+  - map!choropleth
+authors:
+  - Fisher, Howard Taylor
+references:
+  - Chrisman:1988
+  - Abbott:1884
+media:
+  - type: image
+    file: symapss.gif
+    title: Early SYMAP image of Connecticut
+  - type: link
+    url: http://www.geog.buffalo.edu/ncgia/gishist/bar_harbor.html
+    title: The GIS History Project
+  - type: link
+    url: http://www.gisdevelopment.net/history/1960-1970.htm
+    title: GIS Milestones
+  - type: link
+    url: http://www.gis.dce.harvard.edu/fisher/HTFisher.htm
+    title: Brief Biography
+status: published
+added: 2007-02-01
+modified: 2012-08-16

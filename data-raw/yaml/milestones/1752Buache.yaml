@@ -1,0 +1,24 @@
+slug: 1752Buache
+id: 65
+date: 1752
+tag: Contour map
+description: Contour map
+location: France
+aspect: Cartography
+subject: Physical
+keywords:
+  - contour map
+authors:
+  - Buache, Phillippe
+references:
+  - Buache:1752
+media:
+  - type: image
+    file: buache.jpg
+    title: Buache's 1770 Carte physique ou Geographie naturelle de la France
+  - type: image
+    file: icons/buache.jpg
+    title: Buache contour map icon
+status: published
+added: 2007-02-01
+modified: 2008-07-17

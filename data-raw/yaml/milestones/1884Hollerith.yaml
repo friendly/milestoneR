@@ -1,0 +1,35 @@
+slug: 1884Hollerith
+id: 164
+date: 1884
+tag: Punched card tabulation
+description: Invention of the punched card for use in a machine to tabulate the USA
+  Census (in 1890). Hollerith's company eventually became IBM
+location: USA
+aspect: Technology
+subject: Human
+keywords:
+  - census
+authors:
+  - Hollerith, Herman
+media:
+  - type: link
+    url: http://www.accad.ohio-state.edu/~waynec/history/images/tabulator.gif
+    title: Hollerith tabulator machine for census bureau
+  - type: image
+    file: hollerith-machine.jpg
+    title: 'Hollerith punched card machine: reader-sorter'
+  - type: image
+    file: punchedcard.gif
+    title: Hollerith punched card
+  - type: image
+    file: portraits/Hollerith.jpg
+    title: Hollerith portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Hollerith
+    title: 'Wikipedia: Hollerith biography'
+  - type: link
+    url: http://www.history.rochester.edu/steam/hollerith/
+    title: Comprehensive Hollerith biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,32 @@
+slug: 1927Huhn
+id: 201
+date:
+  - 1927
+  - 1932
+tag: Tests of graphics
+description: Spate of articles on experimental tests of statistical graphical forms
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - graphical perception
+authors:
+  - Huhn, R. von
+  - Croxton, F. E.
+  - Washburne, J. N.
+references:
+  - Huhn:1927
+  - Croxton:1927
+  - CroxtonStein:1932
+  - CroxtonStryker:1927
+  - Washburne:1927
+media:
+  - type: image
+    file: dan/washburne_income.jpg
+    title: 'Graphical image used by Washburne: Income'
+  - type: image
+    file: dan/washburne_pop_florence.jpg
+    title: 'Graphical image used by Washburne: Population of Florence'
+status: published
+added: 2008-07-17
+modified: 2008-07-17

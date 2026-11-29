@@ -12,10 +12,10 @@
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting Started with milestoneR">
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@
                         <h4 data-toc-skip class="author">Michael
 Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-01-07</h4>
+            <h4 data-toc-skip class="date">2026-11-29</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>getting-started.Rmd</code></div>
@@ -288,10 +288,82 @@ tables:</p>
 <span><span class="co">#&gt; Milestones with 'Cartography' aspect: 44</span></span>
 <span></span>
 <span><span class="co"># Combine: Cartography AND Physical</span></span>
-<span><span class="va">combined</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect</a></span><span class="op">(</span><span class="va">physical_mids</span>, <span class="va">carto_mids</span><span class="op">)</span></span>
+<span><span class="va">combined</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">intersect</a></span><span class="op">(</span><span class="va">physical_mids</span>, <span class="va">carto_mids</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\nMilestones that are both Physical and Cartography:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">combined</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Milestones that are both Physical and Cartography: 20</span></span></code></pre></div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="working-with-epochs">Working with epochs<a class="anchor" aria-label="anchor" href="#working-with-epochs"></a>
+</h2>
+<p>Epochs provide a way to group milestones into meaningful time
+periods. The package defines default historical epochs based on the time
+periods described in Friendly et al. (2015).</p>
+<div class="section level3">
+<h3 id="default-epochs">Default epochs<a class="anchor" aria-label="anchor" href="#default-epochs"></a>
+</h3>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Get default epoch definitions</span></span>
+<span><span class="va">epochs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/epochs.html">define_epochs</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">epochs</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Milestone Epochs</span></span>
+<span><span class="co">#&gt; Number of epochs: 8</span></span>
+<span><span class="co">#&gt; Time range: 1500 to 2000</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;  1 1500-1600: Early maps &amp; diagrams</span></span>
+<span><span class="co">#&gt;  2 1600-1700: Measurement &amp; theory</span></span>
+<span><span class="co">#&gt;  3 1700-1800: New graphic forms</span></span>
+<span><span class="co">#&gt;  4 1800-1850: Modern age</span></span>
+<span><span class="co">#&gt;  5 1850-1900: Golden Age</span></span>
+<span><span class="co">#&gt;  6 1900-1950: Dark age</span></span>
+<span><span class="co">#&gt;  7 1950-1975: Re-birth</span></span>
+<span><span class="co">#&gt;  8 1975-2000: Hi-Dim Vis</span></span></code></pre></div>
+<p>The default epochs span from 1500 to 2000, covering key periods in
+the history of data visualization from early maps and diagrams through
+the development of high-dimensional visualization methods.</p>
+</div>
+<div class="section level3">
+<h3 id="classifying-milestones-by-epoch">Classifying milestones by epoch<a class="anchor" aria-label="anchor" href="#classifying-milestones-by-epoch"></a>
+</h3>
+<p>Attach epoch labels to milestones to analyze their distribution
+across historical periods:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Extend epochs to cover all milestones (including prehistoric ones)</span></span>
+<span><span class="va">extended_epochs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/epochs.html">define_epochs</a></span><span class="op">(</span>extend <span class="op">=</span> <span class="st">"before"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Attach epoch labels to each milestone</span></span>
+<span><span class="va">ms</span><span class="op">$</span><span class="va">epoch</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_epoch.html">get_epoch</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">date_from_numeric</span>, <span class="va">extended_epochs</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Frequency table of milestones by epoch</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">epoch</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;              Dark age Early maps &amp; diagrams            Golden Age </span></span>
+<span><span class="co">#&gt;                    43                    11                    59 </span></span>
+<span><span class="co">#&gt;            Hi-Dim Vis  Measurement &amp; theory            Modern age </span></span>
+<span><span class="co">#&gt;                    33                    27                    39 </span></span>
+<span><span class="co">#&gt;     New graphic forms            Prehistory              Re-birth </span></span>
+<span><span class="co">#&gt;                    34                    17                    22</span></span>
+<span></span>
+<span><span class="co"># Or as a data frame</span></span>
+<span><span class="va">epoch_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span>epoch <span class="op">=</span> <span class="va">ms</span><span class="op">$</span><span class="va">epoch</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">epoch_counts</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                   epoch Freq</span></span>
+<span><span class="co">#&gt; 1              Dark age   43</span></span>
+<span><span class="co">#&gt; 2 Early maps &amp; diagrams   11</span></span>
+<span><span class="co">#&gt; 3            Golden Age   59</span></span>
+<span><span class="co">#&gt; 4            Hi-Dim Vis   33</span></span>
+<span><span class="co">#&gt; 5  Measurement &amp; theory   27</span></span>
+<span><span class="co">#&gt; 6            Modern age   39</span></span>
+<span><span class="co">#&gt; 7     New graphic forms   34</span></span>
+<span><span class="co">#&gt; 8            Prehistory   17</span></span>
+<span><span class="co">#&gt; 9              Re-birth   22</span></span></code></pre></div>
+<p>This shows how milestones are distributed across different historical
+periods, with the “Golden Age” (1850-1900) containing the most
+milestones in the database.</p>
+<p>You can also create custom epochs for specific analyses using
+<code>style = "custom"</code> with your own breaks and labels. See
+<code><a href="../reference/epochs.html">?define_epochs</a></code> for more details.</p>
 </div>
 </div>
 <div class="section level2">
@@ -304,7 +376,7 @@ output).</p>
 <div class="section level3">
 <h3 id="printing-individual-milestones">Printing individual milestones<a class="anchor" aria-label="anchor" href="#printing-individual-milestones"></a>
 </h3>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Print Halley's 1701 contour map in text format</span></span>
 <span><span class="va">halley</span> <span class="op">&lt;-</span> <span class="va">ms</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">date_from_numeric</span> <span class="op">==</span> <span class="fl">1701</span><span class="op">)</span></span>
@@ -331,7 +403,7 @@ output).</p>
 <div class="section level3">
 <h3 id="different-output-formats">Different output formats<a class="anchor" aria-label="anchor" href="#different-output-formats"></a>
 </h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># HTML format (useful for R Markdown documents)</span></span>
 <span><span class="fu"><a href="../reference/print_milestone.html">print_milestone</a></span><span class="op">(</span><span class="fl">53</span>, result <span class="op">=</span> <span class="st">"html"</span><span class="op">)</span></span>
 <span></span>
@@ -344,7 +416,7 @@ output).</p>
 <div class="section level3">
 <h3 id="printing-multiple-milestones">Printing multiple milestones<a class="anchor" aria-label="anchor" href="#printing-multiple-milestones"></a>
 </h3>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Print Playfair's milestones</span></span>
 <span><span class="fu"><a href="../reference/print_milestone_cli.html">print_milestone_cli</a></span><span class="op">(</span><span class="va">playfair_ids</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -352,7 +424,7 @@ output).</p>
 <h3 id="selective-sections">Selective sections<a class="anchor" aria-label="anchor" href="#selective-sections"></a>
 </h3>
 <p>You can control which sections to display:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Show only authors, media, and references</span></span>
 <span><span class="fu"><a href="../reference/print_milestone.html">print_milestone</a></span><span class="op">(</span><span class="fl">53</span>, include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"authors"</span>, <span class="st">"media"</span>, <span class="st">"references"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -360,7 +432,7 @@ output).</p>
 <h3 id="search-with-formatted-output">Search with formatted output<a class="anchor" aria-label="anchor" href="#search-with-formatted-output"></a>
 </h3>
 <p>Combine search with immediate formatted display:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Find and print Florence Nightingale's work</span></span>
 <span><span class="fu"><a href="../reference/search_milestones.html">search_milestones</a></span><span class="op">(</span><span class="st">"Florence Nightingale"</span>,</span>
 <span>                  fields <span class="op">=</span> <span class="st">"description"</span>,</span>
@@ -392,7 +464,7 @@ output).</p>
 <div class="section level3">
 <h3 id="getting-authors">Getting authors<a class="anchor" aria-label="anchor" href="#getting-authors"></a>
 </h3>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get authors for Halley's milestone</span></span>
 <span><span class="va">halley_authors</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_authors.html">get_milestone_authors</a></span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span>
 <span><span class="va">halley_authors</span> <span class="op">|&gt;</span></span>
@@ -413,7 +485,7 @@ output).</p>
 <div class="section level3">
 <h3 id="getting-references">Getting references<a class="anchor" aria-label="anchor" href="#getting-references"></a>
 </h3>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get references for a milestone</span></span>
 <span><span class="va">halley_refs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_references.html">get_milestone_references</a></span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span>
 <span><span class="va">halley_refs</span> <span class="op">|&gt;</span></span>
@@ -433,7 +505,7 @@ output).</p>
 <div class="section level3">
 <h3 id="getting-keywords">Getting keywords<a class="anchor" aria-label="anchor" href="#getting-keywords"></a>
 </h3>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get keywords for a milestone</span></span>
 <span><span class="va">halley_kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_keywords.html">get_milestone_keywords</a></span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">halley_kw</span><span class="op">)</span></span>
@@ -453,7 +525,7 @@ output).</p>
 <div class="section level3">
 <h3 id="getting-media-items">Getting media items<a class="anchor" aria-label="anchor" href="#getting-media-items"></a>
 </h3>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get media items for a milestone</span></span>
 <span><span class="va">halley_media</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_media.html">get_milestone_media</a></span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span>
 <span><span class="va">halley_media</span> <span class="op">|&gt;</span></span>
@@ -479,7 +551,7 @@ output).</p>
 <div class="section level3">
 <h3 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h3>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Print a reference in text format</span></span>
 <span><span class="fu"><a href="../reference/print_reference.html">print_reference</a></span><span class="op">(</span><span class="va">halley_refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"</span></span>
@@ -506,7 +578,7 @@ output).</p>
 <div class="section level3">
 <h3 id="authors">Authors<a class="anchor" aria-label="anchor" href="#authors"></a>
 </h3>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Print author information</span></span>
 <span><span class="fu"><a href="../reference/print_author.html">print_author</a></span><span class="op">(</span><span class="va">halley_authors</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Edmond Halley; born: Haggerston, Shoreditch, England (1656-11-08); died: Greenwich, England (1742-01-14)</span></span>
@@ -524,7 +596,7 @@ output).</p>
 </h2>
 <p>Here’s a complete example of researching “contour maps” in the
 history of data visualization:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 1. Search for contour-related milestones</span></span>
 <span><span class="va">contour_text</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/search_milestones.html">search_milestones</a></span><span class="op">(</span><span class="st">"contour"</span>, fields <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"description"</span>, <span class="st">"tag"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">contour_kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/search_keywords.html">search_keywords</a></span><span class="op">(</span><span class="st">"contour"</span><span class="op">)</span></span>
@@ -601,7 +673,7 @@ history of data visualization:</p>
 <h2 id="combining-filters">Combining filters<a class="anchor" aria-label="anchor" href="#combining-filters"></a>
 </h2>
 <p>Create complex queries by combining multiple search strategies:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Find statistical graphics in the 1800s</span></span>
 <span><span class="va">stat_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/search_milestones.html">search_milestones</a></span><span class="op">(</span><span class="st">"statistical"</span><span class="op">)</span></span>
 <span><span class="va">stat_1800s</span> <span class="op">&lt;-</span> <span class="va">ms</span> <span class="op">|&gt;</span></span>
@@ -627,7 +699,7 @@ history of data visualization:</p>
 <h2 id="summary-statistics">Summary statistics<a class="anchor" aria-label="anchor" href="#summary-statistics"></a>
 </h2>
 <p>Get overview statistics about the database:</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Count by subject</span></span>
 <span><span class="va">m2subj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/milestone2subject.html">milestone2subject</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">subj_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">m2subj</span><span class="op">$</span><span class="va">subject</span><span class="op">)</span></span>
@@ -717,7 +789,7 @@ Press. <a href="http://datavis.ca/papers/MilestonesProject.pdf" class="external-
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

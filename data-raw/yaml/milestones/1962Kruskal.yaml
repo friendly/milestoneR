@@ -1,0 +1,25 @@
+slug: 1962Kruskal
+id: 218
+date: 1962
+tag: Modern statistical graphics
+description: Beginnings of modern dynamic statistical graphics (a 1 minute movie of
+  the iterative process of finding a multidimensional scaling solution)
+location: Bell Labs, USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - multidimensional scaling
+  - dynamic graphics
+authors:
+  - Kruskal, Joseph B.
+media:
+  - type: image
+    file: portraits/kruskal.jpg
+    title: Kruskal portrait
+  - type: link
+    url: http://cm.bell-labs.com/cm/ms/departments/sia/video-library/kruskal.html
+    title: ASA Video Library blurb for video "Multidimensional Scaling'', with sample
+      frames
+status: published
+added: 2007-02-01
+modified: 2012-11-21

@@ -1,0 +1,30 @@
+slug: 1646Kirscher
+id: 39
+date: 1646
+tag: Image projection
+description: Invention of the first projection lantern (the magic lantern). [Images
+  were painted on glass and projected on walls. Kirscher, a Jesuit priest, was the
+  last recorded ordained priest openly to concern himself with optics. Henceforth,
+  the art of projecting images was classified as an entertainment and curtailed.]
+aspect: Technology
+subject: Physical
+keywords:
+  - projection lantern
+  - magic lantern
+authors:
+  - Kirscher, Athanasius
+references:
+  - Kirscher:1646
+media:
+  - type: link
+    url: http://www.magiclantern.org.uk/images/sturm1.gif
+    title: a Sturm Lantern, 1676
+  - type: image
+    file: portraits/kirscher.gif
+    title: Althanasius Kircher portrait
+  - type: link
+    url: http://libraries.luc.edu/about/jesuits/index.htm
+    title: Jesuits and the Sciences, 1660--1719
+status: published
+added: 2008-07-17
+modified: 2009-08-04

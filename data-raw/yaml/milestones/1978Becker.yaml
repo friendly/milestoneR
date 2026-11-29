@@ -1,0 +1,37 @@
+slug: 1978Becker
+id: 247
+date: 1978
+tag: S language
+description: S, a language and environment for statistical computation and graphics.
+  S (later sold as a commercial package, S-Plus; more recently, a public-domain implementation,
+  R is widely available), would become a lingua franca for statistical computation
+  and graphics
+location: Bell Labs, USA
+aspect: Technology
+subject: Mathematical
+authors:
+  - Becker, Richard A.
+  - Chambers, John M.
+references:
+  - BeckerChambers:1978
+  - BeckerChambers:1984
+  - Becker:1994
+media:
+  - type: image
+    file: icons/NJPick-it.gif
+    title: Boxplot of the NJ Pick-it Lottery
+  - type: image
+    file: people/RichardBecker.gif
+    title: Richard Becker portrait
+  - type: link
+    url: http://www.r-project.org
+    title: The R Project for Statistical Computing
+  - type: link
+    url: http://www.research.att.com/areas/stat/doc/94.11.ps
+    title: A Brief History of S (Postscript)
+  - type: image
+    file: portraits/JohnChambers.jpg
+    title: John Chambers portrait
+status: published
+added: 2001-07-02
+modified: 2012-08-22

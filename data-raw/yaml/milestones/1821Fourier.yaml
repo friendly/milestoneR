@@ -1,0 +1,31 @@
+slug: 1821Fourier
+id: 96
+date: 1821
+tag: Ogive curve
+description: Ogive or cumulative frequency curve, inhabitants of Paris by age groupings
+  (shows the number of inhabitants of Paris per 10,000 in 1817 who were of a given
+  age or over. The name "ogive'' is due to Galton.)
+location: France
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - frequency curve
+  - ogive
+  - frequency!cumulative
+authors:
+  - Fourier, Jean Baptiste Joseph
+references:
+  - Fourier:1821
+media:
+  - type: image
+    file: fourier.gif
+    title: Fourier ogive
+  - type: image
+    file: portraits/fourier.jpg
+    title: Fourier portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Fourier.html
+    title: Fourier biography
+status: published
+added: 2008-07-17
+modified: 2008-07-17

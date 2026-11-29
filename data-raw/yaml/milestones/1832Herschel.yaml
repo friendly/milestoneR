@@ -1,0 +1,47 @@
+slug: 1832Herschel
+id: 106
+date: 1832
+tag: Curve-fitting
+description: Fitting a smoothed curve to a scatterplot, advocacy of graph paper and
+  graphical methods as standard tools of science. ["The process by which I propose
+  to accomplish this is one essentially graphical; by which term I understand not
+  a mere substitution of geometrical construction and measurement for numerical calculation,
+  but one which has for its object to perform that which no system of calculation
+  can possibly do, by bringing in the aid of the eye and hand to guide the judgment,
+  in a case where judgment only, and not calculation, can be of any avail.'' (p. 178)]
+location: England, UK
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - scatterplot
+  - graph paper
+  - curve fitting
+authors:
+  - Herschel, John Frederick W.
+references:
+  - Herschel:1833
+  - Hankins:2006
+  - BrockPrice:1980
+media:
+  - type: image
+    file: herschel1833-1.jpg
+    title: Herschel's graph of position vs time for $gamma$; Virginis
+  - type: image
+    file: herschel1833-2.jpg
+    title: Derived double-orbit for $gamma$ Virginis
+  - type: image
+    file: portraits/jfherschel.jpg
+    title: Herschel portrait
+  - type: link
+    url: http://sbelange.decollage.org/jfherschel.html
+    title: John Fredrick Herschel biography (French)
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Herschel.html
+    title: Herschel biography
+  - type: link
+    url: http://www.klima-luft.de/steinicke/ngcic/persons/herschel_j.htm
+    title: Herschel images
+status: published
+added: 2008-07-17
+modified: 2010-02-24
+note: See for some history of "squared paper.''

@@ -1,0 +1,19 @@
+slug: 1872USCensus
+id: 139
+date: 1872
+tag: Graphics in census
+description: Use of statistical graphics by USA Government in census reports (cartograms
+  of data from Ninth Census)
+location: USA
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - census
+  - cartogram
+authors:
+  - U.S. Bureau of the Census
+references:
+  - Census:1872
+status: published
+added: 2008-07-17
+modified: 2008-07-17

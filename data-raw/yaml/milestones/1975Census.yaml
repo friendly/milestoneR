@@ -1,0 +1,20 @@
+slug: 1975Census
+id: 237
+date: 1975
+tag: Chartbook
+description: Weekly chartbook (eventually computer-generated) to brief U.S. President,
+  Vice President on economic and social matters
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - chartbook
+authors:
+  - Office of Management and Budget
+media:
+  - type: link
+    url: http://www.census.gov/prod/3/98pubs/p60-203.pdf
+    title: Measuring 50 years of economic change
+status: published
+added: 2008-07-17
+modified: 2008-07-17

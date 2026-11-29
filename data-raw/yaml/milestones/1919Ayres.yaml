@@ -1,0 +1,25 @@
+slug: 1919Ayres
+id: 194
+date: 1919
+tag: Statistical chartbook
+description: Social statistical chartbook, containing a variety of graphic and semi-graphic
+  displays in a USA Government report. [The image below is a fine early example of
+  a semi-graphic display, showing four variables simultaneously.]
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - chartbook
+  - semi-graphic display
+authors:
+  - Ayres, Leonard Porter
+references:
+  - Ayres:1919
+  - Tufte:1983
+media:
+  - type: link
+    url: http://web.utk.edu/~glenn/AmsFranceWWI.gif
+    title: American Divisions in France, WWI, from
+status: published
+added: 2008-07-17
+modified: 2008-07-17

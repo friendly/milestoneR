@@ -1,0 +1,49 @@
+slug: 1924Neurath
+id: 198
+date: 1924
+tag: ISOTYPE method
+description: Museum of Social Statistical Graphics and the ISOTYPE system (International
+  System of Typographic Picture Education)
+location: Social and Economic Museum, Vienna, Austria
+aspect: Statistics & Graphics
+subject: Human
+keywords:
+  - isotype method
+  - social statistics
+authors:
+  - Neurath, Otto
+references:
+  - Neurath:1973
+  - Neurath:1991
+media:
+  - type: link
+    url: http://www.philart.de/articles/images/isotype5.jpg
+    title: Isotype figure
+  - type: image
+    file: dan/neurath_symbols3.jpg
+    title: Births and deaths in Germany, from
+  - type: image
+    file: dan/neurath_symbols4.jpg
+    title: Infant mortality and social position in Vienna, from
+  - type: image
+    file: dan/neurath_symbols5.jpg
+    title: Number of men living in Europe, from
+  - type: image
+    file: icons/neurath.jpg
+    title: Neurath Isotype image
+  - type: image
+    file: portraits/neurath1.jpg
+    title: Neurath portrait
+  - type: link
+    url: http://cscs.umich.edu/~crshalizi/notebooks/neurath.html
+    title: Neurath biography
+  - type: link
+    url: http://en.wikipedia.org/wiki/Otto_Neurath
+    title: 'Wikipedia: Neurath biography'
+  - type: link
+    url: http://eagereyes.org/techniques/isotype
+    title: Article on the ISOTYPE
+    caption: By Robert Kosara
+status: published
+added: 2008-07-17
+modified: 2013-03-12

@@ -1,0 +1,43 @@
+slug: 1985Inselberg
+id: 258
+date: 1985
+tag: Parallel coordinates plot
+description: Parallel coordinates plots for high-dimensional data
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - parallel coordinates plot
+  - coordinates!parallel
+authors:
+  - Inselberg, Alfred
+references:
+  - Inselberg:1989
+  - InselbergDimsdale:1990
+  - Inselberg:2009
+  - Inselberg:1985
+media:
+  - type: image
+    file: parapoint.gif
+    title: Representation of a six dimensional point in parallel coordinates
+  - type: image
+    file: people/AlInselberg.jpg
+    title: AlInselberg portrait
+  - type: link
+    url: http://csgrad.cs.vt.edu/~agoel/parallel_coordinates/
+    title: Parallel coordinates applet
+  - type: link
+    url: http://www.amitgoel.com/pcoord/
+    title: Parallel coordinates visualisation applet
+  - type: link
+    url: http://www.cs.uta.fi/~hs/pce/
+    title: 'Java applet, allowing direct manipulation: The Parallel Coordinate Explorer'
+  - type: link
+    url: http://www.math.tau.ac.il/~aiisreal/
+    title: Parallel coordinates-- How it happened
+  - type: image
+    file: parallel-coords.gif
+    title: Parallel coordinates plots for high-dimensional data
+status: published
+added: 2008-07-17
+modified: 2010-09-24

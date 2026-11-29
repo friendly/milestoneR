@@ -1,0 +1,22 @@
+slug: 1969Tukey
+id: 224
+date: 1969
+tag: Exploratory data analysis
+description: Graphical innovations for exploratory data analysis (stem-and-leaf, graphical
+  lists, box-and-whisker plots, two-way and extended-fit plots, hanging and suspended
+  rootograms)
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - exploratory data analysis
+  - stem-leaf plot
+  - boxplot
+  - hanging rootogram
+authors:
+  - Tukey, John W.
+references:
+  - Tukey:1972
+status: published
+added: 2008-07-17
+modified: 2008-07-17

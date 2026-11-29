@@ -1,0 +1,32 @@
+slug: 134BCHipparchus
+id: 6
+date: -134
+date_label:
+  - '-134'
+  - 134 BC
+tag: Star chart
+description: Measurement of the year with great accuracy and building of the first
+  comprehensive star chart with 850 stars and a luminosity, or brightness, scale;
+  discovery of the precision of the equinoxes
+location: Turkey
+aspect: Statistics & Graphics
+subject: Physical
+keywords:
+  - star chart
+authors:
+  - Hipparchus
+media:
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Hipparchus.html
+    title: Hipparchus biography
+  - type: link
+    url: http://www.mlahanas.de/Greeks/Hipparchus.htm
+    title: Hipparchus the Astronomer
+  - type: link
+    url: http://www.usefultrivia.com/biographies/hipparchus_001.html
+    title: Astronomy
+status: published
+added: 2007-02-01
+modified: 2008-07-17
+note: He seems to have been very impressed that either of two geometrically constructed
+  hypotheses could 'save the appearance' of the path that a planet follows

@@ -1,0 +1,25 @@
+slug: 1974Wainer
+id: 235
+date: 1974
+tag: Comparative graphics
+description: Comparative experimental test of histogram, hanging histogram and hanging
+  rootogram
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - histogram
+  - hanging rootogram
+  - graphical perception
+  - histogram!hanging
+authors:
+  - Wainer, Howard
+references:
+  - Wainer:1974
+media:
+  - type: image
+    file: portraits/HowardWainer.jpg
+    title: Wainer portrait
+status: published
+added: 2008-07-17
+modified: 2012-11-30

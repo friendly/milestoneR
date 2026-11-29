@@ -1,0 +1,25 @@
+slug: 1975Hartigan
+id: 242
+date: 1975
+tag: scatterplot matrix
+description: Scatterplot matrix, the idea of plotting all pairwise scatterplots for
+  n variables in a tabular display
+location: USA
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - scatterplot matrix
+authors:
+  - Hartigan, John
+references:
+  - Hartigan:1975
+media:
+  - type: link
+    url: http://www.cs.uiowa.edu/~luke/xls/tutorial/techreport/img27.gif
+    title: Simple scatterplot matrix
+  - type: image
+    file: psychlgy.gif
+    title: Enhanced scatterplot matrix
+status: published
+added: 2007-02-01
+modified: 2010-08-09

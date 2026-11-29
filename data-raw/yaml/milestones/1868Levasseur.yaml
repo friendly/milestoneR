@@ -1,0 +1,22 @@
+slug: 1868Levasseur
+id: 133
+date: 1868
+tag: Diagrams in textbook
+description: Statistical diagrams used in a school textbook
+location: France
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Levasseur, Émile
+references:
+  - Levasseur:1868
+media:
+  - type: image
+    file: portraits/levasseur47a.jpg
+    title: Levasseur portrait
+  - type: link
+    url: http://cepa.newschool.edu/het/profiles/levasseur.htm
+    title: Link to bio blurb and texts
+status: published
+added: 2008-07-17
+modified: 2008-07-17

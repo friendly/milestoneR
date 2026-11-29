@@ -1,0 +1,32 @@
+slug: 1796Southern
+id: 84
+date: 1796
+tag: Automatic data recording
+description: Automatic recording of bivariate data (pressure vs. volume in steam engine)
+  "Watt Indicator,'' (invention kept secret until 1822)
+aspect: Technology
+subject: Physical
+keywords:
+  - bivariate data
+authors:
+  - Southern, John
+  - Watt, James
+media:
+  - type: image
+    file: watt-indicator-detail.jpg
+    title: Watt Indicator detail
+  - type: image
+    file: icons/isis/fg5-t.gif
+    title: Watt Indicator icon
+  - type: image
+    file: portraits/James_Watt.jpg
+    title: Watt portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/James_Watt
+    title: 'Wikipedia: Watt biography'
+  - type: link
+    url: http://bobmiles.bulldoghome.com/pages/bobmiles%5Fbulldoghome%5Fcom/morejwatt.htmhttp://bobmiles.bulldoghome.com/pages/bobmiles%5Fbulldoghome%5Fcom/morejwatt.htm
+    title: Watt biography
+status: published
+added: 2008-07-17
+modified: 2012-11-21

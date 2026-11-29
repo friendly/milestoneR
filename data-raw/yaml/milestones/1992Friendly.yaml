@@ -1,0 +1,19 @@
+slug: 1992Friendly
+id: 272
+date: 1992
+tag: Categorical data graphics
+description: Beginnings of the general extension of graphical methods to categorical
+  (frequency) data
+location: Canada
+aspect: Statistics & Graphics
+subject: Mathematical
+keywords:
+  - categorical data
+authors:
+  - Friendly, Michael
+references:
+  - Friendly:1992
+  - Friendly:2000:VCD
+status: published
+added: 2007-02-01
+modified: 2008-07-17

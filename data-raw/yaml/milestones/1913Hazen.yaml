@@ -1,0 +1,24 @@
+slug: 1913Hazen
+id: 183
+date: 1913
+tag: Arithmetic probability paper
+description: Arithmetic probability paper, ruled so that normal ogive appears as straight
+  line
+location: USA
+aspect: Technology
+subject: Other
+keywords:
+  - probability paper
+  - graph paper!normal probability
+  - normal curve
+authors:
+  - Hazen, Allen
+references:
+  - Hazen:1914
+media:
+  - type: image
+    file: probability.gif
+    title: Probability paper
+status: published
+added: 2008-07-17
+modified: 2008-07-17

@@ -1,0 +1,23 @@
+slug: 1450Cusa
+id: 14
+date: 1450
+tag: Graphs of theoretical relation
+description: Graphs of distance vs. speed, presumably of the theoretical relation
+location: Italy
+aspect: Statistics & Graphics
+subject: Mathematical
+authors:
+  - Cusa, Nicolas of
+media:
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Cusa.html
+    title: Cusa biography
+  - type: link
+    url: http://staff.kings.edu/bapavlac/fbf/cusa.html
+    title: 'Annotated links: Nicolas of Cusa on the Web'
+  - type: image
+    file: portraits/NicolasdeCusa.jpg
+    title: Nicolas de Cusa portrait
+status: published
+added: 2007-02-01
+modified: 2012-08-22

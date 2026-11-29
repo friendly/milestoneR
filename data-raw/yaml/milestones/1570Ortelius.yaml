@@ -1,0 +1,32 @@
+slug: 1570Ortelius
+id: 24
+date: 1570
+tag: 1st modern atlas
+description: The first modern atlas, Teatrum Orbis Terrarum
+aspect: Cartography
+subject: Physical
+keywords:
+  - atlas
+authors:
+  - Ortelius, Abraham
+references:
+  - Ortelius:1570
+media:
+  - type: link
+    url: http://www.mhs.ox.ac.uk/measurer/images/fig10m.gif
+    title: Map of the Netherlands, medium
+  - type: image
+    file: dan/ortelius_world_map_1570.jpg
+    title: Ortelius world map, from De Camp 1970
+  - type: link
+    url: http://www.mhs.ox.ac.uk/measurer/images/fig10s.gif
+    title: Map of the Netherlands, small
+  - type: image
+    file: portraits/ortelius.jpg
+    title: Ortelius portrait
+  - type: link
+    url: http://www.uba.uva.nl/en/collections/maps/ortelius/overview.html
+    title: Overview of Ortelius and the Teatrum
+status: published
+added: 2007-02-01
+modified: 2009-08-05

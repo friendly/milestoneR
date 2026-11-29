@@ -1,0 +1,30 @@
+slug: 1884Abbott
+id: 166
+date: 1884
+tag: Two-dimensional world
+description: A literary description of life in a two-dimensional world for people
+  living in a 3D world. By analogy and extension, it suggests the possibile views
+  of fourth and higher dimensions
+location: England, UK
+aspect: Other
+subject: Human
+authors:
+  - Abbott, Edwin A.
+references:
+  - Abbott:1884
+media:
+  - type: image
+    file: portraits/edwin-abbott.jpg
+    title: Abbott portrait
+  - type: link
+    url: http://en.wikipedia.org/wiki/Edwin_Abbott_Abbott
+    title: Brief biography
+  - type: link
+    url: http://ry4an.org/flatland/
+    title: etext, with illustrations
+  - type: link
+    url: http://www.alcyone.com/max/lit/flatland/
+    title: etext of Flatland
+status: published
+added: 2004-10-03
+modified: 2008-07-17

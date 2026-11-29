@@ -1,0 +1,29 @@
+slug: 1280Llull
+id: 10
+date: 1280
+date_label:
+  - '1280'
+  - c. 1280
+tag: 'Diagram: paired comparisons'
+description: Triangular diagrams of paired comparisons for electoral systems (how
+  to elect a Pope or Mother Superior, when all the candidates are voting)
+location: Spain
+aspect: Statistics & Graphics
+subject: Human
+authors:
+  - Llull, Ramon
+references:
+  - Llull:1280
+media:
+  - type: image
+    file: portraits/llull.jpg
+    title: Llull portrait
+  - type: link
+    url: http://www-groups.dcs.st-and.ac.uk/~history/PictDisplay/Llull.html
+    title: Llull portraits
+  - type: link
+    url: http://www.math.uni-augsburg.de/stochastik/pukelsheim/2001a.html
+    title: Llull's writings on electoral systems
+status: published
+added: 2006-12-03
+modified: 2008-07-17

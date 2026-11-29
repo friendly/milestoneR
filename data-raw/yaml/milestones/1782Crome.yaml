@@ -1,0 +1,26 @@
+slug: 1782Crome
+id: 76
+date: 1782
+tag: 1st thematic map?
+description: Statistical map of production in Europe, possibly the first economic
+  and thematic map (shows geographic distribution of 56 commodities produced in Europe)
+location: Germany
+aspect: Cartography
+subject: Physical
+keywords:
+  - thematic map
+  - economic map
+authors:
+  - Crome, August Friedrich Wilhelm
+references:
+  - Crome:1782
+media:
+  - type: image
+    file: portraits/crome.gif
+    title: Crome portrait
+  - type: link
+    url: http://de.wikipedia.org/wiki/August_Friedrich_Wilhelm_Crome
+    title: Wikipedia bio (German)
+status: published
+added: 2008-07-17
+modified: 2008-07-17
