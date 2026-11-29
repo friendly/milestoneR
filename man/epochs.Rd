@@ -124,15 +124,11 @@ table(ms$epoch, useNA = "ifany")
 as.data.frame(table(epoch = ms$epoch))
 
 # Get summary statistics for each epoch: count, min year, max year
-library(dplyr)
-ms |>
-  filter(!is.na(epoch)) |>
-  group_by(epoch) |>
-  summarise(
-    n = n(),
-    min_year = min(date_from_numeric),
-    max_year = max(date_from_numeric)
-  )
+# (in epoch order, not alphabetical)
+by_epoch <- split(ms$date_from_numeric, factor(ms$epoch, levels = extended$label))
+data.frame(n        = lengths(by_epoch),
+           min_year = sapply(by_epoch, min),
+           max_year = sapply(by_epoch, max))
 
 
 }

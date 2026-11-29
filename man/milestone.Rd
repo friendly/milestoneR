@@ -38,13 +38,10 @@ data visualization. This is the primary table in the database. Other tables
 are linked to it via the \code{mid} key.
 }
 \examples{
-\dontrun{
 # Get all milestones
 m <- milestone()
 
-# Filter by date
-library(dplyr)
-m |> filter(date_from_numeric < 0)  # BC milestones
-}
+# Filter by date: BC milestones
+subset(m, date_from_numeric < 0, select = c(slug, date_from, tag))
 
 }

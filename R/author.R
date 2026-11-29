@@ -27,14 +27,12 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get all authors
 #' aut <- authors()
 #'
-#' # Filter by birth location
-#' library(dplyr)
-#' aut |> filter(!is.na(birthplace))
-#' }
+#' # Authors with a known birthplace
+#' born <- subset(aut, !is.na(birthplace), select = c(givennames, lname, lived, birthplace))
+#' head(born)
 #'
 authors <- function() {
   .author.env <- new.env()

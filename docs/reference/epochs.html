@@ -250,36 +250,22 @@ In Kimball, M. &amp; Kostelnick, C. (Eds.)
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10              Re-birth   22</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get summary statistics for each epoch: count, min year, max year</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Attaching package: 'dplyr'</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> The following objects are masked from 'package:stats':</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>     filter, lag</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> The following objects are masked from 'package:base':</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>     intersect, setdiff, setequal, union</span>
-<span class="r-in"><span><span class="va">ms</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">epoch</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">epoch</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    min_year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">date_from_numeric</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    max_year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">date_from_numeric</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 10 × 4</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    epoch                     n min_year max_year</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> Dark age                 43     <span style="text-decoration: underline;">1</span>900     <span style="text-decoration: underline;">1</span>944</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> Digital Age               5     <span style="text-decoration: underline;">2</span>002     <span style="text-decoration: underline;">2</span>009</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> Early maps &amp; diagrams    11     <span style="text-decoration: underline;">1</span>500     <span style="text-decoration: underline;">1</span>581</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> Golden Age               59     <span style="text-decoration: underline;">1</span>850     <span style="text-decoration: underline;">1</span>899</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> Hi-Dim Vis               40     <span style="text-decoration: underline;">1</span>975     <span style="text-decoration: underline;">1</span>999</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> Measurement &amp; theory     27     <span style="text-decoration: underline;">1</span>600     <span style="text-decoration: underline;">1</span>693</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> Modern age               39     <span style="text-decoration: underline;">1</span>800     <span style="text-decoration: underline;">1</span>846</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> New graphic forms        34     <span style="text-decoration: underline;">1</span>701     <span style="text-decoration: underline;">1</span>798</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> Prehistory               17    -<span style="color: #BB0000; text-decoration: underline;">6</span><span style="color: #BB0000;">200</span>     <span style="text-decoration: underline;">1</span>453</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> Re-birth                 22     <span style="text-decoration: underline;">1</span>957     <span style="text-decoration: underline;">1</span>974</span>
+<span class="r-in"><span><span class="co"># (in epoch order, not alphabetical)</span></span></span>
+<span class="r-in"><span><span class="va">by_epoch</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">date_from_numeric</span>, <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">epoch</span>, levels <span class="op">=</span> <span class="va">extended</span><span class="op">$</span><span class="va">label</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>n        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lengths.html" class="external-link">lengths</a></span><span class="op">(</span><span class="va">by_epoch</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>           min_year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">by_epoch</span>, <span class="va">min</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>           max_year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">by_epoch</span>, <span class="va">max</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                        n min_year max_year</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Prehistory            17    -6200     1453</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Early maps &amp; diagrams 11     1500     1581</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Measurement &amp; theory  27     1600     1693</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> New graphic forms     34     1701     1798</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Modern age            39     1800     1846</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Golden Age            59     1850     1899</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dark age              43     1900     1944</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Re-birth              22     1957     1974</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Hi-Dim Vis            40     1975     1999</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Digital Age            5     2002     2009</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

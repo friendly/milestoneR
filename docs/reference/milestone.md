@@ -81,12 +81,19 @@ A data frame with 297 rows and 14 variables:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get all milestones
 m <- milestone()
 
-# Filter by date
-library(dplyr)
-m |> filter(date_from_numeric < 0)  # BC milestones
-} # }
+# Filter by date: BC milestones
+subset(m, date_from_numeric < 0, select = c(slug, date_from, tag))
+#> # A tibble: 7 × 3
+#>   slug              date_from tag                            
+#>   <chr>             <chr>     <chr>                          
+#> 1 6200BCUnknown     -6200     Oldest known map?              
+#> 2 550BCMiletus      550 BC    1st world map?                 
+#> 3 335BCPeutinger    366 BC    1st route map                  
+#> 4 240BCEratosthenes -240      Diameter of earth measured     
+#> 5 170BCparchment    170 BC    Invention of parchment         
+#> 6 134BCHipparchus   -134      Star chart                     
+#> 7 100 BCUnknown     100 BC    The first mechanical calculator
 ```

@@ -22,6 +22,9 @@
   because the lazy-loaded datasets of the same names masked them. `LazyData` is now `false`.
   The accessors load their data themselves, so get the data with `milestone()` etc. (or
   `data(milestone, package = "milestoneR")`).
+* Examples use base R (`subset()`, `split()`) instead of `dplyr`. The `authors()`,
+  `keyword()` and `milestone()` examples are no longer wrapped in `\dontrun{}`, so
+  `R CMD check` now runs them. `R CMD check` is clean (0 errors, warnings and notes).
 * TODO: read additions/edits from a simple tagged-text format (as in `statquotes`), e.g.
   `read_milestones_txt()`.
 

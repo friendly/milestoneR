@@ -235,35 +235,21 @@ as.data.frame(table(epoch = ms$epoch))
 #> 10              Re-birth   22
 
 # Get summary statistics for each epoch: count, min year, max year
-library(dplyr)
-#> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
-#> 
-#>     filter, lag
-#> The following objects are masked from 'package:base':
-#> 
-#>     intersect, setdiff, setequal, union
-ms |>
-  filter(!is.na(epoch)) |>
-  group_by(epoch) |>
-  summarise(
-    n = n(),
-    min_year = min(date_from_numeric),
-    max_year = max(date_from_numeric)
-  )
-#> # A tibble: 10 × 4
-#>    epoch                     n min_year max_year
-#>    <chr>                 <int>    <dbl>    <dbl>
-#>  1 Dark age                 43     1900     1944
-#>  2 Digital Age               5     2002     2009
-#>  3 Early maps & diagrams    11     1500     1581
-#>  4 Golden Age               59     1850     1899
-#>  5 Hi-Dim Vis               40     1975     1999
-#>  6 Measurement & theory     27     1600     1693
-#>  7 Modern age               39     1800     1846
-#>  8 New graphic forms        34     1701     1798
-#>  9 Prehistory               17    -6200     1453
-#> 10 Re-birth                 22     1957     1974
+# (in epoch order, not alphabetical)
+by_epoch <- split(ms$date_from_numeric, factor(ms$epoch, levels = extended$label))
+data.frame(n        = lengths(by_epoch),
+           min_year = sapply(by_epoch, min),
+           max_year = sapply(by_epoch, max))
+#>                        n min_year max_year
+#> Prehistory            17    -6200     1453
+#> Early maps & diagrams 11     1500     1581
+#> Measurement & theory  27     1600     1693
+#> New graphic forms     34     1701     1798
+#> Modern age            39     1800     1846
+#> Golden Age            59     1850     1899
+#> Dark age              43     1900     1944
+#> Re-birth              22     1957     1974
+#> Hi-Dim Vis            40     1975     1999
+#> Digital Age            5     2002     2009
 
 ```

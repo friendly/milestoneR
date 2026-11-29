@@ -27,14 +27,11 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get all milestones
 #' m <- milestone()
 #'
-#' # Filter by date
-#' library(dplyr)
-#' m |> filter(date_from_numeric < 0)  # BC milestones
-#' }
+#' # Filter by date: BC milestones
+#' subset(m, date_from_numeric < 0, select = c(slug, date_from, tag))
 #'
 milestone <- function() {
   # TODO: quoted strings are badly handled in the description field.

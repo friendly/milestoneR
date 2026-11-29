@@ -84,12 +84,19 @@ A data frame with 290 rows and 15 variables:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get all authors
 aut <- authors()
 
-# Filter by birth location
-library(dplyr)
-aut |> filter(!is.na(birthplace))
-} # }
+# Authors with a known birthplace
+born <- subset(aut, !is.na(birthplace), select = c(givennames, lname, lived, birthplace))
+head(born)
+#> # A tibble: 6 × 4
+#>   givennames lname                            lived       birthplace            
+#>   <chr>      <chr>                            <chr>       <chr>                 
+#> 1 Edwin A.   Abbott                           1838-1926   Marylebone, Middlesex…
+#> 2 Gottfried  Achenwall                        1719-1772   Elbing, Germany       
+#> 3 Howard H.  Aiken                            1900-1973   Hoboken, NJ, USA      
+#> 4 NA         American Statistical Association 1839-       Boston, USA           
+#> 5 NA         Anaximander of Miletus           610BC-546BC Miletus, Ancient Gree…
+#> 6 Edgar      Anderson                         1897-1969   Forestville, NY, USA  
 ```

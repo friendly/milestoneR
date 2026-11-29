@@ -20,14 +20,11 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get all keywords
 #' kw <- keyword()
 #'
 #' # Find keywords containing "chart"
-#' library(dplyr)
-#' kw |> filter(grepl("chart", name, ignore.case = TRUE))
-#' }
+#' subset(kw, grepl("chart", name, ignore.case = TRUE))
 #'
 keyword <- function() {
   .keyword.env <- new.env()

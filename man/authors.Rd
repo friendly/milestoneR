@@ -38,13 +38,11 @@ Retrieve the \code{author} table containing information about authors associated
 with milestone events in the history of data visualization.
 }
 \examples{
-\dontrun{
 # Get all authors
 aut <- authors()
 
-# Filter by birth location
-library(dplyr)
-aut |> filter(!is.na(birthplace))
-}
+# Authors with a known birthplace
+born <- subset(aut, !is.na(birthplace), select = c(givennames, lname, lived, birthplace))
+head(born)
 
 }

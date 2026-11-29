@@ -30,14 +30,11 @@ milestone items. Use \code{\link[=milestone2keyword]{milestone2keyword()}} to li
 to their keywords.
 }
 \examples{
-\dontrun{
 # Get all keywords
 kw <- keyword()
 
 # Find keywords containing "chart"
-library(dplyr)
-kw |> filter(grepl("chart", name, ignore.case = TRUE))
-}
+subset(kw, grepl("chart", name, ignore.case = TRUE))
 
 }
 \seealso{

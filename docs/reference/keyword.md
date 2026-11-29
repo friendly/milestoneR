@@ -43,12 +43,22 @@ to link milestones to their keywords.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get all keywords
 kw <- keyword()
 
 # Find keywords containing "chart"
-library(dplyr)
-kw |> filter(grepl("chart", name, ignore.case = TRUE))
-} # }
+subset(kw, grepl("chart", name, ignore.case = TRUE))
+#> # A tibble: 10 × 2
+#>      kid name             
+#>    <dbl> <chr>            
+#>  1    11 bar chart        
+#>  2    28 chart!correlation
+#>  3    29 chart!gantt      
+#>  4    30 chart!polar      
+#>  5    31 chart!regression 
+#>  6    32 chartbook        
+#>  7    93 gantt chart      
+#>  8   202 pie chart        
+#>  9   245 star chart       
+#> 10   325 buble chart      
 ```

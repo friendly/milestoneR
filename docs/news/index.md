@@ -41,6 +41,15 @@
   accessors load their data themselves, so get the data with
   [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md)
   etc. (or `data(milestone, package = "milestoneR")`).
+- Examples use base R ([`subset()`](https://rdrr.io/r/base/subset.html),
+  [`split()`](https://rdrr.io/r/base/split.html)) instead of `dplyr`.
+  The
+  [`authors()`](https://friendly.github.io/milestoneR/reference/authors.md),
+  [`keyword()`](https://friendly.github.io/milestoneR/reference/keyword.md)
+  and
+  [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md)
+  examples are no longer wrapped in `\dontrun{}`, so `R CMD check` now
+  runs them. `R CMD check` is clean (0 errors, warnings and notes).
 - TODO: read additions/edits from a simple tagged-text format (as in
   `statquotes`), e.g. `read_milestones_txt()`.
 
