@@ -312,7 +312,7 @@ subj <- by_class(milestone2subject(), "subject",
 asp  <- by_class(milestone2aspect(), "aspect",
                  c("Cartography", "Statistics & Graphics", "Technology", "Other"))
 
-dotplot_class <- function(d, var, cols, main, jitter = 0.3, cex = 1.8, seed = 1234) {
+dotplot_class <- function(d, var, cols, main, jitter = 0.3, cex = 1.7, seed = 1234) {
   set.seed(seed)
   f <- d[[var]]
   y <- as.integer(f) + runif(nrow(d), -jitter, jitter)
@@ -332,13 +332,13 @@ dotplot_class <- function(d, var, cols, main, jitter = 0.3, cex = 1.8, seed = 12
   text(ep$midpoint, par("usr")[4], labels, pos = 3, offset = 0.25,
        cex = 0.65, xpd = TRUE)
   points(d$date_from_numeric, y, pch = 21, cex = cex,
-         bg = adjustcolor(cols[as.integer(f)], alpha.f = 0.6),
+         bg = adjustcolor(cols[as.integer(f)], alpha.f = 0.4),
          col = adjustcolor(cols[as.integer(f)], alpha.f = 0.9))
 }
 
 cols <- palette.colors(9, "Okabe-Ito")[c(6, 7, 4, 9)]   # blue, vermillion, green, grey
 
-op <- par(mfrow = c(2, 1), mar = c(4, 10, 4.5, 1))
+par(mfrow = c(2, 1), mar = c(4, 10, 4.5, 1))
 dotplot_class(subj, "subject", cols, "Milestones by subject")
 dotplot_class(asp,  "aspect",  cols, "Milestones by aspect")
 ```
@@ -349,10 +349,6 @@ epochs.](visualizing-milestones_files/figure-html/subject-aspect-1.png)
 
 Milestones from 1500 on, by subject (top) and aspect (bottom). Dashed
 lines mark the epochs.
-
-``` r
-par(op)
-```
 
 Some trends stand out that the overall density hides:
 

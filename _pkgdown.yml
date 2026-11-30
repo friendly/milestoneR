@@ -9,7 +9,8 @@ template:
     code_font: {google: "JetBrains Mono"}
 
 articles:
-- title: "Getting Started"
+- title: "Articles"
+  navbar: ~
   contents:
   - getting-started
   - visualizing-milestones

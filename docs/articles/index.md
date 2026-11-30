@@ -1,6 +1,6 @@
 # Articles
 
-### Getting Started
+### Articles
 
 - [Getting Started with
   milestoneR](https://friendly.github.io/milestoneR/articles/getting-started.md):
