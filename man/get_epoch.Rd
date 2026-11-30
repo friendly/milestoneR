@@ -10,7 +10,7 @@ get_epoch(year, epochs, label = TRUE)
 \item{year}{Numeric vector of years to classify.}
 
 \item{epochs}{An object of class \code{"milestone_epochs"} created by
-\code{\link{define_epochs}}.}
+\code{\link[=define_epochs]{define_epochs()}}.}
 
 \item{label}{Logical. If \code{TRUE}, return epoch labels; if \code{FALSE},
 return epoch IDs.}
@@ -18,10 +18,15 @@ return epoch IDs.}
 \value{
 A character vector (if \code{label = TRUE}) or integer vector
 (if \code{label = FALSE}) indicating which epoch each year belongs to.
-Years outside the epoch range return \code{NA}.
+Years outside the epoch range, and \code{NA} years, return \code{NA}.
 }
 \description{
 Determines which epoch(s) one or more years belong to.
+}
+\details{
+Each epoch includes its start year but not its end year, so 1850 belongs to the
+epoch 1850--1900, not 1800--1850. The end year of the last epoch (2000 for the default
+epochs) is outside the range.
 }
 \examples{
 epochs <- define_epochs()

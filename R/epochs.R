@@ -305,14 +305,18 @@ epoch_boundaries <- function(epochs) {
 #' Determines which epoch(s) one or more years belong to.
 #'
 #' @param year Numeric vector of years to classify.
-#' @param epochs An object of class \code{"milestone_epochs"} created by
-#'   \code{\link{define_epochs}}.
-#' @param label Logical. If \code{TRUE}, return epoch labels; if \code{FALSE},
+#' @param epochs An object of class `"milestone_epochs"` created by
+#'   [define_epochs()].
+#' @param label Logical. If `TRUE`, return epoch labels; if `FALSE`,
 #'   return epoch IDs.
 #'
-#' @return A character vector (if \code{label = TRUE}) or integer vector
-#'   (if \code{label = FALSE}) indicating which epoch each year belongs to.
-#'   Years outside the epoch range return \code{NA}.
+#' @details Each epoch includes its start year but not its end year, so 1850 belongs to the
+#'   epoch 1850--1900, not 1800--1850. The end year of the last epoch (2000 for the default
+#'   epochs) is outside the range.
+#'
+#' @return A character vector (if `label = TRUE`) or integer vector
+#'   (if `label = FALSE`) indicating which epoch each year belongs to.
+#'   Years outside the epoch range, and `NA` years, return `NA`.
 #'
 #' @seealso [define_epochs()], [epoch_boundaries()]
 #' @examples
@@ -346,27 +350,15 @@ get_epoch <- function(year, epochs, label = TRUE) {
     stop("epochs must be an object of class 'milestone_epochs'")
   }
 
-  # Use findInterval to locate which epoch each year falls into
-  # findInterval returns 0 if before first interval, n+1 if after last
-  idx <- findInterval(year, epochs$start, rightmost.closed = TRUE)
-
-  # Adjust: findInterval returns the index of the start point that is <= year
-  # We need to check that year is also < end
-  epoch_id <- idx
-
-  # Check if year is within valid range
-  for (i in seq_along(year)) {
-    if (idx[i] == 0 || idx[i] > nrow(epochs)) {
-      epoch_id[i] <- NA_integer_
-    } else {
-      # Check if year is before the end of the epoch
-      if (year[i] >= epochs$end[idx[i]]) {
-        epoch_id[i] <- NA_integer_
-      } else {
-        epoch_id[i] <- idx[i]
-      }
-    }
-  }
+  # Each epoch is the interval [start, end). findInterval() gives the index of the last
+  # start <= year (0 if before the first); then drop years at or past that epoch's end.
+  # (Don't use rightmost.closed = TRUE: it assigns a year equal to the last start to the
+  # epoch before it.)
+  idx <- findInterval(year, epochs$start)
+  epoch_id <- rep(NA_integer_, length(year))
+  ok <- !is.na(idx) & idx > 0
+  ok[ok] <- year[ok] < epochs$end[idx[ok]]
+  epoch_id[ok] <- as.integer(idx[ok])
 
   if (label) {
     result <- epochs$label[epoch_id]

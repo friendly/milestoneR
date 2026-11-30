@@ -1,0 +1,228 @@
+---
+title: "Visualizing Milestones"
+author: "Michael Friendly"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Visualizing Milestones}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 5,
+  out.width = "100%"
+)
+```
+
+## Introduction
+
+Once the Milestones Project is cast as a database, its history becomes *data*, and
+the history of data visualization can itself be studied with the tools of data
+visualization. Friendly (2005) called this **statistical historiography**, and gave two
+simple examples: the distribution of milestone items over time (Fig. 5 of that paper),
+and the same distribution compared between Europe and North America (Fig. 6).
+
+Those figures were drawn in SAS in 2004 from an earlier, smaller version of the
+database. This vignette reproduces them in R from the data in `milestoneR`. That also tests
+the package: are the dates, locations and epochs available in a form that makes this
+easy, and do we see the same features in the larger, current database?
+
+```{r load}
+library(milestoneR)
+ms <- milestone()
+ep <- define_epochs()
+ep
+```
+
+The default epochs from `define_epochs()` are the periods used in the paper, with
+boundaries at 1600, 1700, 1800, 1850, 1900, 1950 and 1975.
+
+A small helper draws the epoch boundaries and labels on a plot. Labels are placed
+at alternating heights so that those for the short recent epochs don't overlap.
+
+```{r add-epochs}
+add_epochs <- function(epochs, ytop, col = "red", cex = 0.7) {
+  bounds <- epoch_boundaries(epochs)
+  abline(v = bounds[-c(1, length(bounds))], col = col, lty = 2)
+  y <- ytop * rep(c(0.93, 0.81), length.out = nrow(epochs))
+  labels <- vapply(strwrap(epochs$label, width = 12, simplify = FALSE),
+                   paste, character(1), collapse = "\n")
+  text(epochs$midpoint, y, labels, cex = cex)
+}
+```
+
+## The time course of developments
+
+Here we use `date_from_numeric`, the start date of each milestone, and keep the items
+from 1500 on, as in the paper. (The earliest items, back to 6200 BC, would stretch the
+scale and say little about trends.)
+
+```{r years}
+yr <- ms$date_from_numeric
+yr <- yr[yr >= 1500]
+length(yr)
+summary(yr)
+```
+
+A kernel density estimate shows the distribution of these dates, and a rug plot the
+individual items. The choice of bandwidth matters: R's default, `bw.nrd0()`, is
+designed for roughly normal data and oversmooths this strongly multimodal
+distribution. The Sheather--Jones bandwidth (`bw = "SJ"`) chosen from the data
+comes much closer to the paper's figure.
+
+```{r bandwidths}
+c(nrd0 = bw.nrd0(yr), SJ = bw.SJ(yr))
+```
+
+```{r fig5, fig.cap = "The distribution of milestone items over time, shown by a rug plot and density estimates (cf. Friendly, 2005, Fig. 5)."}
+d_sj   <- density(yr, bw = "SJ",   from = 1500, to = max(yr))
+d_nrd0 <- density(yr, bw = "nrd0", from = 1500, to = max(yr))
+ytop <- 1.3 * max(d_sj$y)
+
+plot(d_sj, lwd = 2, ylim = c(0, ytop), xlab = "Year",
+     main = "Milestones: Time course of developments")
+lines(d_nrd0, col = "grey50", lty = 3, lwd = 2)
+rug(yr)
+add_epochs(ep, ytop)
+legend("left", lwd = 2, lty = c(1, 3), col = c("black", "grey50"), bty = "n",
+       legend = sprintf("bw = %s (%.0f yrs)", c("SJ", "nrd0"), c(d_sj$bw, d_nrd0$bw)))
+```
+
+With the SJ bandwidth, the features described in the paper are all there:
+
+* a slow growth through the 1600s and 1700s,
+* a steep rise from about 1800 to a peak around 1880, in the "Golden Age" of
+  statistical graphics,
+* a decline through the "modern dark ages" to a trough around 1945, and
+* then a steep rise to the present.
+
+The default bandwidth all but erases the dip in the dark ages, the main
+feature this plot was meant to show.
+
+The drop at the right edge is partly an artifact: there are few items after 2000, and
+a kernel density estimate is biased downward near the end of the data.
+
+### Counts by epoch
+
+The same trend can be shown as counts of milestones in each epoch. Because the epochs
+differ in length, the rate (milestones per decade) is the fairer comparison.
+
+```{r epoch-counts}
+ms$epoch <- factor(get_epoch(ms$date_from_numeric, ep), levels = ep$label)
+counts <- table(ms$epoch)
+per_decade <- counts / ((ep$end - ep$start) / 10)
+data.frame(n = as.vector(counts), per_decade = round(as.vector(per_decade), 1),
+           row.names = names(counts))
+```
+
+The default epochs end in 2000, so the `r sum(yr > 2000)` milestones after that are
+not counted here. Use `define_epochs(extend = "after")` to add a "Digital Age" epoch.
+
+```{r epoch-barplot, fig.height = 4, fig.cap = "Milestones per decade in each epoch."}
+op <- par(mar = c(4, 10, 1, 1))
+barplot(rev(per_decade), horiz = TRUE, las = 1, cex.names = 0.8,
+        xlab = "Milestones per decade", col = "lightblue")
+par(op)
+```
+
+## Places of development
+
+The paper's second figure compared the trends in Europe and North America. The
+`milestone` table has no country or region field, but its `location` field usually
+ends with a country, such as `"Paris, France"` or `"Bell Labs, USA"`. We take the last
+comma-separated part as the country and classify it by region.
+
+```{r region}
+country <- trimws(sub(".*,", "", gsub("[()]", "", ms$location)))
+europe <- c("UK", "England", "Scotland", "Ireland", "London", "France", "Germany",
+            "Italy", "Netherlands", "Belgium", "Austria", "Switzerland", "Spain",
+            "Russia", "Denmark", "Sweden", "Hungary", "Greece", "Rhone Valley", "Europe")
+n_america <- c("USA", "Canada", "Iowa", "American Statistical Association")
+ms$region <- ifelse(country %in% europe, "Europe",
+                    ifelse(country %in% n_america, "N. America", NA))
+table(ms$region, useNA = "ifany")
+```
+
+The few remaining items are either missing a location or are from elsewhere
+(China, Israel, Libya, New Zealand, Turkey):
+
+```{r region-other}
+table(country[is.na(ms$region)], useNA = "ifany")
+```
+
+We estimate a density for each region separately, again with the SJ bandwidth, for
+the items from 1500 on.
+
+```{r region-density}
+m <- subset(ms, date_from_numeric >= 1500 & !is.na(region))
+by_region <- split(m$date_from_numeric, m$region)
+lengths(by_region)
+dens <- lapply(by_region, density, bw = "SJ", from = 1500, to = max(m$date_from_numeric))
+sapply(dens, `[[`, "bw")
+```
+
+```{r fig6, fig.cap = "The distribution of milestone items over time, comparing Europe and North America (cf. Friendly, 2005, Fig. 6)."}
+cols <- c("Europe" = "blue", "N. America" = "red")
+ytop <- 1.3 * max(sapply(dens, function(d) max(d$y)))
+
+plot(NULL, xlim = range(m$date_from_numeric), ylim = c(0, ytop),
+     xlab = "Year", ylab = "Density", main = "Milestones: Places of development")
+add_epochs(ep, ytop, col = "darkgreen")
+for (r in names(dens)) {
+  lines(dens[[r]], col = cols[r], lwd = 2)
+  rug(by_region[[r]], col = cols[r], line = if (r == "Europe") 0 else -0.6)
+}
+legend("left", lwd = 2, col = cols, bty = "n",
+       legend = sprintf("%s (n = %d)", names(by_region), lengths(by_region)))
+```
+
+This reproduces the paper's figure closely, including its main point:
+
+* Developments in Europe rise steadily to a peak in the Golden Age, then decline.
+* North America has almost nothing before 1850, apart from one item: Jean Talon's
+  census of New France in 1666, the small bump in the red curve.
+* That rise in North America comes in three waves: around 1870, around 1920, when
+  graphical methods were popularized in textbooks and applied widely, and a large peak
+  after 1950.
+
+The paper had $n = 131$ items for Europe and $n = 76$ for North America. The current
+database has more for both, but the shapes of the curves are essentially unchanged.
+
+Each curve here is a density, with area 1, so it shows *when* each region's milestones
+occurred, not how many there were. To compare numbers, scale each density by its $n$, to
+give the expected number of milestones per year:
+
+```{r fig6-counts, fig.cap = "Densities scaled by sample size: expected milestones per year in each region."}
+ytop <- 1.3 * max(mapply(function(d, n) max(d$y) * n, dens, lengths(by_region)))
+plot(NULL, xlim = range(m$date_from_numeric), ylim = c(0, ytop),
+     xlab = "Year", ylab = "Milestones per year", main = "Milestones: Places of development")
+add_epochs(ep, ytop, col = "darkgreen")
+for (r in names(dens)) {
+  lines(dens[[r]]$x, dens[[r]]$y * length(by_region[[r]]), col = cols[r], lwd = 2)
+}
+legend("left", lwd = 2, col = cols, bty = "n", legend = names(by_region))
+```
+
+On this scale, Europe produced far more milestones than North America up to about 1900.
+North America overtook it in the first decade of the 20th century and has led since.
+
+## Notes
+
+* The region classification above is ad hoc. A cleaned `country` field (or region) in the
+  milestone data would make this sort of analysis easier, and could be added to the YAML
+  source files (see `export_milestones_yaml()`).
+* Dates are only the start dates, `date_from_numeric`. Some milestones span a range of
+  years (`date_to_numeric`), and some early dates are approximate.
+
+## Reference
+
+Friendly, M. (2005). Milestones in the history of data visualization: A case study in
+statistical historiography. In C. Weihs & W. Gaul (Eds.), *Classification: The
+Ubiquitous Challenge* (pp. 34--52). Springer.
+[doi:10.1007/3-540-28084-7_4](https://doi.org/10.1007/3-540-28084-7_4).
+[PDF](https://friendly.github.io/papers/gfkl.pdf)

@@ -12,6 +12,7 @@ articles:
 - title: "Getting Started"
   contents:
   - getting-started
+  - visualizing-milestones
 
 reference:
 - title: "Data Accessor Functions"

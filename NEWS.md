@@ -1,3 +1,14 @@
+## Version 0.4.1
+
+* New vignette, "Visualizing Milestones" (`vignette("visualizing-milestones")`), which
+  reproduces Figs. 5 and 6 of Friendly (2005), "Milestones in the history of data
+  visualization: A case study in statistical historiography": density plots of milestone
+  dates, with the epochs marked, and the comparison of Europe with North America. The
+  "Getting Started" vignette already referred to it.
+* Fixed: `get_epoch()` returned `NA` for a year equal to the start of the last epoch (e.g.
+  1975 for the default epochs), dropping 7 milestones from any count by epoch. Epochs are now
+  documented as `[start, end)`, and the code is vectorized.
+
 ## Version 0.4.0
 
 * New `export_milestones_yaml()` writes the whole Milestones database to plain-text YAML
