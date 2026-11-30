@@ -123,7 +123,7 @@ Time range: ... to 2026
 
 ## Testing
 
-Added two new tests to `dev/test-epochs.R`:
+Added two new tests to `dev/2026-01-09-epochs/test-epochs.R`:
 
 **Test 15:** Verify early dates (BC) work correctly
 ```r
@@ -142,16 +142,16 @@ stopifnot(!any(is.infinite(boundaries_ext)))
 ## Documentation Updates
 
 1. **R/epochs.R** - Updated `@param extend` documentation
-2. **dev/epochs-implementation-summary.md** - Updated extension options
-3. **dev/epochs-design-summary.md** - Updated recommendation to Option A
+2. **dev/2026-01-09-epochs/epochs-implementation-summary.md** - Updated extension options
+3. **dev/2026-01-09-epochs/epochs-design-summary.md** - Updated recommendation to Option A
 
 ## Files Modified
 
 - `R/epochs.R` - Lines 124-137 (extend logic)
 - `R/epochs.R` - Lines 14-21 (documentation)
-- `dev/test-epochs.R` - Added tests 15-16
-- `dev/epochs-implementation-summary.md` - Updated boundaries
-- `dev/epochs-design-summary.md` - Updated recommendation
+- `dev/2026-01-09-epochs/test-epochs.R` - Added tests 15-16
+- `dev/2026-01-09-epochs/epochs-implementation-summary.md` - Updated boundaries
+- `dev/2026-01-09-epochs/epochs-design-summary.md` - Updated recommendation
 
 ## Backward Compatibility
 

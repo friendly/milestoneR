@@ -9,6 +9,7 @@
   historiography”: density plots of milestone dates, with the epochs
   marked, and the comparison of Europe with North America. The “Getting
   Started” vignette already referred to it.
+
 - Fixed:
   [`get_epoch()`](https://friendly.github.io/milestoneR/reference/get_epoch.md)
   returned `NA` for a year equal to the start of the last epoch (e.g.
@@ -26,23 +27,28 @@
   Within a milestone file, authors, references and keywords are given by
   name or key rather than integer id, so the files are easy to edit and
   to keep under version control.
+
 - New
   [`read_milestones_yaml()`](https://friendly.github.io/milestoneR/reference/read_milestones_yaml.md)
   reads such a folder back into the package’s tables, checking that
   every author, reference, keyword, aspect and subject that a milestone
   names exists. Reading back the export reproduces all 12 tables
   (checked in `dev/check-yaml-roundtrip.R`).
+
 - All 297 milestones are exported to `data-raw/yaml/` (by
   `data-raw/export-yaml.R`). These files are intended to become the
   editable source of the package data, replacing the MySQL database at
   datavis.ca.
+
 - The export also cleans up some problems in the data: duplicate rows in
   the link tables (4 in `milestone2keyword`, 2 in
   `milestone2reference`), links to authors not in `author` (`aid` 1 =
   “Unknown”, and a deleted `aid` 45), the aspect/subject `0` placeholder
   for one milestone, a duplicated `bibtexkey` (`Ocagne:1885`), CRLF line
   endings, and the MySQL “zero date” `0000-00-00`.
+
 - `yaml` is now imported.
+
 - Fixed: after
   [`library(milestoneR)`](https://github.com/friendly/milestoneR),
   accessor functions such as
@@ -57,6 +63,7 @@
   accessors load their data themselves, so get the data with
   [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md)
   etc. (or `data(milestone, package = "milestoneR")`).
+
 - Examples use base R ([`subset()`](https://rdrr.io/r/base/subset.html),
   [`split()`](https://rdrr.io/r/base/split.html)) instead of `dplyr`.
   The
@@ -66,6 +73,7 @@
   [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md)
   examples are no longer wrapped in `\dontrun{}`, so `R CMD check` now
   runs them. `R CMD check` is clean (0 errors, warnings and notes).
+
 - TODO: read additions/edits from a simple tagged-text format (as in
   `statquotes`), e.g. `read_milestones_txt()`.
 

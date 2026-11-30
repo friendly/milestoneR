@@ -1,6 +1,5 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
-
 <!-- badges: start -->
 
 [![Lifecycle:
@@ -17,8 +16,8 @@ of data visualization, as used in <http://datavis.ca/milestones> and
 other applications on this site, such as the [Milestones
 Calendar](http://www.datavis.ca/milestones-cal/). The technical details
 are described in [Friendly et
-al. (2015)](http://datavis.ca/papers/MilestonesProject.pdf). Earlier
-papers are Friendly (2005, 2007).
+al. (2015)](https://friendly.github.io/papers/MilestonesProject.pdf).
+Earlier papers are Friendly (2005, 2008a).
 
 - To do this, I document what we have done to create a database
   comprised of important events in this history, combined with source
@@ -53,8 +52,14 @@ No attempt is made here to replicate the interactive features of the
 
 ## Installation
 
-This package is not yet on CRAN. You can install this development
-version with:
+This package is not yet on CRAN. You can install it from
+[R-universe](https://friendly.r-universe.dev/milestoneR):
+
+``` r
+install.packages("milestoneR", repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+or the development version from GitHub with:
 
 ``` r
 remotes::install_github("friendly/milestoneR")
@@ -346,6 +351,17 @@ ms_1800s |>
 #> 89  89      1801                   Pie chart
 ```
 
+## Vignettes
+
+- [Getting Started with
+  milestoneR](https://friendly.github.io/milestoneR/articles/getting-started.html):
+  accessing, searching and printing milestones.
+- [Visualizing
+  Milestones](https://friendly.github.io/milestoneR/articles/visualizing-milestones.html):
+  the history of data visualization as data, reproducing the density
+  plots of Friendly (2005) and showing milestones by subject and aspect
+  over time.
+
 ## See also
 
 - The [original Milestones
@@ -366,15 +382,38 @@ ms_1800s |>
 Friendly, M. (2005). Milestones in the History of Data Visualization: A
 Case Study in Statistical Historiography. In C. Weihs & W. Gaul (Eds.),
 *Classification: The Ubiquitous Challenge* (pp. 34–52). Springer.
-<http://datavis.ca/papers/gfkl.pdf>
+[doi:10.1007/3-540-28084-7_4](https://doi.org/10.1007/3-540-28084-7_4).
+[PDF](https://friendly.github.io/papers/gfkl.pdf)
 
-Friendly, M. (2007). A Brief History of Data Visualization. In C. Chen,
-W. Härdle, & A. Unwin (Eds.), *Handbook of Computational Statistics:
-Data Visualization*: Vol. III (pp. 1–34). Springer-Verlag.
-<https://www.datavis.ca/papers/hbook.pdf>
+Friendly, M. (2008a). A Brief History of Data Visualization. In C. Chen,
+W. Härdle, & A. Unwin (Eds.), *Handbook of Data Visualization*
+(pp. 15–56). Springer-Verlag.
+[doi:10.1007/978-3-540-33037-0_2](https://doi.org/10.1007/978-3-540-33037-0_2).
+[PDF](https://friendly.github.io/papers/hbook.pdf)
 
-Friendly, M., Sigal, M. & Harnanansingh, D. (2015). “The Milestones
-Project: A Database for the History of Data Visualization.” In Kimball,
-M. & Kostelnick, C. (Eds.) *Visible Numbers: The History of Data
-Visualization*, Chapter 10. London, UK: Ashgate Press.
-<http://datavis.ca/papers/MilestonesProject.pdf>
+Friendly, M. (2008b). The Golden Age of Statistical Graphics.
+*Statistical Science*, 23(4), 502–535.
+[doi:10.1214/08-STS268](https://doi.org/10.1214/08-STS268).
+[PDF](https://friendly.github.io/papers/golden-STS268.pdf)
+
+Friendly, M., Sigal, M. & Harnanansingh, D. (2015). The Milestones
+Project: A Database for the History of Data Visualization. In C.
+Kostelnick & M. Kimball (Eds.), *Visible Numbers: Essays on the History
+of Statistical Graphics*, Chapter 10. London, UK: Ashgate Press.
+[PDF](https://friendly.github.io/papers/MilestonesProject.pdf)
+
+Friendly, M. (2017). Visions of the Past, Present and Future of Data
+Visualization: Graphical Successes from the Golden Age. Talk, Rostock
+Retreat, June 2017.
+[Slides](https://friendly.github.io/papers/Rostock-2x2.pdf)
+
+Friendly, M. (2019). Mining Gems from the History of Data Visualization.
+In S. Rendgen (Ed.), *The History of Information Graphics*
+(pp. 225–248). Taschen.
+
+Friendly, M. & Wainer, H. (2021). *History of Data Visualization and
+Graphic Communication*. Cambridge, MA: Harvard University Press.
+[Publisher](https://www.hup.harvard.edu/books/9780674975231)
+
+More papers and talks on the history of data visualization are listed at
+<https://friendly.github.io/papers/>.

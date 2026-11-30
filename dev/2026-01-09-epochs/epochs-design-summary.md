@@ -308,5 +308,5 @@ Throw errors for invalid inputs, or warnings?
 
 ## References
 
-- Existing code: `dev/mileyears4.R` lines 38-49, 102-114
+- Existing code: `dev/mileyears-originals/mileyears4.R` lines 38-49, 102-114
 - Friendly et al. (2015): "The Milestones Project: A Database for the History of Data Visualization"

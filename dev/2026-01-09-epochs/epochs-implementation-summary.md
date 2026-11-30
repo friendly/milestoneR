@@ -94,7 +94,7 @@ Time range: 1500 to 2000
  ...
 ```
 
-### 2. `dev/test-epochs.R` - Test suite
+### 2. `dev/2026-01-09-epochs/test-epochs.R` - Test suite
 Comprehensive tests covering:
 - Default epochs
 - All extension options (before, after, both, TRUE)
@@ -107,10 +107,10 @@ Comprehensive tests covering:
 **To run tests:**
 ```r
 devtools::load_all()
-source("dev/test-epochs.R")
+source("dev/2026-01-09-epochs/test-epochs.R")
 ```
 
-### 3. `dev/epochs-usage-demo.R` - Usage examples
+### 3. `dev/2026-01-09-epochs/epochs-usage-demo.R` - Usage examples
 Demonstrates intended usage patterns:
 - Classifying milestones by epoch
 - Counting milestones per epoch
@@ -120,7 +120,7 @@ Demonstrates intended usage patterns:
 **To run demo:**
 ```r
 devtools::load_all()
-source("dev/epochs-usage-demo.R")
+source("dev/2026-01-09-epochs/epochs-usage-demo.R")
 ```
 
 ### 4. Documentation files (in `dev/`)
@@ -131,7 +131,7 @@ source("dev/epochs-usage-demo.R")
 
 ### Immediate (to activate the code):
 1. Run `devtools::document()` to generate man pages from roxygen comments
-2. Run tests: `source("dev/test-epochs.R")`
+2. Run tests: `source("dev/2026-01-09-epochs/test-epochs.R")`
 3. Update NAMESPACE (automatic when you run document())
 4. Consider: Add to package dependencies if needed (currently uses only base R)
 

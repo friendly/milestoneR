@@ -6,7 +6,7 @@ Create a `print_milestone()` function to display milestone items with all associ
 
 ## Current Site Structure (from screenshot)
 
-Based on `dev/datavis-milestone-item.png`, the datavis.ca site displays:
+Based on `dev/2026-01-04-print-search/datavis-milestone-item.png`, the datavis.ca site displays:
 
 1. **Header Line**
    - Date (left): "1701"
