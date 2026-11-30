@@ -118,8 +118,11 @@ the widget packages in `Suggests`, and use them only if they're installed.
     `.Rbuildignore`); its packages moved from `Suggests` to `Config/Needs/website`. Tarball
     now 506 KB. `finding-graphs` still shows one image straight from datavis.ca; fine on
     CRAN, but it depends on the server.
-  - [ ] `cran-comments.md`: say "New submission", and explain the datavis.ca situation if any
-    URL notes remain.
+  - [x] (2026-11-30) win-builder (R-devel): 1 NOTE. New submission; 'Sigal',
+    'Harnanansingh' flagged as misspelled (names); the Harvard UP book URL returned 202, so
+    it was replaced by the book's DOI (and the title corrected to "*A* History of ...").
+  - [x] (2026-11-30) `cran-comments.md` written (by hand; `release_cran_comments()` pastes the
+    whole NEWS.md for a package not yet on CRAN).
   - [ ] Ask Matt Dubins (co-author, `aut`) that he's OK with the submission.
   - [ ] After acceptance: a GitHub release and the Bluesky post, as in the CRAN workflow in
     TASKS-all.md. Change the README install section to `install.packages("milestoneR")`.

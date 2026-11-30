@@ -407,9 +407,9 @@ Friendly, M. (2019). Mining Gems from the History of Data Visualization.
 In S. Rendgen (Ed.), *The History of Information Graphics*
 (pp. 225–248). Taschen.
 
-Friendly, M. & Wainer, H. (2021). *History of Data Visualization and
+Friendly, M. & Wainer, H. (2021). *A History of Data Visualization and
 Graphic Communication*. Cambridge, MA: Harvard University Press.
-[Publisher](https://www.hup.harvard.edu/books/9780674975231)
+[doi:10.4159/9780674259034](https://doi.org/10.4159/9780674259034)
 
 More papers and talks on the history of data visualization are listed at
 <https://friendly.github.io/papers/>.

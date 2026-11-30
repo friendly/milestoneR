@@ -16,3 +16,4 @@ extra/
 ^\.release_check_result\.rds$
 ^doc$
 ^Meta$
+^cran-comments\.md$

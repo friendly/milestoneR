@@ -391,5 +391,6 @@ visualization: Graphical successes from the Golden Age. Talk, Rostock
 Retreat, June 2017.
 [Slides](https://friendly.github.io/papers/Rostock-2x2.pdf)
 
-Friendly, M. & Wainer, H. (2021). *History of Data Visualization and
+Friendly, M. & Wainer, H. (2021). *A History of Data Visualization and
 Graphic Communication*. Harvard University Press.
+[doi:10.4159/9780674259034](https://doi.org/10.4159/9780674259034)
