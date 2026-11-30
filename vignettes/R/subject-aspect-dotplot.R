@@ -28,12 +28,18 @@ dotplot_class <- function(d, var, cols, main, jitter = 0.3, cex = 1.8, seed = 12
   n <- table(f)
   plot(d$date_from_numeric, y, type = "n", xlim = c(1500, 2010),
        ylim = c(0.5, nlevels(f) + 0.5), yaxt = "n",
-       xlab = "Year", ylab = "", main = main)
+       xlab = "Year", ylab = "")
+  title(main, line = 3)
   bounds <- epoch_boundaries(ep)
   abline(v = bounds[-c(1, length(bounds))], col = "grey60", lty = 2)
   abline(h = seq_len(nlevels(f) - 1) + 0.5, col = "grey85")
   axis(2, at = seq_len(nlevels(f)), las = 1, cex.axis = 0.85,
        labels = sprintf("%s\n(n = %d)", levels(f), n))
+  # epoch labels, centred in each period, just above the top of the plot box
+  labels <- vapply(strwrap(ep$label, width = 8, simplify = FALSE),
+                   paste, character(1), collapse = "\n")
+  text(ep$midpoint, par("usr")[4], labels, pos = 3, offset = 0.25,
+       cex = 0.65, xpd = TRUE)
   points(d$date_from_numeric, y, pch = 21, cex = cex,
          bg = adjustcolor(cols[as.integer(f)], alpha.f = 0.6),
          col = adjustcolor(cols[as.integer(f)], alpha.f = 0.9))
@@ -41,7 +47,7 @@ dotplot_class <- function(d, var, cols, main, jitter = 0.3, cex = 1.8, seed = 12
 
 cols <- palette.colors(9, "Okabe-Ito")[c(6, 7, 4, 9)]   # blue, vermillion, green, grey
 
-op <- par(mfrow = c(2, 1), mar = c(4, 10, 2.5, 1))
+op <- par(mfrow = c(2, 1), mar = c(4, 10, 4.5, 1))
 dotplot_class(subj, "subject", cols, "Milestones by subject")
 dotplot_class(asp,  "aspect",  cols, "Milestones by aspect")
 par(op)
