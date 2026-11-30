@@ -28,6 +28,10 @@ app) are in `C:\Dropbox\Documents\datavis.ca-download\` (`Derek-notes.md`,
   format is sketched in `milestones-text-format/` (see above).
 - [ ] A clean `country` (or region) field for each milestone. `vignette("visualizing-milestones")`
   derives one ad hoc from the free-text `location`; 29 milestones have no location.
+- [ ] Leftover HTML entities in the data, e.g. `authors()` has the Lumière brothers as
+  `Lumi&egrave;re`. Check all text fields for `&[a-z]+;`.
+- [ ] Wrong links? Halley's 1701 contour map (mid 53) lists Abbott's *Flatland* (1884) among
+  its references.
 - [ ] The package data still has the orphan link rows that the YAML export drops (e.g.
   `milestone2subject` has 298 rows for 297 milestones). Fixed when `data/` is rebuilt from YAML.
 
@@ -67,6 +71,9 @@ the widget packages in `Suggests`, and use them only if they're installed.
     `Date`. Showing images (`mediaitem`) in the details would need the image URLs to work, i.e.
     after the migration.
 - [ ] If either works well, wrap it as a package function, e.g. `milestone_timeline(group = "aspect")`.
+- [ ] `vignette("exploring-interactivity")` (2026-11-30) has the first version of step 1. Still to
+  do: describe how the epochs are shown (shaded bands, with tooltips giving each epoch's
+  description).
 
 ### Release
 

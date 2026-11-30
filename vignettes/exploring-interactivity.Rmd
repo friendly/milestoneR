@@ -1,0 +1,181 @@
+---
+title: "Exploring Interactivity"
+author: "Michael Friendly"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Exploring Interactivity}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+pkgs <- c("ggplot2", "ggiraph", "htmltools", "jsonlite")
+has_pkgs <- all(vapply(pkgs, requireNamespace, logical(1), quietly = TRUE))
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = has_pkgs
+)
+# The code for the chunks labelled ia-* is in R/interactive-dotplot.R. (knitr runs any
+# literal call of that function early, from another directory when pkgdown builds the
+# article, so call it under another name, at run time, from the vignettes directory.)
+read_code <- knitr::read_chunk
+read_code("R/interactive-dotplot.R")
+```
+
+```{r no-pkgs, eval = !has_pkgs, echo = FALSE, results = "asis"}
+cat("**Note:** this vignette needs the packages",
+    paste0("`", pkgs, "`", collapse = ", "),
+    "to run its code; some are not installed, so the code is shown but not run.\n")
+```
+
+## The Milestones website
+
+For many years the main way to explore the Milestones Project was its website,
+<https://www.datavis.ca/milestones/>. It was a PHP application on top of the MySQL database
+whose tables are in this package. Its home page was an interactive **timeline**, built with
+the SIMILE Timeline widget developed at MIT:
+
+* The timeline had two bands that moved together. You dragged them sideways to scroll
+  through time, from 6200 BC to the present. The upper band showed the milestones in detail,
+  each with a short label; the lower band was an overview, with the part shown in the upper
+  band highlighted.
+* Each milestone appeared as a small icon, coloured by its **aspect**: red for Cartography,
+  blue for Statistics & Graphics, green for Technology, grey for Other.
+* Clicking a milestone opened a "bubble" with its aspect, date, location, author(s) and
+  description, and a link to a page with the full entry: images, references and keywords.
+* Links beside the timeline ("Pre-1600", ..., "1700s", ..., "1850+", ...) jumped to a period.
+
+The site also had a page for each period, listing its milestones in full, a keyword index,
+a list of references and related resources, and a search. The README lists some of these
+pages.
+
+Since the server was restored in November 2026, the application no longer runs (see
+[issue #1](https://github.com/friendly/milestoneR/issues/1)), and rebuilding it is a large
+job. This vignette takes a first look at a different, much simpler route: what can be done
+with interactive graphics from R, using the data in `milestoneR`?
+
+## Interactive graphics from R
+
+R packages such as [ggiraph](https://davidgohel.github.io/ggiraph/) and
+[plotly](https://plotly.com/r/) produce *htmlwidgets*: graphs drawn in a web page, with
+JavaScript that responds to the mouse. They work in the RStudio viewer, in an HTML
+document like this one, and on a `pkgdown` site, with no server behind them.
+
+ggiraph works with ggplot2. Each `geom_*_interactive()` layer accepts three extra
+aesthetics:
+
+* `tooltip`: text or HTML shown when the mouse is over a point,
+* `data_id`: an identifier; hovering over one element highlights every element with the
+  same id, and
+* `onclick`: JavaScript to run when the element is clicked.
+
+Here we use these to make an interactive version of the dot plot of milestones by subject
+and aspect from `vignette("visualizing-milestones")`.
+
+## The interactive dot plot
+
+### Data
+
+As in the static plot, we use the milestones from 1500 on. Each milestone appears once in
+each panel, so the data has one row per milestone and panel.
+
+```{r ia-data}
+```
+
+### Tooltips and clicks
+
+The tooltip for each point shows the date, the short description (`tag`), the author(s) and
+the location. Clicking a point calls a small JavaScript function, `showMilestone()`, with
+the milestone's id.
+
+```{r ia-tooltips}
+```
+
+The full entry for each milestone comes from `print_milestone(result = "html")`, the same
+function that prints milestones in the console. These are collected here, and included in
+the page as a JavaScript object, so that `showMilestone()` can display them.
+
+```{r ia-details}
+```
+
+### The plot
+
+The plot is an ordinary ggplot, with `geom_point_interactive()` in place of
+`geom_point()`.
+
+```{r ia-plot}
+```
+
+`girafe()` turns it into a widget. The options set the hover effects: the point under the
+mouse is outlined, and all other points fade. They also turn on zooming.
+
+```{r ia-widget}
+```
+
+Finally, the widget is put on the page together with a box for the details of a clicked
+milestone, and the JavaScript that fills it.
+
+```{r ia-page}
+```
+
+## Using the plot
+
+* **Hover** over a point to see a summary of the milestone. The same milestone is highlighted
+  in both panels, and all others fade, so you can see how it is classified by subject *and*
+  by aspect.
+* **Click** a point to show its full entry in the box below the plot: the description,
+  keywords, subjects, aspects, links to images and other media, and references.
+* **Zoom** with the toolbar at the top right of the plot, to spread out a crowded period such
+  as the Golden Age, or the years after 1975.
+
+### The Subject panel
+
+The **subject** of a milestone is the field its data came from: **Physical** (e.g.
+astronomy, geology, meteorology), **Mathematical**, **Human** (population, health, crime
+and other social data), or **Other**.
+
+* The **Human** row is densest from about 1820 to 1880, the period of "moral statistics" and
+  the first thematic maps of social data. Hover along that stretch: Dupin's choropleth map
+  (1826), Quetelet's mortality curves (1828), Guerry's moral statistics of France (1833),
+  Snow's dot map of cholera (1855) and Nightingale's coxcombs (1857) are all there.
+* The **Physical** row runs steadily from the 1500s to about 1900, then almost stops: only
+  six milestones after 1900, among them the Hertzsprung-Russell diagram (1911) and
+  Shewhart's control chart (1925).
+* The **Mathematical** row grows through the 19th century and dominates after about 1960,
+  with the rise of statistical computing and high-dimensional graphics.
+
+### The Aspect panel
+
+The **aspect** of a milestone is its role in the history of data visualization:
+**Cartography**, **Statistics & Graphics**, **Technology**, or **Other**. This was the
+classification used to colour the items in the old timeline.
+
+* **Statistics & Graphics** is by far the largest group, and follows the overall trend
+  shown in `vignette("visualizing-milestones")`.
+* **Cartography** is concentrated from about 1800 to 1860: William Smith's geological map
+  (1801), Dupin's choropleth maps (1819, 1826), Harness's flow maps (1837), Berghaus's
+  physical atlas (1838) and Snow's cholera map (1855).
+* **Technology** spreads across the whole period: from the camera obscura (1545), the
+  pantograph (1603) and lithography (1798), through Hollerith's punched cards (1884) and the
+  first digital computers (1944), to the S language (1978) and interactive systems such as
+  XGobi (1991).
+* **Other** is a small group of milestones that fit none of these, e.g. de Moivre's normal
+  distribution (1733) and Mendeleev's periodic table (1869).
+
+Hovering links the two panels. For example, Guerry's *Moral Statistics* (1833) is in the
+Human row of the Subject panel and the Cartography row of the Aspect panel; Nightingale's
+coxcombs (1857) are Human and Statistics & Graphics.
+
+## What next?
+
+This is only a first look. Some ways to take it further:
+
+* A true scrolling **timeline**, closer to the old website, with the
+  [timevis](https://daattali.com/shiny/timevis-demo/) package: it can be dragged and zoomed
+  through time, with one lane for each aspect or subject.
+* Images in the details, once the image files have a new home after the move from
+  datavis.ca.
+* A package function, so that the plot can be made with one call, e.g. for a selection of
+  milestones from `search_milestones()`.

@@ -31,7 +31,11 @@ Imports:
 Suggests:
     knitr,
     rmarkdown,
-    devtools
+    devtools,
+    ggplot2,
+    ggiraph,
+    htmltools,
+    jsonlite
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
