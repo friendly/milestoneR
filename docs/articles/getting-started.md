@@ -695,8 +695,15 @@ This vignette has covered the basics of accessing, searching, and
 displaying milestones data. For more advanced usage:
 
 - See
+  [`vignette("finding-graphs")`](https://friendly.github.io/milestoneR/articles/finding-graphs.md)
+  for a task-oriented guide to finding milestones, images and references
+  for something you are writing
+- See
   [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md)
   for creating plots and visualizations
+- See
+  [`vignette("exploring-interactivity")`](https://friendly.github.io/milestoneR/articles/exploring-interactivity.md)
+  for an interactive plot of the milestones
 - Use
   [`?search_milestones`](https://friendly.github.io/milestoneR/reference/search_milestones.md)
   for advanced search options

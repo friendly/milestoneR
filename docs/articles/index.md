@@ -8,3 +8,5 @@
   Milestones](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md):
 - [Exploring
   Interactivity](https://friendly.github.io/milestoneR/articles/exploring-interactivity.md):
+- [How To: Find Historical Graphs for Your
+  Writing](https://friendly.github.io/milestoneR/articles/finding-graphs.md):

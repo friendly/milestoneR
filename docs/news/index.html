@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,6 +21,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with milestoneR</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-milestones.html">Visualizing Milestones</a></li>
     <li><a class="dropdown-item" href="../articles/exploring-interactivity.html">Exploring Interactivity</a></li>
+    <li><a class="dropdown-item" href="../articles/finding-graphs.html">How To: Find Historical Graphs for Your Writing</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -37,6 +38,16 @@
       <small>Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.4.2" id="version-042">Version 0.4.2<a class="anchor" aria-label="anchor" href="#version-042"></a></h2>
+<ul><li><p>New vignette, “Exploring Interactivity” (<code><a href="../articles/exploring-interactivity.html">vignette("exploring-interactivity")</a></code>). It describes the interactive timeline of the Milestones website (<a href="https://www.datavis.ca/milestones/" class="external-link uri">https://www.datavis.ca/milestones/</a>), which is not working at present, and takes a first look at what can be done in R instead: an interactive dot plot of milestones by subject and aspect, made with <code>ggiraph</code>. Hovering over a point shows a summary and highlights the same milestone in both panels; clicking it shows the full entry from <code>print_milestone(result = "html")</code>; the plot can be zoomed.</p></li>
+<li><p>New vignette, “How To: Find Historical Graphs for Your Writing” (<code><a href="../articles/finding-graphs.html">vignette("finding-graphs")</a></code>), a task-oriented guide for writers and scholars: finding milestones by person, kind of graph, topic, period or place; getting images and links; references and BibTeX for citation; taking notes; and how to do in R what the website’s search box did.</p></li>
+<li><p>“Visualizing Milestones” has a new section: a dot plot of milestones over time by subject and by aspect, with the epochs labelled.</p></li>
+<li><p><code>ggplot2</code>, <code>ggiraph</code>, <code>htmltools</code> and <code>jsonlite</code> are now suggested, for the interactive vignette.</p></li>
+<li><p>README: install from R-universe (<a href="https://friendly.r-universe.dev/milestoneR" class="external-link uri">https://friendly.r-universe.dev/milestoneR</a>); a list of the vignettes; references updated, with DOIs and links to <a href="https://friendly.github.io/papers/" class="external-link uri">https://friendly.github.io/papers/</a>, a corrected entry for “A Brief History of Data Visualization” (2008), and new entries for Friendly (2008) “The Golden Age of Statistical Graphics”, the Rostock talk (2017), Friendly (2019) and Friendly &amp; Wainer (2021).</p></li>
+<li><p>The pkgdown site’s Articles menu now lists the articles directly, without a separate index page.</p></li>
+<li><p>Development notes in <code>dev/</code> are reorganized into dated folders by topic (see <code>dev/README.md</code>), and ongoing work is tracked in <code>issues/TASKS.md</code>.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.1" id="version-041">Version 0.4.1<a class="anchor" aria-label="anchor" href="#version-041"></a></h2>
 <ul><li><p>New vignette, “Visualizing Milestones” (<code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code>), which reproduces Figs. 5 and 6 of Friendly (2005), “Milestones in the history of data visualization: A case study in statistical historiography”: density plots of milestone dates, with the epochs marked, and the comparison of Europe with North America. The “Getting Started” vignette already referred to it.</p></li>

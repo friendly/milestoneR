@@ -474,7 +474,10 @@ print(century_table)
 
 This vignette has covered the basics of accessing, searching, and displaying milestones data. For more advanced usage:
 
+- See `vignette("finding-graphs")` for a task-oriented guide to finding milestones, images
+  and references for something you are writing
 - See `vignette("visualizing-milestones")` for creating plots and visualizations
+- See `vignette("exploring-interactivity")` for an interactive plot of the milestones
 - Use `?search_milestones` for advanced search options
 - Explore `?print_milestone_cli` for enhanced console output with clickable links
 - Check the [package website](https://github.com/friendly/milestoneR) for updates

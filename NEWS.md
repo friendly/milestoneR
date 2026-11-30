@@ -1,3 +1,36 @@
+## Version 0.4.2
+
+* New vignette, "Exploring Interactivity" (`vignette("exploring-interactivity")`). It describes
+  the interactive timeline of the Milestones website (<https://www.datavis.ca/milestones/>),
+  which is not working at present, and takes a first look at what can be done in R instead:
+  an interactive dot plot of milestones by subject and aspect, made with `ggiraph`. Hovering
+  over a point shows a summary and highlights the same milestone in both panels; clicking it
+  shows the full entry from `print_milestone(result = "html")`; the plot can be zoomed.
+
+* New vignette, "How To: Find Historical Graphs for Your Writing"
+  (`vignette("finding-graphs")`), a task-oriented guide for writers and scholars: finding
+  milestones by person, kind of graph, topic, period or place; getting images and links;
+  references and BibTeX for citation; taking notes; and how to do in R what the website's
+  search box did.
+
+* "Visualizing Milestones" has a new section: a dot plot of milestones over time by subject
+  and by aspect, with the epochs labelled.
+
+* `ggplot2`, `ggiraph`, `htmltools` and `jsonlite` are now suggested, for the interactive
+  vignette.
+
+* README: install from R-universe (<https://friendly.r-universe.dev/milestoneR>); a list of
+  the vignettes; references updated, with DOIs and links to
+  <https://friendly.github.io/papers/>, a corrected entry for "A Brief History of Data
+  Visualization" (2008), and new entries for Friendly (2008) "The Golden Age of Statistical
+  Graphics", the Rostock talk (2017), Friendly (2019) and Friendly & Wainer (2021).
+
+* The pkgdown site's Articles menu now lists the articles directly, without a separate
+  index page.
+
+* Development notes in `dev/` are reorganized into dated folders by topic (see
+  `dev/README.md`), and ongoing work is tracked in `issues/TASKS.md`.
+
 ## Version 0.4.1
 
 * New vignette, "Visualizing Milestones" (`vignette("visualizing-milestones")`), which

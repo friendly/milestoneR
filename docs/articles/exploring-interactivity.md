@@ -52,6 +52,9 @@ three extra aesthetics:
 Here we use these to make an interactive version of the dot plot of
 milestones by subject and aspect from
 [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md).
+This is a first attempt to explore what can be done in R to make the
+milestoneR package more useful in research and writing about the history
+of data visualization.
 
 ## The interactive dot plot
 
@@ -307,8 +310,9 @@ This is only a first look. Some ways to take it further:
   [timevis](https://daattali.com/shiny/timevis-demo/) package: it can be
   dragged and zoomed through time, with one lane for each aspect or
   subject.
-- Images in the details, once the image files have a new home after the
-  move from datavis.ca.
+- Images in the details. The image files are still served from
+  datavis.ca (only the PHP application is down), so thumbnails could be
+  shown now; they will need a new home if the site moves.
 - A package function, so that the plot can be made with one call,
   e.g. for a selection of milestones from
   [`search_milestones()`](https://friendly.github.io/milestoneR/reference/search_milestones.md).
