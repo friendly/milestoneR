@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,7 @@
 <li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with milestoneR</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-milestones.html">Visualizing Milestones</a></li>
     <li><a class="dropdown-item" href="../articles/exploring-interactivity.html">Exploring Interactivity</a></li>
+    <li><a class="dropdown-item" href="../articles/finding-graphs.html">How To: Find Historical Graphs for Your Writing</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -135,7 +136,10 @@ clicked.</li>
 </ul>
 <p>Here we use these to make an interactive version of the dot plot of
 milestones by subject and aspect from
-<code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code>.</p>
+<code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code>. This is a first attempt
+to explore what can be done in R to make the milestoneR package more
+useful in research and writing about the history of data
+visualization.</p>
 </div>
 <div class="section level2">
 <h2 id="the-interactive-dot-plot">The interactive dot plot<a class="anchor" aria-label="anchor" href="#the-interactive-dot-plot"></a>
@@ -418,8 +422,9 @@ Human and Statistics &amp; Graphics.</p>
 website, with the <a href="https://daattali.com/shiny/timevis-demo/" class="external-link">timevis</a> package: it
 can be dragged and zoomed through time, with one lane for each aspect or
 subject.</li>
-<li>Images in the details, once the image files have a new home after
-the move from datavis.ca.</li>
+<li>Images in the details. The image files are still served from
+datavis.ca (only the PHP application is down), so thumbnails could be
+shown now; they will need a new home if the site moves.</li>
 <li>A package function, so that the plot can be made with one call,
 e.g. for a selection of milestones from
 <code><a href="../reference/search_milestones.html">search_milestones()</a></code>.</li>

@@ -1,0 +1,231 @@
+---
+title: "How To: Find Historical Graphs for Your Writing"
+author: "Michael Friendly"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{How To: Find Historical Graphs for Your Writing}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+This guide is for writers, students and scholars who are writing about the history of
+graphs, maps and data visualization, and want to find out about a particular graph, person,
+kind of chart or period: who did it first, when and where, what it looked like, and what
+to read or cite about it.
+
+The Milestones Project website, <https://www.datavis.ca/milestones/>, was designed for
+this. It had a search box (a full-text index of all milestones, sorted by relevance or by
+date) and a Google search of the site. Since the server was restored in November 2026 the
+website has not been working, but all of its content is in this package. This guide shows
+how to answer the same kinds of questions in R. It assumes only a little R; you can copy the
+code and change the search terms.
+
+```{r load}
+library(milestoneR)
+```
+
+## The three search functions
+
+| Function | Searches | Example |
+|---|---|---|
+| `search_milestones()` | the text of the milestones: by default the `description`, `tag` (short title) and `note` | `search_milestones("contour")` |
+| `search_keywords()` | the keywords attached to each milestone | `search_keywords("pie chart")` |
+| `search_authors()` | the names of the people (or organizations) credited | `search_authors("Playfair")` |
+
+Each returns the ids (`mid`) of the milestones it finds. Add `output = "print"` to see them
+in full, or `output = "data"` to get a data frame. The search term is a *regular
+expression*, so `"chart|graph"` means "chart" or "graph"; case is ignored.
+
+`print_milestone()` shows milestones in full, as plain text (the default), Markdown
+(`result = "md"`) or HTML (`result = "html"`).
+
+## Recipes
+
+### Who did what? Searching by person
+
+Suppose you are writing about Florence Nightingale.
+
+```{r person}
+fn <- search_authors("Nightingale")
+fn
+print_milestone(fn)
+```
+
+`print_author()` gives the dates and places of birth and death, useful for a first mention
+or a caption:
+
+```{r person-author}
+aut <- authors()
+print_author(subset(aut, lname == "Nightingale"))
+```
+
+### Where did a kind of graph come from?
+
+For a *kind* of graph, search the keywords as well as the text, since a milestone may be
+tagged "pie chart" without using those words in its description.
+
+```{r kind}
+search_keywords("pie chart")
+search_milestones("pie", fields = "tag")
+```
+
+The keyword search finds two milestones, the text search only one. Combine them with
+`union()`, and look at the results in date order:
+
+```{r kind-both}
+pie <- union(search_keywords("pie chart"), search_milestones("pie", fields = "tag"))
+ms <- milestone()
+pie_ms <- ms[ms$mid %in% pie, ]
+pie_ms[order(pie_ms$date_from_numeric), c("mid", "date_from", "tag")]
+```
+
+To see which keywords exist, look at the `keyword()` table, e.g.
+`grep("map", keyword()$name, value = TRUE)`.
+
+Many tags mark a "first", written as "1st". To list them all:
+
+```{r firsts}
+firsts <- search_milestones("^1st", fields = "tag", output = "data")
+head(firsts[order(firsts$date_from_numeric), c("date_from", "tag")], 10)
+```
+
+(Claims of a "first" are the best available evidence, not certainties; many are marked
+with a "?".)
+
+### Searching for a topic
+
+For a topic, such as graphs of disease, list several words that might be used, separated by
+`|`. Use `\\b` to match the start of a word, so that, e.g., `"\\bplague"` does not match
+other words that contain it.
+
+```{r topic}
+dis <- search_milestones("cholera|disease|epidemic|\\bplague|mortality",
+                         output = "data")
+dis[order(dis$date_from_numeric), c("mid", "date_from", "tag")]
+```
+
+Check the results, in both directions:
+
+* Some matches are only in passing. The electroencephalograph (1929) and the alignment
+  diagrams (1884) are found because their `note` mentions disease or mortality. To search
+  only the main text, use `fields = c("tag", "description")`.
+* A word search also misses items that use other words. Nightingale's coxcombs (1857) are
+  about the deaths of soldiers from disease, but the description speaks of "sanitary
+  conditions". Searching by person, or by keyword, finds such items, and the references
+  and links of the items you find will lead to others.
+
+### What was happening in a period, or a place?
+
+Filter the `milestone()` table by date (`date_from_numeric`) or by `location`. For example,
+milestones in France from 1820 to 1870:
+
+```{r period}
+fr <- subset(ms, date_from_numeric >= 1820 & date_from_numeric < 1870 &
+                 grepl("France", location))
+fr[order(fr$date_from_numeric), c("mid", "date_from", "tag")]
+```
+
+The periods used in the history of data visualization (the "Golden Age", and so on) are
+given by `define_epochs()`; see `vignette("visualizing-milestones")`.
+
+## Images and links
+
+Most milestones have images, and links to further information, in the `mediaitem` table.
+`get_milestone_media()` gets them for one or more milestones:
+
+```{r media}
+med <- get_milestone_media(fn)
+med[, c("type", "title")]
+```
+
+The `url` field gives the address of each image or link. The images are on the
+datavis.ca server; the addresses are stored as `http://datavis.ca/...`, and it is best to
+use the secure form, `https://www.datavis.ca/...`:
+
+```{r media-url}
+img <- subset(med, type == "image")
+img$url <- sub("^http://datavis.ca/", "https://www.datavis.ca/", img$url)
+img[, c("title", "url")]
+```
+
+For example, here is the image titled "Nightingale coxcomb":
+
+```{r media-show, echo = FALSE, results = "asis"}
+cox <- img[img$title == "Nightingale coxcomb", ]
+if (nrow(cox) == 1) cat(sprintf("![%s](%s){width=60%%}\n", cox$title, cox$url))
+```
+
+Before reproducing an image in print, check its source and rights: many are from library and
+museum collections. The `source` and `caption` fields of `mediaitem` say where some of
+them came from.
+
+## References and citations
+
+Each milestone is linked to references for it. `get_milestone_references()` finds them,
+and `print_reference()` formats them, as text or as BibTeX for a reference manager or
+LaTeX:
+
+```{r refs}
+refs <- get_milestone_references(fn)
+print_reference(refs)
+print_reference(refs[1, ], bibtex = TRUE)
+```
+
+To cite the Milestones Project itself, cite Friendly et al. (2015) or Friendly (2005) (see the
+README), or this package:
+
+```{r cite, eval = FALSE}
+citation("milestoneR")
+```
+
+## Taking notes
+
+`print_milestone(result = "md")` gives Markdown, which can be pasted into a document, or
+written to a file of notes for a set of milestones:
+
+```{r notes}
+notes <- capture.output(print_milestone(dis$mid[1:2], result = "md"))
+cat(head(notes, 12), sep = "\n")
+```
+
+```{r notes-file, eval = FALSE}
+writeLines(capture.output(print_milestone(dis$mid, result = "md")), "disease-graphs.md")
+```
+
+To keep the results as a table, e.g. for a spreadsheet:
+
+```{r notes-csv, eval = FALSE}
+write.csv(dis[, c("mid", "date_from", "tag", "location", "description")],
+          "disease-graphs.csv", row.names = FALSE)
+```
+
+## From the website's search to R
+
+The website's search box had a query language. Here is how to do the same things in R.
+
+| On the website | In R |
+|---|---|
+| `Minard` | `search_milestones("Minard")` (text) or `search_authors("Minard")` (people) |
+| `map AND contour` | `intersect(search_milestones("map"), search_milestones("contour"))` |
+| `map OR chart` | `search_milestones("map|chart")` |
+| `map NOT weather` | `setdiff(search_milestones("map"), search_milestones("weather"))` |
+| `"flow map"` (a phrase) | `search_milestones("flow map")` |
+| `statist*` (wildcard) | `search_milestones("\\bstatist")` (any word starting with "statist") |
+| Sort by date | `output = "data"`, then `res[order(res$date_from_numeric), ]` |
+
+Fuzzy matching (e.g. allowing for misspellings) is not available, but `agrep()` in base R
+can do something similar.
+
+## Found an error, or something missing?
+
+The Milestones Project is a work in progress. If you find an error, or know of a milestone,
+image or reference that should be included, please open an issue at
+<https://github.com/friendly/milestoneR/issues>.
