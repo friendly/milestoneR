@@ -10,3 +10,4 @@ extra/
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^issues$

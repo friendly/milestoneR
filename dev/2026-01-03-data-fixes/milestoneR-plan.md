@@ -81,9 +81,9 @@ Current dependencies (from DESCRIPTION):
 
 ## Testing
 
-Run `dev/test-functions.R` to verify all accessor functions work:
+Run `dev/2026-01-03-data-fixes/test-functions.R` to verify all accessor functions work:
 ```r
-source("dev/test-functions.R")
+source("dev/2026-01-03-data-fixes/test-functions.R")
 ```
 
 This will test:
@@ -133,7 +133,7 @@ The package has two HTML entity conversion functions:
 ### Problems Found
 
 **Incomplete HTML conversion in reference.RData:**
-Running `dev/check-html-entities.R` shows:
+Running `dev/2026-01-03-data-fixes/check-html-entities.R` shows:
 - `reference.RData` has 75 entries with HTML entities in `title`, `booktitle`, `publisher`, `editor`
 - `milestone.RData` has 6 entries with `&amp;` and `&nbsp;` in `description`
 
@@ -175,7 +175,7 @@ Running `dev/check-html-entities.R` shows:
 
 ### Verification
 
-Running `dev/check-html-entities.R` confirms:
+Running `dev/2026-01-03-data-fixes/check-html-entities.R` confirms:
 - ✅ milestone.RData: NO HTML entities, NO HTML tags
 - ✅ author.RData: NO HTML entities
 - ✅ reference.RData: NO HTML entities
@@ -254,7 +254,7 @@ export(subject)
 ```
 
 ### Verification
-All data files tested and working correctly. See `dev/test-new-data-files.R` for verification.
+All data files tested and working correctly. See `dev/2026-01-03-data-fixes/test-new-data-files.R` for verification.
 
 ## Next Steps
 

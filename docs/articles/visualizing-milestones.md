@@ -110,7 +110,7 @@ there:
 
 - a slow growth through the 1600s and 1700s,
 - a steep rise from about 1800 to a peak around 1880, in the “Golden
-  Age” of statistical graphics,
+  Age” of statistical graphics (Friendly, 2008),
 - a decline through the “modern dark ages” to a trough around 1945, and
 - then a steep rise to the present.
 
@@ -373,10 +373,23 @@ Some trends stand out that the overall density hides:
   span a range of years (`date_to_numeric`), and some early dates are
   approximate.
 
-## Reference
+## References
 
 Friendly, M. (2005). Milestones in the history of data visualization: A
 case study in statistical historiography. In C. Weihs & W. Gaul (Eds.),
 *Classification: The Ubiquitous Challenge* (pp. 34–52). Springer.
 [doi:10.1007/3-540-28084-7_4](https://doi.org/10.1007/3-540-28084-7_4).
 [PDF](https://friendly.github.io/papers/gfkl.pdf)
+
+Friendly, M. (2008). The Golden Age of statistical graphics.
+*Statistical Science*, 23(4), 502–535.
+[doi:10.1214/08-STS268](https://doi.org/10.1214/08-STS268).
+[PDF](https://friendly.github.io/papers/golden-STS268.pdf)
+
+Friendly, M. (2017). Visions of the past, present and future of data
+visualization: Graphical successes from the Golden Age. Talk, Rostock
+Retreat, June 2017.
+[Slides](https://friendly.github.io/papers/Rostock-2x2.pdf)
+
+Friendly, M. & Wainer, H. (2021). *History of Data Visualization and
+Graphic Communication*. Harvard University Press.

@@ -53,7 +53,7 @@ This document outlines a plan for implementing visualization functions for the m
 - Geographic location (derived from location field or author nationality)
 - Epoch definitions
 
-**Implementation Details:** (from `dev/mileyears4.R`)
+**Implementation Details:** (from `dev/mileyears-originals/mileyears4.R`)
 - Uses `density()` with Sheather-Jones bandwidth selection (`bw="sj"`)
 - Separate `adjust` parameters to equalize visual weight (adjust=2.5 for smaller group, 0.75 for larger)
 - Epoch reference lines: 1600, 1700, 1800, 1850, 1900, 1950, 1975
@@ -670,7 +670,7 @@ ggsave("milestones-timeline.pdf",
 ## References
 
 - Friendly, M., Sigal, M. & Harnanansingh, D. (2015). "The Milestones Project: A Database for the History of Data Visualization."
-- Existing visualization code: `dev/mileyears4.R`
-- Example plots: `man/figures/{lifespan,milecatline,mileyears4,timespan}.png`
+- Existing visualization code: `dev/mileyears-originals/mileyears4.R`
+- Example plots: `dev/mileyears-originals/figs/{lifespan,milecatline,mileyears4,timespan}.png`
 - ggplot2 documentation: https://ggplot2.tidyverse.org/
 - Best practices: Wickham, H. (2016). "ggplot2: Elegant Graphics for Data Analysis"
