@@ -40,6 +40,34 @@ app) are in `C:\Dropbox\Documents\datavis.ca-download\` (`Derek-notes.md`,
 - [ ] Other plots from the originals not yet redone: author lifespans (`lifespan.png`), author
   biography chart (`timespan.png`).
 
+### Interactivity
+
+The interactive timeline at <https://www.datavis.ca/milestones/> let you scroll horizontally
+through time and the epochs, and hover over or click an item for its details. It has been down
+since the server restore (#1). Replicating it is too much work for now. An R htmlwidget can give a
+limited version that works in a pkgdown article or the RStudio viewer, with no server needed. Put
+the widget packages in `Suggests`, and use them only if they're installed.
+
+- [ ] **Step 1: interactive dot plot.** Make the subject/aspect dot plot from the vignette
+  interactive:
+  - Hovering over a dot shows the year, `tag`, author(s) and location.
+  - Clicking a dot shows the full entry from `print_milestone(mid, result = "html")`.
+  - Use [ggiraph](https://davidgohel.github.io/ggiraph/) (ggplot2 + `geom_point_interactive()`,
+    with tooltips, `onclick` and zoom) or `plotly::ggplotly()` (hover, zoom, and a
+    `rangeslider()` for scrolling along the time axis).
+  - This means redrawing the plot in ggplot2. It can be a new section of
+    `vignette("visualizing-milestones")`, or its own article.
+- [ ] **Step 2: scrollable timeline.** The closest match to the old site is
+  [timevis](https://daattali.com/shiny/timevis-demo/) (vis.js Timeline):
+  - The display scrolls and zooms horizontally through time.
+  - `groups` would give one lane per aspect or subject.
+  - `type = "background"` items would shade the epochs.
+  - Each item's `title` (its tooltip) can hold the HTML from `print_milestone()`.
+  - Limits: use milestones from 1500 on, since very early and BC dates are awkward in JavaScript
+    `Date`. Showing images (`mediaitem`) in the details would need the image URLs to work, i.e.
+    after the migration.
+- [ ] If either works well, wrap it as a package function, e.g. `milestone_timeline(group = "aspect")`.
+
 ### Release
 
 - [ ] CRAN? Would need the package data size checked, and the `Description` improved.
