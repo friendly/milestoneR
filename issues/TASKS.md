@@ -71,7 +71,7 @@ the widget packages in `Suggests`, and use them only if they're installed.
     `Date`. Showing images (`mediaitem`) in the details would need the image URLs to work, i.e.
     after the migration.
 - [ ] If either works well, wrap it as a package function, e.g. `milestone_timeline(group = "aspect")`.
-- [ ] `vignette("exploring-interactivity")` (2026-11-30) has the first version of step 1. Still to
+- [ ] The article "Exploring Interactivity" (`vignettes/articles/`, 2026-11-30) has the first version of step 1. Still to
   do: describe how the epochs are shown (shaded bands, with tooltips giving each epoch's
   description).
 
@@ -105,19 +105,19 @@ the widget packages in `Suggests`, and use them only if they're installed.
       Marked with `<!-- FLAG (#1) ... -->` comments, which list the URLs.
     - `R/aspect.R`, `author.R`, `keyword.R`, `mediaitem.R`, `milestone.R`, `reference.R`,
       `subject.R`: `@source` (`https://www.datavis.ca/milestones/` as code).
-    - `vignettes/exploring-interactivity.Rmd` and `finding-graphs.Rmd`: the website address
+    - `vignettes/articles/exploring-interactivity.Rmd` and `vignettes/finding-graphs.Rmd`: the website address
       as code.
     - `NEWS.md` 0.4.2: the website address as code.
   - [x] (2026-11-30) Spelling: `inst/WORDLIST` created (68 words). Also fixed a typo and the
     wrong subtitle of *Visible Numbers* in `?define_epochs`, "freeform" → "free-form", and
     British → US spelling (colour, grey, labelled) in vignette text, to match
     `Language: en-US`. `spelling::spell_check_package()`: no errors.
-  - [ ] Vignettes:
-    - `exploring-interactivity` uses Suggests packages and runs only if they're installed.
-      That's OK, but check its size: the HTML is about 730 KB, because the full entries are
-      embedded.
-    - `finding-graphs` shows one image straight from datavis.ca. That's fine on CRAN, but it
-      depends on the server.
+  - [x] (2026-11-30) Vignette size: built as a self-contained CRAN vignette, "Exploring
+    Interactivity" was 9.3 MB (the ggiraph JavaScript plus the embedded entries), making the
+    tarball 5.7 MB. Moved to a pkgdown-only article, `vignettes/articles/` (in
+    `.Rbuildignore`); its packages moved from `Suggests` to `Config/Needs/website`. Tarball
+    now 506 KB. `finding-graphs` still shows one image straight from datavis.ca; fine on
+    CRAN, but it depends on the server.
   - [ ] `cran-comments.md`: say "New submission", and explain the datavis.ca situation if any
     URL notes remain.
   - [ ] Ask Matt Dubins (co-author, `aut`) that he's OK with the submission.
@@ -133,3 +133,32 @@ the widget packages in `Suggests`, and use them only if they're installed.
 - [x] (2026-11-30) Reorganized `dev/` into dated topic folders, with `dev/README.md`.
 - [x] (2026-11-29) 0.4.0: `export_milestones_yaml()`, `read_milestones_yaml()`; `LazyData`
   fix; base-R examples. Added to `friendly/friendly.r-universe.dev` `packages.json`.
+  
+## New ideas
+
+### Milestones image database
+
+- [ ] Survey work done last year to take the images & descriptions from the old IMatch database and make it accessible here
+  - [ ] Find the old work and flesh out what has been done
+    C:\Dropbox\Documents\milestones\iMatch-export
+    C:\Dropbox\Documents\milestones\IMatch Databases v3.6
+    
+  - [ ] Create a separate `issues/milestones-image-db.md` file to plan for this & track it
+  - [ ] Determine if some images in milestoneR could be repaced by higher-res ones
+
+### New milestones items & images
+- [ ] How to add a milestones item, or images? This would largely replace the phpMyAdmin stuff on the York server
+  - Base the additions on `.yaml` or tagged `.txt` files (Is there a better name for these, with available tools?)
+  - Initially used only by a milestoneR admin
+  - Would like to extend coverage to recent work >2000. But this could open a can of worms-- what is milestones noteworthy?
+  
+### Evolution of a graphical idea 
+  - A logical extension of the `finding-graphs.Rmd` vignette
+
+### Shiny apps
+
+- [ ] Basic: put in search terms, display the results using the tools mentioned in `finding-graphs.Rmd`
+
+### ggplot tools & helpers
+= [ ] Do one of the milestones plots in ggplot2, and see if there are any helper functions for this that would be useful in the package
+

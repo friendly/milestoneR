@@ -701,9 +701,9 @@ displaying milestones data. For more advanced usage:
 - See
   [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md)
   for creating plots and visualizations
-- See
-  [`vignette("exploring-interactivity")`](https://friendly.github.io/milestoneR/articles/exploring-interactivity.md)
-  for an interactive plot of the milestones
+- See the article [Exploring
+  Interactivity](https://friendly.github.io/milestoneR/articles/exploring-interactivity.html)
+  on the package website for an interactive plot of the milestones
 - Use
   [`?search_milestones`](https://friendly.github.io/milestoneR/reference/search_milestones.md)
   for advanced search options

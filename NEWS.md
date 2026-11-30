@@ -1,6 +1,7 @@
 ## Version 0.4.2
 
-* New vignette, "Exploring Interactivity" (`vignette("exploring-interactivity")`). It describes
+* New article on the package website, "Exploring Interactivity"
+  (<https://friendly.github.io/milestoneR/articles/exploring-interactivity.html>). It describes
   the interactive timeline of the Milestones website (`https://www.datavis.ca/milestones/`),
   which is not working at present, and takes a first look at what can be done in R instead:
   an interactive dot plot of milestones by subject and aspect, made with `ggiraph`. Hovering
@@ -16,8 +17,9 @@
 * "Visualizing Milestones" has a new section: a dot plot of milestones over time by subject
   and by aspect, with the epochs labeled.
 
-* `ggplot2`, `ggiraph`, `htmltools` and `jsonlite` are now suggested, for the interactive
-  vignette.
+* That article is not a vignette: as a self-contained HTML file it is too large (over 9 MB)
+  for CRAN. The packages it uses (`ggplot2`, `ggiraph`, `htmltools`, `jsonlite`) are listed
+  in `Config/Needs/website`, not `Suggests`.
 
 * README: install from R-universe (<https://friendly.r-universe.dev/milestoneR>); a list of
   the vignettes; references updated, with DOIs and links to
