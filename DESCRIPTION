@@ -14,10 +14,15 @@ Authors@R:
            email = "matt.dubins@donorscience.ca",
            role = c("aut"))
     )
-Description: This package provides a simple R interface to the database tables used in the Milestones Project,
-  <https://datavis.ca/milestones/>,
-  reflecting the history of data visualization, as used in datavis.ca/milestones.
-  Functions are provided to retrieve the tables of milestones events, authors, references, etc.
+Description: Provides access to the database of the Milestones Project, a collection of
+    nearly 300 important events in the history of thematic cartography, statistical graphics
+    and data visualization, with their authors, references, keywords, images and links, as
+    described in Friendly, Sigal and Harnanansingh (2015)
+    <https://friendly.github.io/papers/MilestonesProject.pdf>. Functions are provided to
+    search the milestones by text, keyword or author; to print them as text, 'HTML',
+    'Markdown' or 'BibTeX'; to classify them by historical epoch; and to export the database
+    to editable 'YAML' files and read it back. Vignettes show how to find historical graphs,
+    how to visualize the history of data visualization, and a first look at interactive plots.
 License: GPL-3
 Encoding: UTF-8
 LazyData: false

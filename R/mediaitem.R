@@ -43,6 +43,8 @@ mediaitem <- function() {
 #'   \item{mid}{milestone id to which this is attached, a numeric vector}
 #'   \item{type2}{secondary type classification, a character vector}
 #' }
-#' @source <https://datavis.ca/milestones/>
+#' @source The database of the Milestones Project (website:
+#'   `https://www.datavis.ca/milestones/`). See Friendly, Sigal & Harnanansingh (2015),
+#'   <https://friendly.github.io/papers/MilestonesProject.pdf>.
 "mediaitem"
 

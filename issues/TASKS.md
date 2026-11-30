@@ -85,21 +85,33 @@ the widget packages in `Suggests`, and use them only if they're installed.
   `release_check_win()`. Then `release_cran_comments()`. Or run them all with
   `release_run_all(full = TRUE)`. No reverse dependencies, so `release_revdep()` isn't needed.
   Things to fix first, specific to this package:
-  - [ ] **`Description`** (DESCRIPTION): CRAN will object to "This package provides...".
-    Rewrite it to say what the package does, e.g. "Provides access to the database of the
-    Milestones Project ...". Put software and package names in single quotes. Mention the
-    YAML export, search, print and the vignettes.
-  - [ ] **URLs to datavis.ca**: `release_urls()` (`urlchecker`) will flag them.
-    - `https://datavis.ca/milestones/` and its `index.php?...` pages return HTTP 500 (#1).
-    - The datavis.ca certificate chain is incomplete (#1), so strict clients such as `curl`
-      may fail on *every* datavis.ca URL.
-    - These URLs are in `DESCRIPTION`, the `.Rd` files (about 15, mostly
-      `https://datavis.ca/milestones/`), the README and the vignettes.
-    - Either wait for the server fixes, or point to `https://www.datavis.ca/` and to
-      GitHub/pkgdown pages that work. The `\url{}`s in the data docs come from roxygen, so
-      fix them in `R/*.R`.
-  - [ ] Spelling: build `inst/WORDLIST` (names such as Playfair, Minard, Guerry, choropleth,
-    coxcomb).
+  - [x] (2026-11-30) **`Description`** rewritten: "Provides access to ...", software names in
+    single quotes, the reference cited by URL (friendly.github.io), no datavis.ca URL.
+  - [x] (2026-11-30) **URLs to datavis.ca.** Checked with `urlchecker` and R's curl switched
+    to OpenSSL (`CURL_SSL_BACKEND=openssl`), as on CRAN's Linux machines. With OpenSSL,
+    *every* datavis.ca URL failed (about 20 of them) because of the incomplete certificate
+    chain. On Windows, where R's curl uses Schannel, they passed, so a local check alone
+    wouldn't have caught this.
+    - Changed: papers now link to `https://friendly.github.io/papers/...`. The data docs'
+      `@source` gives `https://www.datavis.ca/milestones/` as plain text, plus a link to
+      the Milestones Project paper. The "Lifecycle" badge link now points to
+      lifecycle.r-lib.org, since the old one redirected. The check now passes with OpenSSL.
+  - [ ] **Needs manual action (#1):** links shown as plain text for now. Restore them as
+    links when UIT has fixed the certificate chain and the Milestones app works again.
+    Check with `CURL_SSL_BACKEND=openssl` before submitting.
+    - `README.Rmd`: the Milestones website and calendar (paragraph after the logo), and the
+      list of the site's features (period pages `?group=1700s`, `?group=1850%2B`,
+      `?group=1900%2B`, `?page=keyword+index`, `?page=related`, `?query=Playfair`).
+      Marked with `<!-- FLAG (#1) ... -->` comments, which list the URLs.
+    - `R/aspect.R`, `author.R`, `keyword.R`, `mediaitem.R`, `milestone.R`, `reference.R`,
+      `subject.R`: `@source` (`https://www.datavis.ca/milestones/` as code).
+    - `vignettes/exploring-interactivity.Rmd` and `finding-graphs.Rmd`: the website address
+      as code.
+    - `NEWS.md` 0.4.2: the website address as code.
+  - [x] (2026-11-30) Spelling: `inst/WORDLIST` created (68 words). Also fixed a typo and the
+    wrong subtitle of *Visible Numbers* in `?define_epochs`, "freeform" → "free-form", and
+    British → US spelling (colour, grey, labelled) in vignette text, to match
+    `Language: en-US`. `spelling::spell_check_package()`: no errors.
   - [ ] Vignettes:
     - `exploring-interactivity` uses Suggests packages and runs only if they're installed.
       That's OK, but check its size: the HTML is about 730 KB, because the full entries are

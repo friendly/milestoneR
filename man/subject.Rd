@@ -8,7 +8,9 @@
 A data frame. See \code{\link[=subject]{subject()}} for details.
 }
 \source{
-\url{https://datavis.ca/milestones/}
+The database of the Milestones Project (website:
+\verb{https://www.datavis.ca/milestones/}). See Friendly, Sigal & Harnanansingh (2015),
+\url{https://friendly.github.io/papers/MilestonesProject.pdf}.
 }
 \usage{
 subject()

@@ -8,7 +8,9 @@
 A data frame. See \code{\link[=keyword]{keyword()}} for details.
 }
 \source{
-\url{https://datavis.ca/milestones/}
+The database of the Milestones Project (website:
+\verb{https://www.datavis.ca/milestones/}). See Friendly, Sigal & Harnanansingh (2015),
+\url{https://friendly.github.io/papers/MilestonesProject.pdf}.
 }
 \usage{
 keyword()
@@ -22,10 +24,10 @@ A data frame with 335 rows and 2 variables:
 }
 \description{
 Retrieve the \code{keyword} table containing keywords or terms attached to
-milestone items as a freeform classification.
+milestone items as a free-form classification.
 }
 \details{
-This is a freeform classification listing keywords or terms attached to
+This is a free-form classification listing keywords or terms attached to
 milestone items. Use \code{\link[=milestone2keyword]{milestone2keyword()}} to link milestones
 to their keywords.
 }

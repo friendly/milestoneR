@@ -18,7 +18,9 @@ A data frame with 600 rows and 8 variables:
 }
 }
 \source{
-\url{https://datavis.ca/milestones/}
+The database of the Milestones Project (website:
+\verb{https://www.datavis.ca/milestones/}). See Friendly, Sigal & Harnanansingh (2015),
+\url{https://friendly.github.io/papers/MilestonesProject.pdf}.
 }
 \usage{
 mediaitem()

@@ -15,7 +15,10 @@ A data frame. See `authors()` for details.
 
 ## Source
 
-<https://datavis.ca/milestones/>
+The database of the Milestones Project (website:
+`https://www.datavis.ca/milestones/`). See Friendly, Sigal &
+Harnanansingh (2015),
+<https://friendly.github.io/papers/MilestonesProject.pdf>.
 
 ## Value
 
