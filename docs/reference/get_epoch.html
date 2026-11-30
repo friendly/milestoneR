@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,7 +52,7 @@
 
 <dt id="arg-epochs">epochs<a class="anchor" aria-label="anchor" href="#arg-epochs"></a></dt>
 <dd><p>An object of class <code>"milestone_epochs"</code> created by
-<code><a href="epochs.html">define_epochs</a></code>.</p></dd>
+<code><a href="epochs.html">define_epochs()</a></code>.</p></dd>
 
 
 <dt id="arg-label">label<a class="anchor" aria-label="anchor" href="#arg-label"></a></dt>
@@ -64,7 +64,13 @@ return epoch IDs.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A character vector (if <code>label = TRUE</code>) or integer vector
 (if <code>label = FALSE</code>) indicating which epoch each year belongs to.
-Years outside the epoch range return <code>NA</code>.</p>
+Years outside the epoch range, and <code>NA</code> years, return <code>NA</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Each epoch includes its start year but not its end year, so 1850 belongs to the
+epoch 1850–1900, not 1800–1850. The end year of the last epoch (2000 for the default
+epochs) is outside the range.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -81,7 +87,7 @@ Years outside the epoch range return <code>NA</code>.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Multiple years</span></span></span>
 <span class="r-in"><span><span class="fu">get_epoch</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1650</span>, <span class="fl">1850</span>, <span class="fl">1975</span><span class="op">)</span>, <span class="va">epochs</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Measurement &amp; theory" "Golden Age"           NA                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Measurement &amp; theory" "Golden Age"           "Hi-Dim Vis"          </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get IDs instead of labels</span></span></span>
 <span class="r-in"><span><span class="fu">get_epoch</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1650</span>, <span class="fl">1850</span><span class="op">)</span>, <span class="va">epochs</span>, label <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
@@ -98,7 +104,7 @@ Years outside the epoch range return <code>NA</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              Dark age Early maps &amp; diagrams            Golden Age </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                    43                    11                    59 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Hi-Dim Vis  Measurement &amp; theory            Modern age </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                    33                    27                    39 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                    40                    27                    39 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     New graphic forms            Prehistory              Re-birth </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                    34                    17                    22 </span>
 <span class="r-in"><span></span></span>
@@ -111,7 +117,7 @@ Years outside the epoch range return <code>NA</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Dark age                 10           25     3        5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Early maps &amp; diagrams     0            5     1        5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Golden Age               22           12     8       17</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Hi-Dim Vis                1           31     1        0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Hi-Dim Vis                2           37     1        0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Measurement &amp; theory      0           11     3       13</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Modern age               14            6     4       15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   New graphic forms         6           10     5       13</span>

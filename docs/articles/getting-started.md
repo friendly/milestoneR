@@ -273,7 +273,7 @@ table(ms$epoch)
 #>              Dark age Early maps & diagrams            Golden Age 
 #>                    43                    11                    59 
 #>            Hi-Dim Vis  Measurement & theory            Modern age 
-#>                    33                    27                    39 
+#>                    40                    27                    39 
 #>     New graphic forms            Prehistory              Re-birth 
 #>                    34                    17                    22
 
@@ -284,7 +284,7 @@ print(epoch_counts)
 #> 1              Dark age   43
 #> 2 Early maps & diagrams   11
 #> 3            Golden Age   59
-#> 4            Hi-Dim Vis   33
+#> 4            Hi-Dim Vis   40
 #> 5  Measurement & theory   27
 #> 6            Modern age   39
 #> 7     New graphic forms   34
@@ -694,8 +694,9 @@ print(century_table)
 This vignette has covered the basics of accessing, searching, and
 displaying milestones data. For more advanced usage:
 
-- See `vignette("visualizing-milestones")` for creating plots and
-  visualizations
+- See
+  [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md)
+  for creating plots and visualizations
 - Use
   [`?search_milestones`](https://friendly.github.io/milestoneR/reference/search_milestones.md)
   for advanced search options

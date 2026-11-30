@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,11 @@
       <small>Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.4.1" id="version-041">Version 0.4.1<a class="anchor" aria-label="anchor" href="#version-041"></a></h2>
+<ul><li>New vignette, “Visualizing Milestones” (<code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code>), which reproduces Figs. 5 and 6 of Friendly (2005), “Milestones in the history of data visualization: A case study in statistical historiography”: density plots of milestone dates, with the epochs marked, and the comparison of Europe with North America. The “Getting Started” vignette already referred to it.</li>
+<li>Fixed: <code><a href="../reference/get_epoch.html">get_epoch()</a></code> returned <code>NA</code> for a year equal to the start of the last epoch (e.g. 1975 for the default epochs), dropping 7 milestones from any count by epoch. Epochs are now documented as <code>[start, end)</code>, and the code is vectorized.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="version-040">Version 0.4.0<a class="anchor" aria-label="anchor" href="#version-040"></a></h2>
 <ul><li>New <code><a href="../reference/export_milestones_yaml.html">export_milestones_yaml()</a></code> writes the whole Milestones database to plain-text YAML files: one file per milestone (<code>milestones/&lt;slug&gt;.yaml</code>), plus <code>authors.yaml</code>, <code>references.yaml</code> and <code>vocabulary.yaml</code> (aspects, subjects, keywords). Within a milestone file, authors, references and keywords are given by name or key rather than integer id, so the files are easy to edit and to keep under version control.</li>
