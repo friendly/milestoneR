@@ -5,7 +5,7 @@
 - New vignette, “Exploring Interactivity”
   ([`vignette("exploring-interactivity")`](https://friendly.github.io/milestoneR/articles/exploring-interactivity.md)).
   It describes the interactive timeline of the Milestones website
-  (<https://www.datavis.ca/milestones/>), which is not working at
+  (`https://www.datavis.ca/milestones/`), which is not working at
   present, and takes a first look at what can be done in R instead: an
   interactive dot plot of milestones by subject and aspect, made with
   `ggiraph`. Hovering over a point shows a summary and highlights the
@@ -20,7 +20,7 @@
   in R what the website’s search box did.
 
 - “Visualizing Milestones” has a new section: a dot plot of milestones
-  over time by subject and by aspect, with the epochs labelled.
+  over time by subject and by aspect, with the epochs labeled.
 
 - `ggplot2`, `ggiraph`, `htmltools` and `jsonlite` are now suggested,
   for the interactive vignette.

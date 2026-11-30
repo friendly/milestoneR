@@ -3,7 +3,7 @@
 ## The Milestones website
 
 For many years the main way to explore the Milestones Project was its
-website, <https://www.datavis.ca/milestones/>. It was a PHP application
+website, `https://www.datavis.ca/milestones/`. It was a PHP application
 on top of the MySQL database whose tables are in this package. Its home
 page was an interactive **timeline**, built with the SIMILE Timeline
 widget developed at MIT:
@@ -13,9 +13,9 @@ widget developed at MIT:
   upper band showed the milestones in detail, each with a short label;
   the lower band was an overview, with the part shown in the upper band
   highlighted.
-- Each milestone appeared as a small icon, coloured by its **aspect**:
+- Each milestone appeared as a small icon, colored by its **aspect**:
   red for Cartography, blue for Statistics & Graphics, green for
-  Technology, grey for Other.
+  Technology, gray for Other.
 - Clicking a milestone opened a “bubble” with its aspect, date,
   location, author(s) and description, and a link to a page with the
   full entry: images, references and keywords.
@@ -278,7 +278,7 @@ The **subject** of a milestone is the field its data came from:
 
 The **aspect** of a milestone is its role in the history of data
 visualization: **Cartography**, **Statistics & Graphics**,
-**Technology**, or **Other**. This was the classification used to colour
+**Technology**, or **Other**. This was the classification used to color
 the items in the old timeline.
 
 - **Statistics & Graphics** is by far the largest group, and follows the

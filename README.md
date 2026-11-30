@@ -3,7 +3,7 @@
 <!-- badges: start -->
 
 [![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://www.tidyverse.org/lifecycle/#experimental)
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![Last
 Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://github.com/friendly/milestoneR/)
 <!-- badges: end -->
@@ -12,10 +12,14 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 The main goal of the `milestoneR` package is to provide R access to the
 database tables used in the Milestones Project, reflecting the history
-of data visualization, as used in <http://datavis.ca/milestones> and
-other applications on this site, such as the [Milestones
-Calendar](http://www.datavis.ca/milestones-cal/). The technical details
-are described in [Friendly et
+of data visualization, as used in the Milestones website,
+`https://www.datavis.ca/milestones/`, and other applications on that
+site, such as the Milestones Calendar,
+`https://www.datavis.ca/milestones-cal/`.
+<!-- FLAG (#1): datavis.ca URLs are plain text, not links, because they fail CRAN's URL check
+       (incomplete TLS certificate chain; the Milestones app also returns HTTP 500).
+       Restore them as links when UIT has fixed the server. --> The
+technical details are described in [Friendly et
 al. (2015)](https://friendly.github.io/papers/MilestonesProject.pdf).
 Earlier papers are Friendly (2005, 2008a).
 
@@ -32,23 +36,23 @@ Earlier papers are Friendly (2005, 2008a).
   collaborators are welcome!
 
 No attempt is made here to replicate the interactive features of the
-[Milestones site](http://datavis.ca/milestones), which include:
+Milestones website (which is offline at present: see [issue
+\#1](https://github.com/friendly/milestoneR/issues/1)). These include:
 
-- overview pages for time periods, such as [1700-1799: New graphic
-  forms](https://datavis.ca/milestones/index.php?group=1700s), or
-  [1850-1899: Golden Age of data
-  graphics](https://datavis.ca/milestones/index.php?group=1850%2B), or
-  [1900-1949: Modern Dark
-  Ages](https://datavis.ca/milestones/index.php?group=1900%2B)
-- A [Milestones calendar](https://www.datavis.ca/milestones-cal/)
+<!-- FLAG (#1): restore these as links when the Milestones app works again, e.g.
+     https://www.datavis.ca/milestones/index.php?group=1700s, ?group=1850%2B, ?group=1900%2B,
+     ?page=keyword+index, ?page=related, ?query=Playfair, and https://www.datavis.ca/milestones-cal/ -->
+
+- overview pages for time periods, such as “1700-1799: New graphic
+  forms”, “1850-1899: Golden Age of data graphics”, or “1900-1949:
+  Modern Dark Ages”
+- A Milestones calendar, `https://www.datavis.ca/milestones-cal/`,
   listing birthdays, death days and the days of significant events
   associated with individuals in the history of data visualization.
-- A [keyword
-  index](https://datavis.ca/milestones/index.php?page=keyword+index)
-- [Related
-  resouces](https://datavis.ca/milestones/index.php?page=related)
-- A google-powered search, eg [Search:
-  “Playfair”](https://datavis.ca/milestones/index.php?query=Playfair)
+- A keyword index
+- Related resources
+- A search of the milestones (see `vignette("finding-graphs")` for how
+  to do this in R)
 
 ## Installation
 
@@ -92,7 +96,7 @@ Each milestones item is coarsely classified in two tables:
   visualization, with categories “Cartography”, “Statistics & Graphics”,
   “Technology”, “Other”.
 
-In addition, there is a freeform `keyword` table listing keywords or
+In addition, there is a free-form `keyword` table listing keywords or
 terms attached to milestones items.
 
 Other supporting tables (e.g., `milestones2subject`, `milestone2aspect`)

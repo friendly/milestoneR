@@ -3,9 +3,9 @@
 ## Introduction
 
 The `milestoneR` package provides R access to the [Milestones
-Project](http://datavis.ca/milestones) database, a comprehensive
-collection of important events in the history of data visualization.
-This vignette demonstrates how to:
+Project](https://friendly.github.io/papers/MilestonesProject.pdf)
+database, a comprehensive collection of important events in the history
+of data visualization. This vignette demonstrates how to:
 
 - Access milestone data
 - Search and filter milestones
@@ -719,4 +719,4 @@ Friendly, M., Sigal, M. & Harnanansingh, D. (2015). “The Milestones
 Project: A Database for the History of Data Visualization.” In Kimball,
 M. & Kostelnick, C. (Eds.) *Visible Numbers: The History of Data
 Visualization*, Chapter 10. London, UK: Ashgate Press.
-[preprint](http://datavis.ca/papers/MilestonesProject.pdf)
+[preprint](https://friendly.github.io/papers/MilestonesProject.pdf)

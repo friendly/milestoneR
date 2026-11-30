@@ -216,7 +216,7 @@ North America overtook it in the first decade of the 20th century and has led si
 Each milestone is also classified by its **subject** (Physical, Mathematical, Human or
 Other) and by its **aspect** (Cartography, Statistics & Graphics, Technology or Other), in
 the tables `milestone2subject()` and `milestone2aspect()`. A dot plot shows how these
-change over time. Each milestone is a dot, coloured by its subject or aspect and jittered
+change over time. Each milestone is a dot, colored by its subject or aspect and jittered
 vertically within its row so that items close in time can be seen.
 
 (The code for this plot is also in the file `vignettes/R/subject-aspect-dotplot.R` in the

@@ -60,8 +60,9 @@
 #' @references
 #' Friendly, M., Sigal, M. & Harnanansingh, D. (2015).
 #' "The Milestones Project: A Database for the History of Data Visualization."
-#' In Kimball, M. & Kostelnick, C. (Eds.)
-#' \emph{Visible Numbers: The Historyof Data Visualization}, Chapter 10.
+#' In C. Kostelnick & M. Kimball (Eds.),
+#' *Visible Numbers: Essays on the History of Statistical Graphics*, Chapter 10.
+#' London: Ashgate Press. <https://friendly.github.io/papers/MilestonesProject.pdf>
 #'
 #' @rdname epochs
 #' @seealso [epoch_boundaries()], [get_epoch()]

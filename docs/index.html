@@ -19,8 +19,8 @@
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Access the Database of the Milestones Project">
-<meta name="description" content="This package provides a simple R interface to the database tables used in the Milestones Project, &lt;https://datavis.ca/milestones/&gt;, reflecting the history of data visualization, as used in datavis.ca/milestones. Functions are provided to retrieve the tables of milestones events, authors, references, etc.">
-<meta property="og:description" content="This package provides a simple R interface to the database tables used in the Milestones Project, &lt;https://datavis.ca/milestones/&gt;, reflecting the history of data visualization, as used in datavis.ca/milestones. Functions are provided to retrieve the tables of milestones events, authors, references, etc.">
+<meta name="description" content="Provides access to the database of the Milestones Project, a collection of nearly 300 important events in the history of thematic cartography, statistical graphics and data visualization, with their authors, references, keywords, images and links, as described in Friendly, Sigal and Harnanansingh (2015) &lt;https://friendly.github.io/papers/MilestonesProject.pdf&gt;. Functions are provided to search the milestones by text, keyword or author; to print them as text, HTML, Markdown or BibTeX; to classify them by historical epoch; and to export the database to editable YAML files and read it back. Vignettes show how to find historical graphs, how to visualize the history of data visualization, and a first look at interactive plots.">
+<meta property="og:description" content="Provides access to the database of the Milestones Project, a collection of nearly 300 important events in the history of thematic cartography, statistical graphics and data visualization, with their authors, references, keywords, images and links, as described in Friendly, Sigal and Harnanansingh (2015) &lt;https://friendly.github.io/papers/MilestonesProject.pdf&gt;. Functions are provided to search the milestones by text, keyword or author; to print them as text, HTML, Markdown or BibTeX; to classify them by historical epoch; and to export the database to editable YAML files and read it back. Vignettes show how to find historical graphs, how to visualize the history of data visualization, and a first look at interactive plots.">
 <meta property="og:image" content="https://friendly.github.io/milestoneR/logo.png">
 </head>
 <body>
@@ -70,21 +70,23 @@
 <img src="logo.png" class="logo" alt=""><h1 id="milestoner-">milestoneR <a class="anchor" aria-label="anchor" href="#milestoner-"></a>
 </h1>
 </div>
-<p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in <a href="http://datavis.ca/milestones" class="external-link uri">http://datavis.ca/milestones</a> and other applications on this site, such as the <a href="http://www.datavis.ca/milestones-cal/" class="external-link">Milestones Calendar</a>. The technical details are described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2008a).</p>
+<p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in the Milestones website, <code>https://www.datavis.ca/milestones/</code>, and other applications on that site, such as the Milestones Calendar, <code>https://www.datavis.ca/milestones-cal/</code>. <!-- FLAG (#1): datavis.ca URLs are plain text, not links, because they fail CRAN's URL check
+       (incomplete TLS certificate chain; the Milestones app also returns HTTP 500).
+       Restore them as links when UIT has fixed the server. --> The technical details are described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2008a).</p>
 <ul>
 <li><p>To do this, I document what we have done to create a database comprised of important events in this history, combined with source images, external links, references, etc. to make this useful for further research.</p></li>
 <li><p>Another goal is to begin to explore ways to analyze and visualize this history, for example with categories for milestones events (<code>subject</code>, <code>aspect</code>) and various kinds of timelines. This part is a work in progress. <a href="https://github.com/friendly/milestoneR/issues" class="external-link">Suggestions, comments, issues</a> and collaborators are welcome!</p></li>
 </ul>
-<p>No attempt is made here to replicate the interactive features of the <a href="http://datavis.ca/milestones" class="external-link">Milestones site</a>, which include:</p>
+<p>No attempt is made here to replicate the interactive features of the Milestones website (which is offline at present: see <a href="https://github.com/friendly/milestoneR/issues/1" class="external-link">issue #1</a>). These include:</p>
+<!-- FLAG (#1): restore these as links when the Milestones app works again, e.g.
+     https://www.datavis.ca/milestones/index.php?group=1700s, ?group=1850%2B, ?group=1900%2B,
+     ?page=keyword+index, ?page=related, ?query=Playfair, and https://www.datavis.ca/milestones-cal/ -->
 <ul>
-<li>overview pages for time periods, such as <a href="https://datavis.ca/milestones/index.php?group=1700s" class="external-link">1700-1799: New graphic forms</a>, or <a href="https://datavis.ca/milestones/index.php?group=1850%2B" class="external-link">1850-1899: Golden Age of data graphics</a>, or <a href="https://datavis.ca/milestones/index.php?group=1900%2B" class="external-link">1900-1949: Modern Dark Ages</a>
-</li>
-<li>A <a href="https://www.datavis.ca/milestones-cal/" class="external-link">Milestones calendar</a> listing birthdays, death days and the days of significant events associated with individuals in the history of data visualization.</li>
-<li>A <a href="https://datavis.ca/milestones/index.php?page=keyword+index" class="external-link">keyword index</a>
-</li>
-<li><a href="https://datavis.ca/milestones/index.php?page=related" class="external-link">Related resouces</a></li>
-<li>A google-powered search, eg <a href="https://datavis.ca/milestones/index.php?query=Playfair" class="external-link">Search: “Playfair”</a>
-</li>
+<li>overview pages for time periods, such as “1700-1799: New graphic forms”, “1850-1899: Golden Age of data graphics”, or “1900-1949: Modern Dark Ages”</li>
+<li>A Milestones calendar, <code>https://www.datavis.ca/milestones-cal/</code>, listing birthdays, death days and the days of significant events associated with individuals in the history of data visualization.</li>
+<li>A keyword index</li>
+<li>Related resources</li>
+<li>A search of the milestones (see <code><a href="articles/finding-graphs.html">vignette("finding-graphs")</a></code> for how to do this in R)</li>
 </ul>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -112,7 +114,7 @@ install.packages("milestoneR")
 <li><p><code>subject</code> indicates the substantive context of the milestones event, with categories “Physical”, “Mathematical”, “Human”, “Other”.</p></li>
 <li><p><code>aspect</code> indicates the role this event played in the history of data visualization, with categories “Cartography”, “Statistics &amp; Graphics”, “Technology”, “Other”.</p></li>
 </ul>
-<p>In addition, there is a freeform <code>keyword</code> table listing keywords or terms attached to milestones items.</p>
+<p>In addition, there is a free-form <code>keyword</code> table listing keywords or terms attached to milestones items.</p>
 <p>Other supporting tables (e.g., <code>milestones2subject</code>, <code>milestone2aspect</code>) provide for convenient lookups of descriptors of these milestones items (subject, aspect, keyword) using the milestones id (<code>mid</code>) as the key.</p>
 <figure><img src="reference/figures/database-schema.png" alt="Milestones database schema"><figcaption aria-hidden="true">
 Milestones database schema
@@ -465,7 +467,7 @@ Milestones database schema
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://www.tidyverse.org/lifecycle/#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
+<li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
 <li><a href="https://github.com/friendly/milestoneR/" class="external-link"><img src="https://img.shields.io/github/last-commit/friendly/milestoneR" alt="Last Commit"></a></li>
 </ul>
 </div>

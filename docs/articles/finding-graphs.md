@@ -6,7 +6,7 @@ about a particular graph, person, kind of chart or period: who did it
 first, when and where, what it looked like, and what to read or cite
 about it.
 
-The Milestones Project website, <https://www.datavis.ca/milestones/>,
+The Milestones Project website, `https://www.datavis.ca/milestones/`,
 was designed for this. It had a search box (a full-text index of all
 milestones, sorted by relevance or by date) and a Google search of the
 site. Since the server was restored in November 2026 the website has not

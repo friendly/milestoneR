@@ -1,7 +1,7 @@
 #' Keyword data from the Milestones Project
 #'
 #' Retrieve the `keyword` table containing keywords or terms attached to
-#' milestone items as a freeform classification.
+#' milestone items as a free-form classification.
 #'
 #' @return A data frame with 335 rows and 2 variables:
 #' \describe{
@@ -10,11 +10,13 @@
 #' }
 #'
 #' @details
-#'  This is a freeform classification listing keywords or terms attached to
+#'  This is a free-form classification listing keywords or terms attached to
 #'  milestone items. Use [milestone2keyword()] to link milestones
 #'  to their keywords.
 #'
-#' @source <https://datavis.ca/milestones/>
+#' @source The database of the Milestones Project (website:
+#'   `https://www.datavis.ca/milestones/`). See Friendly, Sigal & Harnanansingh (2015),
+#'   <https://friendly.github.io/papers/MilestonesProject.pdf>.
 #' @seealso [milestone2keyword()]
 #' @importFrom utils data
 #' @export

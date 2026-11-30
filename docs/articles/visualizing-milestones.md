@@ -282,7 +282,7 @@ Statistics & Graphics, Technology or Other), in the tables
 and
 [`milestone2aspect()`](https://friendly.github.io/milestoneR/reference/milestone2aspect.md).
 A dot plot shows how these change over time. Each milestone is a dot,
-coloured by its subject or aspect and jittered vertically within its row
+colored by its subject or aspect and jittered vertically within its row
 so that items close in time can be seen.
 
 (The code for this plot is also in the file
