@@ -77,7 +77,40 @@ the widget packages in `Suggests`, and use them only if they're installed.
 
 ### Release
 
-- [ ] CRAN? Would need the package data size checked, and the `Description` improved.
+- [ ] **Submit to CRAN (first submission).** Use the standard `myutil` release checks
+  (`C:\R\Projects\myutil\R\release_checks.R`, `?release_checks`; workflow in
+  `C:\Dropbox\R\TASKS-all.md`, "Workflow: CRAN submissions"). Run them from the milestoneR
+  root: `release_preflight()`, `release_document()`, `release_spelling()`,
+  `release_urls()`, `release_site()`, `release_build()`, `release_check()`, then
+  `release_check_win()`. Then `release_cran_comments()`. Or run them all with
+  `release_run_all(full = TRUE)`. No reverse dependencies, so `release_revdep()` isn't needed.
+  Things to fix first, specific to this package:
+  - [ ] **`Description`** (DESCRIPTION): CRAN will object to "This package provides...".
+    Rewrite it to say what the package does, e.g. "Provides access to the database of the
+    Milestones Project ...". Put software and package names in single quotes. Mention the
+    YAML export, search, print and the vignettes.
+  - [ ] **URLs to datavis.ca**: `release_urls()` (`urlchecker`) will flag them.
+    - `https://datavis.ca/milestones/` and its `index.php?...` pages return HTTP 500 (#1).
+    - The datavis.ca certificate chain is incomplete (#1), so strict clients such as `curl`
+      may fail on *every* datavis.ca URL.
+    - These URLs are in `DESCRIPTION`, the `.Rd` files (about 15, mostly
+      `https://datavis.ca/milestones/`), the README and the vignettes.
+    - Either wait for the server fixes, or point to `https://www.datavis.ca/` and to
+      GitHub/pkgdown pages that work. The `\url{}`s in the data docs come from roxygen, so
+      fix them in `R/*.R`.
+  - [ ] Spelling: build `inst/WORDLIST` (names such as Playfair, Minard, Guerry, choropleth,
+    coxcomb).
+  - [ ] Vignettes:
+    - `exploring-interactivity` uses Suggests packages and runs only if they're installed.
+      That's OK, but check its size: the HTML is about 730 KB, because the full entries are
+      embedded.
+    - `finding-graphs` shows one image straight from datavis.ca. That's fine on CRAN, but it
+      depends on the server.
+  - [ ] `cran-comments.md`: say "New submission", and explain the datavis.ca situation if any
+    URL notes remain.
+  - [ ] Ask Matt Dubins (co-author, `aut`) that he's OK with the submission.
+  - [ ] After acceptance: a GitHub release and the Bluesky post, as in the CRAN workflow in
+    TASKS-all.md. Change the README install section to `install.packages("milestoneR")`.
 
 ## Done
 
