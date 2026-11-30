@@ -14,6 +14,7 @@ articles:
   contents:
   - getting-started
   - visualizing-milestones
+  - exploring-interactivity
 
 reference:
 - title: "Data Accessor Functions"
