@@ -21,8 +21,8 @@ Description: Provides access to the database of the Milestones Project, a collec
     <https://friendly.github.io/papers/MilestonesProject.pdf>. Functions are provided to
     search the milestones by text, keyword or author; to print them as text, 'HTML',
     'Markdown' or 'BibTeX'; to classify them by historical epoch; and to export the database
-    to editable 'YAML' files and read it back. Vignettes show how to find historical graphs,
-    how to visualize the history of data visualization, and a first look at interactive plots.
+    to editable 'YAML' files and read it back. Vignettes show how to find historical graphs
+    and how to visualize the history of data visualization.
 License: GPL-3
 Encoding: UTF-8
 LazyData: false
@@ -36,11 +36,8 @@ Imports:
 Suggests:
     knitr,
     rmarkdown,
-    devtools,
-    ggplot2,
-    ggiraph,
-    htmltools,
-    jsonlite
+    devtools
 VignetteBuilder: knitr
+Config/Needs/website: ggplot2, ggiraph, htmltools, jsonlite
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1

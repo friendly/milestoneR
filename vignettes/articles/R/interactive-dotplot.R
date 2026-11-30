@@ -1,5 +1,5 @@
 # Interactive dot plot of milestones by subject and aspect, using ggiraph.
-# Used in vignette("exploring-interactivity"), which reads the labelled sections below
+# Used in the article vignettes/articles/exploring-interactivity.Rmd, which reads the labelled sections below
 # with knitr::read_chunk(). A standalone prototype that writes its own HTML page is in
 # dev/plots/interactive-dotplot.R.
 

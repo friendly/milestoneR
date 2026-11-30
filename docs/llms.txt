@@ -349,6 +349,14 @@ ms_1800s |>
   the history of data visualization as data, reproducing the density
   plots of Friendly (2005) and showing milestones by subject and aspect
   over time.
+- [How To: Find Historical Graphs for Your
+  Writing](https://friendly.github.io/milestoneR/articles/finding-graphs.html):
+  a guide for writers and scholars to finding milestones, images and
+  references.
+- [Exploring
+  Interactivity](https://friendly.github.io/milestoneR/articles/exploring-interactivity.html)
+  (on the website only): a first look at an interactive plot of the
+  milestones, made with `ggiraph`.
 
 ## See also
 
