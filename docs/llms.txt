@@ -2,11 +2,11 @@
 
 The main goal of the `milestoneR` package is to provide R access to the
 database tables used in the Milestones Project, reflecting the history
-of data visualization, as used in the Milestones website,
-`https://www.datavis.ca/milestones/`, and other applications on that
-site, such as the Milestones Calendar,
-`https://www.datavis.ca/milestones-cal/`. The technical details are
-described in [Friendly et
+of data visualization, as used in the [Milestones
+website](https://www.datavis.ca/milestones/), and other applications on
+that site, such as the [Milestones
+Calendar](https://www.datavis.ca/milestones-cal/). The technical details
+are described in [Friendly et
 al. (2015)](https://friendly.github.io/papers/MilestonesProject.pdf).
 Earlier papers are Friendly (2005, 2008a).
 
@@ -23,18 +23,24 @@ Earlier papers are Friendly (2005, 2008a).
   collaborators are welcome!
 
 No attempt is made here to replicate the interactive features of the
-Milestones website (which is offline at present: see [issue
-\#1](https://github.com/friendly/milestoneR/issues/1)). These include:
+Milestones website. These include:
 
-- overview pages for time periods, such as “1700-1799: New graphic
-  forms”, “1850-1899: Golden Age of data graphics”, or “1900-1949:
-  Modern Dark Ages”
-- A Milestones calendar, `https://www.datavis.ca/milestones-cal/`,
+- overview pages for time periods, such as [“1700-1799: New graphic
+  forms”](https://www.datavis.ca/milestones/index.php?group=1700s),
+  [“1850-1899: Golden Age of data
+  graphics”](https://www.datavis.ca/milestones/index.php?group=1850%2B),
+  or [“1900-1949: Modern Dark
+  Ages”](https://www.datavis.ca/milestones/index.php?group=1900%2B)
+- A [Milestones calendar](https://www.datavis.ca/milestones-cal/),
   listing birthdays, death days and the days of significant events
   associated with individuals in the history of data visualization.
-- A keyword index
-- Related resources
-- A search of the milestones (see
+- A [keyword
+  index](https://www.datavis.ca/milestones/index.php?page=keyword+index)
+- [Related
+  resources](https://www.datavis.ca/milestones/index.php?page=related)
+- A search of the milestones, e.g. for
+  [Playfair](https://www.datavis.ca/milestones/index.php?query=Playfair)
+  (see
   [`vignette("finding-graphs")`](https://friendly.github.io/milestoneR/articles/finding-graphs.md)
   for how to do this in R)
 
@@ -44,12 +50,14 @@ This package is not yet on CRAN. You can install it from
 [R-universe](https://friendly.r-universe.dev/milestoneR):
 
 ``` r
+
 install.packages("milestoneR", repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
 or the development version from GitHub with:
 
 ``` r
+
 remotes::install_github("friendly/milestoneR")
 ```
 
@@ -176,6 +184,7 @@ Functions for searching and filtering milestones:
 ## Example
 
 ``` r
+
 library(milestoneR)
 
 # Get all milestones
@@ -230,6 +239,7 @@ print_milestone(halley$mid)
 ### Working with references
 
 ``` r
+
 # Get references for a milestone
 refs <- get_milestone_references(53)
 cat("References for milestone 53:\n")
@@ -269,6 +279,7 @@ text, keywords, or authors. The search term can be a regular expression
 (via [`grepl()`](https://rdrr.io/r/base/grep.html)).
 
 ``` r
+
 # Full-text search for "statistical" in descriptions, tags, and notes
 stat_ids <- search_milestones("statistical")
 cat("Found", length(stat_ids), "milestones mentioning 'statistical'\n")
@@ -322,6 +333,7 @@ search_milestones("Florence Nightingale", fields = "description", output = "prin
 ### Filtering by date
 
 ``` r
+
 # Find milestones from a specific time period
 ms_1800s <- ms |>
   subset(date_from_numeric >= 1800 & date_from_numeric < 1900)
@@ -333,10 +345,12 @@ ms_1800s |>
   subset(select = c(mid, date_from, tag)) |>
   head(3) |>
   print()
-#>    mid date_from                         tag
-#> 87  87      1800            Coordinate paper
-#> 88  88      1800 Automatic time-series graph
-#> 89  89      1801                   Pie chart
+#> # A tibble: 3 × 3
+#>     mid date_from tag                        
+#>   <dbl> <chr>     <chr>                      
+#> 1    87 1800      Coordinate paper           
+#> 2    88 1800      Automatic time-series graph
+#> 3    89 1801      Pie chart
 ```
 
 ## Vignettes

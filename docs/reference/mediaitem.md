@@ -53,7 +53,7 @@ A data frame with 600 rows and 8 variables:
 ## Source
 
 The database of the Milestones Project (website:
-`https://www.datavis.ca/milestones/`). See Friendly, Sigal &
+<https://www.datavis.ca/milestones/>). See Friendly, Sigal &
 Harnanansingh (2015),
 <https://friendly.github.io/papers/MilestonesProject.pdf>.
 

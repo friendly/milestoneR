@@ -6,25 +6,25 @@ about a particular graph, person, kind of chart or period: who did it
 first, when and where, what it looked like, and what to read or cite
 about it.
 
-The Milestones Project website, `https://www.datavis.ca/milestones/`,
-was designed for this. It had a search box (a full-text index of all
+The [Milestones Project website](https://www.datavis.ca/milestones/) was
+designed for this. It has a search box (a full-text index of all
 milestones, sorted by relevance or by date) and a Google search of the
-site. Since the server was restored in November 2026 the website has not
-been working, but all of its content is in this package. This guide
-shows how to answer the same kinds of questions in R. It assumes only a
-little R; you can copy the code and change the search terms.
+site. All of its content is also in this package. This guide shows how
+to answer the same kinds of questions in R. It assumes only a little R;
+you can copy the code and change the search terms.
 
 ``` r
+
 library(milestoneR)
 ```
 
 ## The three search functions
 
-| Function                                                                                      | Searches                                                                                 | Example                        |
-|-----------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|--------------------------------|
+| Function | Searches | Example |
+|----|----|----|
 | [`search_milestones()`](https://friendly.github.io/milestoneR/reference/search_milestones.md) | the text of the milestones: by default the `description`, `tag` (short title) and `note` | `search_milestones("contour")` |
-| [`search_keywords()`](https://friendly.github.io/milestoneR/reference/search_keywords.md)     | the keywords attached to each milestone                                                  | `search_keywords("pie chart")` |
-| [`search_authors()`](https://friendly.github.io/milestoneR/reference/search_authors.md)       | the names of the people (or organizations) credited                                      | `search_authors("Playfair")`   |
+| [`search_keywords()`](https://friendly.github.io/milestoneR/reference/search_keywords.md) | the keywords attached to each milestone | `search_keywords("pie chart")` |
+| [`search_authors()`](https://friendly.github.io/milestoneR/reference/search_authors.md) | the names of the people (or organizations) credited | `search_authors("Playfair")` |
 
 Each returns the ids (`mid`) of the milestones it finds. Add
 `output = "print"` to see them in full, or `output = "data"` to get a
@@ -42,6 +42,7 @@ shows milestones in full, as plain text (the default), Markdown
 Suppose you are writing about Florence Nightingale.
 
 ``` r
+
 fn <- search_authors("Nightingale")
 fn
 #> [1] 129
@@ -83,6 +84,7 @@ gives the dates and places of birth and death, useful for a first
 mention or a caption:
 
 ``` r
+
 aut <- authors()
 print_author(subset(aut, lname == "Nightingale"))
 #> Florence Nightingale; born: Florence, Italy (1820-05-12); died: East Wellow, England
@@ -95,6 +97,7 @@ milestone may be tagged “pie chart” without using those words in its
 description.
 
 ``` r
+
 search_keywords("pie chart")
 #> [1] 200  89
 search_milestones("pie", fields = "tag")
@@ -106,6 +109,7 @@ Combine them with [`union()`](https://rdrr.io/r/base/sets.html), and
 look at the results in date order:
 
 ``` r
+
 pie <- union(search_keywords("pie chart"), search_milestones("pie", fields = "tag"))
 ms <- milestone()
 pie_ms <- ms[ms$mid %in% pie, ]
@@ -122,6 +126,7 @@ table, e.g. `grep("map", keyword()$name, value = TRUE)`.
 Many tags mark a “first”, written as “1st”. To list them all:
 
 ``` r
+
 firsts <- search_milestones("^1st", fields = "tag", output = "data")
 head(firsts[order(firsts$date_from_numeric), c("date_from", "tag")], 10)
 #>    date_from                        tag
@@ -147,6 +152,7 @@ used, separated by `|`. Use `\\b` to match the start of a word, so that,
 e.g., `"\\bplague"` does not match other words that contain it.
 
 ``` r
+
 dis <- search_milestones("cholera|disease|epidemic|\\bplague|mortality",
                          output = "data")
 dis[order(dis$date_from_numeric), c("mid", "date_from", "tag")]
@@ -181,6 +187,7 @@ table by date (`date_from_numeric`) or by `location`. For example,
 milestones in France from 1820 to 1870:
 
 ``` r
+
 fr <- subset(ms, date_from_numeric >= 1820 & date_from_numeric < 1870 &
                  grepl("France", location))
 fr[order(fr$date_from_numeric), c("mid", "date_from", "tag")]
@@ -220,6 +227,7 @@ Most milestones have images, and links to further information, in the
 gets them for one or more milestones:
 
 ``` r
+
 med <- get_milestone_media(fn)
 med[, c("type", "title")]
 #>      type                                             title
@@ -241,6 +249,7 @@ on the datavis.ca server; the addresses are stored as
 `https://www.datavis.ca/...`:
 
 ``` r
+
 img <- subset(med, type == "image")
 img$url <- sub("^http://datavis.ca/", "https://www.datavis.ca/", img$url)
 img[, c("title", "url")]
@@ -280,6 +289,7 @@ finds them, and
 formats them, as text or as BibTeX for a reference manager or LaTeX:
 
 ``` r
+
 refs <- get_milestone_references(fn)
 print_reference(refs)
 #> Nightingale, Florence. (1857). "Mortality of the British Army". London: Harrison and Sons 
@@ -300,6 +310,7 @@ To cite the Milestones Project itself, cite Friendly et al. (2015) or
 Friendly (2005) (see the README), or this package:
 
 ``` r
+
 citation("milestoneR")
 ```
 
@@ -309,6 +320,7 @@ citation("milestoneR")
 into a document, or written to a file of notes for a set of milestones:
 
 ``` r
+
 notes <- capture.output(print_milestone(dis$mid[1:2], result = "md"))
 cat(head(notes, 12), sep = "\n")
 #> ## [1671] Mortality table
@@ -326,12 +338,14 @@ cat(head(notes, 12), sep = "\n")
 ```
 
 ``` r
+
 writeLines(capture.output(print_milestone(dis$mid, result = "md")), "disease-graphs.md")
 ```
 
 To keep the results as a table, e.g. for a spreadsheet:
 
 ``` r
+
 write.csv(dis[, c("mid", "date_from", "tag", "location", "description")],
           "disease-graphs.csv", row.names = FALSE)
 ```
@@ -341,15 +355,15 @@ write.csv(dis[, c("mid", "date_from", "tag", "location", "description")],
 The website’s search box had a query language. Here is how to do the
 same things in R.
 
-| On the website          | In R                                                                        |
-|-------------------------|-----------------------------------------------------------------------------|
-| `Minard`                | `search_milestones("Minard")` (text) or `search_authors("Minard")` (people) |
-| `map AND contour`       | `intersect(search_milestones("map"), search_milestones("contour"))`         |
-| `map OR chart`          | `search_milestones("map|chart")`                                            |
-| `map NOT weather`       | `setdiff(search_milestones("map"), search_milestones("weather"))`           |
-| `"flow map"` (a phrase) | `search_milestones("flow map")`                                             |
-| `statist*` (wildcard)   | `search_milestones("\\bstatist")` (any word starting with “statist”)        |
-| Sort by date            | `output = "data"`, then `res[order(res$date_from_numeric), ]`               |
+| On the website | In R |
+|----|----|
+| `Minard` | `search_milestones("Minard")` (text) or `search_authors("Minard")` (people) |
+| `map AND contour` | `intersect(search_milestones("map"), search_milestones("contour"))` |
+| `map OR chart` | `search_milestones("map|chart")` |
+| `map NOT weather` | `setdiff(search_milestones("map"), search_milestones("weather"))` |
+| `"flow map"` (a phrase) | `search_milestones("flow map")` |
+| `statist*` (wildcard) | `search_milestones("\\bstatist")` (any word starting with “statist”) |
+| Sort by date | `output = "data"`, then `res[order(res$date_from_numeric), ]` |
 
 Fuzzy matching (e.g. allowing for misspellings) is not available, but
 [`agrep()`](https://rdrr.io/r/base/agrep.html) in base R can do

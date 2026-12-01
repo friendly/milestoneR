@@ -15,6 +15,7 @@ of data visualization. This vignette demonstrates how to:
 ## Loading the package
 
 ``` r
+
 library(milestoneR)
 ```
 
@@ -23,6 +24,7 @@ library(milestoneR)
 The package provides accessor functions for all main database tables:
 
 ``` r
+
 # Get all milestones
 ms <- milestone()
 cat("Total milestones:", nrow(ms), "\n")
@@ -56,6 +58,7 @@ cat("Aspects:", nrow(asp), "\n")
 Let’s look at the structure of the milestone data:
 
 ``` r
+
 # View column names
 names(ms)
 #>  [1] "mid"               "slug"              "date_from_numeric"
@@ -84,6 +87,7 @@ ms |>
 ### Date range coverage
 
 ``` r
+
 # Date range of milestones
 cat("Earliest milestone:", min(ms$date_from_numeric, na.rm = TRUE), "\n")
 #> Earliest milestone: -6200
@@ -111,6 +115,7 @@ The package provides three specialized search functions.
 Search across milestone fields (description, tag, note):
 
 ``` r
+
 # Find milestones mentioning "statistical"
 stat_ids <- search_milestones("statistical")
 cat("Found", length(stat_ids), "milestones mentioning 'statistical'\n")
@@ -136,6 +141,7 @@ cat("\nFound", length(first_ids), "milestone tags starting with '1st'\n")
 ### Search by keywords
 
 ``` r
+
 # Find milestones tagged with "contour"
 contour_ids <- search_keywords("contour")
 cat("Milestones with 'contour' keyword:", paste(contour_ids, collapse = ", "), "\n")
@@ -151,6 +157,7 @@ cat("\nMilestones with statistical keywords:", length(stat_kw_ids), "\n")
 ### Search by author
 
 ``` r
+
 # Find William Playfair's milestones
 playfair_ids <- search_authors("Playfair")
 cat("William Playfair's milestones:", paste(playfair_ids, collapse = ", "), "\n")
@@ -174,6 +181,7 @@ cat("\nMilestones by Nightingale:", paste(nightingale_ids, collapse = ", "), "\n
 Combine direct data frame operations with search functions:
 
 ``` r
+
 # Milestones from the 1800s
 ms_1800s <- ms |>
   subset(date_from_numeric >= 1800 & date_from_numeric < 1900)
@@ -198,6 +206,7 @@ cat("Milestones in France:", nrow(france), "\n")
 Using the linking tables:
 
 ``` r
+
 # Get milestones by subject
 m2subj <- milestone2subject()
 
@@ -234,6 +243,7 @@ described in Friendly et al. (2015).
 ### Default epochs
 
 ``` r
+
 # Get default epoch definitions
 epochs <- define_epochs()
 print(epochs)
@@ -261,6 +271,7 @@ Attach epoch labels to milestones to analyze their distribution across
 historical periods:
 
 ``` r
+
 # Extend epochs to cover all milestones (including prehistoric ones)
 extended_epochs <- define_epochs(extend = "before")
 
@@ -310,6 +321,7 @@ output).
 ### Printing individual milestones
 
 ``` r
+
 # Print Halley's 1701 contour map in text format
 halley <- ms |>
   subset(date_from_numeric == 1701)
@@ -337,6 +349,7 @@ print_milestone(halley$mid)
 ### Different output formats
 
 ``` r
+
 # HTML format (useful for R Markdown documents)
 print_milestone(53, result = "html")
 
@@ -350,6 +363,7 @@ print_milestone_cli(53)
 ### Printing multiple milestones
 
 ``` r
+
 # Print Playfair's milestones
 print_milestone_cli(playfair_ids)
 ```
@@ -359,6 +373,7 @@ print_milestone_cli(playfair_ids)
 You can control which sections to display:
 
 ``` r
+
 # Show only authors, media, and references
 print_milestone(53, include = c("authors", "media", "references"))
 ```
@@ -368,6 +383,7 @@ print_milestone(53, include = c("authors", "media", "references"))
 Combine search with immediate formatted display:
 
 ``` r
+
 # Find and print Florence Nightingale's work
 search_milestones("Florence Nightingale",
                   fields = "description",
@@ -399,6 +415,7 @@ Use helper functions to get related data for milestones.
 ### Getting authors
 
 ``` r
+
 # Get authors for Halley's milestone
 halley_authors <- get_milestone_authors(53)
 halley_authors |>
@@ -420,6 +437,7 @@ playfair_authors |>
 ### Getting references
 
 ``` r
+
 # Get references for a milestone
 halley_refs <- get_milestone_references(53)
 halley_refs |>
@@ -440,6 +458,7 @@ print_reference(halley_refs[1, ])
 ### Getting keywords
 
 ``` r
+
 # Get keywords for a milestone
 halley_kw <- get_milestone_keywords(53)
 print(halley_kw)
@@ -460,6 +479,7 @@ playfair_kw$keyword |>
 ### Getting media items
 
 ``` r
+
 # Get media items for a milestone
 halley_media <- get_milestone_media(53)
 halley_media |>
@@ -484,6 +504,7 @@ cat("Milestones with media:", length(unique(all_media$mid)), "\n")
 ### References
 
 ``` r
+
 # Print a reference in text format
 print_reference(halley_refs[1, ])
 #> Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"
@@ -511,6 +532,7 @@ print_reference(halley_refs)
 ### Authors
 
 ``` r
+
 # Print author information
 print_author(halley_authors[1, ])
 #> Edmond Halley; born: Haggerston, Shoreditch, England (1656-11-08); died: Greenwich, England (1742-01-14)
@@ -529,6 +551,7 @@ Here’s a complete example of researching “contour maps” in the history
 of data visualization:
 
 ``` r
+
 # 1. Search for contour-related milestones
 contour_text <- search_milestones("contour", fields = c("description", "tag"))
 contour_kw <- search_keywords("contour")
@@ -607,6 +630,7 @@ print_milestone(contour_ms$mid[1])
 Create complex queries by combining multiple search strategies:
 
 ``` r
+
 # Find statistical graphics in the 1800s
 stat_ids <- search_milestones("statistical")
 stat_1800s <- ms |>
@@ -634,6 +658,7 @@ stat_1800s |>
 Get overview statistics about the database:
 
 ``` r
+
 # Count by subject
 m2subj <- milestone2subject()
 subj_counts <- table(m2subj$subject)

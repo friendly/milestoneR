@@ -85,34 +85,34 @@ Friendly</h4>
 <div class="section level2">
 <h2 id="the-milestones-website">The Milestones website<a class="anchor" aria-label="anchor" href="#the-milestones-website"></a>
 </h2>
-<p>For many years the main way to explore the Milestones Project was its
-website, <code>https://www.datavis.ca/milestones/</code>. It was a PHP
+<p>The main way to explore the Milestones Project is its <a href="https://www.datavis.ca/milestones/" class="external-link">website</a>. It is a PHP
 application on top of the MySQL database whose tables are in this
-package. Its home page was an interactive <strong>timeline</strong>,
+package. Its home page is an interactive <strong>timeline</strong>,
 built with the SIMILE Timeline widget developed at MIT:</p>
 <ul>
-<li>The timeline had two bands that moved together. You dragged them
+<li>The timeline has two bands that move together. You drag them
 sideways to scroll through time, from 6200 BC to the present. The upper
-band showed the milestones in detail, each with a short label; the lower
-band was an overview, with the part shown in the upper band
+band shows the milestones in detail, each with a short label; the lower
+band is an overview, with the part shown in the upper band
 highlighted.</li>
-<li>Each milestone appeared as a small icon, colored by its
+<li>Each milestone appears as a small icon, colored by its
 <strong>aspect</strong>: red for Cartography, blue for Statistics &amp;
 Graphics, green for Technology, gray for Other.</li>
-<li>Clicking a milestone opened a “bubble” with its aspect, date,
+<li>Clicking a milestone opens a “bubble” with its aspect, date,
 location, author(s) and description, and a link to a page with the full
 entry: images, references and keywords.</li>
 <li>Links beside the timeline (“Pre-1600”, …, “1700s”, …, “1850+”, …)
-jumped to a period.</li>
+jump to a period.</li>
 </ul>
-<p>The site also had a page for each period, listing its milestones in
+<p>The site also has a page for each period, listing its milestones in
 full, a keyword index, a list of references and related resources, and a
 search. The README lists some of these pages.</p>
-<p>Since the server was restored in November 2026, the application no
-longer runs (see <a href="https://github.com/friendly/milestoneR/issues/1" class="external-link">issue #1</a>),
-and rebuilding it is a large job. This vignette takes a first look at a
-different, much simpler route: what can be done with interactive
-graphics from R, using the data in <code>milestoneR</code>?</p>
+<p>The application is old code and depends on a server; it was down for
+a time in November 2026 after a server move (see <a href="https://github.com/friendly/milestoneR/issues/1" class="external-link">issue #1</a>).
+Rebuilding or replicating it is a large job. This vignette takes a first
+look at a different, much simpler route: what can be done with
+interactive graphics from R, using the data in
+<code>milestoneR</code>?</p>
 </div>
 <div class="section level2">
 <h2 id="interactive-graphics-from-r">Interactive graphics from R<a class="anchor" aria-label="anchor" href="#interactive-graphics-from-r"></a>
@@ -418,13 +418,13 @@ Human and Statistics &amp; Graphics.</p>
 </h2>
 <p>This is only a first look. Some ways to take it further:</p>
 <ul>
-<li>A true scrolling <strong>timeline</strong>, closer to the old
-website, with the <a href="https://daattali.com/shiny/timevis-demo/" class="external-link">timevis</a> package: it
-can be dragged and zoomed through time, with one lane for each aspect or
-subject.</li>
-<li>Images in the details. The image files are still served from
-datavis.ca (only the PHP application is down), so thumbnails could be
-shown now; they will need a new home if the site moves.</li>
+<li>A true scrolling <strong>timeline</strong>, closer to the website,
+with the <a href="https://daattali.com/shiny/timevis-demo/" class="external-link">timevis</a>
+package: it can be dragged and zoomed through time, with one lane for
+each aspect or subject.</li>
+<li>Images in the details. The image files are served from datavis.ca,
+so thumbnails could be shown now; they will need a new home if the site
+moves.</li>
 <li>A package function, so that the plot can be made with one call,
 e.g. for a selection of milestones from
 <code><a href="../reference/search_milestones.html">search_milestones()</a></code>.</li>
