@@ -21,11 +21,10 @@ graphs, maps and data visualization, and want to find out about a particular gra
 kind of chart or period: who did it first, when and where, what it looked like, and what
 to read or cite about it.
 
-The Milestones Project website, `https://www.datavis.ca/milestones/`, was designed for
-this. It had a search box (a full-text index of all milestones, sorted by relevance or by
-date) and a Google search of the site. Since the server was restored in November 2026 the
-website has not been working, but all of its content is in this package. This guide shows
-how to answer the same kinds of questions in R. It assumes only a little R; you can copy the
+The [Milestones Project website](https://www.datavis.ca/milestones/) was designed for
+this. It has a search box (a full-text index of all milestones, sorted by relevance or by
+date) and a Google search of the site. All of its content is also in this package. This
+guide shows how to answer the same kinds of questions in R. It assumes only a little R; you can copy the
 code and change the search terms.
 
 ```{r load}

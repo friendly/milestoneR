@@ -13,12 +13,17 @@ app) are in `C:\Dropbox\Documents\datavis.ca-download\` (`Derek-notes.md`,
 
 ### datavis.ca server
 
-- [ ] **Milestones web app returns HTTP 500 on every page** since the server was restored:
-  [#1](https://github.com/friendly/milestoneR/issues/1). Probably the old PHP code under PHP 8
-  (e.g. ezSQL calls `get_magic_quotes_gpc()`), or the database not restored. Email to UIT,
-  cc Derek, drafted 2026-11-30. The same issue covers the incomplete TLS certificate chain.
-- [ ] When the app works again: re-check the README links to datavis.ca/milestones, and point
-  them at `https://www.datavis.ca/...`.
+- [x] (2026-11-30) **Milestones web app returned HTTP 500 on every page** after the server
+  was restored: [#1](https://github.com/friendly/milestoneR/issues/1). Fixed by UIT (ticket
+  1179792): four PHP 8 problems (`groups` is a reserved word in MySQL 8; `{}` → `[]` array
+  access in `IT.php` and `PorterStemmer.php`). The TLS certificate chain is fixed too.
+- [x] (2026-11-30) README, vignettes, `@source` docs, NEWS and `cran-comments.md`: datavis.ca
+  URLs restored as `https://www.datavis.ca/...` links. All pass with `CURL_SSL_BACKEND=openssl`.
+- [ ] PHP 8 review of the rest of the app code (UIT expects more errors), e.g. ezSQL's
+  `get_magic_quotes_gpc()`.
+- [ ] **References page still returns HTTP 500** (`?page=references`, also with `&cite=...`);
+  all other pages work. Logged in #1 (2026-11-30); email to UIT drafted, follow-up to ticket
+  1179792.
 
 ### Data
 
@@ -47,8 +52,8 @@ app) are in `C:\Dropbox\Documents\datavis.ca-download\` (`Derek-notes.md`,
 ### Interactivity
 
 The interactive timeline at <https://www.datavis.ca/milestones/> let you scroll horizontally
-through time and the epochs, and hover over or click an item for its details. It has been down
-since the server restore (#1). Replicating it is too much work for now. An R htmlwidget can give a
+through time and the epochs, and hover over or click an item for its details. It was down
+for a time after the server restore (#1, fixed 2026-11-30). Replicating it is too much work for now. An R htmlwidget can give a
 limited version that works in a pkgdown article or the RStudio viewer, with no server needed. Put
 the widget packages in `Suggests`, and use them only if they're installed.
 
@@ -96,9 +101,9 @@ the widget packages in `Suggests`, and use them only if they're installed.
       `@source` gives `https://www.datavis.ca/milestones/` as plain text, plus a link to
       the Milestones Project paper. The "Lifecycle" badge link now points to
       lifecycle.r-lib.org, since the old one redirected. The check now passes with OpenSSL.
-  - [ ] **Needs manual action (#1):** links shown as plain text for now. Restore them as
-    links when UIT has fixed the certificate chain and the Milestones app works again.
-    Check with `CURL_SSL_BACKEND=openssl` before submitting.
+  - [x] (2026-11-30) **Links restored (#1).** UIT fixed the certificate chain and the
+    Milestones app; the plain-text URLs below are links again, and all pass with
+    `CURL_SSL_BACKEND=openssl`. The `FLAG (#1)` comments in `README.Rmd` are removed.
     - `README.Rmd`: the Milestones website and calendar (paragraph after the logo), and the
       list of the site's features (period pages `?group=1700s`, `?group=1850%2B`,
       `?group=1900%2B`, `?page=keyword+index`, `?page=related`, `?query=Playfair`).

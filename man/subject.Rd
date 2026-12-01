@@ -9,7 +9,7 @@ A data frame. See \code{\link[=subject]{subject()}} for details.
 }
 \source{
 The database of the Milestones Project (website:
-\verb{https://www.datavis.ca/milestones/}). See Friendly, Sigal & Harnanansingh (2015),
+\url{https://www.datavis.ca/milestones/}). See Friendly, Sigal & Harnanansingh (2015),
 \url{https://friendly.github.io/papers/MilestonesProject.pdf}.
 }
 \usage{
