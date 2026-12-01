@@ -87,6 +87,9 @@ the widget packages in `Suggests`, and use them only if they're installed.
   planning documents until then, so any fix CRAN asks for starts from the submitted code.
   Final checks: local `R CMD check --as-cran` 0/0/0; win-builder (R-devel) 1 NOTE (new
   submission; the names 'Sigal', 'Harnanansingh').
+- [x] (2026-12-01) CRAN incoming pretest passed: Windows and Debian, each 1 NOTE (the same
+  as above). Now waiting for CRAN's manual checks for new submissions.
+  <https://win-builder.r-project.org/incoming_pretest/milestoneR_0.4.2_20261201_032024/>
 
   Workflow used: the standard `myutil` release checks
   (`C:\R\Projects\myutil\R\release_checks.R`, `?release_checks`; workflow in
