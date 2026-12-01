@@ -16,7 +16,7 @@ A data frame. See `subject()` for details.
 ## Source
 
 The database of the Milestones Project (website:
-`https://www.datavis.ca/milestones/`). See Friendly, Sigal &
+<https://www.datavis.ca/milestones/>). See Friendly, Sigal &
 Harnanansingh (2015),
 <https://friendly.github.io/papers/MilestonesProject.pdf>.
 

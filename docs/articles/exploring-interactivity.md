@@ -2,36 +2,36 @@
 
 ## The Milestones website
 
-For many years the main way to explore the Milestones Project was its
-website, `https://www.datavis.ca/milestones/`. It was a PHP application
+The main way to explore the Milestones Project is its
+[website](https://www.datavis.ca/milestones/). It is a PHP application
 on top of the MySQL database whose tables are in this package. Its home
-page was an interactive **timeline**, built with the SIMILE Timeline
+page is an interactive **timeline**, built with the SIMILE Timeline
 widget developed at MIT:
 
-- The timeline had two bands that moved together. You dragged them
-  sideways to scroll through time, from 6200 BC to the present. The
-  upper band showed the milestones in detail, each with a short label;
-  the lower band was an overview, with the part shown in the upper band
+- The timeline has two bands that move together. You drag them sideways
+  to scroll through time, from 6200 BC to the present. The upper band
+  shows the milestones in detail, each with a short label; the lower
+  band is an overview, with the part shown in the upper band
   highlighted.
-- Each milestone appeared as a small icon, colored by its **aspect**:
-  red for Cartography, blue for Statistics & Graphics, green for
-  Technology, gray for Other.
-- Clicking a milestone opened a “bubble” with its aspect, date,
-  location, author(s) and description, and a link to a page with the
-  full entry: images, references and keywords.
-- Links beside the timeline (“Pre-1600”, …, “1700s”, …, “1850+”, …)
-  jumped to a period.
+- Each milestone appears as a small icon, colored by its **aspect**: red
+  for Cartography, blue for Statistics & Graphics, green for Technology,
+  gray for Other.
+- Clicking a milestone opens a “bubble” with its aspect, date, location,
+  author(s) and description, and a link to a page with the full entry:
+  images, references and keywords.
+- Links beside the timeline (“Pre-1600”, …, “1700s”, …, “1850+”, …) jump
+  to a period.
 
-The site also had a page for each period, listing its milestones in
+The site also has a page for each period, listing its milestones in
 full, a keyword index, a list of references and related resources, and a
 search. The README lists some of these pages.
 
-Since the server was restored in November 2026, the application no
-longer runs (see [issue
-\#1](https://github.com/friendly/milestoneR/issues/1)), and rebuilding
-it is a large job. This vignette takes a first look at a different, much
-simpler route: what can be done with interactive graphics from R, using
-the data in `milestoneR`?
+The application is old code and depends on a server; it was down for a
+time in November 2026 after a server move (see [issue
+\#1](https://github.com/friendly/milestoneR/issues/1)). Rebuilding or
+replicating it is a large job. This vignette takes a first look at a
+different, much simpler route: what can be done with interactive
+graphics from R, using the data in `milestoneR`?
 
 ## Interactive graphics from R
 
@@ -65,6 +65,7 @@ milestone appears once in each panel, so the data has one row per
 milestone and panel.
 
 ``` r
+
 library(milestoneR)
 library(ggplot2)
 library(ggiraph)
@@ -103,6 +104,7 @@ The tooltip for each point shows the date, the short description
 JavaScript function, `showMilestone()`, with the milestone’s id.
 
 ``` r
+
 # authors, one string per milestone
 au <- get_milestone_authors(unique(d$mid))
 au$name <- trimws(paste(ifelse(is.na(au$givennames), "", au$givennames), au$lname))
@@ -126,6 +128,7 @@ milestones in the console. These are collected here, and included in the
 page as a JavaScript object, so that `showMilestone()` can display them.
 
 ``` r
+
 # the full entry for each milestone, as HTML, keyed by mid
 mids <- sort(unique(d$mid))
 details <- lapply(mids, function(m) {
@@ -144,6 +147,7 @@ in place of
 [`geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html).
 
 ``` r
+
 ep$tooltip <- sprintf("<b>%s</b> (%d&ndash;%d)<br/>%s",
                       ep$label, ep$start, ep$end, ep$description)
 ep_labels <- vapply(strwrap(ep$label, width = 10, simplify = FALSE),
@@ -196,6 +200,7 @@ under the mouse is outlined, and all other points fade. They also turn
 on zooming.
 
 ``` r
+
 w <- girafe(
   ggobj = p, width_svg = 10, height_svg = 6,
   options = list(
@@ -216,6 +221,7 @@ Finally, the widget is put on the page together with a box for the
 details of a clicked milestone, and the JavaScript that fills it.
 
 ``` r
+
 # The widget, a box for the details of a clicked milestone, and the JavaScript that fills it
 tagList(
   tags$style(HTML("
@@ -306,13 +312,13 @@ Statistics & Graphics.
 
 This is only a first look. Some ways to take it further:
 
-- A true scrolling **timeline**, closer to the old website, with the
+- A true scrolling **timeline**, closer to the website, with the
   [timevis](https://daattali.com/shiny/timevis-demo/) package: it can be
   dragged and zoomed through time, with one lane for each aspect or
   subject.
-- Images in the details. The image files are still served from
-  datavis.ca (only the PHP application is down), so thumbnails could be
-  shown now; they will need a new home if the site moves.
+- Images in the details. The image files are served from datavis.ca, so
+  thumbnails could be shown now; they will need a new home if the site
+  moves.
 - A package function, so that the plot can be made with one call,
   e.g. for a selection of milestones from
   [`search_milestones()`](https://friendly.github.io/milestoneR/reference/search_milestones.md).

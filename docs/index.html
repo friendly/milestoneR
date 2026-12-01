@@ -70,23 +70,20 @@
 <img src="logo.png" class="logo" alt=""><h1 id="milestoner-">milestoneR <a class="anchor" aria-label="anchor" href="#milestoner-"></a>
 </h1>
 </div>
-<p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in the Milestones website, <code>https://www.datavis.ca/milestones/</code>, and other applications on that site, such as the Milestones Calendar, <code>https://www.datavis.ca/milestones-cal/</code>. <!-- FLAG (#1): datavis.ca URLs are plain text, not links, because they fail CRAN's URL check
-       (incomplete TLS certificate chain; the Milestones app also returns HTTP 500).
-       Restore them as links when UIT has fixed the server. --> The technical details are described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2008a).</p>
+<p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in the <a href="https://www.datavis.ca/milestones/" class="external-link">Milestones website</a>, and other applications on that site, such as the <a href="https://www.datavis.ca/milestones-cal/" class="external-link">Milestones Calendar</a>. The technical details are described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2008a).</p>
 <ul>
 <li><p>To do this, I document what we have done to create a database comprised of important events in this history, combined with source images, external links, references, etc. to make this useful for further research.</p></li>
 <li><p>Another goal is to begin to explore ways to analyze and visualize this history, for example with categories for milestones events (<code>subject</code>, <code>aspect</code>) and various kinds of timelines. This part is a work in progress. <a href="https://github.com/friendly/milestoneR/issues" class="external-link">Suggestions, comments, issues</a> and collaborators are welcome!</p></li>
 </ul>
-<p>No attempt is made here to replicate the interactive features of the Milestones website (which is offline at present: see <a href="https://github.com/friendly/milestoneR/issues/1" class="external-link">issue #1</a>). These include:</p>
-<!-- FLAG (#1): restore these as links when the Milestones app works again, e.g.
-     https://www.datavis.ca/milestones/index.php?group=1700s, ?group=1850%2B, ?group=1900%2B,
-     ?page=keyword+index, ?page=related, ?query=Playfair, and https://www.datavis.ca/milestones-cal/ -->
+<p>No attempt is made here to replicate the interactive features of the Milestones website. These include:</p>
 <ul>
-<li>overview pages for time periods, such as “1700-1799: New graphic forms”, “1850-1899: Golden Age of data graphics”, or “1900-1949: Modern Dark Ages”</li>
-<li>A Milestones calendar, <code>https://www.datavis.ca/milestones-cal/</code>, listing birthdays, death days and the days of significant events associated with individuals in the history of data visualization.</li>
-<li>A keyword index</li>
-<li>Related resources</li>
-<li>A search of the milestones (see <code><a href="articles/finding-graphs.html">vignette("finding-graphs")</a></code> for how to do this in R)</li>
+<li>overview pages for time periods, such as <a href="https://www.datavis.ca/milestones/index.php?group=1700s" class="external-link">“1700-1799: New graphic forms”</a>, <a href="https://www.datavis.ca/milestones/index.php?group=1850%2B" class="external-link">“1850-1899: Golden Age of data graphics”</a>, or <a href="https://www.datavis.ca/milestones/index.php?group=1900%2B" class="external-link">“1900-1949: Modern Dark Ages”</a>
+</li>
+<li>A <a href="https://www.datavis.ca/milestones-cal/" class="external-link">Milestones calendar</a>, listing birthdays, death days and the days of significant events associated with individuals in the history of data visualization.</li>
+<li>A <a href="https://www.datavis.ca/milestones/index.php?page=keyword+index" class="external-link">keyword index</a>
+</li>
+<li><a href="https://www.datavis.ca/milestones/index.php?page=related" class="external-link">Related resources</a></li>
+<li>A search of the milestones, e.g. for <a href="https://www.datavis.ca/milestones/index.php?query=Playfair" class="external-link">Playfair</a> (see <code><a href="articles/finding-graphs.html">vignette("finding-graphs")</a></code> for how to do this in R)</li>
 </ul>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -394,10 +391,12 @@ Milestones database schema
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">date_from</span>, <span class="va">tag</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    mid date_from                         tag</span></span>
-<span><span class="co">#&gt; 87  87      1800            Coordinate paper</span></span>
-<span><span class="co">#&gt; 88  88      1800 Automatic time-series graph</span></span>
-<span><span class="co">#&gt; 89  89      1801                   Pie chart</span></span></code></pre></div>
+<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
+<span><span class="co">#&gt;     mid date_from tag                        </span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;                      </span></span>
+<span><span class="co">#&gt; 1    87 1800      Coordinate paper           </span></span>
+<span><span class="co">#&gt; 2    88 1800      Automatic time-series graph</span></span>
+<span><span class="co">#&gt; 3    89 1801      Pie chart</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
