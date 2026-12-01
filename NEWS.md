@@ -2,8 +2,8 @@
 
 * New article on the package website, "Exploring Interactivity"
   (<https://friendly.github.io/milestoneR/articles/exploring-interactivity.html>). It describes
-  the interactive timeline of the Milestones website (`https://www.datavis.ca/milestones/`),
-  which is not working at present, and takes a first look at what can be done in R instead:
+  the interactive timeline of the Milestones website (<https://www.datavis.ca/milestones/>)
+  and takes a first look at what can be done in R instead:
   an interactive dot plot of milestones by subject and aspect, made with `ggiraph`. Hovering
   over a point shows a summary and highlights the same milestone in both panels; clicking it
   shows the full entry from `print_milestone(result = "html")`; the plot can be zoomed.

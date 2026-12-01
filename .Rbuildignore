@@ -3,7 +3,6 @@
 extra/
 ^data-raw$
 ^dev$
-^.claude$
 
 ^README\.Rmd$
 ^README\.html$
