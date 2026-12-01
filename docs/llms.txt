@@ -1,5 +1,7 @@
 # milestoneR
 
+Version 0.4.2; documentation built for `pkgdown` 2026-11-30
+
 The main goal of the `milestoneR` package is to provide R access to the
 database tables used in the Milestones Project, reflecting the history
 of data visualization, as used in the [Milestones
@@ -345,12 +347,10 @@ ms_1800s |>
   subset(select = c(mid, date_from, tag)) |>
   head(3) |>
   print()
-#> # A tibble: 3 × 3
-#>     mid date_from tag                        
-#>   <dbl> <chr>     <chr>                      
-#> 1    87 1800      Coordinate paper           
-#> 2    88 1800      Automatic time-series graph
-#> 3    89 1801      Pie chart
+#>    mid date_from                         tag
+#> 87  87      1800            Coordinate paper
+#> 88  88      1800 Automatic time-series graph
+#> 89  89      1801                   Pie chart
 ```
 
 ## Vignettes

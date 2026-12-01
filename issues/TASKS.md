@@ -89,18 +89,22 @@ the widget packages in `Suggests`, and use them only if they're installed.
   `release_urls()`, `release_site()`, `release_build()`, `release_check()`, then
   `release_check_win()`. Then `release_cran_comments()`. Or run them all with
   `release_run_all(full = TRUE)`. No reverse dependencies, so `release_revdep()` isn't needed.
+  
   Things to fix first, specific to this package:
   - [x] (2026-11-30) **`Description`** rewritten: "Provides access to ...", software names in
     single quotes, the reference cited by URL (friendly.github.io), no datavis.ca URL.
+    
   - [x] (2026-11-30) **URLs to datavis.ca.** Checked with `urlchecker` and R's curl switched
     to OpenSSL (`CURL_SSL_BACKEND=openssl`), as on CRAN's Linux machines. With OpenSSL,
     *every* datavis.ca URL failed (about 20 of them) because of the incomplete certificate
     chain. On Windows, where R's curl uses Schannel, they passed, so a local check alone
     wouldn't have caught this.
+    
     - Changed: papers now link to `https://friendly.github.io/papers/...`. The data docs'
       `@source` gives `https://www.datavis.ca/milestones/` as plain text, plus a link to
       the Milestones Project paper. The "Lifecycle" badge link now points to
       lifecycle.r-lib.org, since the old one redirected. The check now passes with OpenSSL.
+      
   - [x] (2026-11-30) **Links restored (#1).** UIT fixed the certificate chain and the
     Milestones app; the plain-text URLs below are links again, and all pass with
     `CURL_SSL_BACKEND=openssl`. The `FLAG (#1)` comments in `README.Rmd` are removed.
@@ -113,22 +117,27 @@ the widget packages in `Suggests`, and use them only if they're installed.
     - `vignettes/articles/exploring-interactivity.Rmd` and `vignettes/finding-graphs.Rmd`: the website address
       as code.
     - `NEWS.md` 0.4.2: the website address as code.
+    
   - [x] (2026-11-30) Spelling: `inst/WORDLIST` created (68 words). Also fixed a typo and the
     wrong subtitle of *Visible Numbers* in `?define_epochs`, "freeform" → "free-form", and
     British → US spelling (colour, grey, labelled) in vignette text, to match
     `Language: en-US`. `spelling::spell_check_package()`: no errors.
+    
   - [x] (2026-11-30) Vignette size: built as a self-contained CRAN vignette, "Exploring
     Interactivity" was 9.3 MB (the ggiraph JavaScript plus the embedded entries), making the
     tarball 5.7 MB. Moved to a pkgdown-only article, `vignettes/articles/` (in
     `.Rbuildignore`); its packages moved from `Suggests` to `Config/Needs/website`. Tarball
     now 506 KB. `finding-graphs` still shows one image straight from datavis.ca; fine on
     CRAN, but it depends on the server.
+    
   - [x] (2026-11-30) win-builder (R-devel): 1 NOTE. New submission; 'Sigal',
     'Harnanansingh' flagged as misspelled (names); the Harvard UP book URL returned 202, so
     it was replaced by the book's DOI (and the title corrected to "*A* History of ...").
+    
   - [x] (2026-11-30) `cran-comments.md` written (by hand; `release_cran_comments()` pastes the
     whole NEWS.md for a package not yet on CRAN).
-  - [ ] Ask Matt Dubins (co-author, `aut`) that he's OK with the submission.
+    
+  - [X] Ask Matt Dubins (co-author, `aut`) that he's OK with the submission.
   - [ ] After acceptance: a GitHub release and the Bluesky post, as in the CRAN workflow in
     TASKS-all.md. Change the README install section to `install.packages("milestoneR")`.
 

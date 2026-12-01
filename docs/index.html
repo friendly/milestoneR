@@ -70,6 +70,8 @@
 <img src="logo.png" class="logo" alt=""><h1 id="milestoner-">milestoneR <a class="anchor" aria-label="anchor" href="#milestoner-"></a>
 </h1>
 </div>
+<!-- explicit version number now dynamic -->
+<p>Version 0.4.2; documentation built for <code>pkgdown</code> 2026-11-30</p>
 <p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in the <a href="https://www.datavis.ca/milestones/" class="external-link">Milestones website</a>, and other applications on that site, such as the <a href="https://www.datavis.ca/milestones-cal/" class="external-link">Milestones Calendar</a>. The technical details are described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2008a).</p>
 <ul>
 <li><p>To do this, I document what we have done to create a database comprised of important events in this history, combined with source images, external links, references, etc. to make this useful for further research.</p></li>
@@ -391,12 +393,10 @@ Milestones database schema
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">date_from</span>, <span class="va">tag</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
-<span><span class="co">#&gt;     mid date_from tag                        </span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;                      </span></span>
-<span><span class="co">#&gt; 1    87 1800      Coordinate paper           </span></span>
-<span><span class="co">#&gt; 2    88 1800      Automatic time-series graph</span></span>
-<span><span class="co">#&gt; 3    89 1801      Pie chart</span></span></code></pre></div>
+<span><span class="co">#&gt;    mid date_from                         tag</span></span>
+<span><span class="co">#&gt; 87  87      1800            Coordinate paper</span></span>
+<span><span class="co">#&gt; 88  88      1800 Automatic time-series graph</span></span>
+<span><span class="co">#&gt; 89  89      1801                   Pie chart</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

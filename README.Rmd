@@ -23,6 +23,8 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 # milestoneR <img src="man/figures/logo.png" height="200" style="float:right; height:200px;"/>
 
+<!-- explicit version number now dynamic -->
+Version `r getNamespaceVersion("milestoneR")`; documentation built for `pkgdown` `r Sys.Date()`
 
 The main goal of the `milestoneR` package is to provide R access to the database tables used in the Milestones Project,
   reflecting the history of data visualization, as used in the [Milestones website](https://www.datavis.ca/milestones/),
