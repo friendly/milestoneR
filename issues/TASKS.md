@@ -82,7 +82,13 @@ the widget packages in `Suggests`, and use them only if they're installed.
 
 ### Release
 
-- [ ] **Submit to CRAN (first submission).** Use the standard `myutil` release checks
+- [x] (2026-11-30) **Submitted 0.4.2 to CRAN (first submission)**, confirmed by email.
+  `CRAN-SUBMISSION` records commit `d1cb3c6`. Awaiting CRAN review: keep `master` to
+  planning documents until then, so any fix CRAN asks for starts from the submitted code.
+  Final checks: local `R CMD check --as-cran` 0/0/0; win-builder (R-devel) 1 NOTE (new
+  submission; the names 'Sigal', 'Harnanansingh').
+
+  Workflow used: the standard `myutil` release checks
   (`C:\R\Projects\myutil\R\release_checks.R`, `?release_checks`; workflow in
   `C:\Dropbox\R\TASKS-all.md`, "Workflow: CRAN submissions"). Run them from the milestoneR
   root: `release_preflight()`, `release_document()`, `release_spelling()`,
@@ -137,9 +143,16 @@ the widget packages in `Suggests`, and use them only if they're installed.
   - [x] (2026-11-30) `cran-comments.md` written (by hand; `release_cran_comments()` pastes the
     whole NEWS.md for a package not yet on CRAN).
     
+  - [x] (2026-11-30) `devtools` dropped from `Suggests`: the "Getting Started" vignette no
+    longer calls `devtools::load_all()`. Nothing shipped in the package should use it.
+
   - [X] Ask Matt Dubins (co-author, `aut`) that he's OK with the submission.
-  - [ ] After acceptance: a GitHub release and the Bluesky post, as in the CRAN workflow in
-    TASKS-all.md. Change the README install section to `install.packages("milestoneR")`.
+- [ ] **After acceptance:**
+  - [ ] GitHub release with `usethis::use_github_release()` (reads, then deletes,
+    `CRAN-SUBMISSION`).
+  - [ ] Bluesky post, as in the CRAN workflow in TASKS-all.md.
+  - [ ] README install section: `install.packages("milestoneR")`, with R-universe for the
+    development version; add a CRAN badge.
 
 ## Done
 
@@ -156,16 +169,21 @@ the widget packages in `Suggests`, and use them only if they're installed.
 ### Milestones image database
 
 - [ ] Survey work done last year to take the images & descriptions from the old IMatch database and make it accessible here
-  - [ ] Find the old work and flesh out what has been done
+  - [x] (2026-11-30) Find the old work and flesh out what has been done
     C:\Dropbox\Documents\milestones\iMatch-export
     C:\Dropbox\Documents\milestones\IMatch Databases v3.6
     
-  - [ ] Create a separate `issues/milestones-image-db.md` file to plan for this & track it
-  - [ ] Determine if some images in milestoneR could be repaced by higher-res ones
+  - [x] (2026-11-30) Create a separate `issues/milestones-image-db.md` file to plan for this &
+    track it. Survey: IMatch records link to 168 of the 297 milestones, but to only 9 of the
+    81 with no image.
+  - [ ] Determine if some images in milestoneR could be replaced by higher-res ones (phase 1
+    of the plan in `issues/milestones-image-db.md`)
 
 ### New milestones items & images
 - [ ] How to add a milestones item, or images? This would largely replace the phpMyAdmin stuff on the York server
   - Base the additions on `.yaml` or tagged `.txt` files (Is there a better name for these, with available tools?)
+    The tagged format is essentially R's DCF format (as in `DESCRIPTION` files), read by
+    `read.dcf()` with no extra package.
   - Initially used only by a milestoneR admin
   - Would like to extend coverage to recent work >2000. But this could open a can of worms-- what is milestones noteworthy?
   
