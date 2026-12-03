@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestones Timeline</title>
+<!-- Prototype viewer for milestoneR. Data: milestones-data.js, written by
+     milestoneR::export_milestones_timeline(); see ?view_timeline. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="milestones-data.js"></script>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1f2328; --muted: #6a737d; --rule: #d8dee4; --panel: #f6f8fa;
+    --carto: #c0392b; --stat: #2e6fb7; --tech: #2e8b57; --other: #808080;
+    --brush: rgba(46, 111, 183, 0.15);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+         background: var(--bg); color: var(--fg); }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-bottom: 10px; }
+  .controls label { cursor: pointer; white-space: nowrap; }
+  .controls .group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .controls .group > b { color: var(--muted); font-weight: 600; }
+  .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin: 0 3px -1px 2px; }
+  input[type=search] { font: inherit; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 4px; width: 200px; }
+  .epochs button { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid var(--rule);
+                   background: var(--panel); border-radius: 12px; cursor: pointer; }
+  .epochs button:hover { border-color: var(--stat); }
+  #chart { width: 100%; border: 1px solid var(--rule); border-radius: 4px; }
+  #chart svg { display: block; }
+  .axis text { font-size: 11px; fill: var(--muted); }
+  .axis line, .axis path { stroke: var(--rule); }
+  .grid line { stroke: #eef1f4; }
+  .ev text { font-size: 11px; fill: var(--fg); cursor: pointer; }
+  .ev circle, .ev rect { cursor: pointer; }
+  .ev.dim { opacity: 0.12; }
+  .ev.sel text { font-weight: 700; }
+  .ev.sel circle { stroke: var(--fg); stroke-width: 2; }
+  .epoch-band { fill: #f3f5f7; }
+  .epoch-label { font-size: 10px; fill: #9aa4ae; }
+  .brush .selection { fill: var(--brush); stroke: var(--stat); }
+  .count { color: var(--muted); font-size: 12px; }
+  #detail { margin-top: 12px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--rule);
+            border-radius: 4px; min-height: 90px; display: flow-root; }
+  #detail img { float: right; max-width: 180px; max-height: 150px; margin: 0 0 8px 14px;
+                border: 1px solid var(--rule); background: #fff; }
+  #detail h2 { font-size: 16px; margin: 0 0 4px; }
+  #detail .meta { color: var(--muted); margin-bottom: 6px; }
+  #detail .hint { color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Milestones in the History of Data Visualization</h1>
+<p class="sub">Prototype timeline. Drag across the lower band to zoom in; drag the shaded box to move. Click a milestone for details.</p>
+
+<div class="controls">
+  <div class="group" id="scales"><b>Time scale</b>
+    <label><input type="radio" name="scale" value="epoch" checked> epochs</label>
+    <label><input type="radio" name="scale" value="log"> log (years before 2030)</label>
+    <label><input type="radio" name="scale" value="linear"> linear</label>
+  </div>
+  <div class="group" id="aspects"><b>Aspect</b></div>
+  <div class="group"><input type="search" id="search" placeholder="Search title, author, text">
+    <span class="count" id="count"></span></div>
+</div>
+<div class="controls epochs" id="epochs"></div>
+
+<div id="chart"></div>
+<div id="detail"><span class="hint">Click a milestone to see it here.</span></div>
+<p class="note">Images and links point to www.datavis.ca/milestones; they show only when that site is online.</p>
+
+<script>
+(function () {
+  "use strict";
+  const data = (window.MILESTONES || []).map(d => Object.assign({}, d));
+  if (!data.length) {
+    document.getElementById("chart").textContent = "No data: milestones-data.js is missing.";
+    return;
+  }
+
+  // ---- categories and epochs -------------------------------------------
+  const aspects = ["Cartography", "Statistics & Graphics", "Technology", "Other"];
+  const colour = d3.scaleOrdinal(aspects, ["var(--carto)", "var(--stat)", "var(--tech)", "var(--other)"]);
+  const NOW = 2030;
+  const minYear = d3.min(data, d => d.start), maxYear = 2015;
+  // epochs as in milestoneR::define_epochs(), with the early centuries split up
+  const epochs = [
+    [minYear, "Before 1500"], [1500, "Early maps & diagrams"], [1600, "Measurement & theory"],
+    [1700, "New graphic forms"], [1800, "Modern age"], [1850, "Golden Age"],
+    [1900, "Dark age"], [1950, "Re-birth"], [1975, "Hi-Dim Vis"], [maxYear, null]];
+  const breaks = epochs.map(e => e[0]);
+
+  // ---- time scales: year -> u in [0, 1] -----------------------------------
+  // epoch: each epoch gets the same width; before 1500 gets two widths, split at 0
+  const epochU = d3.scaleLinear()
+    .domain([minYear, 0, ...breaks.slice(1)])
+    .range(d3.range(breaks.length + 1).map(i => i / breaks.length));
+  const logT = y => -Math.log10(NOW - y);
+  const logU = d3.scaleLinear().domain([logT(minYear), logT(maxYear)]);
+  const linU = d3.scaleLinear().domain([minYear, maxYear]);
+  const scales = {
+    epoch:  { u: y => epochU(y), year: u => epochU.invert(u) },
+    log:    { u: y => logU(logT(y)), year: u => NOW - Math.pow(10, -logU.invert(u)) },
+    linear: { u: y => linU(y), year: u => linU.invert(u) }
+  };
+  let scale = scales.epoch;
+
+  // ---- state ----------------------------------------------------------------
+  let view = [0, 1];               // visible range of u in the detail band
+  let selected = null;
+  const shown = new Set(aspects);
+  let query = "";
+
+  // ---- layout ---------------------------------------------------------------
+  const chart = d3.select("#chart");
+  const svg = chart.append("svg");
+  const M = { l: 14, r: 14 }, focusH = 330, ctxH = 70, axisH = 22;
+  const H = focusH + axisH + ctxH + axisH + 8;
+  svg.attr("height", H);
+  const focus = svg.append("g");
+  const fGrid = focus.append("g").attr("class", "grid");
+  const fEpochs = focus.append("g");
+  const fEvents = focus.append("g");
+  const fAxis = svg.append("g").attr("class", "axis").attr("transform", `translate(0,${focusH})`);
+  const ctx = svg.append("g").attr("transform", `translate(0,${focusH + axisH + 6})`);
+  const cEpochs = ctx.append("g"), cEvents = ctx.append("g");
+  const cAxis = svg.append("g").attr("class", "axis").attr("transform", `translate(0,${focusH + axisH + 6 + ctxH})`);
+  const brushG = ctx.append("g").attr("class", "brush");
+  const clipId = "clip-focus";
+  svg.append("defs").append("clipPath").attr("id", clipId).append("rect");
+  focus.attr("clip-path", `url(#${clipId})`);
+
+  const measure = document.createElement("canvas").getContext("2d");
+  measure.font = "11px system-ui, -apple-system, 'Segoe UI', Arial, sans-serif";
+  data.forEach(d => { d.tw = measure.measureText(d.title).width; });
+
+  let W = 0, xF = d3.scaleLinear(), xC = d3.scaleLinear();
+  const brush = d3.brushX().on("brush end", brushed);
+
+  function fmtYear(y) {
+    y = Math.round(y);
+    return y < 0 ? `${-y} BC` : `${y}`;
+  }
+
+  // Ticks for a possibly nonlinear scale: try nice years, coarse steps first,
+  // and keep those at least `gap` px from the ones already kept.
+  function yearTicks(x, u0, u1, gap) {
+    const y0 = scale.year(u0), y1 = scale.year(u1);
+    const steps = [5000, 1000, 500, 100, 50, 25, 10, 5, 1];
+    const kept = [];
+    for (const s of steps) {
+      if ((y1 - y0) / s > 3000) continue;
+      for (let y = Math.ceil(y0 / s) * s; y <= y1; y += s) {
+        if (y === 0) continue;
+        const px = x(scale.u(y));
+        if (kept.every(k => Math.abs(k.px - px) >= gap)) kept.push({ y, px });
+      }
+    }
+    return kept.sort((a, b) => a.px - b.px);
+  }
+
+  function drawAxis(g, x, u0, u1, gap, gridH) {
+    const t = yearTicks(x, u0, u1, gap);
+    g.selectAll("*").remove();
+    g.append("line").attr("x1", M.l).attr("x2", W - M.r).attr("y1", 0).attr("y2", 0);
+    const tk = g.selectAll("g").data(t).join("g").attr("transform", d => `translate(${d.px},0)`);
+    tk.append("line").attr("y2", 4);
+    tk.append("text").attr("y", 15).attr("text-anchor", "middle").text(d => fmtYear(d.y));
+    return t;
+  }
+
+  function drawEpochs(g, x, h, labels) {
+    const bands = epochs.slice(0, -1).map((e, i) => ({
+      a: x(scale.u(e[0])), b: x(scale.u(epochs[i + 1][0])), name: e[1], i }));
+    g.selectAll("rect").data(bands).join("rect").attr("class", "epoch-band")
+      .attr("x", d => d.a).attr("width", d => Math.max(0, d.b - d.a)).attr("y", 0).attr("height", h)
+      .attr("opacity", d => d.i % 2 ? 0 : 1);
+    g.selectAll("text").data(labels ? bands : []).join("text").attr("class", "epoch-label")
+      .attr("x", d => Math.max(d.a, M.l) + 4).attr("y", h - 5)
+      .text(d => (d.b - Math.max(d.a, M.l) > d.name.length * 5.5 + 8) ? d.name : "");
+  }
+
+  function matches(d) {
+    if (!shown.has(d.aspect)) return false;
+    if (!query) return true;
+    const q = query.toLowerCase();
+    return [d.title, d.authors, d.description, d.location, d.date]
+      .some(s => s && s.toLowerCase().includes(q));
+  }
+
+  // Stack events in rows; a label needs room to its right. Events with no room
+  // go in the bottom row, without a label.
+  function layout(items) {
+    const rowH = 17, rows = Math.floor((focusH - 30) / rowH);
+    const ends = new Array(rows).fill(-Infinity);
+    items.sort((a, b) => a.x0 - b.x0);
+    for (const d of items) {
+      const need = Math.max(d.x1, d.x0) + 8 + d.tw + 10;
+      let r = ends.findIndex(e => e < d.x0 - 5);
+      if (r < 0) { d.row = rows; d.label = false; }
+      else { ends[r] = need; d.row = r; d.label = true; }
+      d.y = 12 + d.row * rowH;
+    }
+  }
+
+  function render(fromBrush) {
+    W = chart.node().clientWidth;
+    svg.attr("width", W);
+    svg.select(`#${clipId} rect`).attr("x", 0).attr("width", W).attr("height", focusH);
+    xC = d3.scaleLinear().domain([0, 1]).range([M.l, W - M.r]);
+    xF = d3.scaleLinear().domain(view).range([M.l, W - M.r]);
+
+    // detail band
+    drawEpochs(fEpochs, xF, focusH, true);
+    const ticks = drawAxis(fAxis, xF, view[0], view[1], 70);
+    fGrid.selectAll("line").data(ticks).join("line")
+      .attr("x1", d => d.px).attr("x2", d => d.px).attr("y1", 0).attr("y2", focusH);
+
+    const vis = data.filter(d => {
+      d.x0 = xF(scale.u(d.start)); d.x1 = xF(scale.u(d.end));
+      return d.x1 >= -200 && d.x0 <= W + 10;
+    });
+    layout(vis);
+    const ev = fEvents.selectAll("g.ev").data(vis, d => d.mid).join(enter => {
+      const g = enter.append("g").attr("class", "ev").on("click", (e, d) => select(d));
+      g.append("rect").attr("height", 6).attr("rx", 3);
+      g.append("circle").attr("r", 4.5);
+      g.append("text").attr("dy", "0.35em");
+      g.append("title");
+      return g;
+    });
+    ev.attr("transform", d => `translate(0,${d.y})`)
+      .classed("dim", d => !matches(d)).classed("sel", d => selected && d.mid === selected.mid);
+    ev.select("rect").attr("x", d => d.x0).attr("y", -3)
+      .attr("width", d => Math.max(0, d.x1 - d.x0)).attr("fill", d => colour(d.aspect)).attr("opacity", 0.45);
+    ev.select("circle").attr("cx", d => d.x0).attr("fill", d => colour(d.aspect));
+    ev.select("text").attr("x", d => Math.max(d.x1, d.x0) + 8).text(d => d.label ? d.title : "");
+    ev.select("title").text(d => `${d.date}: ${d.title}`);
+
+    // overview band
+    drawEpochs(cEpochs, xC, ctxH, false);
+    drawAxis(cAxis, xC, 0, 1, 60);
+    cEvents.selectAll("circle").data(data, d => d.mid).join("circle")
+      .attr("cx", d => xC(scale.u(d.start)))
+      .attr("cy", (d, i) => 8 + (aspects.indexOf(d.aspect) * 15) + (i % 3) * 3)
+      .attr("r", 2.6).attr("fill", d => colour(d.aspect))
+      .attr("opacity", d => matches(d) ? 0.85 : 0.1);
+    brush.extent([[M.l, 0], [W - M.r, ctxH]]);
+    if (!fromBrush) {
+      brushG.call(brush);
+      brushG.call(brush.move, [xC(view[0]), xC(view[1])]);
+    }
+
+    d3.select("#count").text(`${data.filter(matches).length} of ${data.length} shown`);
+  }
+
+  function brushed(event) {
+    if (!event.sourceEvent) return;           // moved by render(), not by the user
+    const s = event.selection;
+    if (s) { view = [xC.invert(s[0]), xC.invert(s[1])]; render(true); }
+    else if (event.type === "end") { view = [0, 1]; render(); }
+  }
+
+  function goTo(y0, y1) {
+    view = [scale.u(y0), scale.u(y1)];
+    render();
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+
+  function select(d) {
+    selected = d;
+    const img = d.thumb
+      ? `<a href="${esc(d.image)}" target="_blank" rel="noopener"><img src="${esc(d.thumb)}" alt="" onerror="this.remove()"></a>` : "";
+    d3.select("#detail").html(
+      `${img}<h2>${esc(d.title)}</h2>
+       <div class="meta">${esc(d.date)}${d.location ? " &middot; " + esc(d.location) : ""}
+         &middot; <span class="swatch" style="background:${colour(d.aspect)}"></span>${esc(d.aspect)}
+         &middot; ${esc(d.subject || "")}</div>
+       ${d.authors ? `<div><b>${esc(d.authors)}</b></div>` : ""}
+       <p>${esc(d.description)}</p>
+       <a href="${esc(d.url)}" target="_blank" rel="noopener">Milestone ${d.mid} on datavis.ca</a>`);
+    render();
+  }
+
+  // ---- controls -------------------------------------------------------------
+  const asp = d3.select("#aspects").selectAll("label").data(aspects).join("label");
+  asp.append("input").attr("type", "checkbox").property("checked", true)
+    .on("change", function (e, a) { this.checked ? shown.add(a) : shown.delete(a); render(); });
+  asp.append("span").attr("class", "swatch").style("background", a => colour(a));
+  asp.append("span").text(a => a);
+
+  d3.selectAll("#scales input").on("change", function () {
+    const y0 = scale.year(view[0]), y1 = scale.year(view[1]);
+    scale = scales[this.value];
+    view = [Math.max(0, scale.u(y0)), Math.min(1, scale.u(y1))];
+    render();
+  });
+
+  d3.select("#search").on("input", function () { query = this.value.trim(); render(); });
+
+  const eb = d3.select("#epochs");
+  eb.append("button").text("All").on("click", () => { view = [0, 1]; render(); });
+  epochs.slice(0, -1).forEach((e, i) => {
+    eb.append("button").text(e[1]).on("click", () => goTo(e[0], epochs[i + 1][0]));
+  });
+
+  window.addEventListener("resize", () => { clearTimeout(window._tlr); window._tlr = setTimeout(render, 150); });
+
+  // Views can be linked: timeline.html#scale=log&from=1750&to=1850&q=Playfair&mid=88
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (scales[h.get("scale")]) {
+    scale = scales[h.get("scale")];
+    d3.selectAll("#scales input").property("checked", function () { return this.value === h.get("scale"); });
+  }
+  if (h.has("from") && h.has("to")) view = [scale.u(+h.get("from")), scale.u(+h.get("to"))];
+  if (h.get("q")) { query = h.get("q"); d3.select("#search").property("value", query); }
+  const m0 = h.has("mid") && data.find(d => d.mid === +h.get("mid"));
+  if (m0) select(m0); else render();
+})();
+</script>
+</body>
+</html>

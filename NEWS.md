@@ -1,3 +1,12 @@
+## Version 0.4.2.9000 (branch `timeline`)
+
+* Prototype of an interactive timeline to replace the SIMILE Timeline on the Milestones
+  website. `milestone_timeline_data()` collects what a timeline needs for each milestone;
+  `export_milestones_timeline()` writes it as JSON; `view_timeline()` opens a D3 viewer
+  (`inst/timeline/timeline.html`) in the browser, with detail and overview bands, a choice
+  of time scale (epochs, log, linear), aspect filters and search. See
+  `dev/interactive-timeline.md`.
+
 ## Version 0.4.2
 
 * New article on the package website, "Exploring Interactivity"
