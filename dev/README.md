@@ -16,6 +16,7 @@ Ongoing work is tracked in [`issues/TASKS.md`](../issues/TASKS.md).
 |---|---|
 | `check-yaml-roundtrip.R` | Exports the package data to YAML, reads it back, and checks that all 12 tables are reproduced. Referenced in `NEWS.md` (0.4.0) and `data-raw/export-yaml.R`. |
 | `future-enhancements.md` | Ideas for making the package more useful for research on the history of data visualization. |
+| `interactive-timeline.md` | Replacing the old SIMILE timeline on the milestones site: what it does now, modern options, and suggestions. |
 | `admin-notes.md` | Ideas for an interface to add and edit milestones (see also the YAML files in `data-raw/yaml/`). |
 
 ## Folders
