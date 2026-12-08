@@ -25,6 +25,22 @@ app) are in `C:\Dropbox\Documents\datavis.ca-download\` (`Derek-notes.md`,
   all other pages work. Logged in #1 (2026-11-30); email to UIT drafted, follow-up to ticket
   1179792.
 
+- [x] (2026-12-02) **Site taken down again for security.** Derek found a web shell,
+  `milestones/uploads/images/in.php.jpg`, probably uploaded through the MoxieManager upload
+  tool (2.1.11, discontinued; `upload.extensions = '*'`). Details in the consultation doc
+  and in `C:\Dropbox\Documents\datavis.ca-download\Derek-notes.md`.
+- [ ] **(2026-12-08) New host: Cloudflare.** After the consultation with Derek, set up a
+  Cloudflare project for datavis.ca:
+  <https://dash.cloudflare.com/acf65401438dae022cbf1e8bb00fb62d/datavis.ca>. Just the start.
+  To work out: what Cloudflare serves directly (static pages, papers, images) and where
+  the PHP Milestones app runs (Cloudflare does not run PHP itself, so it needs a PHP host
+  behind Cloudflare, or a rewrite); DNS for datavis.ca moved from York; the security
+  cleanup before anything goes back up (no upload tool, `.htaccess` blocking PHP in
+  `uploads/`, new `config.php` secrets). Notes in `Derek-notes.md`.
+- [ ] Interactive timeline to replace SIMILE: prototype on the `timeline` branch
+  (`view_timeline()`; `dev/interactive-timeline.md` there). A static page, so it suits
+  Cloudflare.
+
 ### Data
 
 - [ ] Rebuild `data/` from the YAML files, which makes them the source of the data
@@ -90,6 +106,9 @@ the widget packages in `Suggests`, and use them only if they're installed.
 - [x] (2026-12-01) CRAN incoming pretest passed: Windows and Debian, each 1 NOTE (the same
   as above). Now waiting for CRAN's manual checks for new submissions.
   <https://win-builder.r-project.org/incoming_pretest/milestoneR_0.4.2_20261201_032024/>
+- [ ] (2026-12-08) Still in CRAN's `newbies/` queue: 411th of 616 by upload time (the
+  oldest there is from 2026-11-15). ggsprings 0.5.0 is 358th. Neither has reached
+  `inspect/`, `pending/` or `publish/` yet.
 
   Workflow used: the standard `myutil` release checks
   (`C:\R\Projects\myutil\R\release_checks.R`, `?release_checks`; workflow in
