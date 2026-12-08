@@ -124,5 +124,5 @@ view_timeline <- function(dir = tempfile("milestones-timeline"), browse = intera
 # "1786", "1786-1801", "550 BC", "366 BC-335 BC"
 timeline_date_text <- function(start, end) {
   yr <- function(y) ifelse(y < 0, paste(-y, "BC"), as.character(y))
-  ifelse(start == end, yr(start), paste0(yr(start), "–", yr(end)))
+  ifelse(start == end, yr(start), paste0(yr(start), "\u2013", yr(end)))
 }
