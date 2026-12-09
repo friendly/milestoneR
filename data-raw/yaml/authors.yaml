@@ -7,7 +7,7 @@
     lat: 51.5200231
     long: -0.1380332
   died:
-    date: 2010-12-26
+    date: 1926-10-12
     place: London, England
     lat: 51.5073346
     long: -0.1276831
@@ -142,7 +142,7 @@
   id: 19
   lived: 1924-2007
   born:
-    date: 2012-03-24
+    date: 1924-12-03
     place: Philadelphia, PA, USA
     lat: 39.952335
     long: -75.163789
@@ -212,7 +212,7 @@
   id: 25
   lived: 1902-1974
   born:
-    date: 2006-04-02
+    date: 1902-06-04
     place: London, England
     lat: 51.5073346
     long: -0.1276831
@@ -266,7 +266,7 @@
     lat: 47.557421
     long: 7.5925727
   died:
-    date: 1715-08-16
+    date: 1705-08-16
     place: Basel, Switzerland
     lat: 47.557421
     long: 7.5925727
@@ -291,7 +291,7 @@
     lat: 48.856614
     long: 2.3522219
   died:
-    date: 2007-07-22
+    date: 1922-07-07
     place: Valmondois, France
     lat: 49.097092
     long: 2.190744
@@ -304,7 +304,7 @@
     lat: 48.947545
     long: 2.1423899
   died:
-    date: 2005-03-10
+    date: 2010-05-03
     place: Paris, France
     lat: 48.856614
     long: 2.3522219
@@ -312,7 +312,7 @@
   id: 35
   lived: 1923-2003
   born:
-    date: 2007-10-23
+    date: 1923-07-10
     place: NJ, USA
     lat: 40.0583238
     long: -74.4056612
@@ -378,7 +378,7 @@
     date: 1880-12-22
 - name: Buache, Phillippe
   id: 41
-  lived: 1700-1733
+  lived: 1700-1773
   born:
     date: 1700-02-07
     place: Paris, France
@@ -454,7 +454,7 @@
   id: 53
   lived: 1923-
   born:
-    date: 2007-01-23
+    date: 1923-07-01
     place: New York, USA
     lat: 40.7143528
     long: -74.0059731
@@ -467,7 +467,7 @@
     lat: 43.836699
     long: 4.360054
   died:
-    date: 2002-10-10
+    date: 1910-02-07
     place: Leysin, Switzerland
     lat: 46.345376
     long: 7.012974
@@ -605,7 +605,7 @@
   id: 77
   lived: 1926-2010
   born:
-    date: 2005-01-26
+    date: 1926-05-01
     place: Bochum, Germany
     lat: 51.4818445
     long: 7.2162363
@@ -961,7 +961,7 @@
   id: 131
   lived: 1913-1976
   born:
-    date: 2006-05-13
+    date: 1913-06-05
     place: Poland
     lat: 51.919438
     long: 19.145136
@@ -1079,7 +1079,7 @@
   id: 145
   lived: 1906-1992
   born:
-    date: 2012-09-06
+    date: 1906-12-09
     place: New York, USA
     lat: 40.7143528
     long: -74.0059731
@@ -1194,13 +1194,13 @@
   id: 163
 - name: Kruskal, Joseph B.
   id: 165
-  lived: 1929-2010
+  lived: 1928-2010
   born:
     place: New York, USA
     lat: 40.7143528
     long: -74.0059731
   died:
-    date: 2009-09-10
+    date: 2010-09-19
     place: Maplewood, NJ, USA
     lat: 40.7299793
     long: -74.271992
@@ -1226,7 +1226,7 @@
     lat: 48.706098
     long: 5.442813
   died:
-    date: 1839-02-01
+    date: 1938-02-01
     place: Bussy, Haute-Marne, France
     lat: 48.45911
     long: 5.159301
@@ -1292,7 +1292,7 @@
     lat: 48.856614
     long: 2.3522219
   died:
-    date: 2007-10-11
+    date: 1911-07-10
     place: Paris, France
     lat: 48.856614
     long: 2.3522219
@@ -1430,7 +1430,7 @@
     lat: 49.7915953
     long: 9.9535715
   died:
-    date: 2009-06-25
+    date: 1925-09-06
     place: Tutzing, Germany
     lat: 47.9125117
     long: 11.2772666
@@ -1445,7 +1445,7 @@
     lat: 58.2
     long: 68.25
   died:
-    date: 2002-02-07
+    date: 1907-02-02
     place: Saint Petersburg, Russia
     lat: 60.0762383
     long: 30.1213829
@@ -1519,7 +1519,7 @@
     lat: 50.6144279
     long: -2.457621
   died:
-    date: 2008-10-15
+    date: 1915-08-10
     place: Gallipoli, Turkey
     lat: 40.417447
     long: 26.677435
@@ -1527,7 +1527,7 @@
   id: 215
   lived: 1836-1900
   born:
-    date: 1829-09-29
+    date: 1836-09-29
     place: Dublin, Ireland
     lat: 53.3494426
     long: -6.2600825
@@ -1544,7 +1544,7 @@
     lat: 51.41233
     long: -0.300689
   died:
-    date: 2005-08-04
+    date: 1904-05-08
     place: Kingston upon Thames, England
     lat: 51.41233
     long: -0.300689
@@ -2113,7 +2113,7 @@
   id: 286
   lived: 1903-
   born:
-    date: 2007-01-03
+    date: 1903-07-01
     place: USA
     lat: 37.09024
     long: -95.712891
@@ -2137,7 +2137,7 @@
     lat: 53.7456709
     long: -0.3367413
   died:
-    date: 2004-04-23
+    date: 1923-04-04
     place: Cambridge, England
     lat: 52.205337
     long: 0.121817
@@ -2162,7 +2162,7 @@
     lat: 43.777227
     long: 7.348692
   died:
-    date: 2010-02-02
+    date: 2002-10-02
     place: Pescadero, California, USA
     lat: 37.2551636
     long: -122.3830152

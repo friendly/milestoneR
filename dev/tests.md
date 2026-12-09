@@ -70,11 +70,15 @@ Data (see also `issues/TASKS.md`, Data):
 - [x] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
   Decoded (`data-raw/fix-data.R`, 2026-12-09); e.g. `lname` "Lumi&egrave;re" is now
   "Lumière", so it prints correctly in every format.
-- [ ] (2026-12-09) 24 authors have a `birthdate` or `deathdate` whose year disagrees with
+- [x] (2026-12-09) 24 authors have a `birthdate` or `deathdate` whose year disagrees with
   `lived`, e.g. Abbott (aid 2): lived 1838–1926, deathdate 2010-12-26; Bertin (aid 34):
   1918–2010, deathdate 2005-03-10. Most of the wrong dates are 2002–2012, so they look like
   the dates the records were edited. `print_author()` shows them. The aids are listed in
-  `test-data.R` (`known$bad_dates_aid`).
+  `test-data.R` (`known$bad_dates_aid`). Fixed (`data-raw/fix-data.R`, section 4,
+  2026-12-09): 20 were real dates with their parts scrambled when stored (stored day = real
+  two-digit year, stored year = real month, stored month = real day); 4 had a wrong digit or
+  a wrong `lived`. Checked against sources where the day was in doubt (Kruskal, Cheysson).
+  Also noticed: aid 131 is spelled "Harmon"; it should be Harry H. Harman.
 
 Epochs:
 
