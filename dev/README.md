@@ -16,6 +16,7 @@ Ongoing work is tracked in [`issues/TASKS.md`](../issues/TASKS.md).
 |---|---|
 | `check-yaml-roundtrip.R` | Exports the package data to YAML, reads it back, and checks that all 12 tables are reproduced. Referenced in `NEWS.md` (0.4.0) and `data-raw/export-yaml.R`. |
 | `future-enhancements.md` | Ideas for making the package more useful for research on the history of data visualization. |
+| `subject-aspect-density.md` | Notes for a planned vignette, tentatively **"Visualizing History: Details Matter"**. Displays of milestones over time by subject and aspect, as alternatives to the dot plot in `vignette("visualizing-milestones")`: raincloud, binned dot plot, densities scaled by n, and shares over time. The point of the vignette: what each display shows and hides, and how much the picture depends on details of the method, such as scaling a density by n or not (shape vs. numbers), the bandwidth (the SJ bandwidth per class ranges from about 10 to 42 years, so some classes look peaky and others flat partly for that reason), boundary correction at the ends of the range, trimming, and few milestones in the early years. Script `subject-aspect-density.R`, figures in `subject-aspect-density/`. |
 | `admin-notes.md` | Ideas for an interface to add and edit milestones (see also the YAML files in `data-raw/yaml/`). |
 
 ## Folders
