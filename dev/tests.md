@@ -101,6 +101,11 @@ snapshots):
   `tests` (2026-12-09): `.html_escape()` escapes `<`, `>` and a bare `&` in the HTML of
   `print_milestone()`, `print_author()` and `print_reference()`, keeping the entities still
   in the data (e.g. `Lumi&egrave;re`), and `"` in `href`.
-- [ ] References print differently in the cli format and the others. For Halley 1701 (rid
+- [x] References print differently in the cli format and the others. For Halley 1701 (rid
   290), cli shows the publisher and address ("London: Author") but text, md and html don't;
-  text quotes a book title ("Flatland: ...") but cli doesn't.
+  text quotes a book title ("Flatland: ...") but cli doesn't. Fixed on `tests`
+  (2026-12-09): all four formats use one function, `.format_reference_with()`, and differ
+  only in markup. Book titles are now in italics everywhere (`_..._` in plain text); address
+  and publisher show for any type that has them (73 references gained information, mostly
+  the place of publication of old works typed as articles); no doubled period after
+  "John, V." or "n.p."; cli gives `46(4)`, not `46. (4)`.
