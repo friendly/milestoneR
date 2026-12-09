@@ -1,5 +1,100 @@
 # Changelog
 
+## Version 0.4.2.9000 (development)
+
+Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted
+is tagged `v0.4.2`.
+
+- The package now has tests (`testthat`, edition 3): data integrity of
+  the 12 tables, epochs, the `get_milestone_*()` and `search_*()`
+  functions, the YAML round trip
+  ([`export_milestones_yaml()`](https://friendly.github.io/milestoneR/reference/export_milestones_yaml.md)
+  /
+  [`read_milestones_yaml()`](https://friendly.github.io/milestoneR/reference/read_milestones_yaml.md)),
+  and printing, with snapshot tests of the printed output. Known
+  problems in the data are listed in the tests, so that any new one
+  makes them fail. Problems found are listed in `dev/tests.md`
+  (functions) and `dev/data-fixes.md` (data).
+
+- `export_milestones_yaml(overwrite = TRUE)` now removes milestone files
+  left from an earlier export that are no longer in the data, e.g. the
+  file under a milestone’s old slug when the slug changes. Before, they
+  stayed, and would have been read back as extra milestones.
+
+- `print_milestone(result = "md")`: the Location, Keywords, Subjects and
+  Aspects lines are now separate paragraphs, so they no longer run
+  together when the markdown is rendered.
+
+- HTML output of
+  [`print_milestone()`](https://friendly.github.io/milestoneR/reference/print_milestone.md),
+  [`print_author()`](https://friendly.github.io/milestoneR/reference/print_author.md)
+  and
+  [`print_reference()`](https://friendly.github.io/milestoneR/reference/print_reference.md)
+  now escapes `<`, `>` and `&` in the text
+  (e.g. `Statistics &amp; Graphics`). HTML entities in the text, such as
+  `&egrave;`, are kept as they are.
+
+- References are printed the same way in every format (`"text"`, `"md"`,
+  `"html"`, and in `print_milestone(result = "cli")`), differing only in
+  markup: an article or chapter title in quotes, a book title in italics
+  (`_..._` in plain text); the journal, or “In:” and the book title for
+  a chapter; then editor, volume and number, pages, place and publisher,
+  and the note. Place and publisher are now shown for every type of
+  reference that has them (before, not for articles), and a part ending
+  in a period (e.g. an author “John, V.”) no longer gets a second one.
+  An edited volume with no author leads with its editor(s), e.g.
+  “Thrower, N. J. W. (Ed.). (1981). *The Three Voyages of Edmond Halley
+  …*”.
+
+### Data fixes
+
+The corrections are made by a script, `data-raw/fix-data.R`, which runs
+after the tables are built from the database files; each fix there gives
+the old and new values and the reason or source. The YAML files in
+`data-raw/yaml/` are re-exported to match. The fixes apply equally to
+the database behind the Milestones website.
+
+- Duplicate rows dropped from the link tables: `milestone2aspect` (mids
+  58, 201), `milestone2reference` (mids 149, 152) and
+  `milestone2keyword` (mids 107, 203, 229, 273).
+
+- Rows for mid 297, an empty draft that is not in
+  [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md),
+  dropped from `milestone2subject` and `milestone2aspect`.
+
+- HTML entities left in 17 text fields decoded, e.g. the author names
+  “Lumière” and “Süssmilch” are now “Lumière” and “Süssmilch”.
+
+- Birth or death dates of 24 authors corrected. 20 were real dates whose
+  parts had been scrambled when stored (e.g. Abbott’s death date was
+  2010-12-26; it is 1926-10-12); the others had a wrong digit (Jacob
+  Bernoulli, Lallemand, Mulhall) or a wrong `lived` (Buache, Kruskal).
+  Kruskal’s birth date and Harman’s death date added.
+
+- “Harmon” corrected to Harry H. Harman (author, media title, and the
+  slug, now “1944Harman”).
+
+- Links to authors that don’t exist (`aid` 1, “Unknown”, and `aid` 45)
+  removed where the author is unknown (11 milestones), or corrected:
+  “1933Neurath” and “1798Senefelder” now have Otto Neurath and Aloys
+  Senefelder as authors, and “1975Census” the U.S. Bureau of the Census.
+
+- New author, the International Statistical Congress (1853-1876), for
+  “1857ISI” and “1857aISI”.
+
+- “1927Thurstone” had no aspect; now Statistics & Graphics.
+
+- Abbott’s *Flatland* (1884) removed as a reference of “1701Halley”,
+  “1798Senefelder” and “1960sFisher”, where it doesn’t belong. A bug in
+  the old admin pages had replaced their references by it: editing a
+  milestone silently swapped a book reference with no author for the
+  first book in the list. The lost references are restored:
+  Thrower (1981) for “1701Halley” and Tomlinson & Petchenik (1988) for
+  “1960sFisher”; and Senefelder (1819) is added for “1798Senefelder”.
+
+- A duplicate reference dropped: d’Ocagne (1885) was entered twice, with
+  the same BibTeX key.
+
 ## Version 0.4.2
 
 - New article on the package website, “Exploring Interactivity”

@@ -13,7 +13,7 @@ source of the data. read_milestones_yaml() reads them back into the package's ta
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,7 +67,9 @@ source of the data. <code><a href="read_milestones_yaml.html">read_milestones_ya
 
 <dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
 <dd><p>Logical. If <code>FALSE</code> (the default), stop if <code>dir</code> already contains
-milestone files.</p></dd>
+milestone files. If <code>TRUE</code>, replace them, and remove any milestone files in
+<code>&lt;dir&gt;/milestones/</code> that are not part of this export (e.g. the file of a milestone
+whose slug has changed), so that the folder holds exactly the current milestones.</p></dd>
 
 
 <dt id="arg-quiet">quiet<a class="anchor" aria-label="anchor" href="#arg-quiet"></a></dt>
@@ -82,7 +84,7 @@ milestone files.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The layout is:</p>
 <p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="sc">&lt;</span>dir<span class="sc">&gt;</span><span class="er">/</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  milestones<span class="sc">/</span><span class="er">&lt;</span>slug<span class="sc">&gt;</span>.yaml   one per milestone, e.g. <span class="dv">1786</span><span class="fu">Playfair.yaml</span> (characters other</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  milestones<span class="sc">/</span><span class="er">&lt;</span>slug<span class="sc">&gt;</span>.yaml   one per milestone, e.g. 1786Playfair<span class="fu">.yaml</span> (characters other</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>                           than letters, digits, <span class="st">`</span><span class="at">_</span><span class="st">`</span>, <span class="st">`</span><span class="at">.</span><span class="st">`</span>, <span class="st">`</span><span class="at">-</span><span class="st">`</span> are dropped from the name)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  authors.yaml             all authors, keyed by <span class="st">"Family, Given"</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  references.yaml          all references, keyed by BibTeX key</span>
