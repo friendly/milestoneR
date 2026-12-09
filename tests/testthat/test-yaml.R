@@ -5,14 +5,10 @@
 # white space, ISO dates, cleaned lname, de-duplicated link rows, links to missing authors
 # and vocabulary ids dropped, and miid renumbered.
 
-# The warnings export gives now, for the known data problems (dev/tests.md). A new problem
-# gives a new warning, and the test fails.
-known_export_warnings <- c(
-  "16 milestone-author link\\(s\\) to aid\\(s\\) not in the author table dropped: aid 1, 45",
-  "1 milestone-aspect link\\(s\\) to asid\\(s\\) not in the aspect table dropped: asid 0",
-  "1 milestone-subject link\\(s\\) to sid\\(s\\) not in the subject table dropped: sid 0",
-  "Duplicated bibtexkey made unique: Ocagne:1885 -> Ocagne:1885-579"
-)
+# Warnings that export may give for known data problems (dev/data-fixes.md), as regular
+# expressions. None since the fixes in data-raw/fix-data.R (2026-12-09); any warning now
+# means a new problem, and the test fails.
+known_export_warnings <- character(0)
 
 # Export to a temporary folder, once for the whole file, recording the warnings.
 yaml_dir <- file.path(tempdir(), "test-milestones-yaml")
@@ -55,14 +51,27 @@ test_that("export writes one file per milestone, plus three shared files", {
 })
 
 test_that("export warns only about the known data problems", {
-  for (w in export_warnings) {
-    expect_true(any(vapply(known_export_warnings, grepl, logical(1), x = w)),
-                label = paste("unexpected export warning:", w))
-  }
+  known <- vapply(export_warnings, function(w)
+    any(vapply(known_export_warnings, grepl, logical(1), x = w)), logical(1))
+  expect_equal(unname(export_warnings[!known]), character(0))
 })
 
 test_that("export refuses to overwrite unless asked", {
   expect_error(export_milestones_yaml(yaml_dir, quiet = TRUE), "overwrite = TRUE")
+})
+
+test_that("export with overwrite = TRUE removes milestone files no longer in the data", {
+  # e.g. the file left under the old slug when a slug changes
+  dir3 <- file.path(tempdir(), "test-milestones-yaml-3")
+  unlink(dir3, recursive = TRUE)
+  on.exit(unlink(dir3, recursive = TRUE))
+  dir.create(file.path(dir3, "milestones"), recursive = TRUE)
+  file.copy(file.path(yaml_dir, "milestones", "1786Playfair.yaml"),
+            file.path(dir3, "milestones", "1786OldSlug.yaml"))
+  expect_message(export_milestones_yaml(dir3, overwrite = TRUE),
+                 "Removed 1 milestone file.*1786OldSlug.yaml")
+  expect_false(file.exists(file.path(dir3, "milestones", "1786OldSlug.yaml")))
+  expect_length(list.files(file.path(dir3, "milestones")), nrow(milestone()))
 })
 
 test_that("read gives the 12 tables, with the columns of the package data", {

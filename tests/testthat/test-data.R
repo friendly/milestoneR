@@ -1,25 +1,23 @@
 # Data integrity: the 12 tables returned by the accessor functions.
 #
-# Known problems (dev/tests.md) are listed here, so that these tests pass now but fail on
+# Known problems (dev/data-fixes.md) are listed here, so that these tests pass now but fail on
 # any new problem. Remove an entry when its problem is fixed.
 
 known <- list(
   # milestone2author rows whose aid is not in authors()
   missing_aid = c(1, 45),
-  # link rows for mid 297, which is not in milestone()
-  orphan_mid = 297,
-  # link rows that appear twice, by table (mids)
-  dup_mid = list(milestone2aspect = c(58, 201),
-                 milestone2reference = c(149, 152),
-                 milestone2keyword = c(107, 203, 229, 273)),
+  # link rows for mids not in milestone() (mid 297, a draft: fixed in data-raw/fix-data.R)
+  orphan_mid = numeric(0),
+  # link rows that appear twice, by table (mids) (fixed in data-raw/fix-data.R)
+  dup_mid = list(),
   # milestones with no aspect
   no_aspect_mid = 202,
   # authors whose birthdate or deathdate year disagrees with lived (most of the wrong
   # dates are 2002-2012: edit timestamps?)
   bad_dates_aid = c(2, 19, 25, 30, 32, 34, 35, 41, 53, 55, 77, 131, 145, 165, 169, 179,
                     197, 202, 214, 215, 216, 286, 292, 294),
-  # number of text cells with HTML entities, by table
-  entities = c(author = 6, mediaitem = 9, milestone = 1, reference = 1)
+  # number of text cells with HTML entities, by table (fixed in data-raw/fix-data.R)
+  entities = c(author = 0)
 )
 
 tables <- list(
@@ -66,11 +64,11 @@ test_that("each table is a data frame with the expected columns", {
 
 test_that("tables have the expected number of rows", {
   # Update these when the data change on purpose.
-  nrows <- c(milestone = 297, author = 268, reference = 352, keyword = 335,
+  nrows <- c(milestone = 297, author = 269, reference = 351, keyword = 335,
              subject = 4, aspect = 4, mediaitem = 808,
-             milestone2author = 348, milestone2reference = 347,
-             milestone2keyword = 454, milestone2subject = 298,
-             milestone2aspect = 299)
+             milestone2author = 337, milestone2reference = 345,
+             milestone2keyword = 450, milestone2subject = 297,
+             milestone2aspect = 297)
   for (tab in names(nrows)) {
     expect_equal(nrow(tables[[tab]]), nrows[[tab]], info = tab)
   }

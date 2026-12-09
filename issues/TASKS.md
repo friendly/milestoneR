@@ -105,7 +105,7 @@ the widget packages in `Suggests`, and use them only if they're installed.
 - [x] (2026-12-09) testthat suite (data, epochs, lookup and search, YAML round trip,
   printing) merged into `master` in 0.4.2.9000, with fixes to md, html and reference
   printing. Plan, how to run them, and the problems found so far: `dev/tests.md`.
-- [ ] Data pass: fix the data problems the tests found (`dev/tests.md`), on a separate
+- [ ] Data pass: fix the data problems the tests found (`dev/data-fixes.md`), on a separate
   branch; update the `known` lists and row counts in `test-data.R` as each is fixed.
 
 ### Release

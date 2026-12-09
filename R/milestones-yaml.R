@@ -37,7 +37,9 @@
 #'
 #' @param dir Folder to write into. It is created if needed.
 #' @param overwrite Logical. If `FALSE` (the default), stop if `dir` already contains
-#'   milestone files.
+#'   milestone files. If `TRUE`, replace them, and remove any milestone files in
+#'   `<dir>/milestones/` that are not part of this export (e.g. the file of a milestone
+#'   whose slug has changed), so that the folder holds exactly the current milestones.
 #' @param quiet Logical. If `TRUE`, don't report what was written.
 #'
 #' @return The paths of the files written, invisibly.
@@ -165,6 +167,17 @@ export_milestones_yaml <- function(dir, overwrite = FALSE, quiet = FALSE) {
     ))
     files[i] <- file.path(ms_dir, paste0(fname[i], ".yaml"))
     .write_yaml(rec, files[i])
+  }
+
+  # Remove milestone files left from an earlier export that no longer belong to a
+  # milestone (e.g. the slug changed, or the milestone was dropped); otherwise they would
+  # be read back as extra milestones.
+  stale <- setdiff(list.files(ms_dir, "\\.ya?ml$"), basename(files))
+  if (length(stale)) {
+    unlink(file.path(ms_dir, stale))
+    if (!quiet)
+      message("Removed ", length(stale), " milestone file(s) no longer in the data: ",
+              paste(stale, collapse = ", "))
   }
 
   # --- authors ---

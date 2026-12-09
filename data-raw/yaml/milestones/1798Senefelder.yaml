@@ -12,8 +12,10 @@ subject: Other
 keywords:
   - printing
   - lithography
+authors:
+  - Senefelder, Aloys
 references:
-  - Abbott:1884
+  - Senefelder:1819
 media:
   - type: image
     file: portraits/senefelder.jpg

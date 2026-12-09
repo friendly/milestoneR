@@ -54,11 +54,13 @@ first) to every milestone, including the 29, from the description and references
 
 Small problems found so far, a list to work through and to add to:
 
-- References that don't belong to their milestone, e.g. Halley's 1701 contour map (mid 53)
-  lists Abbott's *Flatland* (1884).
-- Leftover HTML codes in the text, e.g. `&eacute;`, `&quot;` (17 fields).
-- Two old milestone keys, `150Ptolemy` and `1989Wills`, are in the image collection but not
-  in the package: renamed or dropped?
+- References that don't belong to their milestone. Abbott's *Flatland* (1884), wrongly
+  listed for Halley's 1701 contour map and two others, has been fixed; there may be more
+  like it.
+
+(Fixed in December 2026: leftover HTML codes in the text, author birth and death dates, and
+the old image-collection keys `150Ptolemy` and `1989Wills`, which are the milestones now
+keyed `90Ptolemy` and `1989Craig`.)
 
 **Task:** report each problem with the milestone key and the proposed fix, rather than editing
 the data files directly.

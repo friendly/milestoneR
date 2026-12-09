@@ -1,0 +1,315 @@
+# fix-data.R -- corrections to the package data (data/*.RData), applied after the tables
+# are built from the database .csv files by the read_*.R scripts in this folder.
+#
+# Each fix is a numbered section: what was wrong, how it was found (most by the tests in
+# tests/testthat/test-data.R; see dev/data-fixes.md), and the change. The script is idempotent:
+# running it again changes nothing. Only tables that change are saved.
+#
+# After running it:
+#   1. re-export the YAML files: source("data-raw/export-yaml.R")
+#   2. update the `known` lists and row counts in tests/testthat/test-data.R
+#   3. devtools::test()
+#
+# Run from the package root.
+
+load_table <- function(name) {
+  e <- new.env()
+  load(file.path("data", paste0(name, ".RData")), envir = e)
+  get(name, envir = e)
+}
+save_table <- function(x, name) {
+  assign(name, x)
+  save(list = name, file = file.path("data", paste0(name, ".RData")))
+}
+
+tables <- c("milestone", "author", "reference", "mediaitem", "keyword", "subject", "aspect",
+            "milestone2author", "milestone2reference", "milestone2keyword",
+            "milestone2subject", "milestone2aspect")
+d <- setNames(lapply(tables, load_table), tables)
+orig <- d
+
+log_fix <- function(fix, table, n) {
+  message(sprintf("%-28s %-20s %3d row(s)/cell(s) changed", fix, table, n))
+}
+
+
+# 1. Duplicate rows in the link tables -------------------------------------------------
+# The same (mid, id) pair appears twice: milestone2aspect mids 58, 201;
+# milestone2reference mids 149 (rid 382), 152 (rid 402); milestone2keyword mids 107, 203,
+# 229, 273. Keep the first of each.
+
+for (tab in grep("^milestone2", tables, value = TRUE)) {
+  dup <- duplicated(d[[tab]][, 1:2])
+  if (any(dup)) {
+    d[[tab]] <- d[[tab]][!dup, ]
+    log_fix("1. duplicate link rows", tab, sum(dup))
+  }
+}
+
+
+# 2. Link rows for a milestone that isn't in the data ----------------------------------
+# milestone2subject and milestone2aspect each have a row for mid 297, with sid / asid 0.
+# mid 297 is an empty draft in the database (no title; status "draft"), which
+# read-mstone.R leaves out, so these rows point nowhere.
+
+for (tab in grep("^milestone2", tables, value = TRUE)) {
+  orphan <- !d[[tab]]$mid %in% d$milestone$mid
+  if (any(orphan)) {
+    d[[tab]] <- d[[tab]][!orphan, ]
+    log_fix("2. link rows, no milestone", tab, sum(orphan))
+  }
+}
+
+
+# 3. HTML entities left in the text --------------------------------------------------
+# 17 cells: author lname (4; e.g. "Lumi&egrave;re"), suffix and note (1 each); mediaitem
+# captions (9); milestone note (1); reference pages (1). (author$lnames already has the
+# decoded family names.) Only these entities occur, so an explicit table is enough.
+
+entities <- c("&egrave;" = "è", "&eacute;" = "é", "&ocirc;" = "ô",
+              "&uuml;" = "ü", "&ndash;" = "–", "&hellip;" = "…",
+              "&#039;" = "'", "&quot;" = '"', "&amp;" = "&")
+decode_entities <- function(x) {
+  for (e in names(entities)) x <- gsub(e, entities[[e]], x, fixed = TRUE)
+  x
+}
+
+for (tab in c("milestone", "author", "reference", "mediaitem")) {
+  for (v in names(d[[tab]])) {
+    x <- d[[tab]][[v]]
+    if (!is.character(x)) next
+    new <- decode_entities(x)
+    changed <- !is.na(x) & x != new
+    if (any(changed)) {
+      d[[tab]][[v]] <- new
+      log_fix("3. HTML entities", paste0(tab, "$", v), sum(changed))
+    }
+  }
+}
+left <- unlist(lapply(d[c("milestone", "author", "reference", "mediaitem")], function(t)
+  unlist(lapply(t, function(x) if (is.character(x)) grep("&[a-zA-Z#0-9]+;", x, value = TRUE)))))
+if (length(left)) warning("HTML entities still left: ", paste(unique(left), collapse = " | "))
+
+
+# 4. Author birth and death dates ---------------------------------------------------
+# 24 authors had a birthdate or deathdate whose year disagreed with `lived` (found by
+# tests/testthat/test-data.R).
+#
+# 4a. 20 of them are dates from 2002-2012 whose parts were scrambled when stored: the
+#     stored day is the real two-digit year, the stored year (last two digits) the real
+#     month, and the stored month the real day. E.g. Mendeleev died 1907-02-02, stored as
+#     2002-02-07; Bertin died 2010-05-03, stored as 2005-03-10. Unscrambling, with the
+#     century from `lived`, gives the year in `lived` in all 20 cases. The day is not
+#     always recovered: for Kruskal and Cheysson the sources give a different day (below).
+#     Checked against sources (Wikipedia, MacTutor, Encyclopedia of Mathematics, NDB,
+#     obituaries) for Kruskal, Cheysson, Mayr, Biderman and Harman; the others agree with
+#     well-known dates.
+# 4b. 4 have a wrong digit or a wrong `lived`.
+#
+# Each row changes `field` of author `aid` from `old` to `new`, and only if it still
+# has the old value.
+
+author_fixes <- read.csv(text = "
+aid,field,old,new,note
+19,birthdate,2012-03-24,1924-12-03,Backus: 4a
+25,birthdate,2006-04-02,1902-06-04,Beck: 4a
+35,birthdate,2007-10-23,1923-07-10,Biderman: 4a
+53,birthdate,2007-01-23,1923-07-01,Chernoff: 4a
+77,birthdate,2005-01-26,1926-05-01,Ehrenberg: 4a
+131,birthdate,2006-05-13,1913-06-05,Harman (spelled Harmon in the data): 4a
+145,birthdate,2012-09-06,1906-12-09,Hopper: 4a
+286,birthdate,2007-01-03,1903-07-01,U.S. Bureau of the Census (moved to the Dept of Commerce and Labor 1903-07-01): 4a
+2,deathdate,2010-12-26,1926-10-12,Abbott: 4a
+32,deathdate,2007-07-22,1922-07-07,Bertillon: 4a
+34,deathdate,2005-03-10,2010-05-03,Bertin: 4a
+55,deathdate,2002-10-10,1910-02-07,Cheysson: 4a gives 1910-02-10; Wikipedia 7 Feb (a 1912 obituary in the Swiss statistical journal says 17 Feb)
+165,deathdate,2009-09-10,2010-09-19,Kruskal: 4a gives 2010-09-09; died 19 Sep 2010 (MacTutor; Princeton memorial)
+179,deathdate,2007-10-11,1911-07-10,Levasseur: 4a
+197,deathdate,2009-06-25,1925-09-06,Mayr: 4a
+202,deathdate,2002-02-07,1907-02-02,Mendeleev: 4a
+214,deathdate,2008-10-15,1915-08-10,Moseley: 4a
+216,deathdate,2005-08-04,1904-05-08,Muybridge: 4a
+292,deathdate,2004-04-23,1923-04-04,Venn: 4a
+294,deathdate,2010-02-02,2002-10-02,Von Foerster: 4a
+30,deathdate,1715-08-16,1705-08-16,Jacob Bernoulli: 4b; died 1705
+169,deathdate,1839-02-01,1938-02-01,Lallemand: 4b; died 1938
+215,birthdate,1829-09-29,1836-09-29,Mulhall: 4b; born 1836
+41,lived,1700-1733,1700-1773,Buache: 4b; died 1773 (deathdate 1773-01-27 is right)
+165,lived,1929-2010,1928-2010,Kruskal: 4b; born 1928-01-29 (MacTutor)
+", stringsAsFactors = FALSE, strip.white = TRUE)
+
+n_changed <- 0
+for (i in seq_len(nrow(author_fixes))) {
+  f <- author_fixes[i, ]
+  row <- which(d$author$aid == f$aid)
+  stopifnot(length(row) == 1)
+  cur <- as.character(d$author[[f$field]][row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop("author ", f$aid, " ", f$field, ": expected ", f$old, ", found ", cur)
+  d$author[[f$field]][row] <- if (inherits(d$author[[f$field]], "Date")) as.Date(f$new) else f$new
+  n_changed <- n_changed + 1
+}
+if (n_changed) log_fix("4. author dates", "author", n_changed)
+
+
+# 5. Single-cell corrections in any table ---------------------------------------------
+# Each row sets `field` of the row of `table` whose first column (the id) is `id`, from
+# `old` to `new` (`NA` for a missing value), and only if it still has the old value.
+
+cell_fixes <- read.csv(text = "
+table,id,field,old,new,note
+author,165,birthdate,NA,1928-01-29,Kruskal: born 29 Jan 1928 (MacTutor)
+author,131,lname,Harmon,Harman,Harry H. Harman (Wikipedia; Psychometrika obituary 1977)
+author,131,lnames,Harmon,Harman,(same)
+author,131,deathdate,NA,1976-06-08,Harman: died 8 Jun 1976 in Princeton (Wikipedia; Psychometrika obituary 1977)
+mediaitem,341,title,Harry Harmon portrait,Harry Harman portrait,(same)
+milestone,214,slug,1944Harmon,1944Harman,(same); the key of the milestone and of its YAML file
+", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
+   colClasses = "character")
+
+for (i in seq_len(nrow(cell_fixes))) {
+  f <- cell_fixes[i, ]
+  tab <- f$table
+  row <- which(d[[tab]][[1]] == as.numeric(f$id))
+  stopifnot(length(row) == 1, f$field %in% names(d[[tab]]))
+  x <- d[[tab]][[f$field]]
+  cur <- as.character(x[row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
+  x[row] <- if (inherits(x, "Date")) as.Date(f$new)
+            else if (is.numeric(x)) as.numeric(f$new)
+            else f$new
+  d[[tab]][[f$field]] <- x
+  log_fix("5. cell corrections", paste0(tab, "$", f$field), 1)
+}
+
+
+# 6. Links between milestones and authors / aspects ---------------------------------
+# milestone2author had 16 links to authors that don't exist: aid 1 (15 milestones; in
+# the database's admin pages this was "Unknown") and aid 45 (mid 237). A milestone with
+# no author links has unknown author(s), as in the YAML files.
+#   - truly unknown: drop the link (10 milestones, plus 335BCPeutinger, whose author is
+#     unknown; the slug names the map's later owner)
+#   - author is in the table: relink (1933Neurath -> Neurath 218; 1798Senefelder ->
+#     Senefelder 263, who had no milestone)
+#   - 1975Census: aid 45 was presumably the Census Bureau, now aid 286
+#   - still to decide: 1857ISI, 1857aISI (International Statistical Congress, 1857; the
+#     Institute, aid 155, dates from 1885); left linked to aid 1 for now
+# milestone2aspect: mid 202 (1927Thurstone) had no aspect; Statistics & Graphics.
+#
+# Each row: in `table`, for milestone `mid`, change the link to `old` into `new`; old NA
+# adds a link, new NA drops it. Applied only if the old link (or, to add, no such link)
+# is there.
+
+link_fixes <- read.csv(text = "
+table,mid,old,new,note
+milestone2author,1,1,NA,6200BCUnknown
+milestone2author,5,1,NA,170BCparchment
+milestone2author,283,1,NA,100 BCUnknown
+milestone2author,9,1,NA,950Unknown
+milestone2author,27,1,NA,1600sUnknown
+milestone2author,124,1,NA,1852Unknown
+milestone2author,161,1,NA,1883Unknown
+milestone2author,179,1,NA,1910Unknown
+milestone2author,210,1,NA,1935Unknown
+milestone2author,138,1,NA,1872USCongress
+milestone2author,3,1,NA,335BCPeutinger: author unknown
+milestone2author,208,1,218,1933Neurath -> Otto Neurath
+milestone2author,85,1,263,1798Senefelder -> Aloys Senefelder
+milestone2author,237,45,286,1975Census -> U.S. Bureau of the Census
+milestone2aspect,202,NA,2,1927Thurstone: Statistics & Graphics
+milestone2author,127,1,354,1857ISI -> International Statistical Congress (new author 354)
+milestone2author,128,1,354,1857aISI -> International Statistical Congress (new author 354)
+milestone2reference,53,365,NA,1701Halley: Flatland (1884) is not a reference for it
+milestone2reference,85,365,NA,1798Senefelder: (same)
+milestone2reference,221,365,NA,1960sFisher: (same)
+milestone2reference,53,NA,458,1701Halley: restore Thrower:1981 (The Three Voyages of Edmond Halley)
+milestone2reference,221,NA,478,1960sFisher: restore Tomlinson:1988 (Reflections on a Revolution ... 1958-1988)
+milestone2reference,85,NA,320,1798Senefelder: add Senefelder:1819 (A Complete Course of Lithography)
+", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA")
+
+# Flatland (rid 365), Abbott's 1884 novel, was linked to 4 milestones; only 1884Abbott is
+# right. The cause is a bug in the database's admin pages (admin/includes/milestones.php):
+# on the edit page each existing reference is a drop-down list of the references of its
+# type, sorted by author, that omits references with an empty author and has no blank
+# entry. A reference with no author (6 books, all edited volumes) is therefore not in its
+# own list, the browser shows the first entry (for books, Abbott's Flatland), and saving
+# the page (db_milestone_edit.php deletes and re-inserts all references) replaces it.
+# The lost references are the no-author books that no milestone cites: Thrower:1981 for
+# 1701Halley and Tomlinson:1988 for 1960sFisher (each an unmistakable match). For
+# 1798Senefelder the third, Pearson:1978, doesn't fit; Senefelder:1819, also cited by no
+# milestone and mentioned in its description, is added instead.
+
+# New author for 1857ISI and 1857aISI: the International Statistical Congress, which met
+# from 1853 (Brussels) to 1876 (Budapest); already the author of their reference. (The
+# International Statistical Institute, aid 155, was founded in 1885.)
+if (!any(d$author$aid == 354)) {
+  stopifnot(!any(d$author$lname %in% "International Statistical Congress"))
+  new_author <- d$author[1, ]
+  new_author[] <- NA
+  new_author$aid <- 354
+  new_author$lname <- new_author$lnames <- "International Statistical Congress"
+  new_author$lived <- "1853-1876"
+  new_author$note <- "Met 1853-1876; not the International Statistical Institute (1885)"
+  d$author <- rbind(d$author, new_author)
+  log_fix("6. new author", "author", 1)
+}
+
+link_names <- list(milestone2aspect = list(id = "asid", name = "aspect", table = "aspect"),
+                   milestone2subject = list(id = "sid", name = "subject", table = "subject"))
+for (i in seq_len(nrow(link_fixes))) {
+  f <- link_fixes[i, ]
+  tab <- f$table
+  lt <- d[[tab]]
+  id <- names(lt)[2]                                    # aid, asid, ...
+  has <- function(x) any(lt$mid == f$mid & lt[[id]] == x)
+  if (is.na(f$old)) {                                   # add
+    if (has(f$new)) next
+    new_row <- lt[1, ]
+    new_row[] <- NA
+    new_row$mid <- f$mid
+    new_row[[id]] <- f$new
+    if (tab %in% names(link_names)) {                   # also the name column
+      ln <- link_names[[tab]]
+      new_row[[ln$name]] <- d[[ln$table]]$name[d[[ln$table]][[ln$id]] == f$new]
+    }
+    lt <- rbind(lt, new_row)
+    lt <- lt[order(lt$mid), ]                           # stable: keeps order within mid
+  } else {
+    row <- which(lt$mid == f$mid & lt[[id]] == f$old)
+    if (length(row) == 0) {
+      if (is.na(f$new) || has(f$new)) next              # already done
+      stop(tab, " mid ", f$mid, ": no link to ", f$old)
+    }
+    if (is.na(f$new)) lt <- lt[-row, ] else lt[[id]][row] <- f$new
+  }
+  d[[tab]] <- lt
+  log_fix("6. links", tab, 1)
+}
+
+
+# 7. Duplicate references ------------------------------------------------------------
+# rid 579 repeats rid 577 (d'Ocagne 1885, Coordonnées parallèles et axiales), without
+# the address, and with the same BibTeX key, Ocagne:1885. No milestone cites 579, so it
+# is dropped.
+
+dup_refs <- c(579)
+stopifnot(!any(d$milestone2reference$rid %in% dup_refs))
+drop <- d$reference$rid %in% dup_refs
+if (any(drop)) {
+  d$reference <- d$reference[!drop, ]
+  log_fix("7. duplicate references", "reference", sum(drop))
+}
+
+
+# Save the tables that changed ---------------------------------------------------------
+
+for (tab in tables) {
+  if (!identical(d[[tab]], orig[[tab]])) {
+    rownames(d[[tab]]) <- NULL
+    save_table(d[[tab]], tab)
+    message("saved data/", tab, ".RData (", nrow(orig[[tab]]), " -> ", nrow(d[[tab]]), " rows)")
+  }
+}
