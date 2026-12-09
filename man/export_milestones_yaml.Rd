@@ -10,7 +10,9 @@ export_milestones_yaml(dir, overwrite = FALSE, quiet = FALSE)
 \item{dir}{Folder to write into. It is created if needed.}
 
 \item{overwrite}{Logical. If \code{FALSE} (the default), stop if \code{dir} already contains
-milestone files.}
+milestone files. If \code{TRUE}, replace them, and remove any milestone files in
+\verb{<dir>/milestones/} that are not part of this export (e.g. the file of a milestone
+whose slug has changed), so that the folder holds exactly the current milestones.}
 
 \item{quiet}{Logical. If \code{TRUE}, don't report what was written.}
 }

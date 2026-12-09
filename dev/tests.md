@@ -91,9 +91,10 @@ Data (see also `issues/TASKS.md`, Data):
   drop-down list on the admin pages. Links dropped (section 6).
 - [x] (2026-12-09) Duplicate reference: rid 579 repeated rid 577 (d'Ocagne 1885), with the
   same BibTeX key `Ocagne:1885`, and no milestone cited it. Dropped (section 7).
-- [ ] `export_milestones_yaml(overwrite = TRUE)` leaves the files of milestones that no
+- [x] `export_milestones_yaml(overwrite = TRUE)` leaves the files of milestones that no
   longer exist (or whose slug changed) in `milestones/`; `1944Harmon.yaml` had to be
-  removed by hand. It should remove stale files, or warn about them.
+  removed by hand. It should remove stale files, or warn about them. Fixed 2026-12-09: it
+  removes them, and says so; test in `test-yaml.R`.
 
 Epochs:
 
