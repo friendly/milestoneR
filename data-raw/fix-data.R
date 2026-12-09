@@ -153,6 +153,35 @@ for (i in seq_len(nrow(author_fixes))) {
 if (n_changed) log_fix("4. author dates", "author", n_changed)
 
 
+# 5. Single-cell corrections in any table ---------------------------------------------
+# Each row sets `field` of the row of `table` whose first column (the id) is `id`, from
+# `old` to `new` (`NA` for a missing value), and only if it still has the old value.
+
+cell_fixes <- read.csv(text = "
+table,id,field,old,new,note
+author,165,birthdate,NA,1928-01-29,Kruskal: born 29 Jan 1928 (MacTutor)
+author,131,lname,Harmon,Harman,Harry H. Harman (Wikipedia; Psychometrika obituary 1977)
+author,131,lnames,Harmon,Harman,(same)
+mediaitem,341,title,Harry Harmon portrait,Harry Harman portrait,(same)
+", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
+   colClasses = "character")
+
+for (i in seq_len(nrow(cell_fixes))) {
+  f <- cell_fixes[i, ]
+  tab <- f$table
+  row <- which(d[[tab]][[1]] == as.numeric(f$id))
+  stopifnot(length(row) == 1, f$field %in% names(d[[tab]]))
+  x <- d[[tab]][[f$field]]
+  cur <- as.character(x[row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
+  x[row] <- if (inherits(x, "Date")) as.Date(f$new) else f$new
+  d[[tab]][[f$field]] <- x
+  log_fix("5. cell corrections", paste0(tab, "$", f$field), 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {
