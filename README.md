@@ -1,6 +1,5 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
-
 <!-- badges: start -->
 
 [![Lifecycle:
@@ -13,7 +12,7 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 <!-- explicit version number now dynamic -->
 
-Version 0.4.2; documentation built for `pkgdown` 2026-11-30
+Version 0.4.2.9000; documentation built for `pkgdown` 2026-12-09
 
 The main goal of the `milestoneR` package is to provide R access to the
 database tables used in the Milestones Project, reflecting the history
@@ -56,6 +55,13 @@ Milestones website. These include:
 - A search of the milestones, e.g. for
   [Playfair](https://www.datavis.ca/milestones/index.php?query=Playfair)
   (see `vignette("finding-graphs")` for how to do this in R)
+
+### Dev Note
+
+Version 0.4.2 was submitted to CRAN on 2026-11-30 and is awaiting manual
+checks as a new (“newbie”) package. Since then, the development version
+has added tests and a number of fixes to the data; see
+[NEWS.md](https://github.com/friendly/milestoneR/blob/master/NEWS.md).
 
 ## Installation
 
@@ -242,8 +248,8 @@ print_milestone(halley$mid)
 #>   - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.
 #> 
 #> References:
-#>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"
-#>   - Abbott, Edwin A. (1884). "Flatland: A Romance of Many Dimensions". Cutchogue, NY: Buccaneer Books. [(1976 reprint of the 1884 edition)]
+#>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+#>   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]
 ```
 
 ### Working with references
@@ -256,16 +262,16 @@ cat("References for milestone 53:\n")
 refs |>
   subset(select = c(rid, bibtexkey, author, year)) |>
   print()
-#>   rid   bibtexkey          author year
-#> 1 290 Halley:1701  Halley, Edmund 1701
-#> 2 365 Abbott:1884 Abbott, Edwin A 1884
+#>   rid    bibtexkey         author year
+#> 1 290  Halley:1701 Halley, Edmund 1701
+#> 2 458 Thrower:1981           <NA> 1981
 
 # Print formatted reference
 cat("\nFormatted reference (text):\n")
 #> 
 #> Formatted reference (text):
 print_reference(refs$rid[1])
-#> Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"
+#> Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
 
 # Print as BibTeX
 cat("\nAs BibTeX:\n")

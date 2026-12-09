@@ -22,7 +22,7 @@ test_that("print_milestone(): each format has the key text", {
     expect_length(out[[fmt]], 1)
     aspect <- if (fmt == "html") "Statistics &amp; Graphics" else "Statistics & Graphics"
     for (s in c("1701", "Halley", "contour map", "isogonic", "Physical", aspect,
-                "Flatland")) {
+                "Sea-Chart")) {
       expect_match(out[[fmt]], s, fixed = TRUE, info = paste(fmt, s))
     }
   }
@@ -58,13 +58,12 @@ test_that("HTML output escapes text, but keeps the entities still in the data", 
   expect_match(out, '<p>x &lt; y, "quoted"</p>', fixed = TRUE)
   expect_no_match(out, "<b>", fixed = TRUE)
 
-  # An author name with an entity left in the data keeps it; a bare & in a reference is
-  # escaped
+  # An accented name prints as it is; a bare & in a reference is escaped. (Entities in the
+  # text are kept: see the .html_escape() tests below.)
   a <- authors()
-  a <- a[grepl("&egrave;", a$lname, fixed = TRUE), ][1, ]
+  a <- a[a$lname %in% "Lumière", ][1, ]
   capture.output(out <- print_author(a, result = "html"))
-  expect_match(out, "&egrave;", fixed = TRUE)
-  expect_no_match(out, "&amp;egrave;", fixed = TRUE)
+  expect_match(out, "Lumière", fixed = TRUE)
   r <- reference()
   r <- r[grepl(" & ", r$author, fixed = TRUE), ][1, ]
   capture.output(out <- print_reference(r, result = "html"))
@@ -184,6 +183,13 @@ test_that("references show the same fields in every format, including cli", {
 
   # A chapter: "In:" before the book title (rid 279)
   for (o in fmt(279)) expect_match(o, "In: ", fixed = TRUE)
+
+  # An edited volume with no author leads with its editor(s) (rid 458; rid 478, two)
+  out <- fmt(458)
+  expect_match(out$text, "^Thrower, N. J. W. \\(Ed\\.\\)\\. \\(1981\\)")
+  expect_match(out$html, "^<strong>Thrower, N. J. W. \\(Ed\\.\\)</strong>")
+  for (o in out) expect_no_match(o, "(Ed. Thrower", fixed = TRUE)
+  expect_match(fmt(478)$text, "^R. Tomlinson & B. Petchenik \\(Eds\\.\\)")
 })
 
 test_that("md and html references agree for every reference, apart from markup", {

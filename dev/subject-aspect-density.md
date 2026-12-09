@@ -75,7 +75,7 @@ Aspects:
 ## Data notes
 
 * From 1500 on there are 280 milestones; all have a subject, 279 an aspect (mid 202 has
-  none; see `dev/tests.md`).
+  none at the time; it has since been fixed, see `dev/data-fixes.md`).
 * Each milestone has one subject and one aspect. The duplicate rows in `milestone2aspect`
   (mids 58, 201) are dropped in the script.
 

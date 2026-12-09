@@ -54,22 +54,14 @@ problem; remove each entry when its problem is fixed.
 
 ## Problems found while writing the tests (2026-12-08)
 
-Data (see also `issues/TASKS.md`, Data):
+Data: the problems in the data, and their fixes, are now in [`data-fixes.md`](data-fixes.md).
 
-- [ ] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
-  which are not in `authors()`. Dropped authors, or missing rows?
-- [ ] `milestone2subject` and `milestone2aspect` each have a row for mid 297, which is not in
-  `milestone()`, with id 0 (the orphan rows already noted in TASKS).
-- [ ] Duplicate rows in link tables: `milestone2aspect` mid 58 (Technology) and 201
-  (Statistics & Graphics); `milestone2reference` mid 149 (rid 382) and 152 (rid 402);
-  `milestone2keyword` mid 107 (crime), 203 (nomogram), 229 (biplot), 273 (table lens).
-- [ ] mid 202 has no aspect.
-- [ ] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
-- [ ] (2026-12-09) 24 authors have a `birthdate` or `deathdate` whose year disagrees with
-  `lived`, e.g. Abbott (aid 2): lived 1838–1926, deathdate 2010-12-26; Bertin (aid 34):
-  1918–2010, deathdate 2005-03-10. Most of the wrong dates are 2002–2012, so they look like
-  the dates the records were edited. `print_author()` shows them. The aids are listed in
-  `test-data.R` (`known$bad_dates_aid`).
+YAML export:
+
+- [x] `export_milestones_yaml(overwrite = TRUE)` leaves the files of milestones that no
+  longer exist (or whose slug changed) in `milestones/`; `1944Harmon.yaml` had to be
+  removed by hand. It should remove stale files, or warn about them. Fixed 2026-12-09: it
+  removes them, and says so; test in `test-yaml.R`.
 
 Epochs:
 
@@ -107,3 +99,7 @@ snapshots):
   and publisher show for any type that has them (about 70 references changed beyond the title
   style, mostly by adding the place of publication of old works typed as articles); no doubled period after
   "John, V." or "n.p."; cli gives `46(4)`, not `46. (4)`.
+- [x] An edited volume with no author prints with nothing in front, e.g.
+  "(1981). *The Three Voyages ...*. (Ed. Thrower, N. J. W.)"; better to lead with the
+  editor, "Thrower, N. J. W. (Ed.) (1981)". Fixed 2026-12-09: it leads with the editor(s),
+  "(Ed.)" or "(Eds.)"; test in `test-print.R`.
