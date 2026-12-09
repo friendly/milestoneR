@@ -62,7 +62,11 @@ apply equally to the database behind the Milestones website.
 * "1927Thurstone" had no aspect; now Statistics & Graphics.
 
 * Abbott's *Flatland* (1884) removed as a reference of "1701Halley", "1798Senefelder" and
-  "1960sFisher", where it doesn't belong.
+  "1960sFisher", where it doesn't belong. A bug in the old admin pages had replaced their
+  references by it: editing a milestone silently swapped a book reference with no author
+  for the first book in the list. The lost references are restored: Thrower (1981) for
+  "1701Halley" and Tomlinson & Petchenik (1988) for "1960sFisher"; and Senefelder (1819)
+  is added for "1798Senefelder".
 
 * A duplicate reference dropped: d'Ocagne (1885) was entered twice, with the same BibTeX
   key.

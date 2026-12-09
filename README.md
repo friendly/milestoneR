@@ -249,6 +249,7 @@ print_milestone(halley$mid)
 #> 
 #> References:
 #>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+#>   - (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]
 ```
 
 ### Working with references
@@ -261,8 +262,9 @@ cat("References for milestone 53:\n")
 refs |>
   subset(select = c(rid, bibtexkey, author, year)) |>
   print()
-#>   rid   bibtexkey         author year
-#> 1 290 Halley:1701 Halley, Edmund 1701
+#>   rid    bibtexkey         author year
+#> 1 290  Halley:1701 Halley, Edmund 1701
+#> 2 458 Thrower:1981           <NA> 1981
 
 # Print formatted reference
 cat("\nFormatted reference (text):\n")

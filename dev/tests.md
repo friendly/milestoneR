@@ -87,8 +87,29 @@ Data (see also `issues/TASKS.md`, Data):
   author and media title (section 5); the slug of mid 214 is still `1944Harmon` (a key, so
   left as it is for now). Slug changed to `1944Harman` too (2026-12-09).
 - [x] (2026-12-09) Abbott's *Flatland* (rid 365) was a reference of 1701Halley,
-  1798Senefelder and 1960sFisher, as well as 1884Abbott; probably the default of a
-  drop-down list on the admin pages. Links dropped (section 6).
+  1798Senefelder and 1960sFisher, as well as 1884Abbott. Links dropped (section 6).
+  Cause, from the PHP admin code (`admin/includes/milestones.php`,
+  `xhr/db_milestone_edit.php`): on a milestone's edit page each existing reference is a
+  drop-down list of the references of its type, sorted by author, which leaves out
+  references with an empty author and has no blank "Choose..." entry. A reference with no
+  author (6 books, all edited volumes) is not in its own list, so the browser shows the
+  first entry (for books, *Flatland*), and saving (which deletes and re-inserts all of a
+  milestone's references) replaces it. Adding a reference was safe ("Choose..." first).
+  Only books were affected: the first article (Anderson 1928) and chapter (Barnard 1969)
+  are cited only by their own milestones. The lost references are no-author books that no
+  milestone cites; restored (section 6): `Thrower:1981` (*The Three Voyages of Edmond
+  Halley*) for 1701Halley and `Tomlinson:1988` (*Reflections on a Revolution ...
+  1958-1988*) for 1960sFisher. For 1798Senefelder the third such book, `Pearson:1978`,
+  doesn't fit, so `Senefelder:1819` (*A Complete Course of Lithography*), also cited by no
+  milestone and mentioned in its description, is added instead.
+  Lesson for a new admin interface: drop-down lists need a blank entry, and must include
+  every reference.
+- [ ] 37 references are cited by no milestone (including `Pearson:1978`, Quetelet 1831,
+  Dupin 1827, Stigler 1986, and a junk "Test, A (2008)", rid 591). Some may be lost
+  links. Unresolved.
+- [ ] Printing: an edited volume with no author prints with nothing in front, e.g.
+  "(1981). *The Three Voyages ...*. (Ed. Thrower, N. J. W.)"; better to lead with the
+  editor, "Thrower, N. J. W. (Ed.) (1981)".
 - [x] (2026-12-09) Duplicate reference: rid 579 repeated rid 577 (d'Ocagne 1885), with the
   same BibTeX key `Ocagne:1885`, and no milestone cited it. Dropped (section 7).
 - [x] `export_milestones_yaml(overwrite = TRUE)` leaves the files of milestones that no

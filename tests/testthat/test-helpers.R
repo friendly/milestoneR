@@ -11,8 +11,8 @@ test_that("authors of a milestone", {
 
 test_that("references of a milestone", {
   r <- get_milestone_references(53)
-  expect_equal(r$mid, 53)
-  expect_equal(r$rid, 290)
+  expect_equal(r$mid, c(53, 53))
+  expect_equal(r$rid, c(290, 458))
   expect_true(all(names(reference()) %in% names(r)))
 })
 
