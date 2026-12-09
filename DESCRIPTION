@@ -35,8 +35,10 @@ Imports:
     yaml
 Suggests:
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/Needs/website: ggplot2, ggiraph, htmltools, jsonlite
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3
