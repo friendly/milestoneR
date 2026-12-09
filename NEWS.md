@@ -8,6 +8,13 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   of the printed output. Known problems in the data are listed in the tests, so that any new
   one makes them fail; the list, and other problems found, are in `dev/tests.md`.
 
+* Data corrections, made by a script, `data-raw/fix-data.R`, that runs after the tables are
+  built from the database files: duplicate rows dropped from `milestone2aspect` (2),
+  `milestone2reference` (2) and `milestone2keyword` (4); rows for a draft milestone (mid
+  297) dropped from `milestone2subject` and `milestone2aspect`; HTML entities left in 17
+  text fields decoded (e.g. author names "Lumi&egrave;re", "S&uuml;ssmilch" are now
+  "Lumière", "Süssmilch"). The YAML files in `data-raw/yaml/` are re-exported to match.
+
 * `print_milestone(result = "md")`: the Location, Keywords, Subjects and Aspects lines are
   now separate paragraphs, so they no longer run together when the markdown is rendered.
 

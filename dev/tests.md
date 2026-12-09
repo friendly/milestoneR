@@ -58,13 +58,18 @@ Data (see also `issues/TASKS.md`, Data):
 
 - [ ] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
   which are not in `authors()`. Dropped authors, or missing rows?
-- [ ] `milestone2subject` and `milestone2aspect` each have a row for mid 297, which is not in
-  `milestone()`, with id 0 (the orphan rows already noted in TASKS).
-- [ ] Duplicate rows in link tables: `milestone2aspect` mid 58 (Technology) and 201
+- [x] `milestone2subject` and `milestone2aspect` each have a row for mid 297, which is not in
+  `milestone()`, with id 0 (the orphan rows already noted in TASKS). mid 297 is an empty
+  draft in the database; rows dropped (`data-raw/fix-data.R`, 2026-12-09, branch
+  `data-fixes`).
+- [x] Duplicate rows in link tables: `milestone2aspect` mid 58 (Technology) and 201
   (Statistics & Graphics); `milestone2reference` mid 149 (rid 382) and 152 (rid 402);
   `milestone2keyword` mid 107 (crime), 203 (nomogram), 229 (biplot), 273 (table lens).
+  Dropped (`data-raw/fix-data.R`, 2026-12-09).
 - [ ] mid 202 has no aspect.
-- [ ] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
+- [x] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
+  Decoded (`data-raw/fix-data.R`, 2026-12-09); e.g. `lname` "Lumi&egrave;re" is now
+  "Lumière", so it prints correctly in every format.
 - [ ] (2026-12-09) 24 authors have a `birthdate` or `deathdate` whose year disagrees with
   `lived`, e.g. Abbott (aid 2): lived 1838–1926, deathdate 2010-12-26; Bertin (aid 34):
   1918–2010, deathdate 2005-03-10. Most of the wrong dates are 2002–2012, so they look like
