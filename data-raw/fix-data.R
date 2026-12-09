@@ -178,7 +178,9 @@ for (i in seq_len(nrow(cell_fixes))) {
   if (identical(cur, f$new)) next                       # already fixed
   if (!identical(cur, f$old))
     stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
-  x[row] <- if (inherits(x, "Date")) as.Date(f$new) else f$new
+  x[row] <- if (inherits(x, "Date")) as.Date(f$new)
+            else if (is.numeric(x)) as.numeric(f$new)
+            else f$new
   d[[tab]][[f$field]] <- x
   log_fix("5. cell corrections", paste0(tab, "$", f$field), 1)
 }
