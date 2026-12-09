@@ -19,6 +19,20 @@ Setup was `usethis::use_testthat(3)`: `testthat (>= 3.0.0)` in `Suggests`,
 
 - 2026-12-08: steps 1–3 done on `tests` (`test-data.R`, `test-epochs.R`, `test-helpers.R`,
   `test-search.R`): 175 pass, 1 skipped (the `get_epoch()` question below).
+- 2026-12-09: steps 4–5 done (`test-yaml.R`, `test-print.R`, snapshots in
+  `tests/testthat/_snaps/print.md`), plus an author-dates check in `test-data.R`. 6 files,
+  317 expectations pass, 1 skipped; `R CMD check` 0 errors, 0 warnings, 0 notes.
+
+Notes on steps 4–5:
+
+- `test-yaml.R` also checks that a second export writes the same files (the YAML is meant
+  to be under version control), and that `data-raw/yaml/` agrees with the package data. That
+  last test runs only in the source tree (`devtools::test()`), because `data-raw/` isn't in
+  the built package.
+- Snapshot tests are skipped on CRAN. After a deliberate change to printed output, review and
+  accept it with `testthat::snapshot_review("print")` / `snapshot_accept("print")`. The
+  snapshots use the default epochs, not `extend = TRUE`, whose last epoch ends at the
+  current year.
 
 ## Plan, in order
 
@@ -53,6 +67,11 @@ Data (see also `issues/TASKS.md`, Data):
   `milestone2keyword` mid 107 (crime), 203 (nomogram), 229 (biplot), 273 (table lens).
 - [ ] mid 202 has no aspect.
 - [ ] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
+- [ ] (2026-12-09) 24 authors have a `birthdate` or `deathdate` whose year disagrees with
+  `lived`, e.g. Abbott (aid 2): lived 1838–1926, deathdate 2010-12-26; Bertin (aid 34):
+  1918–2010, deathdate 2005-03-10. Most of the wrong dates are 2002–2012, so they look like
+  the dates the records were edited. `print_author()` shows them. The aids are listed in
+  `test-data.R` (`known$bad_dates_aid`).
 
 Epochs:
 
@@ -70,3 +89,15 @@ Lookup and search:
   `_media()` return `data.frame()` (no columns), but `_keywords()`, `_subjects()` and
   `_aspects()` return a 0-row table with the usual columns. Better the same for all: the
   0-row table, so code that uses the columns still works.
+
+Printing (2026-12-09; the snapshots record the current output, so a fix means accepting new
+snapshots):
+
+- [ ] `result = "md"`: the Keywords, Subjects and Aspects lines are separated by single
+  newlines, so in rendered markdown they run together as one paragraph. Needs a blank line
+  between them, or a list.
+- [ ] `result = "html"`: text isn't HTML-escaped, e.g. `Statistics & Graphics` is written
+  with a bare `&`. A title or description containing `<` would break the markup.
+- [ ] References print differently in the cli format and the others. For Halley 1701 (rid
+  290), cli shows the publisher and address ("London: Author") but text, md and html don't;
+  text quotes a book title ("Flatland: ...") but cli doesn't.
