@@ -112,204 +112,26 @@ print_reference <- function(ref, result = c("text", "html", "md", "markdown", "b
 #' Format reference as plain text
 #' @noRd
 .format_text_reference <- function(ref) {
-  parts <- character()
-
-  # Author
-  if (!is.na(ref$author) && ref$author != "NULL") {
-    parts <- c(parts, ref$author)
-  }
-
-  # Year
-  if (!is.na(ref$year)) {
-    parts <- c(parts, paste0("(", ref$year, ")"))
-  }
-
-  # Title
-  if (!is.na(ref$title)) {
-    parts <- c(parts, paste0('"', ref$title, '"'))
-  }
-
-  # Type-specific formatting
-  if (ref$type == "article") {
-    if (!is.na(ref$journal)) {
-      parts <- c(parts, paste0("_", ref$journal, "_"))
-    }
-    vol_info <- character()
-    if (!is.na(ref$volume)) vol_info <- c(vol_info, ref$volume)
-    if (!is.na(ref$number)) vol_info <- c(vol_info, paste0("(", ref$number, ")"))
-    if (length(vol_info) > 0) parts <- c(parts, paste(vol_info, collapse = ""))
-    if (!is.na(ref$pages)) parts <- c(parts, paste0("pp. ", ref$pages))
-  } else if (ref$type == "book") {
-    if (!is.na(ref$publisher)) {
-      pub <- ref$publisher
-      if (!is.na(ref$address)) {
-        pub <- paste0(ref$address, ": ", pub)
-      }
-      parts <- c(parts, pub)
-    }
-  } else if (ref$type == "incollection" || ref$type == "inproceedings") {
-    if (!is.na(ref$booktitle)) {
-      parts <- c(parts, paste0("In: _", ref$booktitle, "_"))
-    }
-    if (!is.na(ref$editor) && ref$editor != "NULL") {
-      parts <- c(parts, paste0("(Ed. ", ref$editor, ")"))
-    }
-    if (!is.na(ref$publisher)) {
-      pub <- ref$publisher
-      if (!is.na(ref$address)) {
-        pub <- paste0(ref$address, ": ", pub)
-      }
-      parts <- c(parts, pub)
-    }
-    if (!is.na(ref$pages)) parts <- c(parts, paste0("pp. ", ref$pages))
-  }
-
-  # Note
-  if (!is.na(ref$note)) {
-    parts <- c(parts, paste0("[", ref$note, "]"))
-  }
-
-  paste(parts, collapse = ". ")
+  .format_reference_with(ref, emph = function(x) paste0("_", x, "_"))
 }
 
 
 #' Format reference as HTML (simple semantic HTML without CSS classes)
 #' @noRd
 .format_html_reference <- function(ref) {
-  parts <- character()
-
-  # Author
-  if (!is.na(ref$author) && ref$author != "NULL") {
-    parts <- c(parts, paste0('<strong>', ref$author, '</strong>'))
-  }
-
-  # Year
-  if (!is.na(ref$year)) {
-    parts <- c(parts, paste0('(', ref$year, ')'))
-  }
-
-  # Title
-  if (!is.na(ref$title)) {
-    parts <- c(parts, paste0('"', ref$title, '"'))
-  }
-
-  # Type-specific formatting
-  if (ref$type == "article") {
-    if (!is.na(ref$journal)) {
-      parts <- c(parts, paste0('<em>', ref$journal, '</em>'))
-    }
-    vol_info <- character()
-    if (!is.na(ref$volume)) vol_info <- c(vol_info, ref$volume)
-    if (!is.na(ref$number)) vol_info <- c(vol_info, paste0("(", ref$number, ")"))
-    if (length(vol_info) > 0) {
-      parts <- c(parts, paste(vol_info, collapse = ""))
-    }
-    if (!is.na(ref$pages)) {
-      parts <- c(parts, paste0("pp. ", ref$pages))
-    }
-  } else if (ref$type == "book") {
-    if (!is.na(ref$publisher)) {
-      pub <- ref$publisher
-      if (!is.na(ref$address)) {
-        pub <- paste0(ref$address, ": ", pub)
-      }
-      parts <- c(parts, pub)
-    }
-  } else if (ref$type == "incollection" || ref$type == "inproceedings") {
-    if (!is.na(ref$booktitle)) {
-      parts <- c(parts, paste0('In: <em>', ref$booktitle, '</em>'))
-    }
-    if (!is.na(ref$editor) && ref$editor != "NULL") {
-      parts <- c(parts, paste0('(Ed. ', ref$editor, ')'))
-    }
-    if (!is.na(ref$publisher)) {
-      pub <- ref$publisher
-      if (!is.na(ref$address)) {
-        pub <- paste0(ref$address, ": ", pub)
-      }
-      parts <- c(parts, pub)
-    }
-    if (!is.na(ref$pages)) {
-      parts <- c(parts, paste0("pp. ", ref$pages))
-    }
-  }
-
-  # Note
-  if (!is.na(ref$note)) {
-    parts <- c(parts, paste0('[', ref$note, ']'))
-  }
-
-  paste(parts, collapse = ". ")
+  ref <- .html_escape_df(ref)
+  .format_reference_with(ref,
+                         strong = function(x) paste0("<strong>", x, "</strong>"),
+                         emph = function(x) paste0("<em>", x, "</em>"))
 }
 
 
 #' Format reference as Markdown
 #' @noRd
 .format_markdown_reference <- function(ref) {
-  parts <- character()
-
-  # Author
-  if (!is.na(ref$author) && ref$author != "NULL") {
-    parts <- c(parts, paste0('**', ref$author, '**'))
-  }
-
-  # Year
-  if (!is.na(ref$year)) {
-    parts <- c(parts, paste0('(', ref$year, ')'))
-  }
-
-  # Title
-  if (!is.na(ref$title)) {
-    parts <- c(parts, paste0('"', ref$title, '"'))
-  }
-
-  # Type-specific formatting
-  if (ref$type == "article") {
-    if (!is.na(ref$journal)) {
-      parts <- c(parts, paste0('*', ref$journal, '*'))
-    }
-    vol_info <- character()
-    if (!is.na(ref$volume)) vol_info <- c(vol_info, ref$volume)
-    if (!is.na(ref$number)) vol_info <- c(vol_info, paste0("(", ref$number, ")"))
-    if (length(vol_info) > 0) {
-      parts <- c(parts, paste(vol_info, collapse = ""))
-    }
-    if (!is.na(ref$pages)) {
-      parts <- c(parts, paste0("pp. ", ref$pages))
-    }
-  } else if (ref$type == "book") {
-    if (!is.na(ref$publisher)) {
-      pub <- ref$publisher
-      if (!is.na(ref$address)) {
-        pub <- paste0(ref$address, ": ", pub)
-      }
-      parts <- c(parts, pub)
-    }
-  } else if (ref$type == "incollection" || ref$type == "inproceedings") {
-    if (!is.na(ref$booktitle)) {
-      parts <- c(parts, paste0('In: *', ref$booktitle, '*'))
-    }
-    if (!is.na(ref$editor) && ref$editor != "NULL") {
-      parts <- c(parts, paste0('(Ed. ', ref$editor, ')'))
-    }
-    if (!is.na(ref$publisher)) {
-      pub <- ref$publisher
-      if (!is.na(ref$address)) {
-        pub <- paste0(ref$address, ": ", pub)
-      }
-      parts <- c(parts, pub)
-    }
-    if (!is.na(ref$pages)) {
-      parts <- c(parts, paste0("pp. ", ref$pages))
-    }
-  }
-
-  # Note
-  if (!is.na(ref$note)) {
-    parts <- c(parts, paste0('[', ref$note, ']'))
-  }
-
-  paste(parts, collapse = ". ")
+  .format_reference_with(ref,
+                         strong = function(x) paste0("**", x, "**"),
+                         emph = function(x) paste0("*", x, "*"))
 }
 
 
@@ -362,4 +184,67 @@ print_reference <- function(ref, result = c("text", "html", "md", "markdown", "b
   lines <- c(lines, "}")
 
   paste(lines, collapse = "\n")
+}
+
+
+#' Format a reference, with the markup of one print format
+#'
+#' Shared by all the print formats, so that they show the same fields in the same way.
+#' `strong()` and `emph()` add the markup of the format; the fields of `ref` must already be
+#' escaped for it. The rules: an article or chapter title in quotes, a book title in italics;
+#' the journal, or a booktitle that differs from the title, in italics; then editor, volume
+#' and number, pages, address and publisher (for any type that has them), and the note.
+#' Parts are joined with ". ", or just " " after a part that already ends in a period (e.g.
+#' an author "John, V." or a publisher "n.p.").
+#' @noRd
+.format_reference_with <- function(ref, strong = identity, emph = identity) {
+  has <- function(x) {
+    x <- as.character(x)
+    length(x) == 1 && !is.na(x) && nzchar(x) && x != "NULL"
+  }
+  type <- if (has(ref$type)) as.character(ref$type) else ""
+  is_part <- type %in% c("article", "inproceedings", "incollection")
+
+  # each part, and its text without markup (to see whether it ends in a period)
+  parts <- character()
+  raw <- character()
+  add <- function(part, plain = part) {
+    parts <<- c(parts, part)
+    raw <<- c(raw, plain)
+  }
+
+  if (has(ref$author)) add(strong(ref$author), ref$author)
+  if (has(ref$year)) add(paste0("(", ref$year, ")"))
+  if (has(ref$title)) {
+    if (is_part) add(paste0('"', ref$title, '"')) else add(emph(ref$title), ref$title)
+  }
+
+  if (has(ref$journal)) {
+    add(emph(ref$journal), ref$journal)
+  } else if (has(ref$booktitle) && !identical(ref$booktitle, ref$title)) {
+    add(paste0("In: ", emph(ref$booktitle)), ref$booktitle)
+  }
+  if (has(ref$editor)) add(paste0("(Ed. ", ref$editor, ")"))
+
+  if (type == "article") {
+    if (has(ref$volume)) {
+      add(paste0(ref$volume, if (has(ref$number)) paste0("(", ref$number, ")")))
+    }
+  } else {
+    if (has(ref$volume)) add(paste0("Vol. ", ref$volume))
+    if (has(ref$number)) add(paste0("No. ", ref$number))
+  }
+  if (has(ref$pages)) add(paste0("pp. ", ref$pages))
+
+  if (has(ref$publisher)) {
+    add(if (has(ref$address)) paste0(ref$address, ": ", ref$publisher) else ref$publisher)
+  } else if (has(ref$address)) {
+    add(ref$address)
+  }
+
+  if (has(ref$note)) add(paste0("[", ref$note, "]"))
+
+  if (length(parts) == 0) return("")
+  sep <- ifelse(endsWith(raw[-length(raw)], "."), " ", ". ")
+  paste0(c(rbind(parts, c(sep, ""))), collapse = "")
 }
