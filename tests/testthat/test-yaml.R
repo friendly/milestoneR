@@ -60,6 +60,20 @@ test_that("export refuses to overwrite unless asked", {
   expect_error(export_milestones_yaml(yaml_dir, quiet = TRUE), "overwrite = TRUE")
 })
 
+test_that("export with overwrite = TRUE removes milestone files no longer in the data", {
+  # e.g. the file left under the old slug when a slug changes
+  dir3 <- file.path(tempdir(), "test-milestones-yaml-3")
+  unlink(dir3, recursive = TRUE)
+  on.exit(unlink(dir3, recursive = TRUE))
+  dir.create(file.path(dir3, "milestones"), recursive = TRUE)
+  file.copy(file.path(yaml_dir, "milestones", "1786Playfair.yaml"),
+            file.path(dir3, "milestones", "1786OldSlug.yaml"))
+  expect_message(export_milestones_yaml(dir3, overwrite = TRUE),
+                 "Removed 1 milestone file.*1786OldSlug.yaml")
+  expect_false(file.exists(file.path(dir3, "milestones", "1786OldSlug.yaml")))
+  expect_length(list.files(file.path(dir3, "milestones")), nrow(milestone()))
+})
+
 test_that("read gives the 12 tables, with the columns of the package data", {
   expect_setequal(names(tabs), c("milestone", "author", "reference", "mediaitem",
                                  "keyword", "aspect", "subject", "milestone2author",

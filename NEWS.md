@@ -8,6 +8,10 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   of the printed output. Known problems in the data are listed in the tests, so that any new
   one makes them fail; the list, and other problems found, are in `dev/tests.md`.
 
+* `export_milestones_yaml(overwrite = TRUE)` now removes milestone files left from an earlier
+  export that are no longer in the data, e.g. the file under a milestone's old slug when the
+  slug changes. Before, they stayed, and would have been read back as extra milestones.
+
 * `print_milestone(result = "md")`: the Location, Keywords, Subjects and Aspects lines are
   now separate paragraphs, so they no longer run together when the markdown is rendered.
 
