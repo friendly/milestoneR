@@ -20,8 +20,9 @@ test_that("print_milestone(): each format has the key text", {
   for (fmt in names(out)) {
     expect_type(out[[fmt]], "character")
     expect_length(out[[fmt]], 1)
-    for (s in c("1701", "Halley", "contour map", "isogonic", "Physical",
-                "Statistics & Graphics", "Flatland")) {
+    aspect <- if (fmt == "html") "Statistics &amp; Graphics" else "Statistics & Graphics"
+    for (s in c("1701", "Halley", "contour map", "isogonic", "Physical", aspect,
+                "Flatland")) {
       expect_match(out[[fmt]], s, fixed = TRUE, info = paste(fmt, s))
     }
   }
@@ -30,6 +31,53 @@ test_that("print_milestone(): each format has the key text", {
   expect_match(out$md, "### References", fixed = TRUE)
   expect_match(out$html, '^<div id="milestone-53">')
   expect_match(out$html, "halley-map.jpg", fixed = TRUE)
+})
+
+test_that("print_milestone(result = 'md'): field lines are separate paragraphs", {
+  # Single newlines would run them together when rendered
+  capture.output(out <- print_milestone(53, result = "md"))
+  expect_match(out, "**Keywords:** contour map, isogonic\n\n**Subjects:** Physical\n\n**Aspects:**",
+               fixed = TRUE)
+  # with only one of them, no stray blank lines
+  capture.output(out <- print_milestone(53, result = "md", include = "subjects"))
+  expect_true(endsWith(out, "\n\n**Subjects:** Physical"))
+})
+
+test_that("HTML output escapes text, but keeps the entities still in the data", {
+  capture.output(out <- print_milestone(53, result = "html"))
+  expect_match(out, "Statistics &amp; Graphics", fixed = TRUE)
+  expect_no_match(out, "Statistics & Graphics", fixed = TRUE)
+
+  # Markup characters in a milestone's text
+  m <- milestone()
+  m <- m[m$mid == 53, ]
+  m$tag <- "<b>Maps & charts</b>"
+  m$description <- 'x < y, "quoted"'
+  capture.output(out <- print_milestone(m, result = "html", include = character()))
+  expect_match(out, "&lt;b&gt;Maps &amp; charts&lt;/b&gt;", fixed = TRUE)
+  expect_match(out, '<p>x &lt; y, "quoted"</p>', fixed = TRUE)
+  expect_no_match(out, "<b>", fixed = TRUE)
+
+  # An author name with an entity left in the data keeps it; a bare & in a reference is
+  # escaped
+  a <- authors()
+  a <- a[grepl("&egrave;", a$lname, fixed = TRUE), ][1, ]
+  capture.output(out <- print_author(a, result = "html"))
+  expect_match(out, "&egrave;", fixed = TRUE)
+  expect_no_match(out, "&amp;egrave;", fixed = TRUE)
+  r <- reference()
+  r <- r[grepl(" & ", r$author, fixed = TRUE), ][1, ]
+  capture.output(out <- print_reference(r, result = "html"))
+  expect_match(out, " &amp; ", fixed = TRUE)
+})
+
+test_that(".html_escape()", {
+  expect_equal(.html_escape("a < b > c & d"), "a &lt; b &gt; c &amp; d")
+  expect_equal(.html_escape("&eacute; &#039; &#x27; &amp;"), "&eacute; &#039; &#x27; &amp;")
+  expect_equal(.html_escape('say "hi"'), 'say "hi"')
+  expect_equal(.html_escape('a?x=1&y="2"', attr = TRUE), "a?x=1&amp;y=&quot;2&quot;")
+  expect_equal(.html_escape(c("&", NA)), c("&amp;", NA))
+  expect_equal(.html_escape(1:2), 1:2)
 })
 
 test_that("print_milestone(): 'markdown' is the same as 'md'", {

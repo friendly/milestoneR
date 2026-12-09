@@ -33,7 +33,9 @@
       Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
       
       **Keywords:** contour map, isogonic
+      
       **Subjects:** Physical
+      
       **Aspects:** Statistics & Graphics
       
       ### Media
@@ -59,7 +61,7 @@
           <p>Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)</p>
           <p><strong>Keywords:</strong> contour map, isogonic</p>
           <p><strong>Subjects:</strong> Physical</p>
-          <p><strong>Aspects:</strong> Statistics & Graphics</p>
+          <p><strong>Aspects:</strong> Statistics &amp; Graphics</p>
           <div class="media">
             <h3>Media</h3>
             <p><a href="http://www.nmm.ac.uk/collections/explore/object.cfm?ID=G201%3A1%2F1">National maritime museum, Halley magnetic chart</a>

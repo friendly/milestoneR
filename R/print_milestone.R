@@ -227,6 +227,7 @@ print_milestone <- function(ms,
 #' @noRd
 .format_html_milestone <- function(ms, include, show_images) {
   lines <- character()
+  ms <- .html_escape_df(ms)
 
   # Container div
   lines <- c(lines, paste0('<div id="milestone-', ms$mid, '">'))
@@ -245,7 +246,7 @@ print_milestone <- function(ms,
     authors <- get_milestone_authors(ms$mid)
     if (nrow(authors) > 0) {
       author_names <- paste(authors$givennames, authors$lname)
-      authors_html <- paste0('<span class="authors">', paste(author_names, collapse = ", "), '</span>')
+      authors_html <- paste0('<span class="authors">', .html_escape(paste(author_names, collapse = ", ")), '</span>')
       header_parts <- c(header_parts, authors_html)
     }
   }
@@ -273,7 +274,7 @@ print_milestone <- function(ms,
   if ("keywords" %in% include) {
     keywords <- get_milestone_keywords(ms$mid)
     if (nrow(keywords) > 0) {
-      lines <- c(lines, paste0('    <p><strong>Keywords:</strong> ', paste(keywords$keyword, collapse = ", "), '</p>'))
+      lines <- c(lines, paste0('    <p><strong>Keywords:</strong> ', .html_escape(paste(keywords$keyword, collapse = ", ")), '</p>'))
     }
   }
 
@@ -281,7 +282,7 @@ print_milestone <- function(ms,
   if ("subjects" %in% include) {
     subjects <- get_milestone_subjects(ms$mid)
     if (nrow(subjects) > 0) {
-      lines <- c(lines, paste0('    <p><strong>Subjects:</strong> ', paste(subjects$subject, collapse = ", "), '</p>'))
+      lines <- c(lines, paste0('    <p><strong>Subjects:</strong> ', .html_escape(paste(subjects$subject, collapse = ", ")), '</p>'))
     }
   }
 
@@ -289,7 +290,7 @@ print_milestone <- function(ms,
   if ("aspects" %in% include) {
     aspects <- get_milestone_aspects(ms$mid)
     if (nrow(aspects) > 0) {
-      lines <- c(lines, paste0('    <p><strong>Aspects:</strong> ', paste(aspects$aspect, collapse = ", "), '</p>'))
+      lines <- c(lines, paste0('    <p><strong>Aspects:</strong> ', .html_escape(paste(aspects$aspect, collapse = ", ")), '</p>'))
     }
   }
 
@@ -301,9 +302,10 @@ print_milestone <- function(ms,
       lines <- c(lines, '      <h3>Media</h3>')
       for (i in 1:nrow(media)) {
         if (!is.na(media$url[i])) {
-          lines <- c(lines, paste0('      <p><a href="', media$url[i], '">', media$title[i], '</a>'))
+          lines <- c(lines, paste0('      <p><a href="', .html_escape(media$url[i], attr = TRUE), '">',
+                                  .html_escape(media$title[i]), '</a>'))
           if (!is.na(media$caption[i])) {
-            lines <- c(lines, paste0(' - ', media$caption[i]))
+            lines <- c(lines, paste0(' - ', .html_escape(media$caption[i])))
           }
           lines <- c(lines, '</p>')
         }
@@ -367,16 +369,20 @@ print_milestone <- function(ms,
     lines <- c(lines, "")
   }
 
+  # Location, keywords, subjects, aspects: one paragraph each, so that they don't run
+  # together when the markdown is rendered
+  fields <- character()
+
   # Location
   if (!is.na(ms$location) && nchar(ms$location) > 0) {
-    lines <- c(lines, paste0("**Location:** ", ms$location))
+    fields <- c(fields, paste0("**Location:** ", ms$location))
   }
 
   # Keywords
   if ("keywords" %in% include) {
     keywords <- get_milestone_keywords(ms$mid)
     if (nrow(keywords) > 0) {
-      lines <- c(lines, paste0("**Keywords:** ", paste(keywords$keyword, collapse = ", ")))
+      fields <- c(fields, paste0("**Keywords:** ", paste(keywords$keyword, collapse = ", ")))
     }
   }
 
@@ -384,7 +390,7 @@ print_milestone <- function(ms,
   if ("subjects" %in% include) {
     subjects <- get_milestone_subjects(ms$mid)
     if (nrow(subjects) > 0) {
-      lines <- c(lines, paste0("**Subjects:** ", paste(subjects$subject, collapse = ", ")))
+      fields <- c(fields, paste0("**Subjects:** ", paste(subjects$subject, collapse = ", ")))
     }
   }
 
@@ -392,8 +398,12 @@ print_milestone <- function(ms,
   if ("aspects" %in% include) {
     aspects <- get_milestone_aspects(ms$mid)
     if (nrow(aspects) > 0) {
-      lines <- c(lines, paste0("**Aspects:** ", paste(aspects$aspect, collapse = ", ")))
+      fields <- c(fields, paste0("**Aspects:** ", paste(aspects$aspect, collapse = ", ")))
     }
+  }
+
+  if (length(fields) > 0) {
+    lines <- c(lines, paste(fields, collapse = "\n\n"))
   }
 
   # Media
@@ -566,6 +576,30 @@ print_milestone <- function(ms,
   text <- gsub("\\{", "{{", text, fixed = FALSE)
   text <- gsub("\\}", "}}", text, fixed = FALSE)
   text
+}
+
+
+#' Escape text for HTML
+#'
+#' Escapes `<`, `>` and any `&` that doesn't begin a character reference, so that the
+#' HTML entities still left in the data (e.g. `Lumi&egrave;re`) display correctly. With
+#' `attr = TRUE`, also escapes `"`, for use in an attribute value such as `href`.
+#' Non-character input is returned unchanged.
+#' @noRd
+.html_escape <- function(x, attr = FALSE) {
+  if (!is.character(x)) return(x)
+  x <- gsub("&(?!(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)", "&amp;", x, perl = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  x <- gsub(">", "&gt;", x, fixed = TRUE)
+  if (attr) x <- gsub('"', "&quot;", x, fixed = TRUE)
+  x
+}
+
+#' Escape the character columns of a data frame for HTML
+#' @noRd
+.html_escape_df <- function(d) {
+  d[] <- lapply(d, .html_escape)
+  d
 }
 
 

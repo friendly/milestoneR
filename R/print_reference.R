@@ -177,6 +177,7 @@ print_reference <- function(ref, result = c("text", "html", "md", "markdown", "b
 #' @noRd
 .format_html_reference <- function(ref) {
   parts <- character()
+  ref <- .html_escape_df(ref)
 
   # Author
   if (!is.na(ref$author) && ref$author != "NULL") {
