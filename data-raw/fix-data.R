@@ -91,6 +91,68 @@ left <- unlist(lapply(d[c("milestone", "author", "reference", "mediaitem")], fun
 if (length(left)) warning("HTML entities still left: ", paste(unique(left), collapse = " | "))
 
 
+# 4. Author birth and death dates ---------------------------------------------------
+# 24 authors had a birthdate or deathdate whose year disagreed with `lived` (found by
+# tests/testthat/test-data.R).
+#
+# 4a. 20 of them are dates from 2002-2012 whose parts were scrambled when stored: the
+#     stored day is the real two-digit year, the stored year (last two digits) the real
+#     month, and the stored month the real day. E.g. Mendeleev died 1907-02-02, stored as
+#     2002-02-07; Bertin died 2010-05-03, stored as 2005-03-10. Unscrambling, with the
+#     century from `lived`, gives the year in `lived` in all 20 cases. The day is not
+#     always recovered: for Kruskal and Cheysson the sources give a different day (below).
+#     Checked against sources (Wikipedia, MacTutor, Encyclopedia of Mathematics, NDB,
+#     obituaries) for Kruskal, Cheysson, Mayr, Biderman and Harman; the others agree with
+#     well-known dates.
+# 4b. 4 have a wrong digit or a wrong `lived`.
+#
+# Each row changes `field` of author `aid` from `old` to `new`, and only if it still
+# has the old value.
+
+author_fixes <- read.csv(text = "
+aid,field,old,new,note
+19,birthdate,2012-03-24,1924-12-03,Backus: 4a
+25,birthdate,2006-04-02,1902-06-04,Beck: 4a
+35,birthdate,2007-10-23,1923-07-10,Biderman: 4a
+53,birthdate,2007-01-23,1923-07-01,Chernoff: 4a
+77,birthdate,2005-01-26,1926-05-01,Ehrenberg: 4a
+131,birthdate,2006-05-13,1913-06-05,Harman (spelled Harmon in the data): 4a
+145,birthdate,2012-09-06,1906-12-09,Hopper: 4a
+286,birthdate,2007-01-03,1903-07-01,U.S. Bureau of the Census (moved to the Dept of Commerce and Labor 1903-07-01): 4a
+2,deathdate,2010-12-26,1926-10-12,Abbott: 4a
+32,deathdate,2007-07-22,1922-07-07,Bertillon: 4a
+34,deathdate,2005-03-10,2010-05-03,Bertin: 4a
+55,deathdate,2002-10-10,1910-02-07,Cheysson: 4a gives 1910-02-10; Wikipedia 7 Feb (a 1912 obituary in the Swiss statistical journal says 17 Feb)
+165,deathdate,2009-09-10,2010-09-19,Kruskal: 4a gives 2010-09-09; died 19 Sep 2010 (MacTutor; Princeton memorial)
+179,deathdate,2007-10-11,1911-07-10,Levasseur: 4a
+197,deathdate,2009-06-25,1925-09-06,Mayr: 4a
+202,deathdate,2002-02-07,1907-02-02,Mendeleev: 4a
+214,deathdate,2008-10-15,1915-08-10,Moseley: 4a
+216,deathdate,2005-08-04,1904-05-08,Muybridge: 4a
+292,deathdate,2004-04-23,1923-04-04,Venn: 4a
+294,deathdate,2010-02-02,2002-10-02,Von Foerster: 4a
+30,deathdate,1715-08-16,1705-08-16,Jacob Bernoulli: 4b; died 1705
+169,deathdate,1839-02-01,1938-02-01,Lallemand: 4b; died 1938
+215,birthdate,1829-09-29,1836-09-29,Mulhall: 4b; born 1836
+41,lived,1700-1733,1700-1773,Buache: 4b; died 1773 (deathdate 1773-01-27 is right)
+165,lived,1929-2010,1928-2010,Kruskal: 4b; born 1928-01-29 (MacTutor)
+", stringsAsFactors = FALSE, strip.white = TRUE)
+
+n_changed <- 0
+for (i in seq_len(nrow(author_fixes))) {
+  f <- author_fixes[i, ]
+  row <- which(d$author$aid == f$aid)
+  stopifnot(length(row) == 1)
+  cur <- as.character(d$author[[f$field]][row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop("author ", f$aid, " ", f$field, ": expected ", f$old, ", found ", cur)
+  d$author[[f$field]][row] <- if (inherits(d$author[[f$field]], "Date")) as.Date(f$new) else f$new
+  n_changed <- n_changed + 1
+}
+if (n_changed) log_fix("4. author dates", "author", n_changed)
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {
