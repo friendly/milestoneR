@@ -99,6 +99,7 @@ snapshots):
   and publisher show for any type that has them (about 70 references changed beyond the title
   style, mostly by adding the place of publication of old works typed as articles); no doubled period after
   "John, V." or "n.p."; cli gives `46(4)`, not `46. (4)`.
-- [ ] An edited volume with no author prints with nothing in front, e.g.
+- [x] An edited volume with no author prints with nothing in front, e.g.
   "(1981). *The Three Voyages ...*. (Ed. Thrower, N. J. W.)"; better to lead with the
-  editor, "Thrower, N. J. W. (Ed.) (1981)".
+  editor, "Thrower, N. J. W. (Ed.) (1981)". Fixed 2026-12-09: it leads with the editor(s),
+  "(Ed.)" or "(Eds.)"; test in `test-print.R`.

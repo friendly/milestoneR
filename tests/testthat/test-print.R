@@ -183,6 +183,13 @@ test_that("references show the same fields in every format, including cli", {
 
   # A chapter: "In:" before the book title (rid 279)
   for (o in fmt(279)) expect_match(o, "In: ", fixed = TRUE)
+
+  # An edited volume with no author leads with its editor(s) (rid 458; rid 478, two)
+  out <- fmt(458)
+  expect_match(out$text, "^Thrower, N. J. W. \\(Ed\\.\\)\\. \\(1981\\)")
+  expect_match(out$html, "^<strong>Thrower, N. J. W. \\(Ed\\.\\)</strong>")
+  for (o in out) expect_no_match(o, "(Ed. Thrower", fixed = TRUE)
+  expect_match(fmt(478)$text, "^R. Tomlinson & B. Petchenik \\(Eds\\.\\)")
 })
 
 test_that("md and html references agree for every reference, apart from markup", {
