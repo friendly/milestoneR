@@ -94,7 +94,8 @@ The survey scripts are throwaway; redo them as `dev/image-db/survey.R` when this
 4. **Rights.** For each image: the source (library, archive, book scan) and whether it can be
    republished. `Reference` covers part of this for 277 of the 390 unique records. Images
    from David Rumsey, Gallica, the Library of Congress and other public collections are
-   usually fine with credit; scans from modern books may not be.
+   usually fine with credit; scans from modern books may not be. Images with unclear status
+   stay in the collection, flagged "needs rights before further use".
 
 ## Plan (phases)
 

@@ -14,13 +14,22 @@ which is the easiest place to read one. In R, `print_milestone(mid)` shows one m
 
 216 milestones have images (`mediaitem()`), many of them small web versions. An older image
 collection (an IMatch database, now exported to CSV with the image files; access on
-request) has images linked to 168 of the milestones, often at higher resolution.
+request) has candidate images for 152 of the milestones, often at higher resolution.
 
 **Task:** for each of those milestones, compare the current image(s) with the candidates from
 the old collection and judge whether a candidate is a real improvement: higher resolution,
-a better scan, the whole graphic rather than a detail. A script will produce the starting
-table (milestone, current images, candidates, pixel sizes); the work is judging the images
-by eye and adding a decision and a short note.
+a better scan, the whole graphic rather than a detail. The work is judging the images by eye
+and adding a decision and a short note.
+
+**Ready (2026-12-09):** a "task 1 kit", shared by Dropbox link (ask Michael): the starting
+table `task1-candidates.csv` (414 candidate images for 152 milestones, with the current
+images and pixel sizes), and a folder per milestone with its current and candidate images
+side by side; its `README.md` explains the columns and suggests values for `decision`.
+Made by `dev/make-image-review-kit.R`.
+
+This is a big job, and can be done in stages. Some way of keeping track of what has been done,
+what's unnecessary or a new image would be too large, ... should be created in `issues/` for tracking this work.
+See: How to record results (below)
 
 ## 2. Find images for milestones that have none
 
@@ -34,13 +43,14 @@ graphic; note those, rather than force an image.
 
 ## 3. Sources and rights for the images
 
-Before images are published in a new home (a GitHub repository, and an archived copy on
-Zenodo), each needs a known source and permission to republish. Images from public
-collections are usually fine with credit; scans from modern books may not be.
+Each image should have a known source and terms of reuse. Images from public collections
+are usually fine with credit; scans from modern books may not be. An image whose status is
+unclear stays in the Milestones collection, flagged "needs rights before further use"
+(e.g. before it is republished elsewhere or in print).
 
 **Task:** for each image chosen in tasks 1 and 2, record the source (collection, item URL or
-call number, or book and page) and the terms of reuse (public domain, a licence, or
-"needs permission").
+call number, or book and page) and the terms of reuse (public domain, a licence), or flag
+it "needs rights before further use".
 
 ## 4. A country for each milestone
 
@@ -54,9 +64,10 @@ first) to every milestone, including the 29, from the description and references
 
 Small problems found so far, a list to work through and to add to:
 
-- References that don't belong to their milestone. Abbott's *Flatland* (1884), wrongly
-  listed for Halley's 1701 contour map and two others, has been fixed; there may be more
-  like it.
+- References that don't belong to their milestone. Abbott's *Flatland* (1884) was wrongly
+  listed for Halley's 1701 contour map and two others, through a bug in the old admin pages;
+  all its cases are fixed, and the lost references restored (see `dev/data-fixes.md`).
+  Other wrong references, from other causes, may remain.
 
 (Fixed in December 2026: leftover HTML codes in the text, author birth and death dates, and
 the old image-collection keys `150Ptolemy` and `1989Wills`, which are the milestones now
@@ -64,6 +75,11 @@ keyed `90Ptolemy` and `1989Craig`.)
 
 **Task:** report each problem with the milestone key and the proposed fix, rather than editing
 the data files directly.
+
+**Status**: These have largely been resolved (2026-12-09, merged into `master` in commit
+3cdc099; details in `dev/data-fixes.md`), except for the 37 references that no milestone
+cites. Some may be lost links, others were probably kept for a reason; they are left for
+now (a planned `uncited-refs` branch).
 
 ## How to record results
 
