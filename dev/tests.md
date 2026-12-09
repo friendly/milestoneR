@@ -43,8 +43,9 @@ Data (see also `issues/TASKS.md`, Data):
   which are not in `authors()`. Dropped authors, or missing rows?
 - [ ] `milestone2subject` and `milestone2aspect` each have a row for mid 297, which is not in
   `milestone()`, with id 0 (the orphan rows already noted in TASKS).
-- [ ] `milestone2aspect` has duplicate rows: mid 58 (Technology) and mid 201
-  (Statistics & Graphics) appear twice.
+- [ ] Duplicate rows in link tables: `milestone2aspect` mid 58 (Technology) and 201
+  (Statistics & Graphics); `milestone2reference` mid 149 (rid 382) and 152 (rid 402);
+  `milestone2keyword` mid 107 (crime), 203 (nomogram), 229 (biplot), 273 (table lens).
 - [ ] mid 202 has no aspect.
 - [ ] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
 
