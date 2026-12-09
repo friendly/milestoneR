@@ -162,6 +162,7 @@ table,id,field,old,new,note
 author,165,birthdate,NA,1928-01-29,Kruskal: born 29 Jan 1928 (MacTutor)
 author,131,lname,Harmon,Harman,Harry H. Harman (Wikipedia; Psychometrika obituary 1977)
 author,131,lnames,Harmon,Harman,(same)
+author,131,deathdate,NA,1976-06-08,Harman: died 8 Jun 1976 in Princeton (Wikipedia; Psychometrika obituary 1977)
 mediaitem,341,title,Harry Harmon portrait,Harry Harman portrait,(same)
 ", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
    colClasses = "character")
