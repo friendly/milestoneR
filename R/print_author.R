@@ -159,6 +159,7 @@ print_author <- function(aut, result = c("text", "html", "md", "markdown")) {
 #' @noRd
 .format_html_author <- function(aut) {
   parts <- character()
+  aut <- .html_escape_df(aut)
 
   # Construct full name
   name_parts <- character()

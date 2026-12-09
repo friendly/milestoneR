@@ -227,6 +227,7 @@ print_milestone <- function(ms,
 #' @noRd
 .format_html_milestone <- function(ms, include, show_images) {
   lines <- character()
+  ms <- .html_escape_df(ms)
 
   # Container div
   lines <- c(lines, paste0('<div id="milestone-', ms$mid, '">'))
@@ -245,7 +246,7 @@ print_milestone <- function(ms,
     authors <- get_milestone_authors(ms$mid)
     if (nrow(authors) > 0) {
       author_names <- paste(authors$givennames, authors$lname)
-      authors_html <- paste0('<span class="authors">', paste(author_names, collapse = ", "), '</span>')
+      authors_html <- paste0('<span class="authors">', .html_escape(paste(author_names, collapse = ", ")), '</span>')
       header_parts <- c(header_parts, authors_html)
     }
   }
@@ -273,7 +274,7 @@ print_milestone <- function(ms,
   if ("keywords" %in% include) {
     keywords <- get_milestone_keywords(ms$mid)
     if (nrow(keywords) > 0) {
-      lines <- c(lines, paste0('    <p><strong>Keywords:</strong> ', paste(keywords$keyword, collapse = ", "), '</p>'))
+      lines <- c(lines, paste0('    <p><strong>Keywords:</strong> ', .html_escape(paste(keywords$keyword, collapse = ", ")), '</p>'))
     }
   }
 
@@ -281,7 +282,7 @@ print_milestone <- function(ms,
   if ("subjects" %in% include) {
     subjects <- get_milestone_subjects(ms$mid)
     if (nrow(subjects) > 0) {
-      lines <- c(lines, paste0('    <p><strong>Subjects:</strong> ', paste(subjects$subject, collapse = ", "), '</p>'))
+      lines <- c(lines, paste0('    <p><strong>Subjects:</strong> ', .html_escape(paste(subjects$subject, collapse = ", ")), '</p>'))
     }
   }
 
@@ -289,7 +290,7 @@ print_milestone <- function(ms,
   if ("aspects" %in% include) {
     aspects <- get_milestone_aspects(ms$mid)
     if (nrow(aspects) > 0) {
-      lines <- c(lines, paste0('    <p><strong>Aspects:</strong> ', paste(aspects$aspect, collapse = ", "), '</p>'))
+      lines <- c(lines, paste0('    <p><strong>Aspects:</strong> ', .html_escape(paste(aspects$aspect, collapse = ", ")), '</p>'))
     }
   }
 
@@ -301,9 +302,10 @@ print_milestone <- function(ms,
       lines <- c(lines, '      <h3>Media</h3>')
       for (i in 1:nrow(media)) {
         if (!is.na(media$url[i])) {
-          lines <- c(lines, paste0('      <p><a href="', media$url[i], '">', media$title[i], '</a>'))
+          lines <- c(lines, paste0('      <p><a href="', .html_escape(media$url[i], attr = TRUE), '">',
+                                  .html_escape(media$title[i]), '</a>'))
           if (!is.na(media$caption[i])) {
-            lines <- c(lines, paste0(' - ', media$caption[i]))
+            lines <- c(lines, paste0(' - ', .html_escape(media$caption[i])))
           }
           lines <- c(lines, '</p>')
         }
@@ -367,16 +369,20 @@ print_milestone <- function(ms,
     lines <- c(lines, "")
   }
 
+  # Location, keywords, subjects, aspects: one paragraph each, so that they don't run
+  # together when the markdown is rendered
+  fields <- character()
+
   # Location
   if (!is.na(ms$location) && nchar(ms$location) > 0) {
-    lines <- c(lines, paste0("**Location:** ", ms$location))
+    fields <- c(fields, paste0("**Location:** ", ms$location))
   }
 
   # Keywords
   if ("keywords" %in% include) {
     keywords <- get_milestone_keywords(ms$mid)
     if (nrow(keywords) > 0) {
-      lines <- c(lines, paste0("**Keywords:** ", paste(keywords$keyword, collapse = ", ")))
+      fields <- c(fields, paste0("**Keywords:** ", paste(keywords$keyword, collapse = ", ")))
     }
   }
 
@@ -384,7 +390,7 @@ print_milestone <- function(ms,
   if ("subjects" %in% include) {
     subjects <- get_milestone_subjects(ms$mid)
     if (nrow(subjects) > 0) {
-      lines <- c(lines, paste0("**Subjects:** ", paste(subjects$subject, collapse = ", ")))
+      fields <- c(fields, paste0("**Subjects:** ", paste(subjects$subject, collapse = ", ")))
     }
   }
 
@@ -392,8 +398,12 @@ print_milestone <- function(ms,
   if ("aspects" %in% include) {
     aspects <- get_milestone_aspects(ms$mid)
     if (nrow(aspects) > 0) {
-      lines <- c(lines, paste0("**Aspects:** ", paste(aspects$aspect, collapse = ", ")))
+      fields <- c(fields, paste0("**Aspects:** ", paste(aspects$aspect, collapse = ", ")))
     }
+  }
+
+  if (length(fields) > 0) {
+    lines <- c(lines, paste(fields, collapse = "\n\n"))
   }
 
   # Media
@@ -569,83 +579,36 @@ print_milestone <- function(ms,
 }
 
 
+#' Escape text for HTML
+#'
+#' Escapes `<`, `>` and any `&` that doesn't begin a character reference, so that the
+#' HTML entities still left in the data (e.g. `Lumi&egrave;re`) display correctly. With
+#' `attr = TRUE`, also escapes `"`, for use in an attribute value such as `href`.
+#' Non-character input is returned unchanged.
+#' @noRd
+.html_escape <- function(x, attr = FALSE) {
+  if (!is.character(x)) return(x)
+  x <- gsub("&(?!(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)", "&amp;", x, perl = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  x <- gsub(">", "&gt;", x, fixed = TRUE)
+  if (attr) x <- gsub('"', "&quot;", x, fixed = TRUE)
+  x
+}
+
+#' Escape the character columns of a data frame for HTML
+#' @noRd
+.html_escape_df <- function(d) {
+  d[] <- lapply(d, .html_escape)
+  d
+}
+
+
 #' Format a reference for CLI output
 #' @noRd
 .format_cli_reference <- function(ref) {
-  parts <- character()
-
-  # Author (bold)
-  if (!is.na(ref$author) && nchar(ref$author) > 0) {
-    author_safe <- .cli_escape(ref$author)
-    parts <- c(parts, paste0("{.strong ", author_safe, "}"))
-  }
-
-  # Year
-  if (!is.na(ref$year) && nchar(ref$year) > 0) {
-    parts <- c(parts, paste0("(", ref$year, ")"))
-  }
-
-  # Title and container (journal/booktitle)
-  # For articles/chapters: "Title" in container
-  # For books: Title (italics)
-  is_part <- !is.na(ref$type) && ref$type %in% c("article", "inproceedings", "incollection")
-
-  if (!is.na(ref$title) && nchar(ref$title) > 0) {
-    title_safe <- .cli_escape(ref$title)
-    if (is_part) {
-      # Article/chapter title in quotes
-      parts <- c(parts, paste0('"', title_safe, '"'))
-    } else {
-      # Book title in italics
-      parts <- c(parts, paste0("{.emph ", title_safe, "}"))
-    }
-  }
-
-  # Journal/Booktitle (only for articles/chapters, or if different from title)
-  if (!is.na(ref$journal) && nchar(ref$journal) > 0) {
-    journal_safe <- .cli_escape(ref$journal)
-    parts <- c(parts, paste0("{.emph ", journal_safe, "}"))
-  } else if (!is.na(ref$booktitle) && nchar(ref$booktitle) > 0) {
-    # Only add booktitle if it's different from title (avoid duplication)
-    if (is.na(ref$title) || ref$booktitle != ref$title) {
-      booktitle_safe <- .cli_escape(ref$booktitle)
-      parts <- c(parts, paste0("{.emph ", booktitle_safe, "}"))
-    }
-  }
-
-  # Volume
-  if (!is.na(ref$volume) && nchar(ref$volume) > 0) {
-    parts <- c(parts, ref$volume)
-  }
-
-  # Number
-  if (!is.na(ref$number) && nchar(ref$number) > 0) {
-    parts <- c(parts, paste0("(", ref$number, ")"))
-  }
-
-  # Pages
-  if (!is.na(ref$pages) && nchar(ref$pages) > 0) {
-    parts <- c(parts, paste0("pp. ", ref$pages))
-  }
-
-  # Publisher
-  if (!is.na(ref$publisher) && nchar(ref$publisher) > 0) {
-    pub_str <- ref$publisher
-    # Add address if available
-    if (!is.na(ref$address) && nchar(ref$address) > 0) {
-      pub_str <- paste0(ref$address, ": ", pub_str)
-    }
-    parts <- c(parts, pub_str)
-  }
-
-  # Note (in brackets)
-  # Escape curly braces to prevent cli from trying to parse them
-  if (!is.na(ref$note) && nchar(ref$note) > 0) {
-    note_escaped <- gsub("\\{", "{{", ref$note, fixed = FALSE)
-    note_escaped <- gsub("\\}", "}}", note_escaped, fixed = FALSE)
-    parts <- c(parts, paste0("[", note_escaped, "]"))
-  }
-
-  # Combine all parts
-  paste(parts, collapse = ". ")
+  # escape { and } in every text field, so cli doesn't try to interpolate them
+  ref[] <- lapply(ref, function(x) if (is.character(x)) .cli_escape(x) else x)
+  .format_reference_with(ref,
+                         strong = function(x) paste0("{.strong ", x, "}"),
+                         emph = function(x) paste0("{.emph ", x, "}"))
 }
