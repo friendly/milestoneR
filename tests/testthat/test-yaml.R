@@ -5,7 +5,7 @@
 # white space, ISO dates, cleaned lname, de-duplicated link rows, links to missing authors
 # and vocabulary ids dropped, and miid renumbered.
 
-# Warnings that export may give for known data problems (dev/tests.md), as regular
+# Warnings that export may give for known data problems (dev/data-fixes.md), as regular
 # expressions. None since the fixes in data-raw/fix-data.R (2026-12-09); any warning now
 # means a new problem, and the test fails.
 known_export_warnings <- character(0)

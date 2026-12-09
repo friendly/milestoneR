@@ -6,7 +6,8 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   epochs, the `get_milestone_*()` and `search_*()` functions, the YAML round trip
   (`export_milestones_yaml()` / `read_milestones_yaml()`), and printing, with snapshot tests
   of the printed output. Known problems in the data are listed in the tests, so that any new
-  one makes them fail; the list, and other problems found, are in `dev/tests.md`.
+  one makes them fail. Problems found are listed in `dev/tests.md` (functions) and
+  `dev/data-fixes.md` (data).
 
 * `export_milestones_yaml(overwrite = TRUE)` now removes milestone files left from an earlier
   export that are no longer in the data, e.g. the file under a milestone's old slug when the

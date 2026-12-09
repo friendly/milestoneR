@@ -1,6 +1,6 @@
 # Data integrity: the 12 tables returned by the accessor functions.
 #
-# Known problems (dev/tests.md) are listed here, so that these tests pass now but fail on
+# Known problems (dev/data-fixes.md) are listed here, so that these tests pass now but fail on
 # any new problem. Remove an entry when its problem is fixed.
 
 known <- list(

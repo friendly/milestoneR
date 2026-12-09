@@ -2,7 +2,7 @@
 # are built from the database .csv files by the read_*.R scripts in this folder.
 #
 # Each fix is a numbered section: what was wrong, how it was found (most by the tests in
-# tests/testthat/test-data.R; see dev/tests.md), and the change. The script is idempotent:
+# tests/testthat/test-data.R; see dev/data-fixes.md), and the change. The script is idempotent:
 # running it again changes nothing. Only tables that change are saved.
 #
 # After running it:
