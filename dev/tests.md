@@ -1,12 +1,10 @@
 # Tests for milestoneR
 
-Notes on adding a testthat suite. The package had no tests before this. The work is on the
-`tests` branch, so that `master` stays as submitted to CRAN (0.4.2); merge it after CRAN
-accepts the package. Tracked in `issues/TASKS.md`.
+Notes on adding a testthat suite. The package had no tests before this. The work was done on
+the `tests` branch and merged into `master` on 2026-12-09, in the development version
+0.4.2.9000 (0.4.2 as submitted to CRAN is tagged `v0.4.2`). Tracked in `issues/TASKS.md`.
 
 ## Running the tests
-
-On the `tests` branch (`git switch tests`):
 
 - `devtools::test()`, or in RStudio *Build → Test Package* (Ctrl+Shift+T): runs all tests.
 - `devtools::test(filter = "epochs")`: runs one file, `tests/testthat/test-epochs.R`.

@@ -101,8 +101,11 @@ the widget packages in `Suggests`, and use them only if they're installed.
 
 ### Tests
 
-- [ ] (2026-12-08) testthat suite on the `tests` branch; merge after CRAN accepts 0.4.2.
-  Plan, how to run them, and the problems found so far: `dev/tests.md`.
+- [x] (2026-12-09) testthat suite (data, epochs, lookup and search, YAML round trip,
+  printing) merged into `master` in 0.4.2.9000, with fixes to md, html and reference
+  printing. Plan, how to run them, and the problems found so far: `dev/tests.md`.
+- [ ] Data pass: fix the data problems the tests found (`dev/tests.md`), on a separate
+  branch; update the `known` lists and row counts in `test-data.R` as each is fixed.
 
 ### Release
 
@@ -111,6 +114,12 @@ the widget packages in `Suggests`, and use them only if they're installed.
   planning documents until then, so any fix CRAN asks for starts from the submitted code.
   Final checks: local `R CMD check --as-cran` 0/0/0; win-builder (R-devel) 1 NOTE (new
   submission; the names 'Sigal', 'Harnanansingh').
+- [x] (2026-12-09) Changed plan: development continues on `master` as 0.4.2.9000, with
+  small, tested changes, instead of waiting for the CRAN review. The submitted code is tagged
+  `v0.4.2` (commit `d1cb3c6`, checked against the tarball in CRAN `incoming/newbies/`). If
+  CRAN asks for changes, resubmit as a new version (0.4.3), made from `v0.4.2` or from
+  `master`, depending on what has changed by then. Before any submission: win-builder and
+  R-hub (no GitHub Actions for now).
 - [x] (2026-12-01) CRAN incoming pretest passed: Windows and Debian, each 1 NOTE (the same
   as above). Now waiting for CRAN's manual checks for new submissions.
   <https://win-builder.r-project.org/incoming_pretest/milestoneR_0.4.2_20261201_032024/>
