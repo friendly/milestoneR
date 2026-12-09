@@ -99,6 +99,11 @@ the widget packages in `Suggests`, and use them only if they're installed.
   do: describe how the epochs are shown (shaded bands, with tooltips giving each epoch's
   description).
 
+### Tests
+
+- [ ] (2026-12-08) testthat suite on the `tests` branch; merge after CRAN accepts 0.4.2.
+  Plan, how to run them, and the problems found so far: `dev/tests.md`.
+
 ### Release
 
 - [x] (2026-11-30) **Submitted 0.4.2 to CRAN (first submission)**, confirmed by email.
