@@ -44,7 +44,7 @@ problem; remove each entry when its problem is fixed.
 
 Data (see also `issues/TASKS.md`, Data):
 
-- [ ] `milestone2author` links 17 rows to `aid` 1 (16 milestones) and `aid` 45 (mid 237),
+- [ ] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
   which are not in `authors()`. Dropped authors, or missing rows?
 - [ ] `milestone2subject` and `milestone2aspect` each have a row for mid 297, which is not in
   `milestone()`, with id 0 (the orphan rows already noted in TASKS).
