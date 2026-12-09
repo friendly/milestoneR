@@ -155,6 +155,51 @@ test_that("print_reference(): formats, BibTeX, and lookup by rid", {
   expect_error(print_reference(99999), "not found")
 })
 
+test_that("references show the same fields in every format, including cli", {
+  r <- reference()
+  fmt <- function(rid) {
+    x <- r[r$rid == rid, ]
+    list(text = .format_text_reference(x), md = .format_markdown_reference(x),
+         html = .format_html_reference(x), cli = .format_cli_reference(x))
+  }
+
+  # Halley 1701 (rid 290): an article with a publisher and address, but no journal
+  for (o in fmt(290)) expect_match(o, "London: Author", fixed = TRUE)
+
+  # A book title is in italics, not in quotes (Flatland, rid 365)
+  out <- fmt(365)
+  expect_match(out$text, "_Flatland: A Romance of Many Dimensions_", fixed = TRUE)
+  expect_match(out$md, "*Flatland: A Romance of Many Dimensions*", fixed = TRUE)
+  expect_match(out$html, "<em>Flatland: A Romance of Many Dimensions</em>", fixed = TRUE)
+  expect_match(out$cli, "{.emph Flatland: A Romance of Many Dimensions}", fixed = TRUE)
+  for (o in out) expect_no_match(o, '"Flatland', fixed = TRUE)
+
+  # An article: title in quotes, journal in italics, volume(number); an author ending in
+  # a period doesn't get a second one (rid 364, "John, V.")
+  for (o in fmt(364)) {
+    expect_match(o, '"Statistik - Eine Etymologisch Skizze"', fixed = TRUE)
+    expect_match(o, "46(4). pp. 656-679", fixed = TRUE)
+    expect_no_match(o, "..", fixed = TRUE)
+  }
+
+  # A chapter: "In:" before the book title (rid 279)
+  for (o in fmt(279)) expect_match(o, "In: ", fixed = TRUE)
+})
+
+test_that("md and html references agree for every reference, apart from markup", {
+  r <- reference()
+  strip_md <- function(x) gsub("*", "", x, fixed = TRUE)
+  strip_html <- function(x) {
+    x <- gsub("<[^>]+>", "", x)
+    x <- gsub("&lt;", "<", x, fixed = TRUE)
+    x <- gsub("&gt;", ">", x, fixed = TRUE)
+    gsub("&amp;", "&", x, fixed = TRUE)
+  }
+  md <- vapply(seq_len(nrow(r)), function(i) .format_markdown_reference(r[i, ]), "")
+  html <- vapply(seq_len(nrow(r)), function(i) .format_html_reference(r[i, ]), "")
+  expect_equal(r$rid[strip_md(md) != strip_html(html)], numeric(0))
+})
+
 test_that("print method for epochs", {
   expect_output(print(define_epochs()), "Number of epochs: 8")
   expect_output(print(define_epochs()), "1850-1900: Golden Age", fixed = TRUE)
