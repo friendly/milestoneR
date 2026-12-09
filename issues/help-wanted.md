@@ -57,8 +57,6 @@ Small problems found so far, a list to work through and to add to:
 - References that don't belong to their milestone. Abbott's *Flatland* (1884), wrongly
   listed for Halley's 1701 contour map and two others, has been fixed; there may be more
   like it.
-- Dates that look wrong, e.g. Ptolemy's latitude/longitude milestone (`90Ptolemy`) is dated
-  90; his *Geography* is usually dated about AD 150.
 
 (Fixed in December 2026: leftover HTML codes in the text, author birth and death dates, and
 the old image-collection keys `150Ptolemy` and `1989Wills`, which are the milestones now

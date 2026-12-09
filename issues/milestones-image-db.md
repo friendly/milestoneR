@@ -48,7 +48,8 @@ There are two ways to link an IMatch record to a milestone:
   same as the file names in `data-raw/yaml/milestones/` (e.g. `1836Angeville.yaml`). Of the
   141 distinct anchors, 139 match a YAML file; the two that don't are `150Ptolemy` and
   `1989Wills`. Both are renamed milestones (checked 2026-12-09): `150Ptolemy` is
-  `90Ptolemy` (mid 8; same caption, same `ptolemy-map.jpg`), and `1989Wills` is
+  `90Ptolemy` (mid 8; same caption, same `ptolemy-map.jpg`; the old static gallery dated it
+  150, the database deliberately as the range 90-150), and `1989Wills` is
   `1989Craig` (mid 262, "Interactive maps"; same caption, same `Regard2.jpg`). Map them
   when matching.
 - **`BibtexKey`.** 1,142 records have one; of 237 distinct keys, 109 are in

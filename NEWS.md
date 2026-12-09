@@ -8,26 +8,12 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   of the printed output. Known problems in the data are listed in the tests, so that any new
   one makes them fail; the list, and other problems found, are in `dev/tests.md`.
 
-* Data corrections, made by a script, `data-raw/fix-data.R`, that runs after the tables are
-  built from the database files: duplicate rows dropped from `milestone2aspect` (2),
-  `milestone2reference` (2) and `milestone2keyword` (4); rows for a draft milestone (mid
-  297) dropped from `milestone2subject` and `milestone2aspect`; HTML entities left in 17
-  text fields decoded (e.g. author names "Lumi&egrave;re", "S&uuml;ssmilch" are now
-  "Lumière", "Süssmilch"); birth and death dates of 24 authors corrected (e.g. Abbott's
-  death date was 2010-12-26; it is 1926-10-12); "Harmon" corrected to Harry H. Harman; links to authors that don't exist removed
-  (author unknown) or corrected (e.g. "1933Neurath" now has Otto Neurath as its author);
-  "1927Thurstone" given the aspect Statistics & Graphics; a new author, the International
-  Statistical Congress, for "1857ISI" and "1857aISI"; Abbott's *Flatland* removed as a
-  reference of three milestones it doesn't belong to; a duplicate reference (d'Ocagne 1885)
-  dropped; the slug "1944Harmon" is now "1944Harman". The YAML files in `data-raw/yaml/` are
-  re-exported to match.
-
 * `print_milestone(result = "md")`: the Location, Keywords, Subjects and Aspects lines are
   now separate paragraphs, so they no longer run together when the markdown is rendered.
 
 * HTML output of `print_milestone()`, `print_author()` and `print_reference()` now escapes
-  `<`, `>` and `&` in the text (e.g. `Statistics &amp; Graphics`). HTML entities still in
-  the data, such as `Lumi&egrave;re`, are kept as they are.
+  `<`, `>` and `&` in the text (e.g. `Statistics &amp; Graphics`). HTML entities in the
+  text, such as `&egrave;`, are kept as they are.
 
 * References are printed the same way in every format (`"text"`, `"md"`, `"html"`, and in
   `print_milestone(result = "cli")`), differing only in markup: an article or chapter title
@@ -36,6 +22,46 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   the note. Place and publisher are now shown for every type of reference that has them
   (before, not for articles), and a part ending in a period (e.g. an author "John, V.") no
   longer gets a second one.
+
+### Data fixes
+
+The corrections are made by a script, `data-raw/fix-data.R`, which runs after the tables
+are built from the database files; each fix there gives the old and new values and the
+reason or source. The YAML files in `data-raw/yaml/` are re-exported to match. The fixes
+apply equally to the database behind the Milestones website.
+
+* Duplicate rows dropped from the link tables: `milestone2aspect` (mids 58, 201),
+  `milestone2reference` (mids 149, 152) and `milestone2keyword` (mids 107, 203, 229, 273).
+
+* Rows for mid 297, an empty draft that is not in `milestone()`, dropped from
+  `milestone2subject` and `milestone2aspect`.
+
+* HTML entities left in 17 text fields decoded, e.g. the author names "Lumi&egrave;re" and
+  "S&uuml;ssmilch" are now "Lumière" and "Süssmilch".
+
+* Birth or death dates of 24 authors corrected. 20 were real dates whose parts had been
+  scrambled when stored (e.g. Abbott's death date was 2010-12-26; it is 1926-10-12); the
+  others had a wrong digit (Jacob Bernoulli, Lallemand, Mulhall) or a wrong `lived`
+  (Buache, Kruskal). Kruskal's birth date and Harman's death date added.
+
+* "Harmon" corrected to Harry H. Harman (author, media title, and the slug, now
+  "1944Harman").
+
+* Links to authors that don't exist (`aid` 1, "Unknown", and `aid` 45) removed where the
+  author is unknown (11 milestones), or corrected: "1933Neurath" and "1798Senefelder" now
+  have Otto Neurath and Aloys Senefelder as authors, and "1975Census" the U.S. Bureau of the
+  Census.
+
+* New author, the International Statistical Congress (1853-1876), for "1857ISI" and
+  "1857aISI".
+
+* "1927Thurstone" had no aspect; now Statistics & Graphics.
+
+* Abbott's *Flatland* (1884) removed as a reference of "1701Halley", "1798Senefelder" and
+  "1960sFisher", where it doesn't belong.
+
+* A duplicate reference dropped: d'Ocagne (1885) was entered twice, with the same BibTeX
+  key.
 
 ## Version 0.4.2
 
