@@ -15,6 +15,11 @@ On the `tests` branch (`git switch tests`):
 Setup was `usethis::use_testthat(3)`: `testthat (>= 3.0.0)` in `Suggests`,
 `Config/testthat/edition: 3`, and `tests/testthat.R`.
 
+## Status
+
+- 2026-12-08: steps 1–3 done on `tests` (`test-data.R`, `test-epochs.R`, `test-helpers.R`,
+  `test-search.R`): 175 pass, 1 skipped (the `get_epoch()` question below).
+
 ## Plan, in order
 
 1. **Data integrity** (`test-data.R`). The 12 tables have the expected columns and row
@@ -58,3 +63,10 @@ Epochs:
   `breaks` and `labels` and returns the default epochs. Warn, or set `style = "custom"`
   when `breaks` is given?
 - [ ] `get_epoch("x", e)` gives `NA` with a coercion warning; an error might be clearer.
+
+Lookup and search:
+
+- [ ] For a mid with nothing linked, `get_milestone_authors()`, `_references()` and
+  `_media()` return `data.frame()` (no columns), but `_keywords()`, `_subjects()` and
+  `_aspects()` return a 0-row table with the usual columns. Better the same for all: the
+  0-row table, so code that uses the columns still works.
