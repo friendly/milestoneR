@@ -14,6 +14,10 @@ known <- list(
                  milestone2keyword = c(107, 203, 229, 273)),
   # milestones with no aspect
   no_aspect_mid = 202,
+  # authors whose birthdate or deathdate year disagrees with lived (most of the wrong
+  # dates are 2002-2012: edit timestamps?)
+  bad_dates_aid = c(2, 19, 25, 30, 32, 34, 35, 41, 53, 55, 77, 131, 145, 165, 169, 179,
+                    197, 202, 214, 215, 216, 286, 292, 294),
   # number of text cells with HTML entities, by table
   entities = c(author = 6, mediaitem = 9, milestone = 1, reference = 1)
 )
@@ -148,4 +152,15 @@ test_that("text fields have no new HTML entities", {
     allowed <- if (tab %in% names(known$entities)) known$entities[[tab]] else 0
     expect_lte(n, allowed, label = paste("entities in", tab))
   }
+})
+
+test_that("author birth and death dates agree with lived", {
+  a <- tables$author
+  year <- function(x) suppressWarnings(as.numeric(substr(x, 1, 4)))
+  lived <- strsplit(ifelse(is.na(a$lived), "", a$lived), "-")
+  lived_from <- suppressWarnings(as.numeric(vapply(lived, `[`, "", 1)))
+  lived_to <- suppressWarnings(as.numeric(vapply(lived, `[`, "", 2)))
+  bad <- (!is.na(year(a$birthdate)) & !is.na(lived_from) & year(a$birthdate) != lived_from) |
+    (!is.na(year(a$deathdate)) & !is.na(lived_to) & year(a$deathdate) != lived_to)
+  expect_in(a$aid[bad], known$bad_dates_aid)
 })
