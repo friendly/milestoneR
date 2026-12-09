@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,7 @@
 </h1>
 </div>
 <!-- explicit version number now dynamic -->
-<p>Version 0.4.2; documentation built for <code>pkgdown</code> 2026-11-30</p>
+<p>Version 0.4.2.9000; documentation built for <code>pkgdown</code> 2026-12-09</p>
 <p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in the <a href="https://www.datavis.ca/milestones/" class="external-link">Milestones website</a>, and other applications on that site, such as the <a href="https://www.datavis.ca/milestones-cal/" class="external-link">Milestones Calendar</a>. The technical details are described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2008a).</p>
 <ul>
 <li><p>To do this, I document what we have done to create a database comprised of important events in this history, combined with source images, external links, references, etc. to make this useful for further research.</p></li>
@@ -87,6 +87,11 @@
 <li><a href="https://www.datavis.ca/milestones/index.php?page=related" class="external-link">Related resources</a></li>
 <li>A search of the milestones, e.g. for <a href="https://www.datavis.ca/milestones/index.php?query=Playfair" class="external-link">Playfair</a> (see <code><a href="articles/finding-graphs.html">vignette("finding-graphs")</a></code> for how to do this in R)</li>
 </ul>
+<div class="section level3">
+<h3 id="dev-note">Dev Note<a class="anchor" aria-label="anchor" href="#dev-note"></a>
+</h3>
+<p>Version 0.4.2 was submitted to CRAN on 2026-11-30 and is awaiting manual checks as a new (“newbie”) package. Since then, the development version has added tests and a number of fixes to the data; see <a href="https://github.com/friendly/milestoneR/blob/master/NEWS.md" class="external-link">NEWS.md</a>.</p>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -287,8 +292,8 @@ Milestones database schema
 <span><span class="co">#&gt;   - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; References:</span></span>
-<span><span class="co">#&gt;   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"</span></span>
-<span><span class="co">#&gt;   - Abbott, Edwin A. (1884). "Flatland: A Romance of Many Dimensions". Cutchogue, NY: Buccaneer Books. [(1976 reprint of the 1884 edition)]</span></span></code></pre></div>
+<span><span class="co">#&gt;   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</span></span>
+<span><span class="co">#&gt;   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="working-with-references">Working with references<a class="anchor" aria-label="anchor" href="#working-with-references"></a>
 </h3>
@@ -300,16 +305,16 @@ Milestones database schema
 <span><span class="va">refs</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">rid</span>, <span class="va">bibtexkey</span>, <span class="va">author</span>, <span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   rid   bibtexkey          author year</span></span>
-<span><span class="co">#&gt; 1 290 Halley:1701  Halley, Edmund 1701</span></span>
-<span><span class="co">#&gt; 2 365 Abbott:1884 Abbott, Edwin A 1884</span></span>
+<span><span class="co">#&gt;   rid    bibtexkey         author year</span></span>
+<span><span class="co">#&gt; 1 290  Halley:1701 Halley, Edmund 1701</span></span>
+<span><span class="co">#&gt; 2 458 Thrower:1981           &lt;NA&gt; 1981</span></span>
 <span></span>
 <span><span class="co"># Print formatted reference</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\nFormatted reference (text):\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Formatted reference (text):</span></span>
 <span><span class="fu"><a href="reference/print_reference.html">print_reference</a></span><span class="op">(</span><span class="va">refs</span><span class="op">$</span><span class="va">rid</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"</span></span>
+<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</span></span>
 <span></span>
 <span><span class="co"># Print as BibTeX</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\nAs BibTeX:\n"</span><span class="op">)</span></span>

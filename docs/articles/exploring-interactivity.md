@@ -65,7 +65,6 @@ milestone appears once in each panel, so the data has one row per
 milestone and panel.
 
 ``` r
-
 library(milestoneR)
 library(ggplot2)
 library(ggiraph)
@@ -94,7 +93,7 @@ d$level <- factor(paste0(d$panel, ":", d$level),
 table(d$panel)
 #> 
 #> Subject  Aspect 
-#>     280     281
+#>     280     280
 ```
 
 ### Tooltips and clicks
@@ -104,7 +103,6 @@ The tooltip for each point shows the date, the short description
 JavaScript function, `showMilestone()`, with the milestone’s id.
 
 ``` r
-
 # authors, one string per milestone
 au <- get_milestone_authors(unique(d$mid))
 au$name <- trimws(paste(ifelse(is.na(au$givennames), "", au$givennames), au$lname))
@@ -128,7 +126,6 @@ milestones in the console. These are collected here, and included in the
 page as a JavaScript object, so that `showMilestone()` can display them.
 
 ``` r
-
 # the full entry for each milestone, as HTML, keyed by mid
 mids <- sort(unique(d$mid))
 details <- lapply(mids, function(m) {
@@ -147,7 +144,6 @@ in place of
 [`geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html).
 
 ``` r
-
 ep$tooltip <- sprintf("<b>%s</b> (%d&ndash;%d)<br/>%s",
                       ep$label, ep$start, ep$end, ep$description)
 ep_labels <- vapply(strwrap(ep$label, width = 10, simplify = FALSE),
@@ -200,7 +196,6 @@ under the mouse is outlined, and all other points fade. They also turn
 on zooming.
 
 ``` r
-
 w <- girafe(
   ggobj = p, width_svg = 10, height_svg = 6,
   options = list(
@@ -221,7 +216,6 @@ Finally, the widget is put on the page together with a box for the
 details of a clicked milestone, and the JavaScript that fills it.
 
 ``` r
-
 # The widget, a box for the details of a clicked milestone, and the JavaScript that fills it
 tagList(
   tags$style(HTML("

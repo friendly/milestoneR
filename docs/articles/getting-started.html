@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
                         <h4 data-toc-skip class="author">Michael
 Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>getting-started.Rmd</code></div>
@@ -113,12 +113,12 @@ tables:</p>
 <span><span class="co"># Get all authors</span></span>
 <span><span class="va">aut</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/authors.html">authors</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Total authors:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">aut</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total authors: 268</span></span>
+<span><span class="co">#&gt; Total authors: 269</span></span>
 <span></span>
 <span><span class="co"># Get all references</span></span>
 <span><span class="va">refs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reference.html">reference</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Total references:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">refs</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total references: 352</span></span>
+<span><span class="co">#&gt; Total references: 351</span></span>
 <span></span>
 <span><span class="co"># Get keywords, subjects, and aspects</span></span>
 <span><span class="va">kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/keyword.html">keyword</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -406,8 +406,8 @@ output).</p>
 <span><span class="co">#&gt;   - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; References:</span></span>
-<span><span class="co">#&gt;   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"</span></span>
-<span><span class="co">#&gt;   - Abbott, Edwin A. (1884). "Flatland: A Romance of Many Dimensions". Cutchogue, NY: Buccaneer Books. [(1976 reprint of the 1884 edition)]</span></span></code></pre></div>
+<span><span class="co">#&gt;   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</span></span>
+<span><span class="co">#&gt;   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="different-output-formats">Different output formats<a class="anchor" aria-label="anchor" href="#different-output-formats"></a>
@@ -500,16 +500,16 @@ output).</p>
 <span><span class="va">halley_refs</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">rid</span>, <span class="va">author</span>, <span class="va">year</span>, <span class="va">title</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   rid          author year</span></span>
-<span><span class="co">#&gt; 1 290  Halley, Edmund 1701</span></span>
-<span><span class="co">#&gt; 2 365 Abbott, Edwin A 1884</span></span>
+<span><span class="co">#&gt;   rid         author year</span></span>
+<span><span class="co">#&gt; 1 290 Halley, Edmund 1701</span></span>
+<span><span class="co">#&gt; 2 458           &lt;NA&gt; 1981</span></span>
 <span><span class="co">#&gt;                                                                                                            title</span></span>
 <span><span class="co">#&gt; 1 The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass</span></span>
-<span><span class="co">#&gt; 2                                                                         Flatland: A Romance of Many Dimensions</span></span>
+<span><span class="co">#&gt; 2                                                 The Three Voyages of Edmond Halley in the Paramore 1698 - 1701</span></span>
 <span></span>
 <span><span class="co"># Print formatted reference</span></span>
 <span><span class="fu"><a href="../reference/print_reference.html">print_reference</a></span><span class="op">(</span><span class="va">halley_refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"</span></span></code></pre></div>
+<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="getting-keywords">Getting keywords<a class="anchor" aria-label="anchor" href="#getting-keywords"></a>
@@ -519,8 +519,8 @@ output).</p>
 <span><span class="va">halley_kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_keywords.html">get_milestone_keywords</a></span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">halley_kw</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     mid kid     keyword</span></span>
-<span><span class="co">#&gt; 325  53  38 contour map</span></span>
-<span><span class="co">#&gt; 324  53 128    isogonic</span></span>
+<span><span class="co">#&gt; 321  53  38 contour map</span></span>
+<span><span class="co">#&gt; 320  53 128    isogonic</span></span>
 <span></span>
 <span><span class="co"># Get all keywords for Playfair's work</span></span>
 <span><span class="va">playfair_kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_keywords.html">get_milestone_keywords</a></span><span class="op">(</span><span class="va">playfair_ids</span><span class="op">)</span></span>
@@ -563,7 +563,7 @@ output).</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Print a reference in text format</span></span>
 <span><span class="fu"><a href="../reference/print_reference.html">print_reference</a></span><span class="op">(</span><span class="va">halley_refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"</span></span>
+<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</span></span>
 <span></span>
 <span><span class="co"># Print as BibTeX</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\nAs BibTeX:\n"</span><span class="op">)</span></span>
@@ -580,9 +580,9 @@ output).</p>
 <span></span>
 <span><span class="co"># Print multiple references</span></span>
 <span><span class="fu"><a href="../reference/print_reference.html">print_reference</a></span><span class="op">(</span><span class="va">halley_refs</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass" </span></span>
+<span><span class="co">#&gt; Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Abbott, Edwin A. (1884). "Flatland: A Romance of Many Dimensions". Cutchogue, NY: Buccaneer Books. [(1976 reprint of the 1884 edition)]</span></span></code></pre></div>
+<span><span class="co">#&gt; Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="authors">Authors<a class="anchor" aria-label="anchor" href="#authors"></a>
@@ -675,8 +675,8 @@ history of data visualization:</p>
 <span><span class="co">#&gt;   - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; References:</span></span>
-<span><span class="co">#&gt;   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass"</span></span>
-<span><span class="co">#&gt;   - Abbott, Edwin A. (1884). "Flatland: A Romance of Many Dimensions". Cutchogue, NY: Buccaneer Books. [(1976 reprint of the 1884 edition)]</span></span></code></pre></div>
+<span><span class="co">#&gt;   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</span></span>
+<span><span class="co">#&gt;   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="combining-filters">Combining filters<a class="anchor" aria-label="anchor" href="#combining-filters"></a>
@@ -730,7 +730,7 @@ history of data visualization:</p>
 <span><span class="co">#&gt;           Cartography                 Other Statistics &amp; Graphics </span></span>
 <span><span class="co">#&gt;                    44                    11                   193 </span></span>
 <span><span class="co">#&gt;            Technology </span></span>
-<span><span class="co">#&gt;                    50</span></span>
+<span><span class="co">#&gt;                    49</span></span>
 <span></span>
 <span><span class="co"># Most common keywords (top 10)</span></span>
 <span><span class="va">m2kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/milestone2keyword.html">milestone2keyword</a></span><span class="op">(</span><span class="op">)</span></span>

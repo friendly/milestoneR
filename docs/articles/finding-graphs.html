@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
                         <h4 data-toc-skip class="author">Michael
 Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-09</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/finding-graphs.Rmd" class="external-link"><code>vignettes/finding-graphs.Rmd</code></a></small>
       <div class="d-none name"><code>finding-graphs.Rmd</code></div>
@@ -174,8 +174,8 @@ text (the default), Markdown (<code>result = "md"</code>) or HTML
 <span><span class="co">#&gt; See the link above.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; References:</span></span>
-<span><span class="co">#&gt;   - Nightingale, Florence. (1857). "Mortality of the British Army". London: Harrison and Sons</span></span>
-<span><span class="co">#&gt;   - Farr, William. (1852). "Report on the Mortality from Cholera in England, 1848-1849". London: HMSO</span></span></code></pre></div>
+<span><span class="co">#&gt;   - Nightingale, Florence. (1857). _Mortality of the British Army_. London: Harrison and Sons</span></span>
+<span><span class="co">#&gt;   - Farr, William. (1852). _Report on the Mortality from Cholera in England, 1848-1849_. London: HMSO</span></span></code></pre></div>
 <p><code><a href="../reference/print_author.html">print_author()</a></code> gives the dates and places of birth and
 death, useful for a first mention or a caption:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -354,9 +354,9 @@ reference manager or LaTeX:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">refs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_references.html">get_milestone_references</a></span><span class="op">(</span><span class="va">fn</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/print_reference.html">print_reference</a></span><span class="op">(</span><span class="va">refs</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Nightingale, Florence. (1857). "Mortality of the British Army". London: Harrison and Sons </span></span>
+<span><span class="co">#&gt; Nightingale, Florence. (1857). _Mortality of the British Army_. London: Harrison and Sons </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Farr, William. (1852). "Report on the Mortality from Cholera in England, 1848-1849". London: HMSO</span></span>
+<span><span class="co">#&gt; Farr, William. (1852). _Report on the Mortality from Cholera in England, 1848-1849_. London: HMSO</span></span>
 <span><span class="fu"><a href="../reference/print_reference.html">print_reference</a></span><span class="op">(</span><span class="va">refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, bibtex <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; @book{Nightingale:1857,</span></span>
 <span><span class="co">#&gt;   author = {Nightingale, Florence},</span></span>
@@ -386,12 +386,12 @@ milestones:</p>
 <span><span class="co">#&gt; First attempt to determine scientifically what should be the purchase price of annuities, using mortality tables</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; **Location:** Netherlands</span></span>
-<span><span class="co">#&gt; **Keywords:** annuity</span></span>
-<span><span class="co">#&gt; **Subjects:** Physical</span></span>
-<span><span class="co">#&gt; **Aspects:** Statistics &amp; Graphics</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ### Media</span></span>
-<span><span class="co">#&gt; - **de Witt portrait**</span></span></code></pre></div>
+<span><span class="co">#&gt; **Keywords:** annuity</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; **Subjects:** Physical</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; **Aspects:** Statistics &amp; Graphics</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/capture.output.html" class="external-link">capture.output</a></span><span class="op">(</span><span class="fu"><a href="../reference/print_milestone.html">print_milestone</a></span><span class="op">(</span><span class="va">dis</span><span class="op">$</span><span class="va">mid</span>, result <span class="op">=</span> <span class="st">"md"</span><span class="op">)</span><span class="op">)</span>, <span class="st">"disease-graphs.md"</span><span class="op">)</span></span></code></pre></div>
 <p>To keep the results as a table, e.g. for a spreadsheet:</p>

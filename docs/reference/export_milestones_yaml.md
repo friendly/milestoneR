@@ -22,7 +22,10 @@ export_milestones_yaml(dir, overwrite = FALSE, quiet = FALSE)
 - overwrite:
 
   Logical. If `FALSE` (the default), stop if `dir` already contains
-  milestone files.
+  milestone files. If `TRUE`, replace them, and remove any milestone
+  files in `<dir>/milestones/` that are not part of this export (e.g.
+  the file of a milestone whose slug has changed), so that the folder
+  holds exactly the current milestones.
 
 - quiet:
 
