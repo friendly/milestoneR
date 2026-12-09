@@ -26,7 +26,8 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   book title for a chapter; then editor, volume and number, pages, place and publisher, and
   the note. Place and publisher are now shown for every type of reference that has them
   (before, not for articles), and a part ending in a period (e.g. an author "John, V.") no
-  longer gets a second one.
+  longer gets a second one. An edited volume with no author leads with its editor(s), e.g.
+  "Thrower, N. J. W. (Ed.). (1981). *The Three Voyages of Edmond Halley ...*".
 
 ### Data fixes
 

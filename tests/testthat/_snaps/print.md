@@ -20,7 +20,7 @@
       
       References:
         - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
-        - (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
+        - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
 
 ---
 
@@ -46,7 +46,7 @@
       
       ### References
       - **Halley, Edmund**. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
-      - (1981). *The Three Voyages of Edmond Halley in the Paramore 1698 - 1701*. (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
+      - **Thrower, N. J. W. (Ed.)**. (1981). *The Three Voyages of Edmond Halley in the Paramore 1698 - 1701*. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
 
 ---
 
@@ -78,7 +78,7 @@
             <p><strong>References:</strong></p>
             <ul>
               <li><strong>Halley, Edmund</strong>. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</li>
-              <li>(1981). <em>The Three Voyages of Edmond Halley in the Paramore 1698 - 1701</em>. (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</li>
+              <li><strong>Thrower, N. J. W. (Ed.)</strong>. (1981). <em>The Three Voyages of Edmond Halley in the Paramore 1698 - 1701</em>. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</li>
             </ul>
           </div>
         </div>
@@ -122,8 +122,8 @@
         * Halley, Edmund. (1701). "The Description and Uses of a New, and Correct
         Sea-Chart of the Whole World, Shewing Variations of the Compass". London:
         Author
-        * (1981). The Three Voyages of Edmond Halley in the Paramore 1698 - 1701.
-        (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2
+        * Thrower, N. J. W. (Ed.). (1981). The Three Voyages of Edmond Halley in the
+        Paramore 1698 - 1701. London: Hakluyt Society. [2nd series, vol 156-157 (2
         vols)]
 
 # snapshot: print_author(), print_reference(), epochs

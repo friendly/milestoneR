@@ -194,6 +194,7 @@ print_reference <- function(ref, result = c("text", "html", "md", "markdown", "b
 #' escaped for it. The rules: an article or chapter title in quotes, a book title in italics;
 #' the journal, or a booktitle that differs from the title, in italics; then editor, volume
 #' and number, pages, address and publisher (for any type that has them), and the note.
+#' An edited volume with no author leads with its editor(s), marked "(Ed.)" or "(Eds.)".
 #' Parts are joined with ". ", or just " " after a part that already ends in a period (e.g.
 #' an author "John, V." or a publisher "n.p.").
 #' @noRd
@@ -213,7 +214,14 @@ print_reference <- function(ref, result = c("text", "html", "md", "markdown", "b
     raw <<- c(raw, plain)
   }
 
-  if (has(ref$author)) add(strong(ref$author), ref$author)
+  # An edited volume with no author leads with its editor(s), e.g. "Thrower, N. J. W. (Ed.)"
+  lead_editor <- !has(ref$author) && has(ref$editor)
+  if (has(ref$author)) {
+    add(strong(ref$author), ref$author)
+  } else if (lead_editor) {
+    ed <- paste(ref$editor, if (grepl("&| and ", ref$editor)) "(Eds.)" else "(Ed.)")
+    add(strong(ed), ed)
+  }
   if (has(ref$year)) add(paste0("(", ref$year, ")"))
   if (has(ref$title)) {
     if (is_part) add(paste0('"', ref$title, '"')) else add(emph(ref$title), ref$title)
@@ -224,7 +232,7 @@ print_reference <- function(ref, result = c("text", "html", "md", "markdown", "b
   } else if (has(ref$booktitle) && !identical(ref$booktitle, ref$title)) {
     add(paste0("In: ", emph(ref$booktitle)), ref$booktitle)
   }
-  if (has(ref$editor)) add(paste0("(Ed. ", ref$editor, ")"))
+  if (has(ref$editor) && !lead_editor) add(paste0("(Ed. ", ref$editor, ")"))
 
   if (type == "article") {
     if (has(ref$volume)) {
