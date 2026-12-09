@@ -106,6 +106,6 @@ snapshots):
   text quotes a book title ("Flatland: ...") but cli doesn't. Fixed on `tests`
   (2026-12-09): all four formats use one function, `.format_reference_with()`, and differ
   only in markup. Book titles are now in italics everywhere (`_..._` in plain text); address
-  and publisher show for any type that has them (73 references gained information, mostly
-  the place of publication of old works typed as articles); no doubled period after
+  and publisher show for any type that has them (about 70 references changed beyond the title
+  style, mostly by adding the place of publication of old works typed as articles); no doubled period after
   "John, V." or "n.p."; cli gives `46(4)`, not `46. (4)`.
