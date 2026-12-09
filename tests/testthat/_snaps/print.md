@@ -19,7 +19,8 @@
         - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.
       
       References:
-        - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author 
+        - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+        - (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
 
 ---
 
@@ -44,7 +45,8 @@
       - **Geomagnetism: early concept of the North Magnetic Pole** - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.
       
       ### References
-      - **Halley, Edmund**. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author 
+      - **Halley, Edmund**. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+      - (1981). *The Three Voyages of Edmond Halley in the Paramore 1698 - 1701*. (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
 
 ---
 
@@ -76,6 +78,7 @@
             <p><strong>References:</strong></p>
             <ul>
               <li><strong>Halley, Edmund</strong>. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</li>
+              <li>(1981). <em>The Three Voyages of Edmond Halley in the Paramore 1698 - 1701</em>. (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</li>
             </ul>
           </div>
         </div>
@@ -119,6 +122,9 @@
         * Halley, Edmund. (1701). "The Description and Uses of a New, and Correct
         Sea-Chart of the Whole World, Shewing Variations of the Compass". London:
         Author
+        * (1981). The Three Voyages of Edmond Halley in the Paramore 1698 - 1701.
+        (Ed. Thrower, N. J. W.). London: Hakluyt Society. [2nd series, vol 156-157 (2
+        vols)]
 
 # snapshot: print_author(), print_reference(), epochs
 

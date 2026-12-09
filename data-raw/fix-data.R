@@ -225,11 +225,22 @@ milestone2author,128,1,354,1857aISI -> International Statistical Congress (new a
 milestone2reference,53,365,NA,1701Halley: Flatland (1884) is not a reference for it
 milestone2reference,85,365,NA,1798Senefelder: (same)
 milestone2reference,221,365,NA,1960sFisher: (same)
+milestone2reference,53,NA,458,1701Halley: restore Thrower:1981 (The Three Voyages of Edmond Halley)
+milestone2reference,221,NA,478,1960sFisher: restore Tomlinson:1988 (Reflections on a Revolution ... 1958-1988)
+milestone2reference,85,NA,320,1798Senefelder: add Senefelder:1819 (A Complete Course of Lithography)
 ", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA")
 
 # Flatland (rid 365), Abbott's 1884 novel, was linked to 4 milestones; only 1884Abbott is
-# right. Abbott is first alphabetically among the references, so these are probably the
-# default of a drop-down list on the admin pages, left in place.
+# right. The cause is a bug in the database's admin pages (admin/includes/milestones.php):
+# on the edit page each existing reference is a drop-down list of the references of its
+# type, sorted by author, that omits references with an empty author and has no blank
+# entry. A reference with no author (6 books, all edited volumes) is therefore not in its
+# own list, the browser shows the first entry (for books, Abbott's Flatland), and saving
+# the page (db_milestone_edit.php deletes and re-inserts all references) replaces it.
+# The lost references are the no-author books that no milestone cites: Thrower:1981 for
+# 1701Halley and Tomlinson:1988 for 1960sFisher (each an unmistakable match). For
+# 1798Senefelder the third, Pearson:1978, doesn't fit; Senefelder:1819, also cited by no
+# milestone and mentioned in its description, is added instead.
 
 # New author for 1857ISI and 1857aISI: the International Statistical Congress, which met
 # from 1853 (Brussels) to 1876 (Budapest); already the author of their reference. (The
