@@ -183,6 +183,75 @@ for (i in seq_len(nrow(cell_fixes))) {
 }
 
 
+# 6. Links between milestones and authors / aspects ---------------------------------
+# milestone2author had 16 links to authors that don't exist: aid 1 (15 milestones; in
+# the database's admin pages this was "Unknown") and aid 45 (mid 237). A milestone with
+# no author links has unknown author(s), as in the YAML files.
+#   - truly unknown: drop the link (10 milestones, plus 335BCPeutinger, whose author is
+#     unknown; the slug names the map's later owner)
+#   - author is in the table: relink (1933Neurath -> Neurath 218; 1798Senefelder ->
+#     Senefelder 263, who had no milestone)
+#   - 1975Census: aid 45 was presumably the Census Bureau, now aid 286
+#   - still to decide: 1857ISI, 1857aISI (International Statistical Congress, 1857; the
+#     Institute, aid 155, dates from 1885); left linked to aid 1 for now
+# milestone2aspect: mid 202 (1927Thurstone) had no aspect; Statistics & Graphics.
+#
+# Each row: in `table`, for milestone `mid`, change the link to `old` into `new`; old NA
+# adds a link, new NA drops it. Applied only if the old link (or, to add, no such link)
+# is there.
+
+link_fixes <- read.csv(text = "
+table,mid,old,new,note
+milestone2author,1,1,NA,6200BCUnknown
+milestone2author,5,1,NA,170BCparchment
+milestone2author,283,1,NA,100 BCUnknown
+milestone2author,9,1,NA,950Unknown
+milestone2author,27,1,NA,1600sUnknown
+milestone2author,124,1,NA,1852Unknown
+milestone2author,161,1,NA,1883Unknown
+milestone2author,179,1,NA,1910Unknown
+milestone2author,210,1,NA,1935Unknown
+milestone2author,138,1,NA,1872USCongress
+milestone2author,3,1,NA,335BCPeutinger: author unknown
+milestone2author,208,1,218,1933Neurath -> Otto Neurath
+milestone2author,85,1,263,1798Senefelder -> Aloys Senefelder
+milestone2author,237,45,286,1975Census -> U.S. Bureau of the Census
+milestone2aspect,202,NA,2,1927Thurstone: Statistics & Graphics
+", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA")
+
+link_names <- list(milestone2aspect = list(id = "asid", name = "aspect", table = "aspect"),
+                   milestone2subject = list(id = "sid", name = "subject", table = "subject"))
+for (i in seq_len(nrow(link_fixes))) {
+  f <- link_fixes[i, ]
+  tab <- f$table
+  lt <- d[[tab]]
+  id <- names(lt)[2]                                    # aid, asid, ...
+  has <- function(x) any(lt$mid == f$mid & lt[[id]] == x)
+  if (is.na(f$old)) {                                   # add
+    if (has(f$new)) next
+    new_row <- lt[1, ]
+    new_row[] <- NA
+    new_row$mid <- f$mid
+    new_row[[id]] <- f$new
+    if (tab %in% names(link_names)) {                   # also the name column
+      ln <- link_names[[tab]]
+      new_row[[ln$name]] <- d[[ln$table]]$name[d[[ln$table]][[ln$id]] == f$new]
+    }
+    lt <- rbind(lt, new_row)
+    lt <- lt[order(lt$mid), ]                           # stable: keeps order within mid
+  } else {
+    row <- which(lt$mid == f$mid & lt[[id]] == f$old)
+    if (length(row) == 0) {
+      if (is.na(f$new) || has(f$new)) next              # already done
+      stop(tab, " mid ", f$mid, ": no link to ", f$old)
+    }
+    if (is.na(f$new)) lt <- lt[-row, ] else lt[[id]][row] <- f$new
+  }
+  d[[tab]] <- lt
+  log_fix("6. links", tab, 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

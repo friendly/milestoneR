@@ -8,7 +8,7 @@
 # The warnings export gives now, for the known data problems (dev/tests.md). A new problem
 # gives a new warning, and the test fails.
 known_export_warnings <- c(
-  "16 milestone-author link\\(s\\) to aid\\(s\\) not in the author table dropped: aid 1, 45",
+  "2 milestone-author link\\(s\\) to aid\\(s\\) not in the author table dropped: aid 1",
   "Duplicated bibtexkey made unique: Ocagne:1885 -> Ocagne:1885-579"
 )
 

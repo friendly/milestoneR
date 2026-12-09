@@ -57,7 +57,12 @@ problem; remove each entry when its problem is fixed.
 Data (see also `issues/TASKS.md`, Data):
 
 - [ ] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
-  which are not in `authors()`. Dropped authors, or missing rows?
+  which are not in `authors()`. Dropped authors, or missing rows? Mostly fixed
+  (`data-raw/fix-data.R`, section 6, 2026-12-09): `aid` 1 was "Unknown"; links dropped for
+  11 milestones whose author is unknown (incl. 335BCPeutinger); 1933Neurath and
+  1798Senefelder relinked to their authors; 1975Census relinked from 45 to 286 (U.S.
+  Bureau of the Census). Still open: 1857ISI and 1857aISI (International Statistical
+  Congress, 1857), still linked to `aid` 1.
 - [x] `milestone2subject` and `milestone2aspect` each have a row for mid 297, which is not in
   `milestone()`, with id 0 (the orphan rows already noted in TASKS). mid 297 is an empty
   draft in the database; rows dropped (`data-raw/fix-data.R`, 2026-12-09, branch
@@ -66,7 +71,7 @@ Data (see also `issues/TASKS.md`, Data):
   (Statistics & Graphics); `milestone2reference` mid 149 (rid 382) and 152 (rid 402);
   `milestone2keyword` mid 107 (crime), 203 (nomogram), 229 (biplot), 273 (table lens).
   Dropped (`data-raw/fix-data.R`, 2026-12-09).
-- [ ] mid 202 has no aspect.
+- [x] mid 202 has no aspect. Now Statistics & Graphics (section 6, 2026-12-09).
 - [x] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
   Decoded (`data-raw/fix-data.R`, 2026-12-09); e.g. `lname` "Lumi&egrave;re" is now
   "Lumière", so it prints correctly in every format.

@@ -66,9 +66,9 @@ test_that("tables have the expected number of rows", {
   # Update these when the data change on purpose.
   nrows <- c(milestone = 297, author = 268, reference = 352, keyword = 335,
              subject = 4, aspect = 4, mediaitem = 808,
-             milestone2author = 348, milestone2reference = 345,
+             milestone2author = 337, milestone2reference = 345,
              milestone2keyword = 450, milestone2subject = 297,
-             milestone2aspect = 296)
+             milestone2aspect = 297)
   for (tab in names(nrows)) {
     expect_equal(nrow(tables[[tab]]), nrows[[tab]], info = tab)
   }

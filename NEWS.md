@@ -14,7 +14,9 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   297) dropped from `milestone2subject` and `milestone2aspect`; HTML entities left in 17
   text fields decoded (e.g. author names "Lumi&egrave;re", "S&uuml;ssmilch" are now
   "Lumière", "Süssmilch"); birth and death dates of 24 authors corrected (e.g. Abbott's
-  death date was 2010-12-26; it is 1926-10-12); "Harmon" corrected to Harry H. Harman. The YAML files in `data-raw/yaml/` are
+  death date was 2010-12-26; it is 1926-10-12); "Harmon" corrected to Harry H. Harman; links to authors that don't exist removed
+  (author unknown) or corrected (e.g. "1933Neurath" now has Otto Neurath as its author);
+  "1927Thurstone" given the aspect Statistics & Graphics. The YAML files in `data-raw/yaml/` are
   re-exported to match.
 
 * `print_milestone(result = "md")`: the Location, Keywords, Subjects and Aspects lines are
