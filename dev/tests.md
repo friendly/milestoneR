@@ -93,11 +93,14 @@ Lookup and search:
 Printing (2026-12-09; the snapshots record the current output, so a fix means accepting new
 snapshots):
 
-- [ ] `result = "md"`: the Keywords, Subjects and Aspects lines are separated by single
+- [x] `result = "md"`: the Keywords, Subjects and Aspects lines are separated by single
   newlines, so in rendered markdown they run together as one paragraph. Needs a blank line
-  between them, or a list.
-- [ ] `result = "html"`: text isn't HTML-escaped, e.g. `Statistics & Graphics` is written
-  with a bare `&`. A title or description containing `<` would break the markup.
+  between them, or a list. Fixed on `tests` (2026-12-09): a blank line between them.
+- [x] `result = "html"`: text isn't HTML-escaped, e.g. `Statistics & Graphics` is written
+  with a bare `&`. A title or description containing `<` would break the markup. Fixed on
+  `tests` (2026-12-09): `.html_escape()` escapes `<`, `>` and a bare `&` in the HTML of
+  `print_milestone()`, `print_author()` and `print_reference()`, keeping the entities still
+  in the data (e.g. `Lumi&egrave;re`), and `"` in `href`.
 - [ ] References print differently in the cli format and the others. For Halley 1701 (rid
   290), cli shows the publisher and address ("London: Author") but text, md and html don't;
   text quotes a book title ("Flatland: ...") but cli doesn't.
