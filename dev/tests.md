@@ -56,13 +56,13 @@ problem; remove each entry when its problem is fixed.
 
 Data (see also `issues/TASKS.md`, Data):
 
-- [ ] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
+- [x] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
   which are not in `authors()`. Dropped authors, or missing rows? Mostly fixed
   (`data-raw/fix-data.R`, section 6, 2026-12-09): `aid` 1 was "Unknown"; links dropped for
   11 milestones whose author is unknown (incl. 335BCPeutinger); 1933Neurath and
   1798Senefelder relinked to their authors; 1975Census relinked from 45 to 286 (U.S.
-  Bureau of the Census). Still open: 1857ISI and 1857aISI (International Statistical
-  Congress, 1857), still linked to `aid` 1.
+  Bureau of the Census); 1857ISI and 1857aISI linked to a new author, the International
+  Statistical Congress (`aid` 354).
 - [x] `milestone2subject` and `milestone2aspect` each have a row for mid 297, which is not in
   `milestone()`, with id 0 (the orphan rows already noted in TASKS). mid 297 is an empty
   draft in the database; rows dropped (`data-raw/fix-data.R`, 2026-12-09, branch
@@ -85,7 +85,15 @@ Data (see also `issues/TASKS.md`, Data):
   a wrong `lived`. Checked against sources where the day was in doubt (Kruskal, Cheysson).
   Also noticed: aid 131 is spelled "Harmon"; it should be Harry H. Harman. Fixed in the
   author and media title (section 5); the slug of mid 214 is still `1944Harmon` (a key, so
-  left as it is for now).
+  left as it is for now). Slug changed to `1944Harman` too (2026-12-09).
+- [x] (2026-12-09) Abbott's *Flatland* (rid 365) was a reference of 1701Halley,
+  1798Senefelder and 1960sFisher, as well as 1884Abbott; probably the default of a
+  drop-down list on the admin pages. Links dropped (section 6).
+- [x] (2026-12-09) Duplicate reference: rid 579 repeated rid 577 (d'Ocagne 1885), with the
+  same BibTeX key `Ocagne:1885`, and no milestone cited it. Dropped (section 7).
+- [ ] `export_milestones_yaml(overwrite = TRUE)` leaves the files of milestones that no
+  longer exist (or whose slug changed) in `milestones/`; `1944Harmon.yaml` had to be
+  removed by hand. It should remove stale files, or warn about them.
 
 Epochs:
 

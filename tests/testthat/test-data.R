@@ -64,9 +64,9 @@ test_that("each table is a data frame with the expected columns", {
 
 test_that("tables have the expected number of rows", {
   # Update these when the data change on purpose.
-  nrows <- c(milestone = 297, author = 268, reference = 352, keyword = 335,
+  nrows <- c(milestone = 297, author = 269, reference = 351, keyword = 335,
              subject = 4, aspect = 4, mediaitem = 808,
-             milestone2author = 337, milestone2reference = 345,
+             milestone2author = 337, milestone2reference = 342,
              milestone2keyword = 450, milestone2subject = 297,
              milestone2aspect = 297)
   for (tab in names(nrows)) {

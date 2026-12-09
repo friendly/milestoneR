@@ -5,12 +5,10 @@
 # white space, ISO dates, cleaned lname, de-duplicated link rows, links to missing authors
 # and vocabulary ids dropped, and miid renumbered.
 
-# The warnings export gives now, for the known data problems (dev/tests.md). A new problem
-# gives a new warning, and the test fails.
-known_export_warnings <- c(
-  "2 milestone-author link\\(s\\) to aid\\(s\\) not in the author table dropped: aid 1",
-  "Duplicated bibtexkey made unique: Ocagne:1885 -> Ocagne:1885-579"
-)
+# Warnings that export may give for known data problems (dev/tests.md), as regular
+# expressions. None since the fixes in data-raw/fix-data.R (2026-12-09); any warning now
+# means a new problem, and the test fails.
+known_export_warnings <- character(0)
 
 # Export to a temporary folder, once for the whole file, recording the warnings.
 yaml_dir <- file.path(tempdir(), "test-milestones-yaml")
@@ -53,10 +51,9 @@ test_that("export writes one file per milestone, plus three shared files", {
 })
 
 test_that("export warns only about the known data problems", {
-  for (w in export_warnings) {
-    expect_true(any(vapply(known_export_warnings, grepl, logical(1), x = w)),
-                label = paste("unexpected export warning:", w))
-  }
+  known <- vapply(export_warnings, function(w)
+    any(vapply(known_export_warnings, grepl, logical(1), x = w)), logical(1))
+  expect_equal(unname(export_warnings[!known]), character(0))
 })
 
 test_that("export refuses to overwrite unless asked", {

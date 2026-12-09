@@ -164,6 +164,7 @@ author,131,lname,Harmon,Harman,Harry H. Harman (Wikipedia; Psychometrika obituar
 author,131,lnames,Harmon,Harman,(same)
 author,131,deathdate,NA,1976-06-08,Harman: died 8 Jun 1976 in Princeton (Wikipedia; Psychometrika obituary 1977)
 mediaitem,341,title,Harry Harmon portrait,Harry Harman portrait,(same)
+milestone,214,slug,1944Harmon,1944Harman,(same); the key of the milestone and of its YAML file
 ", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
    colClasses = "character")
 
@@ -217,7 +218,31 @@ milestone2author,208,1,218,1933Neurath -> Otto Neurath
 milestone2author,85,1,263,1798Senefelder -> Aloys Senefelder
 milestone2author,237,45,286,1975Census -> U.S. Bureau of the Census
 milestone2aspect,202,NA,2,1927Thurstone: Statistics & Graphics
+milestone2author,127,1,354,1857ISI -> International Statistical Congress (new author 354)
+milestone2author,128,1,354,1857aISI -> International Statistical Congress (new author 354)
+milestone2reference,53,365,NA,1701Halley: Flatland (1884) is not a reference for it
+milestone2reference,85,365,NA,1798Senefelder: (same)
+milestone2reference,221,365,NA,1960sFisher: (same)
 ", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA")
+
+# Flatland (rid 365), Abbott's 1884 novel, was linked to 4 milestones; only 1884Abbott is
+# right. Abbott is first alphabetically among the references, so these are probably the
+# default of a drop-down list on the admin pages, left in place.
+
+# New author for 1857ISI and 1857aISI: the International Statistical Congress, which met
+# from 1853 (Brussels) to 1876 (Budapest); already the author of their reference. (The
+# International Statistical Institute, aid 155, was founded in 1885.)
+if (!any(d$author$aid == 354)) {
+  stopifnot(!any(d$author$lname %in% "International Statistical Congress"))
+  new_author <- d$author[1, ]
+  new_author[] <- NA
+  new_author$aid <- 354
+  new_author$lname <- new_author$lnames <- "International Statistical Congress"
+  new_author$lived <- "1853-1876"
+  new_author$note <- "Met 1853-1876; not the International Statistical Institute (1885)"
+  d$author <- rbind(d$author, new_author)
+  log_fix("6. new author", "author", 1)
+}
 
 link_names <- list(milestone2aspect = list(id = "asid", name = "aspect", table = "aspect"),
                    milestone2subject = list(id = "sid", name = "subject", table = "subject"))
@@ -249,6 +274,20 @@ for (i in seq_len(nrow(link_fixes))) {
   }
   d[[tab]] <- lt
   log_fix("6. links", tab, 1)
+}
+
+
+# 7. Duplicate references ------------------------------------------------------------
+# rid 579 repeats rid 577 (d'Ocagne 1885, Coordonnées parallèles et axiales), without
+# the address, and with the same BibTeX key, Ocagne:1885. No milestone cites 579, so it
+# is dropped.
+
+dup_refs <- c(579)
+stopifnot(!any(d$milestone2reference$rid %in% dup_refs))
+drop <- d$reference$rid %in% dup_refs
+if (any(drop)) {
+  d$reference <- d$reference[!drop, ]
+  log_fix("7. duplicate references", "reference", sum(drop))
 }
 
 

@@ -16,7 +16,10 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   "Lumière", "Süssmilch"); birth and death dates of 24 authors corrected (e.g. Abbott's
   death date was 2010-12-26; it is 1926-10-12); "Harmon" corrected to Harry H. Harman; links to authors that don't exist removed
   (author unknown) or corrected (e.g. "1933Neurath" now has Otto Neurath as its author);
-  "1927Thurstone" given the aspect Statistics & Graphics. The YAML files in `data-raw/yaml/` are
+  "1927Thurstone" given the aspect Statistics & Graphics; a new author, the International
+  Statistical Congress, for "1857ISI" and "1857aISI"; Abbott's *Flatland* removed as a
+  reference of three milestones it doesn't belong to; a duplicate reference (d'Ocagne 1885)
+  dropped; the slug "1944Harmon" is now "1944Harman". The YAML files in `data-raw/yaml/` are
   re-exported to match.
 
 * `print_milestone(result = "md")`: the Location, Keywords, Subjects and Aspects lines are
