@@ -3051,19 +3051,6 @@
   year: '1899'
   address: Paris
   booktitle: 'Traité de nomographie: Théorie des Abaques, Applications Pratiques'
-- key: Ocagne:1885-579
-  bibtexkey: Ocagne:1885
-  id: 579
-  type: book
-  author: d'Ocagne, Maurice
-  title: 'Coordonnées Parallèles et Axiales: Méthode de transformation géométrique
-    et procédé nouveau de calcul graphique déduits de la considération des coordonnées
-    parallèlles'
-  year: '1885'
-  publisher: Gauthier-Villars
-  booktitle: 'Coordonnées Parallèles et Axiales: Méthode de transformation géométrique
-    et procédé nouveau de calcul graphique déduits de la considération des coordonnées
-    parallèlles'
 - key: Booth:1889
   id: 580
   type: book

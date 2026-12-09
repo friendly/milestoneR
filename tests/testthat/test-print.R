@@ -22,7 +22,7 @@ test_that("print_milestone(): each format has the key text", {
     expect_length(out[[fmt]], 1)
     aspect <- if (fmt == "html") "Statistics &amp; Graphics" else "Statistics & Graphics"
     for (s in c("1701", "Halley", "contour map", "isogonic", "Physical", aspect,
-                "Flatland")) {
+                "Sea-Chart")) {
       expect_match(out[[fmt]], s, fixed = TRUE, info = paste(fmt, s))
     }
   }

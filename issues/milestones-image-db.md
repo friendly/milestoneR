@@ -47,7 +47,10 @@ There are two ways to link an IMatch record to a milestone:
   `/SCS/Gallery/milestone/sec5.html#1836Angeville`. The anchor is the milestone's key, the
   same as the file names in `data-raw/yaml/milestones/` (e.g. `1836Angeville.yaml`). Of the
   141 distinct anchors, 139 match a YAML file; the two that don't are `150Ptolemy` and
-  `1989Wills` (renamed or dropped milestones?).
+  `1989Wills`. Both are renamed milestones (checked 2026-12-09): `150Ptolemy` is
+  `90Ptolemy` (mid 8; same caption, same `ptolemy-map.jpg`), and `1989Wills` is
+  `1989Craig` (mid 262, "Interactive maps"; same caption, same `Regard2.jpg`). Map them
+  when matching.
 - **`BibtexKey`.** 1,142 records have one; of 237 distinct keys, 109 are in
   `reference()$bibtexkey`, which leads to milestones through `milestone2reference()`. Some
   keys are placeholders (`nobibitem`, `Brahe:1602 nobibitem`).
