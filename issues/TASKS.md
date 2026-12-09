@@ -41,8 +41,9 @@ described in [`help-wanted.md`](help-wanted.md).
   cleanup before anything goes back up (no upload tool, `.htaccess` blocking PHP in
   `uploads/`, new `config.php` secrets). Notes in `Derek-notes.md`.
 - [ ] Interactive timeline to replace SIMILE: prototype on the `timeline` branch
-  (`view_timeline()`; `dev/interactive-timeline.md` there). A static page, so it suits
-  Cloudflare.
+  (`view_timeline()`), parked until a working copy of the Milestones site exists. Notes,
+  and what to settle before merging: `dev/interactive-timeline.md` (also on `master`). A
+  static page, so it suits Cloudflare.
 
 ### Data
 
