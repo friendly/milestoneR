@@ -1,3 +1,28 @@
+## Version 0.4.2.9000 (development)
+
+Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged `v0.4.2`.
+
+* The package now has tests (`testthat`, edition 3): data integrity of the 12 tables,
+  epochs, the `get_milestone_*()` and `search_*()` functions, the YAML round trip
+  (`export_milestones_yaml()` / `read_milestones_yaml()`), and printing, with snapshot tests
+  of the printed output. Known problems in the data are listed in the tests, so that any new
+  one makes them fail; the list, and other problems found, are in `dev/tests.md`.
+
+* `print_milestone(result = "md")`: the Location, Keywords, Subjects and Aspects lines are
+  now separate paragraphs, so they no longer run together when the markdown is rendered.
+
+* HTML output of `print_milestone()`, `print_author()` and `print_reference()` now escapes
+  `<`, `>` and `&` in the text (e.g. `Statistics &amp; Graphics`). HTML entities still in
+  the data, such as `Lumi&egrave;re`, are kept as they are.
+
+* References are printed the same way in every format (`"text"`, `"md"`, `"html"`, and in
+  `print_milestone(result = "cli")`), differing only in markup: an article or chapter title
+  in quotes, a book title in italics (`_..._` in plain text); the journal, or "In:" and the
+  book title for a chapter; then editor, volume and number, pages, place and publisher, and
+  the note. Place and publisher are now shown for every type of reference that has them
+  (before, not for articles), and a part ending in a period (e.g. an author "John, V.") no
+  longer gets a second one.
+
 ## Version 0.4.2
 
 * New article on the package website, "Exploring Interactivity"
