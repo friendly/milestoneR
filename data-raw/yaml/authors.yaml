@@ -957,7 +957,7 @@
     place: Greenwich, England
     lat: 51.483061
     long: -0.004151
-- name: Harmon, Harry
+- name: Harman, Harry
   id: 131
   lived: 1913-1976
   born:
@@ -1196,6 +1196,7 @@
   id: 165
   lived: 1928-2010
   born:
+    date: 1928-01-29
     place: New York, USA
     lat: 40.7143528
     long: -74.0059731

@@ -78,7 +78,9 @@ Data (see also `issues/TASKS.md`, Data):
   2026-12-09): 20 were real dates with their parts scrambled when stored (stored day = real
   two-digit year, stored year = real month, stored month = real day); 4 had a wrong digit or
   a wrong `lived`. Checked against sources where the day was in doubt (Kruskal, Cheysson).
-  Also noticed: aid 131 is spelled "Harmon"; it should be Harry H. Harman.
+  Also noticed: aid 131 is spelled "Harmon"; it should be Harry H. Harman. Fixed in the
+  author and media title (section 5); the slug of mid 214 is still `1944Harmon` (a key, so
+  left as it is for now).
 
 Epochs:
 
