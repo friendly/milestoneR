@@ -25,13 +25,13 @@ media:
   - type: image
     file: wordles/Dewey.png
     title: Wordle of Dewey's Reflex Arc Article.
-    caption: A Wordle of John Dewey&#039;s &quot;The Reflex Arc in Psychology&quot;
-      (1896), produced by Dr. Christopher Green.
+    caption: A Wordle of John Dewey's "The Reflex Arc in Psychology" (1896), produced
+      by Dr. Christopher Green.
   - type: image
     file: wordles/Skinner.png
     title: Wordle of Skinner's Theories of Learning article.
-    caption: A Wordle of B. F. Skinner&#039;s &quot;The Reflex Arc in Psychology&quot;
-      (1950), produced by Dr. Christopher Green.
+    caption: A Wordle of B. F. Skinner's "The Reflex Arc in Psychology" (1950), produced
+      by Dr. Christopher Green.
   - type: image
     file: wordles/wordcloud.jpg
     title: Wordle of the Milestones Project.

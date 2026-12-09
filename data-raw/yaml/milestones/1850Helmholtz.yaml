@@ -22,8 +22,7 @@ media:
   - type: image
     file: helmholtz/Helmholtz1850.jpg
     title: Hemholtz1850
-    caption: Helmholtz&#039;s graphical representation of the time course of muscle
-      action.
+    caption: Helmholtz's graphical representation of the time course of muscle action.
   - type: image
     file: helmholtz/Helmholtz1852-1.jpg
     title: Helmholtz1852-1

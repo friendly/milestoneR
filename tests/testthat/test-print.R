@@ -58,13 +58,12 @@ test_that("HTML output escapes text, but keeps the entities still in the data", 
   expect_match(out, '<p>x &lt; y, "quoted"</p>', fixed = TRUE)
   expect_no_match(out, "<b>", fixed = TRUE)
 
-  # An author name with an entity left in the data keeps it; a bare & in a reference is
-  # escaped
+  # An accented name prints as it is; a bare & in a reference is escaped. (Entities in the
+  # text are kept: see the .html_escape() tests below.)
   a <- authors()
-  a <- a[grepl("&egrave;", a$lname, fixed = TRUE), ][1, ]
+  a <- a[a$lname %in% "Lumière", ][1, ]
   capture.output(out <- print_author(a, result = "html"))
-  expect_match(out, "&egrave;", fixed = TRUE)
-  expect_no_match(out, "&amp;egrave;", fixed = TRUE)
+  expect_match(out, "Lumière", fixed = TRUE)
   r <- reference()
   r <- r[grepl(" & ", r$author, fixed = TRUE), ][1, ]
   capture.output(out <- print_reference(r, result = "html"))

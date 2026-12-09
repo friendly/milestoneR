@@ -1483,7 +1483,7 @@
   lived: 1830-1870
 - name: Monge, Gaspard
   id: 209
-  suffix: Comte de P&eacute;luse
+  suffix: Comte de Péluse
   lived: 1746-1818
   born:
     date: 1746-05-09
@@ -1495,7 +1495,7 @@
     place: Paris, France
     lat: 48.856614
     long: 2.3522219
-  note: '*C&ocirc;te-d&#039;Or is the proper name for Golden Hillside'
+  note: '*Côte-d''Or is the proper name for Golden Hillside'
 - name: Monmonier, Mark
   id: 210
   lived: 1943-

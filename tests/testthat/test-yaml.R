@@ -9,8 +9,6 @@
 # gives a new warning, and the test fails.
 known_export_warnings <- c(
   "16 milestone-author link\\(s\\) to aid\\(s\\) not in the author table dropped: aid 1, 45",
-  "1 milestone-aspect link\\(s\\) to asid\\(s\\) not in the aspect table dropped: asid 0",
-  "1 milestone-subject link\\(s\\) to sid\\(s\\) not in the subject table dropped: sid 0",
   "Duplicated bibtexkey made unique: Ocagne:1885 -> Ocagne:1885-579"
 )
 
