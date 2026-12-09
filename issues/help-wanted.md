@@ -28,8 +28,8 @@ side by side; its `README.md` explains the columns and suggests values for `deci
 Made by `dev/make-image-review-kit.R`.
 
 This is a big job, and can be done in stages. Some way of keeping track of what has been done,
-what's unnecessary or a new image would be too large, ... should be created in `issues/` for tracking this work.
-See: How to record results (below)
+what's unnecessary or a new image would be too large, ... should be created in `issues/` for tracking this work:
+now [`image-review.md`](image-review.md). See: How to record results (below)
 
 ## 2. Find images for milestones that have none
 
