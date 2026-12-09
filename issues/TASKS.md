@@ -9,6 +9,9 @@ database. Notes on the migration and the discussion with Derek Harnanansingh (wh
 app) are in `C:\Dropbox\Documents\datavis.ca-download\` (`Derek-notes.md`,
 `milestones-text-format/`).
 
+Tasks that a helper or RA could take on (images, sources and rights, data checks) are
+described in [`help-wanted.md`](help-wanted.md).
+
 ## Open
 
 ### datavis.ca server
