@@ -1,4 +1,4 @@
-## Version 0.4.2.9000 (development)
+## Version 0.4.2.9100 (development)
 
 Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged `v0.4.2`.
 
@@ -8,6 +8,14 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   of the printed output. Known problems in the data are listed in the tests, so that any new
   one makes them fail. Problems found are listed in `dev/tests.md` (functions) and
   `dev/data-fixes.md` (data).
+
+* Nominations of new milestones are open, through a GitHub issue form; see
+  `.github/CONTRIBUTING.md`. Templates for writing a new milestone, author or reference as
+  YAML are in `data-raw/templates/`. The Milestones data (`data-raw/yaml/`) are licensed
+  under CC BY 4.0 (`data-raw/yaml/LICENSE.md`); the package code remains GPL-3.
+
+* `read_milestones_yaml()` reads credit for contributors (`contributors:` and
+  `nomination:` in a milestone file) into an extra table, `contributor`.
 
 * `export_milestones_yaml(overwrite = TRUE)` now removes milestone files left from an earlier
   export that are no longer in the data, e.g. the file under a milestone's old slug when the

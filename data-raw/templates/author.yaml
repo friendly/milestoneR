@@ -1,0 +1,21 @@
+# Template for a new author. Add the entry to data-raw/yaml/authors.yaml, in
+# alphabetical order, replacing every <...> and deleting the fields you don't know.
+# No `id:`: it is assigned when the data are built.
+#
+# `name` is "Family, Given", or just the name for an organization. It must be unique, and
+# milestone files refer to the author by exactly this name.
+# Dates are YYYY-MM-DD; lat/long are decimal degrees (negative = south, west), for the map.
+
+- name: <Family, Given>
+  lived: <YYYY-YYYY>
+  born:
+    date: <YYYY-MM-DD>
+    place: <City, Country>
+    lat: <00.0000>
+    long: <00.0000>
+  died:
+    date: <YYYY-MM-DD>
+    place: <City, Country>
+    lat: <00.0000>
+    long: <00.0000>
+  note: <Optional>

@@ -1,0 +1,193 @@
+name: Nominate a milestone
+description: Propose a new item for the Milestones Project, the history of data visualization.
+title: "[Nomination] YEAR Author: short title"
+labels: ["nomination"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for nominating a milestone! Please read
+        [How to nominate a milestone](https://github.com/friendly/milestoneR/blob/master/.github/CONTRIBUTING.md)
+        first. It says what counts as a milestone, and what happens to your nomination.
+
+        We are especially looking for milestones from the **1990s to the present**, which the
+        collection covers thinly. Fill in what you can; an editor will ask about anything
+        that's missing. Plain text is fine everywhere. Accented characters are welcome
+        (Lumière, Gauß, Wrocław).
+
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: |
+        The year of the contribution, e.g. `1786`. A range as `1620-1628`. For BC, `550 BC`.
+        If the date is approximate, say so (`ca. 1350`). A milestone must be at least
+        4 years old.
+      placeholder: "2011"
+    validations:
+      required: true
+
+  - type: input
+    id: tag
+    attributes:
+      label: Short title
+      description: A few words naming the contribution, as in a timeline, e.g. "Bar chart, line graph invented".
+      placeholder: "Data-driven documents (D3)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: authors
+    attributes:
+      label: Who
+      description: |
+        The people (or organization) responsible, one per line as `Family, Given`.
+        Add life dates and places of birth and death if you know them.
+      placeholder: |
+        Playfair, William (1759-1823; b. Liff, Scotland; d. London, England)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: |
+        What it is, in one to three sentences, as it would appear on the milestone's page.
+        Markdown is allowed: a blank line for a new paragraph, `*italics*`, `[text](url)` for a link.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is a milestone
+      description: |
+        What makes this a milestone in the history of data visualization: what was new, and
+        what came of it (influence, adoption, later work that built on it). This is for the
+        editors; it may be used in the item's note.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of contribution
+      options:
+        - A true innovation (something new)
+        - An important precursor (anticipated a later development)
+        - A development or extension of an earlier idea
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      description: Which of the Milestones Project's themes it belongs to (see CONTRIBUTING). Choose all that apply.
+      multiple: true
+      options:
+        - Graphic forms (a new way to show data)
+        - Graphic content (data collection, measurement, recording)
+        - Technology and enablement (printing, imaging, computing, display)
+        - Theory and practice (statistical methods, modelling, EDA)
+        - Perception, design and graphical standards
+        - Implementation and dissemination (software, tools, wide use)
+        - Other
+
+  - type: dropdown
+    id: aspect
+    attributes:
+      label: Aspect
+      description: The broad area, as used to group milestones in the collection.
+      options:
+        - Statistics & Graphics
+        - Cartography
+        - Technology
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Subject
+      description: What the data or the application was about.
+      options:
+        - Human (social, economic, medical, demographic)
+        - Physical (natural sciences, geography, astronomy)
+        - Mathematical (methods, abstract or general)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where
+      description: Place (city, country) where the work was done or published.
+      placeholder: "Stanford, California, USA"
+
+  - type: input
+    id: keywords
+    attributes:
+      label: Keywords
+      description: |
+        Comma-separated, e.g. `bar chart, line graph`. Please use terms from the
+        [keyword list](https://github.com/friendly/milestoneR/blob/master/data-raw/yaml/vocabulary.yaml)
+        where they fit; new terms are fine too.
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: |
+        The primary source (the original publication), and any good secondary sources about
+        it. BibTeX is best; a full citation with a DOI or URL is fine. Give page or figure
+        numbers where they matter.
+      render: bibtex
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Images and links
+      description: |
+        Images that show the contribution (preferably from the original source), and useful
+        web pages. For each image, give a URL or attach the file, a title, a caption if
+        needed, **where it comes from**, and its terms of reuse if known (e.g. public domain,
+        CC BY, "permission needed"). Images with unclear rights can still be listed; they
+        are flagged until that is settled.
+      placeholder: |
+        - Image: https://...  Title: ...  Source: ...  Rights: public domain
+        - Link: https://...  Title: ...
+
+  - type: textarea
+    id: related
+    attributes:
+      label: Related milestones
+      description: |
+        Milestones already in the collection that this builds on or responds to, by year and
+        name (e.g. 1999 Wilkinson, Grammar of Graphics). Each milestone has a file named by
+        year and author in
+        [data-raw/yaml/milestones](https://github.com/friendly/milestoneR/tree/master/data-raw/yaml/milestones).
+
+  - type: input
+    id: contributor
+    attributes:
+      label: Your name and affiliation, for the credit (optional)
+      description: |
+        Contributors are credited by name on the milestone and in the list of contributors.
+        Leave empty to be credited by your GitHub name, or write "no credit" if you'd rather not be.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I looked for this milestone in the collection (see "Related milestones" above for where), and it is not there already.
+          required: true
+        - label: I agree that this nomination may be edited and published as part of the Milestones Project (its website and the milestoneR package), under the project's data license, CC BY 4.0. (Images keep their own terms.)
+          required: true

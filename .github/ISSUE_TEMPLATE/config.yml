@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to nominate a milestone
+    url: https://github.com/friendly/milestoneR/blob/master/.github/CONTRIBUTING.md
+    about: What counts as a milestone, and what happens to a nomination.

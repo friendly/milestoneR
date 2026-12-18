@@ -1,0 +1,40 @@
+# Template for a new reference. Add the entry to data-raw/yaml/references.yaml, replacing
+# every <...> and deleting the fields that don't apply. No `id:`: it is assigned when the
+# data are built.
+#
+# These are BibTeX fields. `key` is the BibTeX key (Author:YYYY, e.g. Playfair:1786; add a
+# letter for a second work in the same year), and must be unique. Milestone files cite the
+# reference by this key. Authors in BibTeX form: "Family, Given and Family, Given".
+
+# An article
+- key: <Family:YYYY>
+  type: article
+  author: <Family, Given and Family, Given>
+  title: <Title>
+  journal: <Journal>
+  year: '<YYYY>'
+  volume: '<vol>'
+  number: '<no>'
+  pages: <first–last>
+  note: <Optional, e.g. doi:10.xxxx/xxxxx>
+
+# A book
+- key: <Family:YYYY>
+  type: book
+  author: <Family, Given>
+  title: <Title>
+  publisher: <Publisher>
+  address: <City>
+  year: '<YYYY>'
+
+# A chapter in a book
+- key: <Family:YYYY>
+  type: incollection
+  author: <Family, Given>
+  title: <Chapter title>
+  booktitle: <Book title>
+  editor: <Family, Given and Family, Given>
+  publisher: <Publisher>
+  address: <City>
+  year: '<YYYY>'
+  pages: <first–last>

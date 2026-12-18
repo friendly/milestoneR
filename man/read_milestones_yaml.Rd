@@ -8,10 +8,17 @@ read_milestones_yaml(dir)
 }
 \arguments{
 \item{dir}{Folder containing \verb{milestones/}, \code{authors.yaml}, \code{references.yaml} and
-\code{vocabulary.yaml}.}
+\code{vocabulary.yaml}.
+
+A milestone file may also give credit to the people who nominated or edited it, in
+\verb{contributors:} (each with \code{name}, and optionally \code{affiliation}, \code{github} and \code{role}) and
+\verb{nomination:} (the URL of the nomination issue). These are returned in an extra table,
+\code{contributor}, with one row per milestone and contributor. It has no counterpart among
+the package's datasets.}
 }
 \value{
-A named list of data frames.
+A named list of data frames: the 12 tables above, plus \code{contributor} (columns
+\code{mid}, \code{slug}, \code{name}, \code{affiliation}, \code{github}, \code{role}, \code{nomination}).
 }
 \description{
 Reads a folder written by \code{\link[=export_milestones_yaml]{export_milestones_yaml()}} (and possibly edited since) and

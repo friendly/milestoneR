@@ -74,14 +74,47 @@ test_that("export with overwrite = TRUE removes milestone files no longer in the
   expect_length(list.files(file.path(dir3, "milestones")), nrow(milestone()))
 })
 
-test_that("read gives the 12 tables, with the columns of the package data", {
-  expect_setequal(names(tabs), c("milestone", "author", "reference", "mediaitem",
-                                 "keyword", "aspect", "subject", "milestone2author",
-                                 "milestone2keyword", "milestone2reference",
-                                 "milestone2aspect", "milestone2subject"))
-  for (tab in names(tabs)) {
+test_that("read gives the 12 tables, with the columns of the package data, plus contributor", {
+  pkg_tabs <- c("milestone", "author", "reference", "mediaitem",
+                "keyword", "aspect", "subject", "milestone2author",
+                "milestone2keyword", "milestone2reference",
+                "milestone2aspect", "milestone2subject")
+  expect_setequal(names(tabs), c(pkg_tabs, "contributor"))
+  for (tab in pkg_tabs) {
     expect_setequal(names(tabs[[tab]]), names(orig(tab)))
   }
+  # no credits in the exported data: an empty table, with its columns
+  expect_equal(nrow(tabs$contributor), 0)
+  expect_named(tabs$contributor,
+               c("mid", "slug", "name", "affiliation", "github", "role", "nomination"))
+})
+
+test_that("contributors and the nomination are read from a milestone file", {
+  dir4 <- file.path(tempdir(), "test-milestones-yaml-4")
+  unlink(dir4, recursive = TRUE)
+  on.exit(unlink(dir4, recursive = TRUE))
+  dir.create(file.path(dir4, "milestones"), recursive = TRUE)
+  file.copy(file.path(yaml_dir, c("authors.yaml", "references.yaml", "vocabulary.yaml")), dir4)
+  f <- file.path(yaml_dir, "milestones", "1786Playfair.yaml")
+  rec <- yaml::read_yaml(f, fileEncoding = "UTF-8")
+  rec$nomination <- "https://github.com/friendly/milestoneR/issues/99"
+  rec$contributors <- list(list(name = "Ada Tester", github = "atester", role = "nominated"),
+                           list(name = "Bo Tester", role = "images"))
+  yaml::write_yaml(rec, file.path(dir4, "milestones", "1786Playfair.yaml"),
+                   fileEncoding = "UTF-8")
+
+  ctb <- read_milestones_yaml(dir4)$contributor
+  expect_equal(ctb$name, c("Ada Tester", "Bo Tester"))
+  expect_equal(ctb$slug, rep("1786Playfair", 2))
+  expect_equal(ctb$role, c("nominated", "images"))
+  expect_equal(ctb$github, c("atester", NA))
+  expect_equal(unique(ctb$nomination), "https://github.com/friendly/milestoneR/issues/99")
+
+  # a contributor needs a name
+  rec$contributors <- list(list(role = "images"))
+  yaml::write_yaml(rec, file.path(dir4, "milestones", "1786Playfair.yaml"),
+                   fileEncoding = "UTF-8")
+  expect_error(read_milestones_yaml(dir4), "contributor without a `name`")
 })
 
 test_that("round trip: milestone, author, reference and the vocabularies", {

@@ -240,7 +240,14 @@ export_milestones_yaml <- function(dir, overwrite = FALSE, quiet = FALSE) {
 #' @param dir Folder containing `milestones/`, `authors.yaml`, `references.yaml` and
 #'   `vocabulary.yaml`.
 #'
-#' @return A named list of data frames.
+#' A milestone file may also give credit to the people who nominated or edited it, in
+#' `contributors:` (each with `name`, and optionally `affiliation`, `github` and `role`) and
+#' `nomination:` (the URL of the nomination issue). These are returned in an extra table,
+#' `contributor`, with one row per milestone and contributor. It has no counterpart among
+#' the package's datasets.
+#'
+#' @return A named list of data frames: the 12 tables above, plus `contributor` (columns
+#'   `mid`, `slug`, `name`, `affiliation`, `github`, `role`, `nomination`).
 #' @seealso [export_milestones_yaml()]
 #' @export
 #'
@@ -376,6 +383,25 @@ read_milestones_yaml <- function(dir) {
   mediaitem$type2 <- ifelse(grepl("gif|GIF|png|jpg|JPG|jpeg", mediaitem$url), "image", "link")
   mediaitem <- cbind(miid = as.numeric(seq_len(nrow(mediaitem))), mediaitem)
 
+  # --- contributors: credit for nominations and edits (not in the package datasets) ---
+  ctb <- lapply(seq_along(recs), function(i) {
+    cc <- recs[[i]]$contributors
+    if (!length(cc)) return(NULL)
+    do.call(rbind, lapply(cc, function(x) {
+      if (!is.list(x)) x <- list(name = x)
+      if (is.na(.chr(x$name)))
+        problems <<- c(problems, paste0(slug[i], ": a contributor without a `name`"))
+      data.frame(mid = mid[i], slug = slug[i], name = .chr(x$name),
+                 affiliation = .chr(x$affiliation), github = .chr(x$github),
+                 role = .chr(x$role), nomination = .chr(recs[[i]]$nomination))
+    }))
+  })
+  contributor <- do.call(rbind, ctb)
+  if (is.null(contributor))
+    contributor <- data.frame(mid = numeric(0), slug = character(0), name = character(0),
+                              affiliation = character(0), github = character(0),
+                              role = character(0), nomination = character(0))
+
   if (length(problems))
     stop(length(problems), " problem(s) in ", dir, ":\n  ", paste(problems, collapse = "\n  "),
          call. = FALSE)
@@ -390,7 +416,7 @@ read_milestones_yaml <- function(dir) {
        keyword = ord(keyword, "kid"), aspect = ord(aspect, "asid"), subject = ord(subject, "sid"),
        milestone2author = bymid(milestone2author), milestone2keyword = bymid(milestone2keyword),
        milestone2reference = bymid(milestone2reference), milestone2aspect = bymid(milestone2aspect),
-       milestone2subject = bymid(milestone2subject))
+       milestone2subject = bymid(milestone2subject), contributor = bymid(contributor))
 }
 
 # TODO: read additions/edits from a tagged-text file (statquotes style, `ms:` blocks),

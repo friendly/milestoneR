@@ -1,0 +1,107 @@
+# Template for a new milestone.
+#
+# Copy this file to data-raw/yaml/milestones/<slug>.yaml, replace every <...> and delete
+# the fields you don't need (and these comments). Check with
+#   milestoneR::read_milestones_yaml("data-raw/yaml")
+# Text is UTF-8: write accented characters as themselves (Lumière), not as HTML entities.
+# Descriptions and notes may use Markdown (blank line = new paragraph, *italics*,
+# [text](url)); no HTML.
+
+# Required ------------------------------------------------------------------
+
+# Year and family name of the first author, no spaces: 1786Playfair, 2011Bostock.
+# Must match the file name. A second milestone with the same year and author gets a
+# letter after the year: 1686Halley, 1686aHalley. Compound names keep their hyphen
+# (1836Parent-Duchatelet); unknown authors are Unknown. BC years: 550BCMiletus.
+slug: <YYYYFamily>
+
+# No `id:` for a new milestone: it is assigned when the data are built.
+
+# The year, as a number; negative for BC (-550). A range as a list:
+#   date:
+#     - 1620
+#     - 1628
+date: <YYYY>
+
+# Optional: how the date is shown, when the number alone isn't right ("ca. 550 BC").
+# date_label: <ca. YYYY>
+
+# A short title, as in a timeline. Keep the double quotes (a colon would break it
+# otherwise); write a double quote inside it as \".
+tag: "<Short title>"
+
+# One to three sentences: what it is. Use `>-` to write it over several lines.
+description: >-
+  <What the contribution is, as it should appear on the milestone's page.>
+
+# One of: Cartography, Statistics & Graphics, Technology, Other
+aspect: <Statistics & Graphics>
+
+# One of: Human, Physical, Mathematical, Other
+subject: <Human>
+
+# draft     = being written or reviewed; not shown on the website
+# published = shown
+# (The same two values the old database used; the old site showed only `published`.)
+status: draft
+
+# The date this file was added, YYYY-MM-DD.
+added: <YYYY-MM-DD>
+
+# Recommended ----------------------------------------------------------------
+
+# Place where the work was done or published.
+location: <City, Country>
+
+# Each as "Family, Given", exactly as in data-raw/yaml/authors.yaml. Add new authors there
+# (see author.yaml in this folder). Leave out if unknown.
+authors:
+  - <Family, Given>
+
+# BibTeX keys from data-raw/yaml/references.yaml. Add new references there (see
+# reference.yaml in this folder). For a page or figure, use the long form:
+#   - key: Tufte:1983
+#     extra: p. 40
+references:
+  - <Key:YYYY>
+
+# Terms from the `keyword:` list in data-raw/yaml/vocabulary.yaml. Add a new term there
+# (with the next free number) if none fits.
+keywords:
+  - <keyword>
+
+# Images and links. `file:` is a path under the website's uploads/images/ folder; `url:` is
+# a web page. Give `source:` for every image: where it comes from, and its terms of reuse
+# if known ("public domain", "CC BY 4.0", "rights unknown").
+media:
+  - type: image
+    file: <folder/file.jpg>
+    title: <What the image shows>
+    caption: <Optional longer caption>
+    source: <Where it comes from; rights>
+  - type: link
+    url: <https://...>
+    title: <What the page is>
+
+# Optional -------------------------------------------------------------------
+
+# Longer commentary: context, why it is a milestone, related work.
+# note: |-
+#   <First paragraph.>
+#
+#   <Second paragraph.>
+
+# Credit ---------------------------------------------------------------------
+
+# The nomination issue.
+nomination: https://github.com/friendly/milestoneR/issues/<n>
+
+# Who contributed, credited on the milestone and in the list of contributors. One entry
+# per person; leave out anyone who asked not to be credited.
+#   role: nominated | wrote | images | corrected (what they did for this milestone)
+#   affiliation, github: optional
+contributors:
+  - name: <Given Family>
+    affiliation: <University or organization>
+    github: <github-username>
+    role: nominated
