@@ -12,7 +12,7 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 <!-- explicit version number now dynamic -->
 
-Version 0.4.2.9000; documentation built for `pkgdown` 2026-12-09
+Version 0.4.2.9100; documentation built for `pkgdown` 2026-12-18
 
 The main goal of the `milestoneR` package is to provide R access to the
 database tables used in the Milestones Project, reflecting the history

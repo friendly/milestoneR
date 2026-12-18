@@ -20,9 +20,18 @@ read_milestones_yaml(dir)
   Folder containing `milestones/`, `authors.yaml`, `references.yaml` and
   `vocabulary.yaml`.
 
+  A milestone file may also give credit to the people who nominated or
+  edited it, in `contributors:` (each with `name`, and optionally
+  `affiliation`, `github` and `role`) and `nomination:` (the URL of the
+  nomination issue). These are returned in an extra table,
+  `contributor`, with one row per milestone and contributor. It has no
+  counterpart among the package's datasets.
+
 ## Value
 
-A named list of data frames.
+A named list of data frames: the 12 tables above, plus `contributor`
+(columns `mid`, `slug`, `name`, `affiliation`, `github`, `role`,
+`nomination`).
 
 ## Details
 

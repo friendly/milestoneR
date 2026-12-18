@@ -13,7 +13,7 @@ columns as the datasets in this package."><meta property="og:image" content="htt
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9100</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,12 +63,18 @@ columns as the datasets in this package.</p>
 
 <dl><dt id="arg-dir">dir<a class="anchor" aria-label="anchor" href="#arg-dir"></a></dt>
 <dd><p>Folder containing <code>milestones/</code>, <code>authors.yaml</code>, <code>references.yaml</code> and
-<code>vocabulary.yaml</code>.</p></dd>
+<code>vocabulary.yaml</code>.</p>
+<p>A milestone file may also give credit to the people who nominated or edited it, in
+<code>contributors:</code> (each with <code>name</code>, and optionally <code>affiliation</code>, <code>github</code> and <code>role</code>) and
+<code>nomination:</code> (the URL of the nomination issue). These are returned in an extra table,
+<code>contributor</code>, with one row per milestone and contributor. It has no counterpart among
+the package's datasets.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A named list of data frames.</p>
+    <p>A named list of data frames: the 12 tables above, plus <code>contributor</code> (columns
+<code>mid</code>, <code>slug</code>, <code>name</code>, <code>affiliation</code>, <code>github</code>, <code>role</code>, <code>nomination</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

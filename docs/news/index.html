@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9100</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,15 +39,17 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.4.2.9000" id="version-0429000-development">Version 0.4.2.9000 (development)<a class="anchor" aria-label="anchor" href="#version-0429000-development"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.4.2.9100" id="version-0429100-development">Version 0.4.2.9100 (development)<a class="anchor" aria-label="anchor" href="#version-0429100-development"></a></h2>
 <p>Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged <code>v0.4.2</code>.</p>
 <ul><li><p>The package now has tests (<code>testthat</code>, edition 3): data integrity of the 12 tables, epochs, the <code>get_milestone_*()</code> and <code>search_*()</code> functions, the YAML round trip (<code><a href="../reference/export_milestones_yaml.html">export_milestones_yaml()</a></code> / <code><a href="../reference/read_milestones_yaml.html">read_milestones_yaml()</a></code>), and printing, with snapshot tests of the printed output. Known problems in the data are listed in the tests, so that any new one makes them fail. Problems found are listed in <code>dev/tests.md</code> (functions) and <code>dev/data-fixes.md</code> (data).</p></li>
+<li><p>Nominations of new milestones are open, through a GitHub issue form; see <code>.github/CONTRIBUTING.md</code>. Templates for writing a new milestone, author or reference as YAML are in <code>data-raw/templates/</code>. The Milestones data (<code>data-raw/yaml/</code>) are licensed under CC BY 4.0 (<code>data-raw/yaml/LICENSE.md</code>); the package code remains GPL-3.</p></li>
+<li><p><code><a href="../reference/read_milestones_yaml.html">read_milestones_yaml()</a></code> reads credit for contributors (<code>contributors:</code> and <code>nomination:</code> in a milestone file) into an extra table, <code>contributor</code>.</p></li>
 <li><p><code>export_milestones_yaml(overwrite = TRUE)</code> now removes milestone files left from an earlier export that are no longer in the data, e.g. the file under a milestone’s old slug when the slug changes. Before, they stayed, and would have been read back as extra milestones.</p></li>
 <li><p><code>print_milestone(result = "md")</code>: the Location, Keywords, Subjects and Aspects lines are now separate paragraphs, so they no longer run together when the markdown is rendered.</p></li>
 <li><p>HTML output of <code><a href="../reference/print_milestone.html">print_milestone()</a></code>, <code><a href="../reference/print_author.html">print_author()</a></code> and <code><a href="../reference/print_reference.html">print_reference()</a></code> now escapes <code>&lt;</code>, <code>&gt;</code> and <code>&amp;</code> in the text (e.g. <code>Statistics &amp;amp; Graphics</code>). HTML entities in the text, such as <code>&amp;egrave;</code>, are kept as they are.</p></li>
 <li><p>References are printed the same way in every format (<code>"text"</code>, <code>"md"</code>, <code>"html"</code>, and in <code>print_milestone(result = "cli")</code>), differing only in markup: an article or chapter title in quotes, a book title in italics (<code>_..._</code> in plain text); the journal, or “In:” and the book title for a chapter; then editor, volume and number, pages, place and publisher, and the note. Place and publisher are now shown for every type of reference that has them (before, not for articles), and a part ending in a period (e.g. an author “John, V.”) no longer gets a second one. An edited volume with no author leads with its editor(s), e.g. “Thrower, N. J. W. (Ed.). (1981). <em>The Three Voyages of Edmond Halley …</em>”.</p></li>
 </ul><div class="section level3">
-<h3 id="data-fixes-0-4-2-9000">Data fixes<a class="anchor" aria-label="anchor" href="#data-fixes-0-4-2-9000"></a></h3>
+<h3 id="data-fixes-0-4-2-9100">Data fixes<a class="anchor" aria-label="anchor" href="#data-fixes-0-4-2-9100"></a></h3>
 <p>The corrections are made by a script, <code>data-raw/fix-data.R</code>, which runs after the tables are built from the database files; each fix there gives the old and new values and the reason or source. The YAML files in <code>data-raw/yaml/</code> are re-exported to match. The fixes apply equally to the database behind the Milestones website.</p>
 <ul><li><p>Duplicate rows dropped from the link tables: <code>milestone2aspect</code> (mids 58, 201), <code>milestone2reference</code> (mids 149, 152) and <code>milestone2keyword</code> (mids 107, 203, 229, 273).</p></li>
 <li><p>Rows for mid 297, an empty draft that is not in <code><a href="../reference/milestone.html">milestone()</a></code>, dropped from <code>milestone2subject</code> and <code>milestone2aspect</code>.</p></li>
