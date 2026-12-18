@@ -52,6 +52,17 @@ Notes on steps 4–5:
 Known data problems are listed in the tests, so the tests pass now but fail on any *new*
 problem; remove each entry when its problem is fixed.
 
+Possible improvements (review, 2026-12-18):
+
+- `expect_in(x, known$...)` still passes when a problem is fixed, so a stale entry goes
+  unnoticed. This has already happened: after the data fixes (`data-fixes.md`),
+  `known$missing_aid` (1, 45) and `known$no_aspect_mid` (202) in `test-data.R` no longer
+  occur in the data, and probably `bad_dates_aid` too, but the tests still pass. Remove
+  them, and use `expect_setequal()` (or `expect_length(x, 0)` when the list is empty) so a
+  future fix fails the test, as a reminder to remove its entry.
+- The entity pattern `&[a-zA-Z]+;` misses numeric entities (`&#233;`); use
+  `&(#[0-9]+|[a-zA-Z]+);`. (None in the data now; this just guards against new ones.)
+
 ## Problems found while writing the tests (2026-12-08)
 
 Data: the problems in the data, and their fixes, are now in [`data-fixes.md`](data-fixes.md).
