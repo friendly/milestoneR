@@ -106,6 +106,7 @@ body:
         - Cartography
         - Technology
         - Other
+        - Not sure
     validations:
       required: true
 
@@ -113,12 +114,15 @@ body:
     id: subject
     attributes:
       label: Subject
-      description: What the data or the application was about.
+      description: |
+        What the data or the application was about. For a general method, or software for
+        any kind of data, choose Mathematical.
       options:
         - Human (social, economic, medical, demographic)
         - Physical (natural sciences, geography, astronomy)
         - Mathematical (methods, abstract or general)
         - Other
+        - Not sure
     validations:
       required: true
 
@@ -145,8 +149,8 @@ body:
       description: |
         The primary source (the original publication), and any good secondary sources about
         it. BibTeX is best; a full citation with a DOI or URL is fine. Give page or figure
-        numbers where they matter.
-      render: bibtex
+        numbers where they matter. If you give BibTeX, put it between lines of three
+        backticks (```) so it keeps its layout.
     validations:
       required: true
 

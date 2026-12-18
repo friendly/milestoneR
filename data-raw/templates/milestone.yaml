@@ -85,7 +85,10 @@ media:
 
 # Optional -------------------------------------------------------------------
 
-# Longer commentary: context, why it is a milestone, related work.
+# Longer commentary: context, why it is a milestone, related work. The data have no
+# fields for the nomination form's "Kind of contribution" and "Theme"; if they are worth
+# keeping, say them here (e.g. "A development of 1999Wilkinson; theme: implementation and
+# dissemination").
 # note: |-
 #   <First paragraph.>
 #

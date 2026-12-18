@@ -64,13 +64,16 @@ what people could show, see or do with data afterwards. For recent work, where h
 not yet decided, the editors look in particular for evidence of influence: wide adoption,
 work that built on it, a lasting change in practice.
 
-To give that influence time to show, a milestone must be **at least 4 years old**: in 2026,
-work from 2022 or earlier.
+To give that influence time to show, a milestone must be **at least 4 years old**:
+work from four or more years before the current year.
 
 ## How to nominate a milestone
 
 1. **Check that it isn't there already.** Each milestone has a file named by year and author
    in [`data-raw/yaml/milestones/`](https://github.com/friendly/milestoneR/blob/master/data-raw/yaml/milestones), e.g. `1786Playfair.yaml`.
+   To search their text, use GitHub's search, e.g. for
+   [Playfair](https://github.com/search?q=repo%3Afriendly%2FmilestoneR+path%3Adata-raw%2Fyaml%2Fmilestones+Playfair&type=code),
+   or, in R, `milestoneR::search_milestones()`, `search_authors()` and `search_keywords()`.
    
 2. **Open a nomination**: [New issue → *Nominate a milestone*](https://github.com/friendly/milestoneR/issues/new?template=new-milestone.yml).
    The form asks for the date, a short title, who, a description, why it is a milestone,
