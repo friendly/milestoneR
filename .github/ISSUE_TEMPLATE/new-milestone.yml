@@ -6,13 +6,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for nominating a milestone! Please read
+        Thank you for nominating a milestone in the history of data visualization and thematic cartography! Please read
         [How to nominate a milestone](https://github.com/friendly/milestoneR/blob/master/.github/CONTRIBUTING.md)
         first. It says what counts as a milestone, and what happens to your nomination.
 
         We are especially looking for milestones from the **1990s to the present**, which the
-        collection covers thinly. Fill in what you can; an editor will ask about anything
-        that's missing. Plain text is fine everywhere. Accented characters are welcome
+        collection covers thinly. Also items that reflect the wider geographic context (non-Eurocentric) of diverse
+        cultures. Fill in what you can; an editor will ask about anything
+        that's missing. Plain text is fine everywhere. Accented characters are allowed.
         (Lumière, Gauß, Wrocław).
 
   - type: input
@@ -20,7 +21,7 @@ body:
     attributes:
       label: Date
       description: |
-        The year of the contribution, e.g. `1786`. A range as `1620-1628`. For BC, `550 BC`.
+        The year of the contribution, e.g. `1786`. Enter a date range as `1620-1628`. For years BCE, `550 BC`.
         If the date is approximate, say so (`ca. 1350`). A milestone must be at least
         4 years old.
       placeholder: "2011"
@@ -41,7 +42,7 @@ body:
     attributes:
       label: Who
       description: |
-        The people (or organization) responsible, one per line as `Family, Given`.
+        The people (or organization) responsible, one per line as `Family, Given names`.
         Add life dates and places of birth and death if you know them.
       placeholder: |
         Playfair, William (1759-1823; b. Liff, Scotland; d. London, England)
