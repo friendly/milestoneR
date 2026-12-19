@@ -38,6 +38,10 @@ of it, e.g. for a Cloudflare-hosted site).
   `milestone2keyword` mid 107 (crime), 203 (nomogram), 229 (biplot), 273 (table lens).
   Dropped (`data-raw/fix-data.R`, 2026-12-09).
 - [x] mid 202 has no aspect. Now Statistics & Graphics (section 6, 2026-12-09).
+- [x] (2026-12-18) 1973USBudget, 1974USCensus and 1975Census (mids 232, 234, 237) had
+  subject Mathematical, though they are about social and economic data; now Human, as for
+  1976USCensus (section 6). Section 6 also now updates the name column (`subject`,
+  `aspect`) when it changes a link, not only when it adds one.
 - [x] HTML entities: 17 text cells (`author` 6, `mediaitem` 9, `milestone` 1, `reference` 1).
   Decoded (`data-raw/fix-data.R`, 2026-12-09); e.g. `lname` "Lumi&egrave;re" is now
   "Lumière", so it prints correctly in every format.

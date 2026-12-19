@@ -198,6 +198,10 @@ for (i in seq_len(nrow(cell_fixes))) {
 #   - still to decide: 1857ISI, 1857aISI (International Statistical Congress, 1857; the
 #     Institute, aid 155, dates from 1885); left linked to aid 1 for now
 # milestone2aspect: mid 202 (1927Thurstone) had no aspect; Statistics & Graphics.
+# milestone2subject: three U.S. government chartbooks and atlases of social and economic
+# data had subject Mathematical; Human, as for 1976USCensus (2026-12-18): 1973USBudget
+# (social indicators), 1974USCensus (Urban Atlas, bivariate maps of census data),
+# 1975Census (economic and social briefings).
 #
 # Each row: in `table`, for milestone `mid`, change the link to `old` into `new`; old NA
 # adds a link, new NA drops it. Applied only if the old link (or, to add, no such link)
@@ -228,6 +232,9 @@ milestone2reference,221,365,NA,1960sFisher: (same)
 milestone2reference,53,NA,458,1701Halley: restore Thrower:1981 (The Three Voyages of Edmond Halley)
 milestone2reference,221,NA,478,1960sFisher: restore Tomlinson:1988 (Reflections on a Revolution ... 1958-1988)
 milestone2reference,85,NA,320,1798Senefelder: add Senefelder:1819 (A Complete Course of Lithography)
+milestone2subject,232,2,4,1973USBudget: Mathematical -> Human
+milestone2subject,234,2,4,1974USCensus: Mathematical -> Human
+milestone2subject,237,2,4,1975Census: Mathematical -> Human
 ", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA")
 
 # Flatland (rid 365), Abbott's 1884 novel, was linked to 4 milestones; only 1884Abbott is
@@ -283,7 +290,15 @@ for (i in seq_len(nrow(link_fixes))) {
       if (is.na(f$new) || has(f$new)) next              # already done
       stop(tab, " mid ", f$mid, ": no link to ", f$old)
     }
-    if (is.na(f$new)) lt <- lt[-row, ] else lt[[id]][row] <- f$new
+    if (is.na(f$new)) {
+      lt <- lt[-row, ]
+    } else {
+      lt[[id]][row] <- f$new
+      if (tab %in% names(link_names)) {                 # also the name column
+        ln <- link_names[[tab]]
+        lt[[ln$name]][row] <- d[[ln$table]]$name[d[[ln$table]][[ln$id]] == f$new]
+      }
+    }
   }
   d[[tab]] <- lt
   log_fix("6. links", tab, 1)
