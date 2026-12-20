@@ -1,14 +1,14 @@
 # Framing the site: an R companion to the Milestones Project
 
-Recorded 2026-12-19, from an idea of MF's. Nothing on the site or in the package has changed yet.
+Recorded 2026-12-19, from an idea of MF's. The README opening was
+rewritten this way on 2026-12-20; the rest has not changed yet.
 
 ## The idea
 
 Call the milestoneR site
 
-> **An R Companion to Milestones in the History of Data Visualization ...**
+> **An R Companion to Milestones in the History of Data Visualization and Thematic Cartography**
 
-(the "..." is MF's: the rest of the title is open).
 
 The original Milestones website should be back up eventually. The milestoneR site is then its
 companion, not a replacement for it.
@@ -46,7 +46,8 @@ The three parts of the goal could organize the home page and any announcement:
 
 Places to change:
 
-- [ ] `README.Rmd`: new heading and opening paragraphs; a "Take part" section near the top.
+- [x] (2026-12-20) `README.Rmd`: new heading and opening paragraphs.
+- [ ] `README.Rmd`: a "Take part" section near the top. Not yet: MF isn't ready to announce it.
 - [ ] `_pkgdown.yml`: `home:` title and description; a navbar or sidebar link to the
   contributor guide and nomination form.
 - [ ] `.github/CONTRIBUTING.md`: open with the same framing.
@@ -54,7 +55,7 @@ Places to change:
 
 ## To decide
 
-- [ ] The full title.
+- [x] The full title: settled 2026-12-20, as above.
 - [ ] Does the title apply to the site only, or to the package `Title` too? 0.4.2 is waiting at
   CRAN, so a change to `DESCRIPTION` would go in a later version.
 - [ ] What the companion site does, and what is left to the original site when it is back.

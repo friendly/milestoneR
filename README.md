@@ -12,32 +12,36 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 <!-- explicit version number now dynamic -->
 
-Version 0.4.2.9100; documentation built for `pkgdown` 2026-12-18
+Version 0.4.2.9100; documentation built for `pkgdown` 2026-12-20
 
-The main goal of the `milestoneR` package is to provide R access to the
-database tables used in the Milestones Project, reflecting the history
-of data visualization, as used in the [Milestones
-website](https://www.datavis.ca/milestones/), and other applications on
-that site, such as the [Milestones
-Calendar](https://www.datavis.ca/milestones-cal/). The technical details
-are described in [Friendly et
-al. (2015)](https://friendly.github.io/papers/MilestonesProject.pdf).
-Earlier papers are Friendly (2005, 2008a).
+## An R Companion to Milestones in the History of Data Visualization and Thematic Cartography
 
-- To do this, I document what we have done to create a database
-  comprised of important events in this history, combined with source
-  images, external links, references, etc. to make this useful for
-  further research.
+The Milestones Project is a collection of nearly 300 important events in
+the history of data visualization, from the earliest maps to modern
+interactive graphics, with their authors, images, references and links.
+`milestoneR` is its companion in R: use it to search the collection,
+read about each milestone, find historical graphs, and explore and
+visualize this history yourself.
 
-- Another goal is to begin to explore ways to analyze and visualize this
-  history, for example with categories for milestones events (`subject`,
-  `aspect`) and various kinds of timelines. This part is a work in
-  progress. [Suggestions, comments,
-  issues](https://github.com/friendly/milestoneR/issues) and
-  collaborators are welcome!
+The project began as the [Milestones
+website](https://www.datavis.ca/milestones/), which is offline while it
+moves to a new home. It is described in [Friendly et
+al. (2015)](https://friendly.github.io/papers/MilestonesProject.pdf);
+earlier papers are Friendly (2005, 2008a).
+
+The package has two main goals:
+
+- To make the Milestones database, with its source images, external
+  links and references, available in R and useful for further research.
+
+- To explore ways to analyze and visualize this history, for example
+  with categories for milestones events (`subject`, `aspect`) and
+  various kinds of timelines. This part is a work in progress.
+  [Suggestions, comments and
+  issues](https://github.com/friendly/milestoneR/issues) are welcome!
 
 No attempt is made here to replicate the interactive features of the
-Milestones website. These include:
+Milestones website. When it is back online, these include:
 
 - overview pages for time periods, such as [“1700-1799: New graphic
   forms”](https://www.datavis.ca/milestones/index.php?group=1700s),
