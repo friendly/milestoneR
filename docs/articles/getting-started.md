@@ -642,7 +642,7 @@ cat("Milestones by Subject:\n")
 print(subj_counts)
 #> 
 #>        Human Mathematical        Other     Physical 
-#>           59          131           30           77
+#>           62          128           30           77
 
 # Count by aspect
 m2asp <- milestone2aspect()

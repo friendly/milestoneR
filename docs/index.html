@@ -71,13 +71,18 @@
 </h1>
 </div>
 <!-- explicit version number now dynamic -->
-<p>Version 0.4.2.9100; documentation built for <code>pkgdown</code> 2026-12-18</p>
-<p>The main goal of the <code>milestoneR</code> package is to provide R access to the database tables used in the Milestones Project, reflecting the history of data visualization, as used in the <a href="https://www.datavis.ca/milestones/" class="external-link">Milestones website</a>, and other applications on that site, such as the <a href="https://www.datavis.ca/milestones-cal/" class="external-link">Milestones Calendar</a>. The technical details are described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>. Earlier papers are Friendly (2005, 2008a).</p>
+<p>Version 0.4.2.9100; documentation built for <code>pkgdown</code> 2026-12-20</p>
+<div class="section level2">
+<h2 id="an-r-companion-to-milestones-in-the-history-of-data-visualization-and-thematic-cartography">An R Companion to Milestones in the History of Data Visualization and Thematic Cartography<a class="anchor" aria-label="anchor" href="#an-r-companion-to-milestones-in-the-history-of-data-visualization-and-thematic-cartography"></a>
+</h2>
+<p>The <em>Milestones Project</em> (Friendly &amp; Denis, 2001) is a collection of nearly 300 important events in the history of data visualization, from the earliest maps to modern interactive graphics, with their authors, images, references and links. <code>milestoneR</code> is its companion in R: use it to search the collection, read about each milestone, find historical graphs, and explore and visualize this history yourself.</p>
+<p>The project began as the <a href="https://www.datavis.ca/milestones/" class="external-link">Milestones website</a>, which is offline while it moves to a new home. It is described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>; earlier papers are Friendly (2005, 2008a).</p>
+<p>The package has two main goals:</p>
 <ul>
-<li><p>To do this, I document what we have done to create a database comprised of important events in this history, combined with source images, external links, references, etc. to make this useful for further research.</p></li>
-<li><p>Another goal is to begin to explore ways to analyze and visualize this history, for example with categories for milestones events (<code>subject</code>, <code>aspect</code>) and various kinds of timelines. This part is a work in progress. <a href="https://github.com/friendly/milestoneR/issues" class="external-link">Suggestions, comments, issues</a> and collaborators are welcome!</p></li>
+<li><p>To make the Milestones database, with its source images, external links and references, available in R and useful for further research.</p></li>
+<li><p>To explore ways to analyze and visualize this history, for example with categories for milestones events (<code>subject</code>, <code>aspect</code>) and various kinds of timelines. This part is a work in progress. <a href="https://github.com/friendly/milestoneR/issues" class="external-link">Suggestions, comments and issues</a> are welcome!</p></li>
 </ul>
-<p>No attempt is made here to replicate the interactive features of the Milestones website. These include:</p>
+<p>No attempt is made here to replicate the interactive features of the Milestones website. When it is back online, these include:</p>
 <ul>
 <li>overview pages for time periods, such as <a href="https://www.datavis.ca/milestones/index.php?group=1700s" class="external-link">“1700-1799: New graphic forms”</a>, <a href="https://www.datavis.ca/milestones/index.php?group=1850%2B" class="external-link">“1850-1899: Golden Age of data graphics”</a>, or <a href="https://www.datavis.ca/milestones/index.php?group=1900%2B" class="external-link">“1900-1949: Modern Dark Ages”</a>
 </li>
@@ -91,6 +96,7 @@
 <h3 id="dev-note">Dev Note<a class="anchor" aria-label="anchor" href="#dev-note"></a>
 </h3>
 <p>Version 0.4.2 was submitted to CRAN on 2026-11-30 and is awaiting manual checks as a new (“newbie”) package. Since then, the development version has added tests and a number of fixes to the data; see <a href="https://github.com/friendly/milestoneR/blob/master/NEWS.md" class="external-link">NEWS.md</a>.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -430,6 +436,7 @@ Milestones database schema
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
+<p>Friendly, M. &amp; Denis, D. J. (2001). Milestones in the History of Thematic Cartography, Statistical Graphics, and Data Visualization. <a href="https://www.datavis.ca/milestones/" class="external-link uri">https://www.datavis.ca/milestones/</a></p>
 <p>Friendly, M. (2005). Milestones in the History of Data Visualization: A Case Study in Statistical Historiography. In C. Weihs &amp; W. Gaul (Eds.), <em>Classification: The Ubiquitous Challenge</em> (pp. 34–52). Springer. <a href="https://doi.org/10.1007/3-540-28084-7_4" class="external-link">doi:10.1007/3-540-28084-7_4</a>. <a href="https://friendly.github.io/papers/gfkl.pdf" class="external-link">PDF</a></p>
 <p>Friendly, M. (2008a). A Brief History of Data Visualization. In C. Chen, W. Härdle, &amp; A. Unwin (Eds.), <em>Handbook of Data Visualization</em> (pp. 15–56). Springer-Verlag. <a href="https://doi.org/10.1007/978-3-540-33037-0_2" class="external-link">doi:10.1007/978-3-540-33037-0_2</a>. <a href="https://friendly.github.io/papers/hbook.pdf" class="external-link">PDF</a></p>
 <p>Friendly, M. (2008b). The Golden Age of Statistical Graphics. <em>Statistical Science</em>, 23(4), 502–535. <a href="https://doi.org/10.1214/08-STS268" class="external-link">doi:10.1214/08-STS268</a>. <a href="https://friendly.github.io/papers/golden-STS268.pdf" class="external-link">PDF</a></p>

@@ -94,6 +94,10 @@ the database behind the Milestones website.
 
 - “1927Thurstone” had no aspect; now Statistics & Graphics.
 
+- Subject Human, not Mathematical, for three U.S. government chartbooks
+  and atlases of social and economic data, as for “1976USCensus”:
+  “1973USBudget”, “1974USCensus” and “1975Census”.
+
 - Abbott’s *Flatland* (1884) removed as a reference of “1701Halley”,
   “1798Senefelder” and “1960sFisher”, where it doesn’t belong. A bug in
   the old admin pages had replaced their references by it: editing a

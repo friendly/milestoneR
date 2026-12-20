@@ -81,10 +81,10 @@ table(ms_with_subject$epoch, ms_with_subject$subject)
 #>   Dark age                 10           25     3        5
 #>   Early maps & diagrams     0            5     1        5
 #>   Golden Age               22           12     8       17
-#>   Hi-Dim Vis                2           37     1        0
+#>   Hi-Dim Vis                3           36     1        0
 #>   Measurement & theory      0           11     3       13
 #>   Modern age               14            6     4       15
 #>   New graphic forms         6           10     5       13
 #>   Prehistory                2            3     4        8
-#>   Re-birth                  2           19     0        1
+#>   Re-birth                  4           17     0        1
 ```

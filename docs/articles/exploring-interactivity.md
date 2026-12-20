@@ -27,11 +27,10 @@ full, a keyword index, a list of references and related resources, and a
 search. The README lists some of these pages.
 
 The application is old code and depends on a server; it was down for a
-time in November 2026 after a server move (see [issue
-\#1](https://github.com/friendly/milestoneR/issues/1)). Rebuilding or
-replicating it is a large job. This vignette takes a first look at a
-different, much simpler route: what can be done with interactive
-graphics from R, using the data in `milestoneR`?
+time in November 2026 after a server move. Rebuilding or replicating it
+is a large job. This vignette takes a first look at a different, much
+simpler route: what can be done with interactive graphics from R, using
+the data in `milestoneR`?
 
 ## Interactive graphics from R
 
