@@ -14,6 +14,13 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   YAML are in `data-raw/templates/`. The Milestones data (`data-raw/yaml/`) are licensed
   under CC BY 4.0 (`data-raw/yaml/LICENSE.md`); the package code remains GPL-3.
 
+* New `milestone_record()`: the editor's view of one milestone, by id or slug, from the
+  package data or from a folder of YAML files. It shows every stored field, the linked
+  authors, references, keywords, aspects and subjects by their keys, the media items and
+  credit, with flags for problems: no location or image, no `added` or `modified` date, an
+  unknown key, an HTML entity or LaTeX markup left in the text. Its `print()` method fits
+  one screen. It is the first step towards an editing app (`issues/admin-editing.md`).
+
 * `read_milestones_yaml()` reads credit for contributors (`contributors:` and
   `nomination:` in a milestone file) into an extra table, `contributor`.
 
