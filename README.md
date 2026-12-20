@@ -16,12 +16,12 @@ Version 0.4.2.9100; documentation built for `pkgdown` 2026-12-20
 
 ## An R Companion to Milestones in the History of Data Visualization and Thematic Cartography
 
-The Milestones Project is a collection of nearly 300 important events in
-the history of data visualization, from the earliest maps to modern
-interactive graphics, with their authors, images, references and links.
-`milestoneR` is its companion in R: use it to search the collection,
-read about each milestone, find historical graphs, and explore and
-visualize this history yourself.
+The *Milestones Project* (Friendly & Denis, 2001) is a collection of
+nearly 300 important events in the history of data visualization, from
+the earliest maps to modern interactive graphics, with their authors,
+images, references and links. `milestoneR` is its companion in R: use it
+to search the collection, read about each milestone, find historical
+graphs, and explore and visualize this history yourself.
 
 The project began as the [Milestones
 website](https://www.datavis.ca/milestones/), which is offline while it
@@ -403,6 +403,10 @@ ms_1800s |>
   designed by Mario Kanno
 
 ## References
+
+Friendly, M. & Denis, D. J. (2001). Milestones in the History of
+Thematic Cartography, Statistical Graphics, and Data Visualization.
+<https://www.datavis.ca/milestones/>
 
 Friendly, M. (2005). Milestones in the History of Data Visualization: A
 Case Study in Statistical Historiography. In C. Weihs & W. Gaul (Eds.),
