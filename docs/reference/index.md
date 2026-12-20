@@ -111,12 +111,16 @@ Functions for formatted display of database entries
 
 ## YAML Files
 
-Export the database to editable YAML files, and read them back
+Export the database to editable YAML files, read them back, and check a
+milestone’s record
 
 - [`export_milestones_yaml()`](https://friendly.github.io/milestoneR/reference/export_milestones_yaml.md)
   : Export the Milestones database to YAML files
 - [`read_milestones_yaml()`](https://friendly.github.io/milestoneR/reference/read_milestones_yaml.md)
   : Read Milestones YAML files into the package's data tables
+- [`milestone_record()`](https://friendly.github.io/milestoneR/reference/milestone_record.md)
+  [`print(`*`<milestone_record>`*`)`](https://friendly.github.io/milestoneR/reference/milestone_record.md)
+  : A milestone's record, as an editor sees it
 
 ## Datasets
 
