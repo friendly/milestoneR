@@ -93,12 +93,26 @@ of it, e.g. for a Cloudflare-hosted site).
     without the backslash) -> "Location: ...". Minard:1869a's title was cut off at
     `fran{\c{`; completed from the map: "... l'armée française dans la campagne de
     {R}ussie 1812-1813". Fowlkes:1969 title ended in a stray `",`.
-- [ ] Still in the text, found while doing the above (not flagged by `milestone_record()`):
-  - `cite{...}` / `cite[p. N]{...}` left from LaTeX `\cite` in 13 descriptions and notes
-    (e.g. 1765Lambert, 1798Senefelder, 1801Smith, 1935Unknown); also `$sim$`, `$log y$`.
-  - Words run together where line breaks were lost: 1944Aiken note ("relay-basedHarvard",
-    "mothflew", "whichstated"), 1666Talon note ("seeThe").
-  - 1765Lambert description: the parenthesis is never closed.
+- [x] (2026-12-21) `cite{...}` left from LaTeX `\cite` (without its backslash) in 14
+  descriptions, 15 citations (one written `cite(...)`): now author-year from the reference
+  with that key, e.g. "(Winchester, 2001)", "[Robinson, 1982, p. 57]" inside parentheses,
+  "Lalanne [1846]" where the text names the author (`fix-data.R`, section 9). 1765Lambert's
+  parenthesis, never closed, is closed. 1935Unknown cites `FriendlyDenis:2001:valois`,
+  whose year is 2000: written "(Friendly & Denis, 2000)".
+- [x] (2026-12-21) Words run together, found by spell-checking the text (`hunspell`) for words
+  that split into two: 1944Aiken note ("relay-basedHarvard", "mothflew", "whichstated"),
+  1662Graunt note ("questionhas", "Wilcoxwho", "ofthe"), 1801Smith, 1829Guerry, 1913City
+  ("Brintonthe") notes, 1854Guerry description, two media titles ("Zworykin,portrait",
+  "AlInselberg"). In 1666Talon ("seeThe") and 1839Daguerre ("seeand") a "see" pointed to a
+  citation that had been cut out; the "see" is dropped (section 9).
+- [ ] Still in the text:
+  - LaTeX maths: `$sim$` (1844Minard, 1874Mayr), `$log y, log x$` (1931Martin), `m$^2$`,
+    and formulas in 1750Boscovich, 1752Euler, 1839Verhulst, 1637Fermat (note). Some are
+    real formulas (Verhulst's logistic curve), so they need a decision: Markdown/plain
+    text, or keep `$...$` for a renderer that does maths.
+  - Reference Tucker:2002 has a hash for its title ("e5df5efb835d43a8556c3468858727b7");
+    Lalanne:1846's author is "L'eon" (Léon).
+  - `--` for a dash (1798Senefelder "1818--19", Minard:1869a note "R50--51").
   - MandeaMayaud:2004 title: "precurseur" (précurseur?) and a trailing "magnetism" that
     looks like a stray keyword; not verified, so left.
   - CRLF line ends in many reference notes in `data/` (the YAML export already cleans them).

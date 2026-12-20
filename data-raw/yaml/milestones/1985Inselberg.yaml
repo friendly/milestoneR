@@ -22,7 +22,7 @@ media:
     title: Representation of a six dimensional point in parallel coordinates
   - type: image
     file: people/AlInselberg.jpg
-    title: AlInselberg portrait
+    title: Al Inselberg portrait
   - type: link
     url: http://csgrad.cs.vt.edu/~agoel/parallel_coordinates/
     title: Parallel coordinates applet

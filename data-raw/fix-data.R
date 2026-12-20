@@ -383,19 +383,151 @@ text_fixes <- list(
        "Fowlkes:1969: stray quote and comma at the end of the title")
 )
 
-for (f in text_fixes) {
-  names(f) <- c("table", "id", "field", "old", "new", "note")
-  row <- which(d[[f$table]][[1]] == f$id)
-  stopifnot(length(row) == 1, f$field %in% names(d[[f$table]]))
-  x <- d[[f$table]][[f$field]][row]
-  if (grepl(f$old, x, fixed = TRUE)) {
-    d[[f$table]][[f$field]][row] <- sub(f$old, f$new, x, fixed = TRUE)
-    log_fix("8b. text corrections", paste0(f$table, "$", f$field), 1)
-  } else if (!grepl(f$new, x, fixed = TRUE)) {
-    stop(f$table, " ", f$id, " ", f$field, ": neither the old nor the new text is there (",
-         f$note, ")")
+apply_text_fixes <- function(d, fixes, label) {
+  for (f in fixes) {
+    names(f) <- c("table", "id", "field", "old", "new", "note")
+    row <- which(d[[f$table]][[1]] == f$id)
+    stopifnot(length(row) == 1, f$field %in% names(d[[f$table]]))
+    x <- d[[f$table]][[f$field]][row]
+    if (grepl(f$old, x, fixed = TRUE)) {
+      d[[f$table]][[f$field]][row] <- sub(f$old, f$new, x, fixed = TRUE)
+      log_fix(label, paste0(f$table, "$", f$field), 1)
+    } else if (!grepl(f$new, x, fixed = TRUE)) {
+      stop(f$table, " ", f$id, " ", f$field, ": neither the old nor the new text is there (",
+           f$note, ")")
+    }
   }
+  d
 }
+d <- apply_text_fixes(d, text_fixes, "8b. text corrections")
+
+
+# 9. cite{} left from LaTeX, and words run together ----------------------------------
+# Found 2026-12-21, after section 8: when the text was taken from LaTeX, \cite lost its
+# backslash; and in some notes the space between two words was lost (in places where a
+# citation or link was cut out). The citations become author-year, from the reference
+# with that key: (Author, Year) in running text, [Author, Year] inside parentheses, and
+# just the year or page where the text already names the author. The run-together words
+# were found by spell-checking the text (hunspell) for words that split into two.
+# Applied with apply_text_fixes() (section 8b); raw strings r"-[...]-", as some texts hold ]".
+
+text_fixes9 <- list(
+  # cite{}
+  list("milestone", 62, "description",
+       r"-[see cite{John:1883}.)]-",
+       r"-[see John, 1883.)]-",
+       "1748Achenwall"),
+  list("milestone", 70, "description",
+       r"-[than a table."cite[p. 204]{Tilling:1975}]-",
+       r"-[than a table." [Tilling, 1975, p. 204])]-",
+       "1765Lambert; also closes the parenthesis, which was never closed"),
+  list("milestone", 83, "description",
+       r"-[by Lalanne cite{Lalanne:1846})]-",
+       r"-[by Lalanne [1846])]-",
+       "1795Pouchet"),
+  list("milestone", 85, "description",
+       r"-[machine]" cite[p. 57]{Robinson:1982})]-",
+       r"-[machine]" [Robinson, 1982, p. 57])]-",
+       "1798Senefelder"),
+  list("milestone", 90, "description",
+       r"-[the world" cite{Winchester:2001}.]-",
+       r"-[the world" (Winchester, 2001).]-",
+       "1801Smith"),
+  list("milestone", 94, "description",
+       r"-[from 1826 cite[Plate 1, vol. 2]{Dupin:1827} according to Robinson cite[p. 232]{Robinson:1982}, rather than 1819 according to Funkhouser cite{Funkhouser:1937})]-",
+       r"-[from 1826 [Dupin, 1827, vol. 2, Plate 1] according to Robinson [1982, p. 232], rather than 1819 according to Funkhouser [1937])]-",
+       "1819Dupin"),
+  list("milestone", 102, "description",
+       r"-[Florence Nightingale cite{Nightingale:1857})]-",
+       r"-[Florence Nightingale [1857])]-",
+       "1829Guerry"),
+  list("milestone", 148, "description",
+       r"-[in dispute cite{Vandeschrick:2001})]-",
+       r"-[in dispute [Vandeschrick, 2001])]-",
+       "1875Lexis"),
+  list("milestone", 165, "description",
+       r"-[single line cite(Hankins:1999)]]-",
+       r"-[single line (Hankins, 1999)]]-",
+       "1884Ocagne: cite(), with parentheses"),
+  list("milestone", 181, "description",
+       r"-[displays cite{Roesle:1913}.]]-",
+       r"-[displays (Roesle, 1913).]]-",
+       "1911Roesle"),
+  list("milestone", 210, "description",
+       r"-[graphics)cite{FriendlyDenis:2001:valois}.]-",
+       r"-[graphics) (Friendly & Denis, 2000).]-",
+       "1935Unknown; the reference's year is 2000, though its key says 2001"),
+  list("milestone", 214, "description",
+       r"-[Classification Test) cite{Tucker:2002}]]-",
+       r"-[Classification Test) (Tucker, 2002)]]-",
+       "1944Harman"),
+  list("milestone", 227, "description",
+       r"-[von Mayr in 1877 cite[S. 78]{vonMayr:1877} for]-",
+       r"-[von Mayr in 1877 (p. 78) for]-",
+       "1971Siegel; S. = Seite, page"),
+  list("milestone", 234, "description",
+       r"-[von Mayr in 1874 cite[Fig. XIX]{vonMayr:1874} for]-",
+       r"-[von Mayr in 1874 (Fig. XIX) for]-",
+       "1974USCensus"),
+  # words run together
+  list("milestone", 45, "note",
+       r"-[American", seeThe returns]-",
+       r"-[American". The returns]-",
+       "1666Talon: 'see' pointed to a citation that was cut out"),
+  list("milestone", 116, "note",
+       r"-[in 1845 seeand subsequent]-",
+       r"-[in 1845, and subsequent]-",
+       "1839Daguerre: (same)"),
+  list("milestone", 184, "note",
+       r"-[According to Brintonthe graph]-",
+       r"-[According to Brinton, the graph]-",
+       "1913City"),
+  list("milestone", 44, "note",
+       r"-[authorship questionhas]-",
+       r"-[authorship question has]-",
+       "1662Graunt"),
+  list("milestone", 44, "note",
+       r"-[by Wilcoxwho concludes]-",
+       r"-[by Wilcox, who concludes]-",
+       "1662Graunt"),
+  list("milestone", 44, "note",
+       r"-[a portion ofthe work]-",
+       r"-[a portion of the work]-",
+       "1662Graunt"),
+  list("milestone", 213, "note",
+       r"-[relay-basedHarvard]-",
+       r"-[relay-based Harvard]-",
+       "1944Aiken"),
+  list("milestone", 213, "note",
+       r"-[a mothflew into]-",
+       r"-[a moth flew into]-",
+       "1944Aiken"),
+  list("milestone", 213, "note",
+       r"-[report, whichstated:]-",
+       r"-[report, which stated:]-",
+       "1944Aiken"),
+  list("milestone", 90, "note",
+       r"-[is impressivefor its size]-",
+       r"-[is impressive for its size]-",
+       "1801Smith"),
+  list("milestone", 102, "note",
+       r"-[by hour of theday]-",
+       r"-[by hour of the day]-",
+       "1829Guerry"),
+  list("milestone", 290, "description",
+       r"-[relationship betweensocial and]-",
+       r"-[relationship between social and]-",
+       "1854Guerry"),
+  list("mediaitem", 311, "title",
+       r"-[Zworykin,portrait]-",
+       r"-[Zworykin portrait]-",
+       "1929Zworykin"),
+  list("mediaitem", 1661, "title",
+       r"-[AlInselberg portrait]-",
+       r"-[Al Inselberg portrait]-",
+       "Inselberg")
+)
+d <- apply_text_fixes(d, text_fixes9, "9. cite{}, run-together")
 
 
 # Save the tables that changed ---------------------------------------------------------

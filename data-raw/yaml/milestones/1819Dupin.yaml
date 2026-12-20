@@ -4,9 +4,9 @@ date: 1819
 tag: Choropleth map
 description: Choropleth map with shadings from black to white (distribution and intensity
   of illiteracy in France), the first (unclassed) choropleth map, and perhaps the
-  first modern statistical map. (This map dates from 1826 cite[Plate 1, vol. 2]{Dupin:1827}
-  according to Robinson cite[p. 232]{Robinson:1982}, rather than 1819 according to
-  Funkhouser cite{Funkhouser:1937})
+  first modern statistical map. (This map dates from 1826 [Dupin, 1827, vol. 2, Plate
+  1] according to Robinson [1982, p. 232], rather than 1819 according to Funkhouser
+  [1937])
 location: France
 aspect: Cartography
 subject: Human

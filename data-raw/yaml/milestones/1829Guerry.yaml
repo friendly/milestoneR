@@ -2,8 +2,8 @@ slug: 1829Guerry
 id: 102
 date: 1829
 tag: Polar-area charts
-description: Polar-area charts (predating those by Florence Nightingale cite{Nightingale:1857}),
-  showing frequency of events for cyclic phenomena
+description: Polar-area charts (predating those by Florence Nightingale [1857]), showing
+  frequency of events for cyclic phenomena
 location: France
 aspect: Statistics & Graphics
 subject: Physical
@@ -25,4 +25,4 @@ status: published
 added: 2008-07-17
 modified: 2012-06-05
 note: 'The plate shows six polar diagrams for daily phenomena: direction of the wind
-  in 8 sectors, births and deaths by hour of theday.'
+  in 8 sectors, births and deaths by hour of the day.'

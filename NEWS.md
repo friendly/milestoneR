@@ -109,6 +109,10 @@ apply equally to the database behind the Milestones website.
   cedilla, is completed ("... de l'armée française dans la campagne de Russie 1812-1813"),
   and a stray quote and comma removed from the end of a title (Fowlkes, 1969).
 
+* Citations left from LaTeX as `cite{key}` in 14 descriptions are now written author-year,
+  e.g. "(Winchester, 2001)". Words run together in 10 notes, descriptions and media titles
+  are separated, e.g. "a mothflew into one of the relays" in "1944Aiken".
+
 ## Version 0.4.2
 
 * New article on the package website, "Exploring Interactivity"
