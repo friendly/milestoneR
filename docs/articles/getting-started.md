@@ -391,7 +391,7 @@ search_milestones("Florence Nightingale",
 #> [1829] Polar-area charts
 #> Authors: André Michel Guerry
 #> 
-#> Polar-area charts (predating those by Florence Nightingale cite{Nightingale:1857}), showing frequency of events for cyclic phenomena
+#> Polar-area charts (predating those by Florence Nightingale [1857]), showing frequency of events for cyclic phenomena
 #> 
 #> Location: France
 #> Keywords: chart!polar, coxcomb
@@ -402,7 +402,7 @@ search_milestones("Florence Nightingale",
 #>   - [image] Guerry's polar diagrams
 #>   - [image] Guerry barcharts and polar diagrams
 #> 
-#> Note: The plate shows six polar diagrams for daily phenomena: direction of the wind in 8 sectors, births and deaths by hour of theday.
+#> Note: The plate shows six polar diagrams for daily phenomena: direction of the wind in 8 sectors, births and deaths by hour of the day.
 #> 
 #> References:
 #>   - Balbi, Adriano & Guerry, André-Michel. (1829). "Tableau des Variations météorologique comparées aux phénomènes physiologiques, d'aprés les observations faites à l'Obervatoire royal, et les recherches statistique les plus récentes". _Annales d'Hygiène Publique et de Médecine Légale_. 1. pp. 228-
