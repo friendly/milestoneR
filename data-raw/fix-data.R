@@ -165,6 +165,10 @@ author,131,lnames,Harmon,Harman,(same)
 author,131,deathdate,NA,1976-06-08,Harman: died 8 Jun 1976 in Princeton (Wikipedia; Psychometrika obituary 1977)
 mediaitem,341,title,Harry Harmon portrait,Harry Harman portrait,(same)
 milestone,214,slug,1944Harmon,1944Harman,(same); the key of the milestone and of its YAML file
+mediaitem,728,url,http://datavis.ca/milestones/uploads/images/uploads/files/levasseur/Levasseur-StatistiqueGraphique.pdf,http://datavis.ca/milestones/uploads/files/levasseur/Levasseur-StatistiqueGraphique.pdf,1885Levasseur: the images folder was put in front of the address (2026-12-21; the file is in the site backup and the Wayback Machine)
+mediaitem,729,url,http://datavis.ca/milestones/uploads/images/uploads/files/minard/biography.pdf,http://datavis.ca/milestones/uploads/files/minard/biography.pdf,1844Minard: (same)
+mediaitem,730,url,http://datavis.ca/milestones/uploads/images/uploads/files/re-minard.html,http://datavis.ca/gallery/re-minard.php,1869Minard: (same); there is no re-minard.html: the page is gallery/re-minard.php (site backup; Wayback Machine 2010-2011)
+mediaitem,1904,url,http://datavis.ca/milestones/uploads/images/datavis.ca/gallery/guerry/ordonnateur.pdf,http://datavis.ca/papers/ordonnateur/ordonnateur.pdf,1854Guerry: (same); the paper is in papers/ordonnateur/ (site backup)
 ", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
    colClasses = "character")
 
@@ -316,6 +320,81 @@ drop <- d$reference$rid %in% dup_refs
 if (any(drop)) {
   d$reference <- d$reference[!drop, ]
   log_fix("7. duplicate references", "reference", sum(drop))
+}
+
+
+# 8. Quotation marks, and LaTeX left in references -------------------------------------
+# Found by milestoneR::milestone_record() (2026-12-20), which flags unbalanced quotes and
+# LaTeX markup.
+#
+# 8a. The database often closes a quotation with two single quotes, TeX style:
+#     "Histories''. 85 of them, in milestone tags, descriptions and notes and media titles
+#     (no other text has any). Each becomes a double quote. Every one of them closes a
+#     quotation, except in 1939Bush ("hyperlink'' and the ''World Wide Web''), where the
+#     change also gives the right result, and 1637Fermat (8b).
+
+quote_fields <- list(milestone = c("tag", "description", "note"),
+                     mediaitem = c("title", "caption"))
+for (tab in names(quote_fields)) {
+  for (v in quote_fields[[tab]]) {
+    x <- d[[tab]][[v]]
+    hit <- !is.na(x) & grepl("''", x, fixed = TRUE)
+    if (any(hit)) {
+      d[[tab]][[v]][hit] <- gsub("''", '"', x[hit], fixed = TRUE)
+      log_fix("8a. '' -> \"", paste0(tab, "$", v), sum(hit))
+    }
+  }
+}
+
+# 8b. Single text corrections, within a cell: in `field` of the row of `table` whose first
+#     column is `id`, replace `old` by `new` (fixed strings, after 8a). Applied only if
+#     `old` is there; if not, `new` must be (already fixed). Raw strings, r"[...]", so
+#     backslashes are as stored.
+
+text_fixes <- list(
+  # milestones: quotes (8a has already changed '' to ")
+  list("milestone", 135, "description", r"[ever produced)]", r"[ever produced")]",
+       "1869Minard: the quote was never closed"),
+  list("milestone", 134, "description", r"["Zeuner diagram)"]", r"["Zeuner diagram")]",
+       "1869Zeuner: closing quote outside the parenthesis"),
+  list("milestone", 37, "note", r"[calculus"" "(Boyer]", r"[calculus" (Boyer]",
+       "1637Fermat: was calculus''\" ''(Boyer"),
+  # references: LaTeX
+  list("reference", 539, "title", r"[l\'histoire]", r"[l'histoire]",
+       "MandeaMayaud:2004: LaTeX-escaped apostrophe"),
+  list("reference", 570, "title", r"[fran{\\c{]",
+       r"[française dans la campagne de {R}ussie 1812-1813]",
+       "Minard:1869a: the second title was cut off at a LaTeX cedilla; completed from the map"),
+  list("reference", 570, "note", r"[Loc{ENPC: Fol 10975, 10974/C612}]",
+       r"[Location: ENPC: Fol 10975, 10974/C612]",
+       "Minard:1869a: \\Loc{} (location of a copy) without its backslash"),
+  list("reference", 598, "note", r"[\Loc{RGS: S0012110}]", r"[Location: RGS: S0012110]",
+       "Adams:1679: \\Loc{}"),
+  list("reference", 544, "note", r"[\\emph{L'ordre divin.]", r"[L'ordre divin.]",
+       "Sussmilch:1741: \\emph{}"),
+  list("reference", 544, "note", r"[celle-ci}, trans]", r"[celle-ci, trans]",
+       "Sussmilch:1741: (end of \\emph{})"),
+  list("reference", 544, "note", r"[l'esp\\`ece]", r"[l'espèce]",
+       "Sussmilch:1741: LaTeX grave accent"),
+  list("reference", 552, "note", r"[\\emph{The Commercial and Political Atlas and Statistical Breviary}]",
+       r"[The Commercial and Political Atlas and Statistical Breviary]",
+       "Playfair:1786: \\emph{}"),
+  list("reference", 585, "title", r"[{Graphic-2}",]", r"[{Graphic-2}]",
+       "Fowlkes:1969: stray quote and comma at the end of the title")
+)
+
+for (f in text_fixes) {
+  names(f) <- c("table", "id", "field", "old", "new", "note")
+  row <- which(d[[f$table]][[1]] == f$id)
+  stopifnot(length(row) == 1, f$field %in% names(d[[f$table]]))
+  x <- d[[f$table]][[f$field]][row]
+  if (grepl(f$old, x, fixed = TRUE)) {
+    d[[f$table]][[f$field]][row] <- sub(f$old, f$new, x, fixed = TRUE)
+    log_fix("8b. text corrections", paste0(f$table, "$", f$field), 1)
+  } else if (!grepl(f$new, x, fixed = TRUE)) {
+    stop(f$table, " ", f$id, " ", f$field, ": neither the old nor the new text is there (",
+         f$note, ")")
+  }
 }
 
 

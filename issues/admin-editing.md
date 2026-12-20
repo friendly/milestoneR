@@ -63,11 +63,11 @@ As built (2026-12-20), some differences from the plan above:
   type `link` with a `file:` path. `''` counts as a closing quote, so the old database's
   common `"...''` style is not flagged; that is better fixed all at once in `fix-data.R`
   (about 60 milestones: 43 descriptions, 7 notes, 15 media titles, 1 tag).
-- At present 106 milestones have a flag: 70 no image, 29 no location, 6 no `added` date,
-  5 LaTeX in a reference, 2 unbalanced quotes (1869Minard, 1939Bush), 4 links with a file
-  path (1844Minard, 1854Guerry, 1869Minard, 1885Levasseur). The four links' URLs in the
-  database have the images folder put in front of them by mistake
-  (`.../uploads/images/uploads/files/re-minard.html`): a data fix.
+- On 2026-12-20, 106 milestones had a flag: 70 no image, 29 no location, 6 no `added`
+  date, 5 LaTeX in a reference, 2 unbalanced quotes, 4 links with a file path. The quotes,
+  LaTeX and links were fixed on 2026-12-21 (`fix-data.R`, section 8; `dev/data-fixes.md`),
+  along with the 85 `''` closing quotes; now 101 milestones have a flag, all for missing
+  information (no image, location or `added` date).
 
 ## Part 2: the admin app
 

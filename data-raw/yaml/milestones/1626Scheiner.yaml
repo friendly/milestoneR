@@ -3,8 +3,8 @@ id: 35
 date: 1626
 tag: Sunspots
 description: Visual representations used to chart the changes in sunspots over time.
-  Also, the first known use of the idea of "small multiples'' to show a series of
-  images in a coherent display
+  Also, the first known use of the idea of "small multiples" to show a series of images
+  in a coherent display
 location: Italy
 aspect: Statistics & Graphics
 subject: Physical
@@ -18,7 +18,7 @@ references:
 media:
   - type: link
     url: http://cnx.rice.edu/content/m11970/latest/tres_epistolae.gif
-    title: Sunspot plate from Scheiner's "Tres Epistolae''
+    title: Sunspot plate from Scheiner's "Tres Epistolae"
   - type: image
     file: 1626scheiner.jpg
     title: Apparatus for recording sunspots

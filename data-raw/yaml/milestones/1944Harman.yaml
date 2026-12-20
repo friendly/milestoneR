@@ -3,11 +3,11 @@ id: 214
 date: 1944
 tag: Factor rotation machine
 description: Development of an electro-mechanical machine to aid in the rotation of
-  multidimensional factor analysis solutions to "simple structure.'' This allowed
-  an analyst to carry out by direct manipulation of dials what one did by plotting
-  pairs of factors, and hand calculation of the rotation matrices in earlier times
-  [(work carried out under the Adjutant General for development of the Armed Forces
-  General Classification Test) cite{Tucker:2002}]
+  multidimensional factor analysis solutions to "simple structure." This allowed an
+  analyst to carry out by direct manipulation of dials what one did by plotting pairs
+  of factors, and hand calculation of the rotation matrices in earlier times [(work
+  carried out under the Adjutant General for development of the Armed Forces General
+  Classification Test) cite{Tucker:2002}]
 location: USA
 aspect: Technology
 subject: Mathematical

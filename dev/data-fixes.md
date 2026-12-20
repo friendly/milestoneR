@@ -74,5 +74,33 @@ of it, e.g. for a Cloudflare-hosted site).
   milestone and mentioned in its description, is added instead.
   Lesson for a new admin interface: drop-down lists need a blank entry, and must include
   every reference.
+- [x] (2026-12-21) Found by `milestone_record()` (flags for unbalanced quotes, links with a
+  file path, LaTeX in text); fixed in `data-raw/fix-data.R`: section 8 and four rows of
+  section 5.
+  - 85 quotations closed with `''` (TeX style): `''` -> `"` in milestone tags, descriptions
+    and notes and media titles (no other text had any). Every one closes a quotation, apart
+    from 1939Bush (`''World Wide Web''`, also right after the change) and 1637Fermat.
+  - Mismatched quotes: 1869Minard (never closed), 1869Zeuner (closed outside the
+    parenthesis), 1637Fermat (`calculus''" ''(Boyer`).
+  - Four media links (miid 728, 729, 730, 1904) had `http://datavis.ca/milestones/uploads/images/`
+    put in front of another path, so export wrote them as image files. Correct addresses
+    from the site backup (`datavis.ca-download/datavis.zip`, file names only) and the
+    Wayback Machine: `milestones/uploads/files/levasseur/...` and `.../minard/biography.pdf`
+    exist as stored; `re-minard.html` never did, the page is `gallery/re-minard.php`;
+    Guerry's ordonnateur paper is in `papers/ordonnateur/`, not `gallery/guerry/`.
+  - LaTeX in 5 references: `\emph{}` (Sussmilch:1741, Playfair:1786 notes), `\'` and
+    `` \` `` (MandeaMayaud:2004 title, Sussmilch:1741), `\Loc{}` (Adams:1679; Minard:1869a
+    without the backslash) -> "Location: ...". Minard:1869a's title was cut off at
+    `fran{\c{`; completed from the map: "... l'armée française dans la campagne de
+    {R}ussie 1812-1813". Fowlkes:1969 title ended in a stray `",`.
+- [ ] Still in the text, found while doing the above (not flagged by `milestone_record()`):
+  - `cite{...}` / `cite[p. N]{...}` left from LaTeX `\cite` in 13 descriptions and notes
+    (e.g. 1765Lambert, 1798Senefelder, 1801Smith, 1935Unknown); also `$sim$`, `$log y$`.
+  - Words run together where line breaks were lost: 1944Aiken note ("relay-basedHarvard",
+    "mothflew", "whichstated"), 1666Talon note ("seeThe").
+  - 1765Lambert description: the parenthesis is never closed.
+  - MandeaMayaud:2004 title: "precurseur" (précurseur?) and a trailing "magnetism" that
+    looks like a stray keyword; not verified, so left.
+  - CRLF line ends in many reference notes in `data/` (the YAML export already cleans them).
 - [x] (2026-12-09) Duplicate reference: rid 579 repeated rid 577 (d'Ocagne 1885), with the
   same BibTeX key `Ocagne:1885`, and no milestone cited it. Dropped (section 7).

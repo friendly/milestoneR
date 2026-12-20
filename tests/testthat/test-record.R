@@ -1,6 +1,6 @@
 # milestone_record(): the editor's view of one milestone, from the package data or from a
 # folder of YAML files, with flags for problems. Fixtures: Playfair's 1786 bar chart (mid
-# 80, no location, LaTeX in its reference's note), his 1801 pie chart (no flags), Miletus
+# 80, no location), his 1801 pie chart (no flags), Miletus
 # (a BC date with a label) and Ptolemy (a date range).
 #
 # The snapshot (tests/testthat/_snaps/record.md) records the printed layout; after a
@@ -52,19 +52,29 @@ test_that("dates: a range, and a label when the number alone isn't how it is sho
   expect_equal(miletus$date_label, c("550 BC", "ca. 550 BC"))
 })
 
-test_that("flags: Playfair 1786 has no location, and LaTeX in its reference", {
-  f <- milestone_record(80)$flags
-  expect_length(f, 2)
-  expect_equal(f[1], "no location")
-  expect_match(f[2], "LaTeX markup in reference Playfair:1786 (note): \\emph{", fixed = TRUE)
+test_that("flags: Playfair 1786 has no location; his 1801 pie chart has no flags", {
+  expect_equal(milestone_record(80)$flags, "no location")
   expect_length(milestone_record("1801Playfair")$flags, 0)
 })
 
-test_that("flags: Minard 1869 has an unmatched quote, and a link with a file path", {
-  f <- milestone_record("1869Minard")$flags
-  expect_true("media 2 is a link with a `file:` path: uploads/files/re-minard.html" %in% f)
-  expect_match(f, 'unbalanced quote in description: ...Moscow (called "the best',
-               fixed = TRUE, all = FALSE)
+test_that("flags: LaTeX in a cited reference, an unmatched quote, a link with a file path", {
+  # The data had each of these until data-raw/fix-data.R, section 8 (2026-12-21); here
+  # they are put back into a copy of Playfair's file and of references.yaml
+  l <- playfair_lines()
+  l <- sub("^description: .*", 'description: Bar chart (called "the best chart', l)
+  l <- sub("^    url: http://www.docstoc.*", "    file: uploads/files/x.pdf", l)
+  d <- one_file_dir(l)
+  refs <- readLines(file.path(d, "references.yaml"), encoding = "UTF-8")
+  i <- grep("(eds.), The Commercial and Political Atlas", refs, fixed = TRUE)
+  expect_length(i, 1)
+  refs[i] <- sub("(eds.), The Commercial", "(eds.), \\emph{The Commercial", refs[i], fixed = TRUE)
+  writeLines(refs, file.path(d, "references.yaml"), useBytes = TRUE)
+  f <- milestone_record("1786Playfair", dir = d)$flags
+  expect_match(f, "LaTeX markup in reference Playfair:1786 (note): \\emph{", fixed = TRUE,
+               all = FALSE)
+  expect_match(f, 'chart (called "the best chart', fixed = TRUE,
+               all = FALSE)
+  expect_true("media 1 is a link with a `file:` path: uploads/files/x.pdf" %in% f)
 })
 
 test_that("quotes: a straight quote pairs with any closing quote; '' and `` as in TeX", {
@@ -83,17 +93,13 @@ test_that("quotes: a straight quote pairs with any closing quote; '' and `` as i
 })
 
 test_that("flags in the package data: only the expected kinds", {
-  # Known problems in the data (2026-12-20): 70 milestones without an image, 29 without a
-  # location, 6 without an `added` date, LaTeX in 5 references, an unbalanced quote in 2
-  # descriptions (1869Minard, 1939Bush) and 4 links with a file path (1844Minard,
-  # 1854Guerry, 1869Minard, 1885Levasseur). A new kind of flag means a new problem.
+  # Known gaps in the data (2026-12-21): 70 milestones without an image, 29 without a
+  # location, 6 without an `added` date. (Quotes, LaTeX in references and links with a file
+  # path were fixed in data-raw/fix-data.R, section 8.) A new kind of flag means a new
+  # problem.
   skip_on_cran()
   fl <- unlist(lapply(milestone()$mid, function(id) milestone_record(id)$flags))
-  kinds <- sub("^(LaTeX markup in reference|unbalanced quote in description).*", "\\1", fl)
-  kinds <- sub("^media [0-9]+ is a link.*", "media N is a link", kinds)
-  expect_setequal(unique(kinds), c("no image", "no location", "no `added` date",
-                                   "LaTeX markup in reference",
-                                   "unbalanced quote in description", "media N is a link"))
+  expect_setequal(unique(fl), c("no image", "no location", "no `added` date"))
 })
 
 test_that("a record from a YAML folder matches the package data", {

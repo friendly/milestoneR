@@ -93,6 +93,22 @@ apply equally to the database behind the Milestones website.
 * A duplicate reference dropped: d'Ocagne (1885) was entered twice, with the same BibTeX
   key.
 
+* Quotation marks: 85 quotations closed TeX style with two single quotes, as in
+  `"Histories''`, now close with a double quote (43 descriptions, 7 notes, 15 media titles
+  and a tag). Three were mismatched: the quote in "1869Minard" ("the best graphic ever
+  produced") was never closed, the one in "1869Zeuner" closed outside its parenthesis, and
+  "1637Fermat" had stray quotes. Found by `milestone_record()`.
+
+* Four links to files on datavis.ca had the images folder put in front of their address,
+  so they pointed nowhere ("1844Minard", "1854Guerry", "1869Minard", "1885Levasseur"). Now
+  corrected, from a backup of the site.
+
+* LaTeX left in references removed: `\emph{}`, `\'`, `` \` ``, and `\Loc{}` (now
+  "Location: ..."), in the references of "1603Nautonier", "1679Adams", "1741Sussmilch",
+  "1786Playfair" and "1869Minard". The title of Minard's 1869 map, cut off at a LaTeX
+  cedilla, is completed ("... de l'armée française dans la campagne de Russie 1812-1813"),
+  and a stray quote and comma removed from the end of a title (Fowlkes, 1969).
+
 ## Version 0.4.2
 
 * New article on the package website, "Exploring Interactivity"

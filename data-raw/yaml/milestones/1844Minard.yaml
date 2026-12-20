@@ -2,9 +2,9 @@ slug: 1844Minard
 id: 120
 date: 1844
 tag: Tableau-graphique
-description: '"Tableau-graphique'''' showing transportation of commercial traffic
-  by variable-width (distance), divided bars (height $sim$ amount), area $sim$ cost
-  of transport [An early form of the mosaic plot.]'
+description: '"Tableau-graphique" showing transportation of commercial traffic by
+  variable-width (distance), divided bars (height $sim$ amount), area $sim$ cost of
+  transport [An early form of the mosaic plot.]'
 location: France
 aspect: Statistics & Graphics
 subject: Physical
@@ -21,7 +21,7 @@ media:
     file: enpc/img09a.jpg
     title: Minard Tableau graphique
   - type: link
-    file: uploads/files/minard/biography.pdf
+    url: http://datavis.ca/milestones/uploads/files/minard/biography.pdf
     title: Minard biography
 status: published
 added: 2008-07-17

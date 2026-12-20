@@ -21,9 +21,8 @@
         3. image icons/isis/fg4-t.gif  "Playfair line graph: chart of national debt"
         4. image icons/playfair1.gif  "Playfair bar/line chart: price of wheat and ...
       credit       -
-      flags (2):
+      flags (1):
         ! no location
-        ! LaTeX markup in reference Playfair:1786 (note): \emph{The Commerci...
       -- from package data -----------------------------------------------------------
 
 ---
@@ -40,7 +39,7 @@
       status       published, added 2007-02-01, modified 2009-10-13
       description:
         The first world map? (No extant copies, but described in books II and IV of
-        Herodotus' "Histories'' (Robinson:1968)
+        Herodotus' "Histories" (Robinson:1968)
       authors      Anaximander of Miletus
       keywords     map!world
       references   Robinson:1982

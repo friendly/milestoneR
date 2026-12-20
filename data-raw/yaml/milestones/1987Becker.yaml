@@ -18,11 +18,11 @@ references:
 media:
   - type: image
     file: dan/brushing_fig14.jpg
-    title: Figure 14 from "Brushing scatterplots'' showing interactive labeling of
+    title: Figure 14 from "Brushing scatterplots" showing interactive labeling of
       brushed points
   - type: link
     url: http://cm.bell-labs.com/cm/ms/departments/sia/video-library/dyndisp85.html
-    title: ASA Video Library blurb for video "Dynamic Displays of Data''
+    title: ASA Video Library blurb for video "Dynamic Displays of Data"
   - type: link
     url: http://www.research.att.com/~rab/
     title: Becker bio and portrait
