@@ -18,7 +18,8 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   package data or from a folder of YAML files. It shows every stored field, the linked
   authors, references, keywords, aspects and subjects by their keys, the media items and
   credit, with flags for problems: no location or image, no `added` or `modified` date, an
-  unknown key, an HTML entity or LaTeX markup left in the text. Its `print()` method fits
+  unknown key, an HTML entity or LaTeX markup left in the text, a quotation mark without a
+  partner, a link with a file path. Its `print()` method fits
   one screen. It is the first step towards an editing app (`issues/admin-editing.md`).
 
 * `read_milestones_yaml()` reads credit for contributors (`contributors:` and

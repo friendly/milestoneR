@@ -60,15 +60,40 @@ test_that("flags: Playfair 1786 has no location, and LaTeX in its reference", {
   expect_length(milestone_record("1801Playfair")$flags, 0)
 })
 
+test_that("flags: Minard 1869 has an unmatched quote, and a link with a file path", {
+  f <- milestone_record("1869Minard")$flags
+  expect_true("media 2 is a link with a `file:` path: uploads/files/re-minard.html" %in% f)
+  expect_match(f, 'unbalanced quote in description: ...Moscow (called "the best',
+               fixed = TRUE, all = FALSE)
+})
+
+test_that("quotes: a straight quote pairs with any closing quote; '' and `` as in TeX", {
+  u <- milestoneR:::.unbalanced_quote
+  for (ok in c('a "b" c', "a \"b'' c", "``b'' c", "Gunter's scale", "no quotes",
+               "a \u201cb\u201d c", "a \"b\u201d c"))
+    expect_true(is.na(u(ok)), info = ok)
+  expect_equal(u('called "the best'), 8)
+  expect_equal(u("x'' y"), 2)
+  expect_equal(u('"a" "b'), 5)
+  expect_equal(u("``a ``b''"), 1)
+  # in the YAML text too, and not in BibTeX entries
+  l <- sub("^tag: .*", "tag: 'Bar chart, \"line graph'", playfair_lines())
+  r <- milestone_record("1786Playfair", dir = one_file_dir(l))
+  expect_match(r$flags, "unbalanced quote in tag", all = FALSE)
+})
+
 test_that("flags in the package data: only the expected kinds", {
   # Known problems in the data (2026-12-20): 70 milestones without an image, 29 without a
-  # location, 6 without an `added` date, and LaTeX in 5 references. A new kind of flag
-  # means a new problem.
+  # location, 6 without an `added` date, LaTeX in 5 references, an unbalanced quote in 2
+  # descriptions (1869Minard, 1939Bush) and 4 links with a file path (1844Minard,
+  # 1854Guerry, 1869Minard, 1885Levasseur). A new kind of flag means a new problem.
   skip_on_cran()
   fl <- unlist(lapply(milestone()$mid, function(id) milestone_record(id)$flags))
-  kinds <- sub("^(LaTeX markup in reference).*", "\\1", fl)
+  kinds <- sub("^(LaTeX markup in reference|unbalanced quote in description).*", "\\1", fl)
+  kinds <- sub("^media [0-9]+ is a link.*", "media N is a link", kinds)
   expect_setequal(unique(kinds), c("no image", "no location", "no `added` date",
-                                   "LaTeX markup in reference"))
+                                   "LaTeX markup in reference",
+                                   "unbalanced quote in description", "media N is a link"))
 })
 
 test_that("a record from a YAML folder matches the package data", {

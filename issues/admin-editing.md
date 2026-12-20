@@ -59,8 +59,15 @@ As built (2026-12-20), some differences from the plan above:
   them to keep capitals).
 - Not flagged: an image without a `source`. All 449 images lack one, so the flag would be
   on 227 of the 297 milestones; that is a task of its own (`help-wanted.md`, rights).
-- At present 104 milestones have a flag: 70 no image, 29 no location, 6 no `added` date,
-  5 LaTeX in a reference.
+- Also flagged (added the same day): a quotation mark without a partner, and a media item of
+  type `link` with a `file:` path. `''` counts as a closing quote, so the old database's
+  common `"...''` style is not flagged; that is better fixed all at once in `fix-data.R`
+  (about 60 milestones: 43 descriptions, 7 notes, 15 media titles, 1 tag).
+- At present 106 milestones have a flag: 70 no image, 29 no location, 6 no `added` date,
+  5 LaTeX in a reference, 2 unbalanced quotes (1869Minard, 1939Bush), 4 links with a file
+  path (1844Minard, 1854Guerry, 1869Minard, 1885Levasseur). The four links' URLs in the
+  database have the images folder put in front of them by mistake
+  (`.../uploads/images/uploads/files/re-minard.html`): a data fix.
 
 ## Part 2: the admin app
 

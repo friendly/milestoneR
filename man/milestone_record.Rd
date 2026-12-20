@@ -66,6 +66,12 @@ in the package data, a link to an id that is not in its table);
 \item an HTML entity (\verb{&eacute;}, \verb{&#039;}) or LaTeX markup (\verb{\\emph\{...\}}, \verb{\\`e}) left in
 the text of the milestone, its media items, or the references it cites. Braces alone
 are not flagged: in BibTeX they keep capital letters, as in \verb{\{P\}aris};
+\item a quotation mark without a partner in the text of the milestone or its media items. A
+straight double quote opens or closes a quotation; \verb{``} and a curly left quote
+open one, \code{''} and a curly right quote close one. Mixed pairs are accepted, so
+\verb{"Histories''} (common in the old database) is not flagged;
+\item a media item of type \code{link} with a \verb{file:} path. In the database these links had the
+images folder put in front of their address by mistake;
 \item from a YAML folder, a file whose name does not match its \code{slug}.
 }
 }

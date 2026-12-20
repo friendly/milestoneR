@@ -27,6 +27,12 @@
 #' * an HTML entity (`&eacute;`, `&#039;`) or LaTeX markup (`\emph{...}`, `` \`e ``) left in
 #'   the text of the milestone, its media items, or the references it cites. Braces alone
 #'   are not flagged: in BibTeX they keep capital letters, as in `{P}aris`;
+#' * a quotation mark without a partner in the text of the milestone or its media items. A
+#'   straight double quote opens or closes a quotation; ``` `` ``` and a curly left quote
+#'   open one, `''` and a curly right quote close one. Mixed pairs are accepted, so
+#'   `"Histories''` (common in the old database) is not flagged;
+#' * a media item of type `link` with a `file:` path. In the database these links had the
+#'   images folder put in front of their address by mistake;
 #' * from a YAML folder, a file whose name does not match its `slug`.
 #'
 #' @param x One milestone: its id (`mid`, a number) or its `slug` (a string, e.g.
@@ -393,6 +399,10 @@ print.milestone_record <- function(x, full = FALSE, ...) {
   img <- med$type %in% "image" |
     grepl("\\.(gif|png|jpe?g|svg|webp|tiff?)$", where, ignore.case = TRUE)
   if (!any(img)) flags <- c(flags, "no image")
+  # a link stored under the images folder: in the database its URL had the images folder put
+  # in front of another path (e.g. .../uploads/images/uploads/files/re-minard.html)
+  for (i in which(med$type %in% "link" & !is.na(med$file)))
+    flags <- c(flags, paste0("media ", i, " is a link with a `file:` path: ", med$file[i]))
 
   # text with markup left in it, named by where it is
   check <- list(tag = rec$tag, description = rec$description, location = rec$location,
@@ -414,8 +424,39 @@ print.milestone_record <- function(x, full = FALSE, ...) {
     if (grepl(.re_latex, v))
       flags <- c(flags, paste0("LaTeX markup in ", w, ": ",
                                .markup_context(v, regexpr(.re_latex, v))))
+    # quotes, in the milestone's own text (BibTeX entries have their own quoting rules)
+    if (!startsWith(w, "reference ") && !is.na(pos <- .unbalanced_quote(v)))
+      flags <- c(flags, paste0("unbalanced quote in ", w, ": ", .quote_context(v, pos)))
   }
   flags
+}
+
+# Position of the first quote mark without a partner, or NA. A straight double quote opens
+# or closes a quotation; `` and a curly left quote open one, '' and a curly right quote
+# close one. Mixed pairs count: the old database often has "...'' (a fault of style, not a
+# lost quote).
+.unbalanced_quote <- function(v) {
+  m <- gregexpr("``|''|\"|\u201c|\u201d", v)[[1]]
+  if (m[1] == -1) return(NA_integer_)
+  tok <- regmatches(v, list(m))[[1]]
+  open <- NA_integer_
+  for (k in seq_along(tok)) {
+    if (tok[k] %in% c("''", "\u201d")) {
+      if (is.na(open)) return(m[k])
+      open <- NA_integer_
+    } else if (tok[k] %in% c("``", "\u201c") || is.na(open)) {
+      if (!is.na(open)) return(open)
+      open <- m[k]
+    } else open <- NA_integer_
+  }
+  open
+}
+
+# a little of the text around position `pos`
+.quote_context <- function(v, pos) {
+  from <- max(1, pos - 15)
+  to   <- min(nchar(v), pos + 25)
+  paste0(if (from > 1) "...", substr(v, from, to), if (to < nchar(v)) "...")
 }
 
 # the matched markup, with a little of what follows it
