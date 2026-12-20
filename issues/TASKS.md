@@ -213,6 +213,9 @@ the widget packages in `Suggests`, and use them only if they're installed.
     `read.dcf()` with no extra package.
   - Initially used only by a milestoneR admin
   - Would like to extend coverage to recent work >2000. But this could open a can of worms-- what is milestones noteworthy?
+- [ ] (2026-12-20) **Editing facility** to replace the old admin pages: `milestone_record()` in
+  the package (a one-screen view of a record), and a local Shiny admin app in its own
+  repository that edits the YAML files. Design: [`admin-editing.md`](admin-editing.md).
   
 ### Evolution of a graphical idea 
   - A logical extension of the `finding-graphs.Rmd` vignette

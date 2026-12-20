@@ -48,6 +48,10 @@ status: draft
 # The date this file was added, YYYY-MM-DD.
 added: <YYYY-MM-DD>
 
+# The date of the last change to this milestone, YYYY-MM-DD: the same as `added` at first;
+# update it on each later edit.
+modified: <YYYY-MM-DD>
+
 # Recommended ----------------------------------------------------------------
 
 # Place where the work was done or published.
