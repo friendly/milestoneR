@@ -530,6 +530,32 @@ text_fixes9 <- list(
 d <- apply_text_fixes(d, text_fixes9, "9. cite{}, run-together")
 
 
+# 10. Accents that lost their LaTeX backslash ------------------------------------------
+# \'e written as 'e when the backslash was lost: L'eon (Léon) Lalanne, the author of
+# Lalanne:1845 and Lalanne:1846 (author table: Léon Lalanne, 1811-1892); R'epartition,
+# o'u, G'eographie, De'couverte. Found 2026-12-21 by searching all text for a letter,
+# an apostrophe and a lowercase letter that is not a French elision (l', d', qu', ...)
+# or an English contraction. Also one word run together (d'Ocagne'sbook).
+
+text_fixes10 <- list(
+  list("reference", 564, "author", r"-[Lalanne, L'eon]-", r"-[Lalanne, Léon]-",
+       "Lalanne:1845"),
+  list("reference", 567, "author", r"-[Lalanne, L'eon]-", r"-[Lalanne, Léon]-",
+       "Lalanne:1846"),
+  list("reference", 596, "title", r"-[R'epartition]-", r"-[Répartition]-",
+       "Martonne:1919:map"),
+  list("reference", 596, "title", r"-[Pays o'u dominant]-", r"-[Pays où dominant]-",
+       "Martonne:1919:map"),
+  list("reference", 594, "journal", r"-[Annales de G'eographie]-", r"-[Annales de Géographie]-",
+       "Martonne:1920"),
+  list("mediaitem", 478, "title", r"-[De'couverte d'un]-", r"-[Découverte d'un]-",
+       "1752Euler (media)"),
+  list("mediaitem", 1983, "title", r"-[d'Ocagne'sbook]-", r"-[d'Ocagne's book]-",
+       "1884Ocagne: run together")
+)
+d <- apply_text_fixes(d, text_fixes10, "10. lost accents")
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

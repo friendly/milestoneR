@@ -105,13 +105,22 @@ of it, e.g. for a Cloudflare-hosted site).
   ("Brintonthe") notes, 1854Guerry description, two media titles ("Zworykin,portrait",
   "AlInselberg"). In 1666Talon ("seeThe") and 1839Daguerre ("seeand") a "see" pointed to a
   citation that had been cut out; the "see" is dropped (section 9).
+- [x] (2026-12-21) Accents that lost their LaTeX backslash (`\'e` as `'e`): the author of
+  Lalanne:1845 and Lalanne:1846, "L'eon" -> "Léon"; Martonne:1919:map title
+  ("R'epartition", "o'u"), Martonne:1920 journal ("G'eographie"), the title of a 1752Euler
+  media item ("De'couverte"); and "d'Ocagne'sbook" (1884Ocagne media). Found by searching
+  for a letter, an apostrophe and a lowercase letter that is not a French elision or an
+  English contraction (`fix-data.R`, section 10). Left: "Nationalities" in the
+  Martonne:1919:map title, probably "Nationalités", not verified.
 - [ ] Still in the text:
   - LaTeX maths: `$sim$` (1844Minard, 1874Mayr), `$log y, log x$` (1931Martin), `m$^2$`,
     and formulas in 1750Boscovich, 1752Euler, 1839Verhulst, 1637Fermat (note). Some are
     real formulas (Verhulst's logistic curve), so they need a decision: Markdown/plain
     text, or keep `$...$` for a renderer that does maths.
-  - Reference Tucker:2002 has a hash for its title ("e5df5efb835d43a8556c3468858727b7");
-    Lalanne:1846's author is "L'eon" (Léon).
+  - Reference Tucker:2002 (rid 530: Ledyard Tucker, article, January 2002) has a hash for
+    its title ("e5df5efb835d43a8556c3468858727b7"), and no other fields. No milestone links
+    it, though the 1944Harman description cites it ("(Tucker, 2002)"). What it is could not
+    be found (Tucker's rotation papers are 1944 and 1955); needs MF.
   - `--` for a dash (1798Senefelder "1818--19", Minard:1869a note "R50--51").
   - MandeaMayaud:2004 title: "precurseur" (précurseur?) and a trailing "magnetism" that
     looks like a stray keyword; not verified, so left.

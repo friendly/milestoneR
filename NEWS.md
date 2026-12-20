@@ -113,6 +113,10 @@ apply equally to the database behind the Milestones website.
   e.g. "(Winchester, 2001)". Words run together in 10 notes, descriptions and media titles
   are separated, e.g. "a mothflew into one of the relays" in "1944Aiken".
 
+* Accents restored where a LaTeX backslash had been lost: Léon Lalanne (was "L'eon") as
+  the author of two references, "Répartition" and "où" in a title by de Martonne, the
+  journal *Annales de Géographie*, and "Découverte" in a media title.
+
 ## Version 0.4.2
 
 * New article on the package website, "Exploring Interactivity"
