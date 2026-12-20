@@ -2,10 +2,9 @@ slug: 1989Mihalisin
 id: 263
 date: 1989
 tag: Nested dimensions
-description: Use of "nested dimensions'' (related to trellis and mosaic displays)
-  for the visualization of multidimensional data. Continuous variables are binned,
-  and variables are allocated to the horizontal and vertical dimensions in a nested
-  fashion
+description: Use of "nested dimensions" (related to trellis and mosaic displays) for
+  the visualization of multidimensional data. Continuous variables are binned, and
+  variables are allocated to the horizontal and vertical dimensions in a nested fashion
 location: USA
 aspect: Statistics & Graphics
 subject: Mathematical

@@ -14,6 +14,14 @@ Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged
   YAML are in `data-raw/templates/`. The Milestones data (`data-raw/yaml/`) are licensed
   under CC BY 4.0 (`data-raw/yaml/LICENSE.md`); the package code remains GPL-3.
 
+* New `milestone_record()`: the editor's view of one milestone, by id or slug, from the
+  package data or from a folder of YAML files. It shows every stored field, the linked
+  authors, references, keywords, aspects and subjects by their keys, the media items and
+  credit, with flags for problems: no location or image, no `added` or `modified` date, an
+  unknown key, an HTML entity or LaTeX markup left in the text, a quotation mark without a
+  partner, a link with a file path. Its `print()` method fits
+  one screen. It is the first step towards an editing app (`issues/admin-editing.md`).
+
 * `read_milestones_yaml()` reads credit for contributors (`contributors:` and
   `nomination:` in a milestone file) into an extra table, `contributor`.
 
@@ -84,6 +92,22 @@ apply equally to the database behind the Milestones website.
 
 * A duplicate reference dropped: d'Ocagne (1885) was entered twice, with the same BibTeX
   key.
+
+* Quotation marks: 85 quotations closed TeX style with two single quotes, as in
+  `"Histories''`, now close with a double quote (43 descriptions, 7 notes, 15 media titles
+  and a tag). Three were mismatched: the quote in "1869Minard" ("the best graphic ever
+  produced") was never closed, the one in "1869Zeuner" closed outside its parenthesis, and
+  "1637Fermat" had stray quotes. Found by `milestone_record()`.
+
+* Four links to files on datavis.ca had the images folder put in front of their address,
+  so they pointed nowhere ("1844Minard", "1854Guerry", "1869Minard", "1885Levasseur"). Now
+  corrected, from a backup of the site.
+
+* LaTeX left in references removed: `\emph{}`, `\'`, `` \` ``, and `\Loc{}` (now
+  "Location: ..."), in the references of "1603Nautonier", "1679Adams", "1741Sussmilch",
+  "1786Playfair" and "1869Minard". The title of Minard's 1869 map, cut off at a LaTeX
+  cedilla, is completed ("... de l'armée française dans la campagne de Russie 1812-1813"),
+  and a stray quote and comma removed from the end of a title (Fowlkes, 1969).
 
 ## Version 0.4.2
 

@@ -216,6 +216,8 @@ the widget packages in `Suggests`, and use them only if they're installed.
 - [ ] (2026-12-20) **Editing facility** to replace the old admin pages: `milestone_record()` in
   the package (a one-screen view of a record), and a local Shiny admin app in its own
   repository that edits the YAML files. Design: [`admin-editing.md`](admin-editing.md).
+  - [x] (2026-12-20) `milestone_record()`, on branch `milestone-record`.
+  - [ ] The admin app.
   
 ### Evolution of a graphical idea 
   - A logical extension of the `finding-graphs.Rmd` vignette

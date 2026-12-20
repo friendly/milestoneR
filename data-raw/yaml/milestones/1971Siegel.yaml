@@ -2,7 +2,7 @@ slug: 1971Siegel
 id: 227
 date: 1971
 tag: Star plot
-description: Irregular polygon ("star plot'') to represent multivariate data (with
+description: Irregular polygon ("star plot") to represent multivariate data (with
   vertices at equally spaced intervals, distance from center proportional to the value
   of a variable) [but see Georg von Mayr in 1877 cite[S. 78]{vonMayr:1877} for first
   use]

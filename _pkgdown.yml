@@ -67,10 +67,11 @@ reference:
   - print_author
 
 - title: "YAML Files"
-  desc: "Export the database to editable YAML files, and read them back"
+  desc: "Export the database to editable YAML files, read them back, and check a milestone's record"
   contents:
   - export_milestones_yaml
   - read_milestones_yaml
+  - milestone_record
 
 - title: "Datasets"
   desc: "Database tables included in the package"

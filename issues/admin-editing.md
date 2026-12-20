@@ -1,6 +1,7 @@
 # Editing the milestones: an admin app, and a record view in the package
 
-Design note, 2026-12-20. Nothing is built yet.
+Design note, 2026-12-20. Part 1, `milestone_record()`, is done (branch `milestone-record`);
+the app is not started.
 
 ## The problem
 
@@ -29,7 +30,7 @@ reading and writing the YAML files, with the checks built in.
 A one-screen view of a milestone's *record*, for an editor, as distinct from
 `print_milestone()`, which gives a reader's view (formatted text, references in full).
 
-- [ ] `milestone_record(mid)` (or by slug). Read-only, so it belongs in the package.
+- [x] `milestone_record(mid)` (or by slug). Read-only, so it belongs in the package.
   Shows:
   - every field with its stored value: slug, id, dates and `date_label`, tag, description,
     location, aspect, subject, status, `added` and `modified`, note;
@@ -39,11 +40,34 @@ A one-screen view of a milestone's *record*, for an editor, as distinct from
   - **flags** for problems: no location, no image, an unknown key, a leftover HTML entity
     or LaTeX markup in the text (e.g. Playfair's 1786 reference has a literal
     `\\emph{...}`), a missing `added` date.
-- [ ] Returns the record as an R object (a list) with a `print()` method that fits one
+- [x] Returns the record as an R object (a list) with a `print()` method that fits one
   console screen. The admin app uses the same object to fill its form, so the package and
   the app agree on what a record contains.
-- [ ] Works from the package data, and from a YAML folder (`read_milestones_yaml()`), so an
+- [x] Works from the package data, and from a YAML folder (`read_milestones_yaml()`), so an
   editor sees the files as they are now.
+
+As built (2026-12-20), some differences from the plan above:
+
+- From a YAML folder it reads only the milestone's own file and the three shared files, not
+  the whole folder with `read_milestones_yaml()`. So a broken file elsewhere doesn't stop
+  it, and an unknown key in this file is a flag rather than an error. It also flags a file
+  whose name doesn't match its slug.
+- Flags also cover: no tag or description, a bad date, no `modified` date, a status other
+  than `draft` or `published`. It checks the text of the cited references too, which is
+  where the LaTeX is: in the package data, the references of 1603Nautonier, 1679Adams,
+  1741Sussmilch, 1786Playfair and 1869Minard. Braces alone are not flagged (BibTeX uses
+  them to keep capitals).
+- Not flagged: an image without a `source`. All 449 images lack one, so the flag would be
+  on 227 of the 297 milestones; that is a task of its own (`help-wanted.md`, rights).
+- Also flagged (added the same day): a quotation mark without a partner, and a media item of
+  type `link` with a `file:` path. `''` counts as a closing quote, so the old database's
+  common `"...''` style is not flagged; that is better fixed all at once in `fix-data.R`
+  (about 60 milestones: 43 descriptions, 7 notes, 15 media titles, 1 tag).
+- On 2026-12-20, 106 milestones had a flag: 70 no image, 29 no location, 6 no `added`
+  date, 5 LaTeX in a reference, 2 unbalanced quotes, 4 links with a file path. The quotes,
+  LaTeX and links were fixed on 2026-12-21 (`fix-data.R`, section 8; `dev/data-fixes.md`),
+  along with the 85 `''` closing quotes; now 101 milestones have a flag, all for missing
+  information (no image, location or `added` date).
 
 ## Part 2: the admin app
 
@@ -77,7 +101,7 @@ or URL, its title and its source.
 
 ## Order
 
-1. [ ] `milestone_record()` in milestoneR.
+1. [x] `milestone_record()` in milestoneR (2026-12-20).
 2. [ ] App, first version: edit existing milestones only.
 3. [ ] App: new milestones (from the template), new authors, references and keywords.
 4. [ ] App: images, once their home is decided.

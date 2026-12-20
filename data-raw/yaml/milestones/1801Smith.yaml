@@ -4,7 +4,7 @@ date: 1801
 tag: Large-scale geological map
 description: The first large-scale geological map of England and Wales, setting the
   pattern for geological cartography, and founding stratigraphic geology. Recently
-  called (hyperbolically) "the map that changed the world'' cite{Winchester:2001}.
+  called (hyperbolically) "the map that changed the world" cite{Winchester:2001}.
   (Smith's map was first drawn in 1801, but the final version was not published until
   1815.)
 location: England, UK
@@ -34,16 +34,16 @@ media:
       Fossils
   - type: link
     url: http://www.brlsi.org/wsmith.htm
-    title: William Smith (1769-1839), "The Father of English Geology''
+    title: William Smith (1769-1839), "The Father of English Geology"
   - type: link
     url: http://www.strangescience.net/smith.htm
-    title: William Smith, from "The Rocky Road to Modern Paleontology and Biology''
+    title: William Smith, from "The Rocky Road to Modern Paleontology and Biology"
   - type: link
     url: http://www.ucmp.berkeley.edu/history/smith.html
     title: William Smith, history
   - type: link
     url: http://www.unh.edu/esci/wmsmith.html
-    title: William "Strata'' Smith on the Web
+    title: William "Strata" Smith on the Web
 status: published
 added: 2007-02-01
 modified: 2008-07-17

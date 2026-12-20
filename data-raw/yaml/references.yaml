@@ -2662,7 +2662,7 @@
   id: 539
   type: article
   author: Mandea, Mioara & Mayaud, Pierre-Noël
-  title: Guillaume Le Nautonier, un precurseur dans l\'histoire du géomagnétisme magnetism
+  title: Guillaume Le Nautonier, un precurseur dans l'histoire du géomagnétisme magnetism
   journal: Revue d'Histoire des Sciences
   year: '2004'
   volume: '57'
@@ -2716,9 +2716,9 @@
   address: Germany
   booktitle: Die göttliche Ordnung in den Veränderungen des menschlichen Geschlechts,
     aus der Geburt, Tod, und Fortpflantzung
-  note: '(published in French translation as \\emph{L''ordre divin. dans les changements
-    de l''esp\\`ece humaine, démontré par la naissance, la mort et la propagation
-    de celle-ci}, trans: Jean-Marc Rohrbasser, Paris: INED, 1998, ISBN 2-7332-1019-X)'
+  note: '(published in French translation as L''ordre divin. dans les changements
+    de l''espèce humaine, démontré par la naissance, la mort et la propagation de
+    celle-ci, trans: Jean-Marc Rohrbasser, Paris: INED, 1998, ISBN 2-7332-1019-X)'
 - key: Euler:1752
   id: 545
   type: article
@@ -2796,7 +2796,7 @@
   note: |-
     3rd edition, London: Stockdale, 1801; French edition, Tableaux d'arithmétique linéaire, du commerce, des finances, et de la dette nationale de l'Angleterre (Paris: Chez Barrois l'Aé, 1789)
 
-    Re-published in Wainer, H. and Spence, I. (eds.), \\emph{The Commercial and Political Atlas and Statistical Breviary}, 2005, Cambridge University Press, ISBN 0-521-85554-3
+    Re-published in Wainer, H. and Spence, I. (eds.), The Commercial and Political Atlas and Statistical Breviary, 2005, Cambridge University Press, ISBN 0-521-85554-3
 - key: Pouchet:1795
   id: 553
   type: incollection
@@ -2960,14 +2960,15 @@
   author: Minard, Charles Joseph
   title: Carte figurative des pertes successives en hommes de l'armée qu'{A}nnibal
     conduisit d'{E}spagne en {I}talie en traversant les {G}aules (selon {P}olybe).
-    {C}arte figurative des pertes successives en hommes de l'armée fran{\\c{
+    {C}arte figurative des pertes successives en hommes de l'armée française dans
+    la campagne de {R}ussie 1812-1813
   journal: Régnier et Dourdet
   month: 20-Nov
   year: '1869'
   publisher: lith. (624 x 207, 624 x 245)
   address: Paris
   note: |-
-    Loc{ENPC: Fol 10975, 10974/C612}
+    Location: ENPC: Fol 10975, 10974/C612
 
     P55, R50--51
 - key: Cheysson:1878
@@ -3111,7 +3112,7 @@
   id: 585
   type: article
   author: Fowlkes, E. B.
-  title: User's Manual for a System for Interactive Probability Plotting on {Graphic-2}",
+  title: User's Manual for a System for Interactive Probability Plotting on {Graphic-2}
   year: '1969'
   publisher: Bell Laboratories
 - key: BeckerChambers:1978
@@ -3208,7 +3209,7 @@
   booktitle: |-
     Angliae totius tabula cum distancii notoribus in itinerantium usum
     accommodata
-  note: '\Loc{RGS: S0012110}'
+  note: 'Location: RGS: S0012110'
 - key: Jevons:1863
   id: 599
   type: book
