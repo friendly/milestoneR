@@ -187,6 +187,12 @@ the widget packages in `Suggests`, and use them only if they're installed.
   
 ## New ideas
 
+### Framing: an R companion to the Milestones Project
+
+- [ ] (2026-12-19) Present the site as "An R Companion to Milestones in the History of Data
+  Visualization ...", to promote it and to call for wider participation. The idea, and what
+  to decide: [`framing-companion.md`](framing-companion.md).
+
 ### Milestones image database
 
 - [ ] Survey work done last year to take the images & descriptions from the old IMatch database and make it accessible here
