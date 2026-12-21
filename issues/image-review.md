@@ -24,6 +24,7 @@ in the collection, flagged "needs rights before further use" (task 3).
 |---|---|---|---|
 | 2026-12-09 | MF | 0 of 152 | kit made and shared |
 | 2026-12-14 | GB | 129 of 152 (304 of 414 candidates) | first batch returned: 190 keep, 54 wrong, 27 replace, 18 add, 15 unsure; 7 milestones partly done, 16 not started |
+| 2026-12-20 | GB | 152 of 152 (414 of 414 candidates) | second batch, the remaining 23 milestones; no first-batch decisions changed. Totals: 230 keep, 68 wrong, 43 add, 31 replace, 42 unsure. The unsure ones need MF: better versions on Wikipedia (links in the notes), possible additions to confirm, all 11 for 1872Schwabe (source not verified), 5 for 1983Tufte, 4 for 1989Mihalisin (paper not found) |
 
 ### Decisions
 
