@@ -25,10 +25,19 @@ in the collection, flagged "needs rights before further use" (task 3).
 | 2026-12-09 | MF | 0 of 152 | kit made and shared |
 | 2026-12-14 | GB | 129 of 152 (304 of 414 candidates) | first batch returned: 190 keep, 54 wrong, 27 replace, 18 add, 15 unsure; 7 milestones partly done, 16 not started |
 | 2026-12-20 | GB | 152 of 152 (414 of 414 candidates) | second batch, the remaining 23 milestones; no first-batch decisions changed. Totals: 230 keep, 68 wrong, 43 add, 31 replace, 42 unsure. The unsure ones need MF: better versions on Wikipedia (links in the notes), possible additions to confirm, all 11 for 1872Schwabe (source not verified), 5 for 1983Tufte, 4 for 1989Mihalisin (paper not found) |
+| 2026-12-21 | MF | 10 of 42 unsure decided | 1983Tufte (5): all wrong, not Tufte's own graphics. Better versions from Wikimedia Commons for 1786Playfair (add), 1878Marey, 1637Fermat, 1350Oresme and 1857Nightingale (replace). Recorded in `MF-decisions.csv`, next to the returned files. **Paused**: see Decisions |
 
 ### Decisions
 
 Decisions about how the review is done (not about single images), as they are made.
+
+- (2026-12-21) **Images shown should be relevant to the particular milestone**: the graphic
+  itself, or its author, not related work. (E.g. the candidates for 1983Tufte were other
+  people's graphics from Tufte's later books; two of 1857Nightingale's current images are
+  William Farr's diagrams, not Nightingale's.)
+- (2026-12-21) **Paused** until a trial version of the new Milestones website is up, so that
+  the images can be judged as they appear on each milestone's page. Then: the remaining 32
+  "unsure" images, and how to show related images such as Farr's.
 
 ### Open questions
 
