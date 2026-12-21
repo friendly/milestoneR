@@ -21,6 +21,7 @@ Inside this repository:
 | The original database tables | `data-raw/*.csv`, exported from the original database |
 | **Corrections** to the data | `data-raw/fix-data.R`; what was fixed and why: `dev/data-fixes.md` |
 | Tasks, and tasks for helpers | `issues/TASKS.md`, `issues/help-wanted.md` |
+| Things for MF to check and fix | `issues/MF-check.md` |
 | Plan for the image collection | `issues/milestones-image-db.md` |
 
 Each milestone has a **key**, e.g. `1786Playfair`: its slug in `milestone()`, the name of its

@@ -9,6 +9,9 @@ place of the original MySQL database.
 Tasks that a helper or RA could take on (images, sources and rights, data checks) are
 described in [`help-wanted.md`](help-wanted.md).
 
+Things for MF to check and decide (references, text, links, missing information), found
+while cleaning the data: [`MF-check.md`](MF-check.md).
+
 ## Open
 
 ### Website links and timeline
