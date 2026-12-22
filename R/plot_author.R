@@ -50,16 +50,20 @@
 #' @export
 #'
 #' @examples
-#' # A chart of biography of milestone authors since 1500
-#' plot_author()
+#' # All authors since 1500 need a tall figure, about 10 by 11 inches:
+#' # plot_author()
 #'
-#' # One row for each author, for the authors of milestones before 1800
-#' early <- author_dates()
-#' early <- early[!is.na(early$first) & early$first < 1800, ]
-#' plot_author(early, pack = FALSE, epochs = NULL, to = 1850)
+#' # Authors of milestones on human subjects (population, economics, health, ...)
+#' human <- author_dates(by = "subject")
+#' human <- human[human$group == "Human", ]
+#' plot_author(human, from = 1700,
+#'             title = "Lives of authors of milestones on human subjects")
 #'
-#' # by region of birth
-#' plot_author(by = "region")
+#' # A few authors, one row each
+#' au <- authors()
+#' some <- au$aid[au$lname %in% c("Priestley", "Playfair", "Minard", "Nightingale",
+#'                                "Galton", "Tukey", "Tufte")]
+#' plot_author(some, pack = FALSE, from = 1700, label_size = 3)
 #'
 #' # How long did they live? How old were they at their milestones?
 #' plot_author(by = "region", type = "distribution")
@@ -179,15 +183,17 @@ plot_author <- function(x = authors(), by = NULL,
 }
 
 # Rows for the lifespans: one per author, or packed (first fit, in order of birth)
-.lifespan_rows <- function(left, right, group, pack, gap) {
+# (unpacked: in order of `birth`, the start of the line, whatever the room for the name)
+.lifespan_rows <- function(left, right, group, pack, gap, birth = left) {
   row <- integer(length(left))
   for (g in unique(group)) {
     i <- which(group == g)
-    i <- i[order(left[i], right[i])]
     if (!pack) {
+      i <- i[order(birth[i], right[i])]
       row[i] <- rev(seq_along(i))     # first born at the top
       next
     }
+    i <- i[order(left[i], right[i])]
     ends <- numeric(0)
     for (k in i) {
       free <- which(ends + gap <= left[k])
@@ -212,7 +218,7 @@ plot_author <- function(x = authors(), by = NULL,
   left_side <- start - width >= xlim[1]
   lo <- ifelse(left_side, start - width, start)
   hi <- ifelse(left_side, end, end + width)
-  d$row <- .lifespan_rows(lo, hi, d$group, pack, gap = 1.5 * per_mm)
+  d$row <- .lifespan_rows(lo, hi, d$group, pack, gap = 1.5 * per_mm, birth = start)
   seg <- data.frame(group = d$group, row = d$row, start = start, end = end,
                     living = d$living, label = d$label, left_side = left_side)
 

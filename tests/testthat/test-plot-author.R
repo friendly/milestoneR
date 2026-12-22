@@ -28,6 +28,9 @@ test_that(".lifespan_rows(): packed lives don't overlap; unpacked one per row", 
   expect_equal(r, c(3, 2, 3, 1, 2))   # 1760 fits after 1750; 1800 after 1790
   expect_equal(sort(rows(left, right, g, pack = FALSE, gap = 1)), 1:5)
   expect_equal(rows(left, right, g, pack = FALSE, gap = 1)[1], 5)  # first born on top
+  # unpacked: by birth, not by where the name starts
+  expect_equal(rows(c(1735, 1733), c(1823, 1804), g[1:2], pack = FALSE, gap = 1,
+                    birth = c(1759, 1733)), c(1, 2))
 })
 
 test_that("plot_author(): the three types build", {

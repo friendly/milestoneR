@@ -83,16 +83,20 @@ The height of the figure is yours to choose: for all authors with \code{type = "
 about 9 to 12 inches.
 }
 \examples{
-# A chart of biography of milestone authors since 1500
-plot_author()
+# All authors since 1500 need a tall figure, about 10 by 11 inches:
+# plot_author()
 
-# One row for each author, for the authors of milestones before 1800
-early <- author_dates()
-early <- early[!is.na(early$first) & early$first < 1800, ]
-plot_author(early, pack = FALSE, epochs = NULL, to = 1850)
+# Authors of milestones on human subjects (population, economics, health, ...)
+human <- author_dates(by = "subject")
+human <- human[human$group == "Human", ]
+plot_author(human, from = 1700,
+            title = "Lives of authors of milestones on human subjects")
 
-# by region of birth
-plot_author(by = "region")
+# A few authors, one row each
+au <- authors()
+some <- au$aid[au$lname \%in\% c("Priestley", "Playfair", "Minard", "Nightingale",
+                               "Galton", "Tukey", "Tufte")]
+plot_author(some, pack = FALSE, from = 1700, label_size = 3)
 
 # How long did they live? How old were they at their milestones?
 plot_author(by = "region", type = "distribution")
