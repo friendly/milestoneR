@@ -1,6 +1,15 @@
 ## Version 0.4.2.9200 (development)
 
-* First step towards plotting functions (design in `dev/plots/plot-milestone-design.md`):
+* New `plot_milestone()`: milestones over time, for all milestones or by subject, aspect,
+  region or a grouping of your own, as ggplot2 plots: `type = "lines"` (densities
+  overlaid, as milestones per year), `"density"` (one density per group, in rows) or
+  `"dots"` (every milestone, jittered). Densities are scaled by count, as densities, or to
+  their own maximum (`scale`), with one bandwidth for all groups by default. The epochs are
+  marked, with their names along the top.
+
+* New `geom_epochs()`: epoch boundaries and names, to add to any ggplot of years.
+
+* Data and densities for these plots (design in `dev/plots/plot-milestone-design.md`):
   * New `milestone_dates()`: the dates of milestones, grouped by subject, aspect, region,
     a column, a vector, or a named list of milestone ids, as the data for plots over time.
   * New `milestone_density()`: densities of those dates on a common grid of years, also as
@@ -9,7 +18,7 @@
     range of years, with `ggdist::density_bounded()`.
   * New `milestone_region()`: Europe, N. America or Other, from a milestone's location, as
     in `vignette("visualizing-milestones")`.
-  * `ggdist` is now imported.
+  * `ggdist` and `ggplot2` are now imported; `patchwork` is suggested.
 
 ## Version 0.4.2.9100 (development)
 

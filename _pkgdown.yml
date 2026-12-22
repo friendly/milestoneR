@@ -52,8 +52,10 @@ reference:
   - get_epoch
 
 - title: "Milestones over time"
-  desc: "Dates of milestones by group, and their densities over time"
+  desc: "Plots of milestones over time, the dates and densities they show, and epochs"
   contents:
+  - plot_milestone
+  - geom_epochs
   - milestone_dates
   - milestone_density
   - milestone_region

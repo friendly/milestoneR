@@ -104,7 +104,9 @@ Society, Series B}, \strong{53}, 683--690.
 \code{\link[=milestone_dates]{milestone_dates()}}; \code{\link[ggdist:density_bounded]{ggdist::density_bounded()}}.
 
 Other milestone plots:
+\code{\link[=geom_epochs]{geom_epochs()}},
 \code{\link[=milestone_dates]{milestone_dates()}},
-\code{\link[=milestone_region]{milestone_region()}}
+\code{\link[=milestone_region]{milestone_region()}},
+\code{\link[=plot_milestone]{plot_milestone()}}
 }
 \concept{milestone plots}

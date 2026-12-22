@@ -1,7 +1,11 @@
 # `plot_milestone()`: design
 
 Status: phase 1 done (2026-12-22), in 0.4.2.9200: `milestone_dates()`,
-`milestone_density()`, `milestone_region()`, tests in `tests/testthat/test-dates-density.R`. Replaces the "Priority 1" part of `milestone-plots.md` (separate
+`milestone_density()`, `milestone_region()`, tests in `tests/testthat/test-dates-density.R`.
+Phase 2 done (2026-12-22): `plot_milestone()` with types "lines", "density", "dots";
+`geom_epochs()`; tests in `tests/testthat/test-plot.R`. The "density" rows are drawn with
+`geom_ribbon()` from `milestone_density()` (not `ggdist::stat_slab()`), so they use the
+same densities as "lines". ggplot2 (>= 3.5.0) in Imports; scales not needed yet. Replaces the "Priority 1" part of `milestone-plots.md` (separate
 `plot_milestone_timeline()` and `plot_milestone_density()`) with one function and a `type`
 argument. It is based on the displays tried in `dev/subject-aspect-density.R` and the
 base-R plots in `vignette("visualizing-milestones")`.

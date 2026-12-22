@@ -1,0 +1,88 @@
+# plot_milestone(), geom_epochs() and their helpers
+
+# build a plot, failing on any warning (e.g. rows removed outside the limits)
+build <- function(p) {
+  expect_no_warning(b <- ggplot2::ggplot_build(p))
+  b
+}
+
+test_that("plot_milestone(): each type gives a ggplot that builds without warnings", {
+  for (type in c("lines", "density", "dots")) {
+    p <- plot_milestone(by = "subject", type = type)
+    expect_true(ggplot2::is_ggplot(p))
+    build(p)
+  }
+  build(plot_milestone())
+  build(plot_milestone(by = "aspect", type = "density", scale = "max"))
+  build(plot_milestone(by = "region", from = 1700, epochs = NULL))
+})
+
+test_that("plot_milestone(): lines are the densities of milestone_density()", {
+  d <- milestone_dates(by = "subject")
+  p <- plot_milestone(d, type = "lines")
+  dens <- milestone_density(d)
+  line <- Filter(function(l) inherits(l$geom, "GeomLine"), p$layers)[[1]]
+  expect_equal(line$data$y, dens$count)
+  p <- plot_milestone(d, type = "lines", scale = "density", bw_by = "group")
+  line <- Filter(function(l) inherits(l$geom, "GeomLine"), p$layers)[[1]]
+  expect_equal(line$data$y, milestone_density(d, bw_by = "group")$density)
+  p <- plot_milestone(d, type = "lines", scale = "max")
+  line <- Filter(function(l) inherits(l$geom, "GeomLine"), p$layers)[[1]]
+  expect_equal(as.vector(tapply(line$data$y, line$data$group, max)), rep(1, 4))
+})
+
+test_that("plot_milestone(): titles, rows, colours", {
+  expect_equal(plot_milestone()$labels$title, "Milestones over time")
+  expect_equal(plot_milestone(by = "aspect")$labels$title, "Milestones by aspect")
+  expect_null(plot_milestone(title = NA)$labels$title)
+  expect_equal(plot_milestone(title = "Hi")$labels$title, "Hi")
+
+  # rows labelled with n, in the order of the groups (Physical at the top)
+  b <- build(plot_milestone(by = "subject", type = "dots"))
+  labs <- b$layout$panel_params[[1]]$y$get_labels()
+  expect_match(labs[1], "^Physical\n\\(n = \\d+\\)$")
+  expect_match(labs[length(labs)], "^Other\n\\(n = \\d+\\)$")
+
+  cols <- milestoneR:::.group_colours(c("A", "Other", "B"))
+  expect_equal(unname(cols), c("#0072B2", "#999999", "#D55E00"))
+  expect_equal(milestoneR:::.group_colours(c("A", "B"), c(B = "red", A = "blue")),
+               c(A = "blue", B = "red"))
+  expect_error(milestoneR:::.group_colours(c("A", "B"), "red"), "1 colours for 2 groups")
+  expect_error(milestoneR:::.group_colours(c("A", "B"), c(A = "red")), "No colour")
+})
+
+test_that("plot_milestone(): dots are the same each time, and the RNG is untouched", {
+  set.seed(42)
+  before <- .Random.seed
+  p1 <- plot_milestone(by = "aspect", type = "dots")
+  expect_identical(.Random.seed, before)
+  p2 <- plot_milestone(by = "aspect", type = "dots")
+  expect_equal(p1$layers[[length(p1$layers)]]$data$pos,
+               p2$layers[[length(p2$layers)]]$data$pos)
+})
+
+test_that("plot_milestone(): errors", {
+  expect_error(plot_milestone(type = "pie"), "should be one of")
+  expect_error(plot_milestone(from = 2100), "no milestones")
+})
+
+test_that("geom_epochs(): inner boundaries inside xlim, names centred on what shows", {
+  e <- define_epochs()
+  l <- geom_epochs(e)
+  expect_equal(l[[1]]$data$xintercept, epoch_boundaries(e)[-c(1, nrow(e) + 1)])
+  expect_equal(l[[2]]$data$x, e$midpoint)
+  l <- geom_epochs(e, xlim = c(1750, 2010))
+  expect_true(all(l[[1]]$data$xintercept > 1750))
+  expect_equal(l[[2]]$data$x[1], (1750 + 1800) / 2)
+  expect_null(geom_epochs(e, labels = FALSE)[[2]])
+  expect_error(geom_epochs(data.frame(x = 1)), "data frame of epochs")
+})
+
+test_that(".wrap2() breaks at the space or hyphen nearest the middle", {
+  w <- milestoneR:::.wrap2
+  expect_equal(w("Early maps & diagrams"), "Early maps\n& diagrams")
+  expect_equal(w("Re-birth"), "Re-\nbirth")
+  expect_equal(w("Hi-Dim Vis"), "Hi-Dim\nVis")
+  expect_equal(w("Golden Age"), "Golden\nAge")
+  expect_equal(w("Prehistory"), "Prehistory")
+})

@@ -33,9 +33,11 @@ BugReports: https://github.com/friendly/milestoneR/issues
 Imports:
     cli,
     ggdist,
+    ggplot2 (>= 3.5.0),
     yaml
 Suggests:
     knitr,
+    patchwork,
     rmarkdown,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
