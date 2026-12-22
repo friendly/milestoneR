@@ -2,8 +2,9 @@
 
 How corrections and additions in this repository get to the Milestones website on
 Cloudflare, which Derek Harnanansingh (Arietis Software) is building ("Plan: datavis.ca
-and Milestones on Cloudflare", Dec 10, 2026, Part 2). Draft for MF, 2026-12-22; not yet
-agreed with Derek.
+and Milestones on Cloudflare", Dec 10, 2026, Part 2). Written 2026-12-22, with MF's
+decisions below; **all of it is open to discussion with Derek**, who knows what suits the
+build.
 
 ## What the plan says now
 
@@ -49,19 +50,23 @@ milestoneR (master)                       friendly/milestones
 ```
 
 1. MF runs **"Publish site data"** from here, when he chooses: a GitHub Actions workflow in
-   `milestoneR` run by hand (the Actions tab, or `gh workflow run publish-site-data`), or an
-   R script run locally (see the decision below).
+   `milestoneR` run by hand (the Actions tab, or `gh workflow run publish-site-data`).
+   
 2. It **checks the data first** and stops if anything fails: the tests in
    `tests/testthat/test-data.R` and the YAML round trip (`read_milestones_yaml()` gives the
    package tables back), plus checks for what the site needs (every file in `file:` exists in
    `uploads/`, valid UTF-8, no HTML entities).
+   
 3. It **copies `data-raw/yaml/`** to `data/yaml/` on a new branch of `friendly/milestones`
    (e.g. `data-2026-12-22`), with a small `data/yaml/SOURCE.yml` giving the `milestoneR`
    commit, date and package version the copy came from.
+   
 4. It **opens a pull request** there. Its description lists what changed: the number of
    milestones, authors and references added, changed and removed, and the new entries under
    "Data fixes" in `NEWS.md` since the last publish.
+   
 5. **Cloudflare builds a preview** of the pull request, as for any change to the site.
+
 6. MF looks at the diff and the preview, and **merges: the site is updated.** Or closes the
    pull request, and nothing changes.
 
@@ -81,55 +86,58 @@ milestoneR (master)                       friendly/milestones
 * The data are edited **only in `milestoneR`**. `data/yaml/` in `friendly/milestones` is a copy:
   a note in its README, and a check in the site's build or a CODEOWNERS rule, so that a change
   there that didn't come from a "Publish site data" pull request is caught.
+  
 * Images are edited **only in `friendly/milestones`**, `uploads/`, by pull request there.
   A milestone that refers to a new image is published after the image is merged (the check
   in step 2 catches a missing file).
+  
 * The site's build should also validate the data (required fields present, keys unique,
   every link to an author or reference resolves) and fail with a clear message, so a bad
   copy can't go live.
 
-## Decisions for MF
+## Decisions
 
-1. **This model** (a pull request to `friendly/milestones` on demand) or the plan as written
-   (the site builds from `milestoneR` master on every push)? A middle way is a `site-data`
-   branch in `milestoneR` that the site builds from, updated by a pull request from master;
-   but that pull request would show every code change too.
-2. **A GitHub Action or a local script?**
-   * **Action** (recommended): one button, the same every time, and it runs the checks in a
-     clean R. It needs a token that can push to `friendly/milestones` and open pull requests
-     there (a fine-grained personal access token or a GitHub App, limited to that
-     repository), stored as a secret in `milestoneR`.
-   * **Local script** (`data-raw/publish-site-data.R`, using `gh`): no token to manage, but it
-     needs a clone of `friendly/milestones` on this machine.
-3. **Which branch of `friendly/milestones`** the pull request goes to: it has `master`,
-   `staging` and `production`. Derek decides how these map to the preview and the live site.
-4. **Where the period and page text lives.** Derek asks for the 8 period introductions and the
-   home, introduction, project, varieties and related pages "in your YAML". They are the
-   website's text, not package data, so they could live in `friendly/milestones` and be
-   edited there (simpler), or in `data-raw/yaml/pages/` here, if the package should use them
-   too (e.g. the period introductions in a vignette, or with `define_epochs()`).
+MF's decisions (2026-12-22), open to discussion with Derek:
+
+1. **This model: a pull request to `friendly/milestones`, opened when MF chooses**, not a
+   rebuild from `milestoneR` master on every push. (A middle way, a `site-data` branch in
+   `milestoneR` that the site builds from, was considered; its pull requests would show every
+   code change too.)
+
+2. **A GitHub Action** in `milestoneR`, run by hand: the same every time, and it runs the
+   checks in a clean R. It needs a token that can push to `friendly/milestones` and open pull
+   requests there (a fine-grained personal access token or a GitHub App, limited to that
+   repository), stored as a secret in `milestoneR`. (The other way, a local R script using
+   `gh`, needs no token but a clone of `friendly/milestones` on MF's machine.)
+
+3. **Which branch of `friendly/milestones`** the pull requests go to (it has `master`,
+   `staging` and `production`): **open, for Derek**, who decides how the branches map to the
+   preview and the live site.
+
+4. **Where the period and page text lives: open, for Derek.** The text is not in
+   `friendly/milestones` (it has only the page templates, e.g.
+   `includes/templates/content/introduction.tpl.htm` with a `{PAGE_CONTENT}` slot) but in two
+   tables of the MySQL dump Derek already has (`app_0121-nousers.sql`):
+   * `groups`: the 8 periods, each with a heading (e.g. "1850-1899: Golden Age of data
+     graphics") and a description;
+   * `page`: 5 pages, Timeline (the home page), Introduction, Milestones Project, Varieties
+     of Data Visualization, and Related Resources.
+
+   It is HTML, with some double-encoded characters (`Ã¨` for `è`), inline styles on the
+   home page, citations as links to `index.php?page=references&cite=...`, and, in Related
+   Resources, many outside links that are probably dead by now. Converting it to Markdown in
+   files is easy to script. Where the files go (`friendly/milestones`, edited there, or
+   `data-raw/yaml/pages/` here, if the package should use them too) is for Derek to suggest.
+
 5. **The first publish.** The site's first build should use a pull request like this one,
    after the clean-ups promised in the note to Derek (paragraphs, citation keys, TeX
    quotes in descriptions), so the site starts from corrected data.
-
-## To tell Derek
-
-To add to the note in `Derek-notes2.md` (not sent yet), once MF has decided:
-
-> **How data updates reach the site.** I'd rather not have the site rebuild from
-> `milestoneR` master: I commit there all the time (package code, docs, partial sets of
-> corrections), and the YAML files are generated from the package data for now, so they
-> shouldn't be edited directly. Instead, when I want the site updated, I'll open a pull
-> request from `milestoneR` to `friendly/milestones` that copies `data-raw/yaml/` into
-> `data/yaml/` there, with a file recording which commit it came from. So the site can build
-> from its own repository: `data/yaml/` plus `uploads/`. The preview of that pull request is
-> where I check the changes, and merging it publishes them. Could your build work that way?
-> And which branch should the pull requests go to: `master`, `staging` or `production`?
 
 ## Later
 
 * When `data/` is rebuilt from the YAML (TASKS, "Data"), the YAML becomes the file to edit,
   by MF or by contributors through pull requests to `milestoneR` (`.github/CONTRIBUTING.md`).
   The publishing step stays the same.
+  
 * The same pull request could carry the timeline data or other files generated from the
   data, if Derek would rather not generate them in the site's build.
