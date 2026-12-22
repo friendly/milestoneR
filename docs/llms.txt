@@ -534,8 +534,8 @@ Functions to retrieve related information for milestones
 
 ## Milestones over time
 
-Plots of milestones over time, the dates and densities they show, and
-epochs
+Plots of milestones over time, the dates and densities they show,
+epochs, and the lives of authors
 
 - [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md)
   : Plot milestones over time
@@ -547,6 +547,10 @@ epochs
   : Densities of milestone dates over time
 - [`milestone_region()`](https://friendly.github.io/milestoneR/reference/milestone_region.md)
   : Region of milestones
+- [`plot_author()`](https://friendly.github.io/milestoneR/reference/plot_author.md)
+  : Plot the lives of milestone authors
+- [`author_dates()`](https://friendly.github.io/milestoneR/reference/author_dates.md)
+  : Lives of milestone authors
 
 ## Search Functions
 

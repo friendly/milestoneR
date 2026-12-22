@@ -133,9 +133,11 @@ Statistical Society, Series B*, **53**, 683–690.
 [`ggdist::density_bounded()`](https://mjskay.github.io/ggdist/reference/density_bounded.html).
 
 Other milestone plots:
+[`author_dates()`](https://friendly.github.io/milestoneR/reference/author_dates.md),
 [`geom_epochs()`](https://friendly.github.io/milestoneR/reference/geom_epochs.md),
 [`milestone_dates()`](https://friendly.github.io/milestoneR/reference/milestone_dates.md),
 [`milestone_region()`](https://friendly.github.io/milestoneR/reference/milestone_region.md),
+[`plot_author()`](https://friendly.github.io/milestoneR/reference/plot_author.md),
 [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md)
 
 ## Examples

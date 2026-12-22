@@ -30,6 +30,20 @@
   (`panel_width`, also an argument of
   [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md)).
 
+- New
+  [`plot_author()`](https://friendly.github.io/milestoneR/reference/plot_author.md):
+  the lives of milestone authors, with the same epochs and colours, in
+  three types: `"lifespans"`, a line for each author from birth to death
+  with their milestones as dots, after Priestley’s *Chart of Biography*
+  (1765), with lives packed into shared rows and a panel for each group;
+  `"distribution"`, their ages at death, by group; and `"age"`, their
+  ages at their milestones over time. Authors still living have lines to
+  the present, ending in an arrow; organizations are left out.
+
+- [`geom_epochs()`](https://friendly.github.io/milestoneR/reference/geom_epochs.md)
+  now draws the epoch names as text layers, which also work in faceted
+  plots.
+
 - [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md),
   and
   [`search_milestones()`](https://friendly.github.io/milestoneR/reference/search_milestones.md),
@@ -68,6 +82,16 @@
     [`milestone_region()`](https://friendly.github.io/milestoneR/reference/milestone_region.md):
     Europe, N. America or Other, from a milestone’s location, as in
     [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md).
+
+  - New
+    [`author_dates()`](https://friendly.github.io/milestoneR/reference/author_dates.md):
+    the lives of milestone authors, one row per author: years of birth
+    and death (from `lived`, including years BC), lifespan, whether
+    still living, the dates of their milestones, and a group (country or
+    region of birth, or the subject or aspect of their milestones).
+    Organizations, whose `lived` gives when they were founded, are left
+    out by default. It is the data for a coming
+    [`plot_author()`](https://friendly.github.io/milestoneR/reference/plot_author.md).
 
   - `ggdist` and `ggplot2` are now imported; `patchwork` is suggested.
 
@@ -222,6 +246,17 @@ the database behind the Milestones website.
   (was “L’eon”) as the author of two references, “Répartition” and “où”
   in a title by de Martonne, the journal *Annales de Géographie*, and
   “Découverte” in a media title.
+
+- Authors’ lives, checked while preparing plots of lifespans: Richard A.
+  Becker, of Bell Labs and the S language, had the dates and places of
+  birth and death of Richard Becker the German physicist (1887-1955);
+  these are removed. Johann Heinrich Schulze died in 1744, not in 1687,
+  the year he was born. Ten authors recorded as living have died, and
+  their years (and dates, where known) are added: Hans Rosling (2017),
+  Stephen Fienberg (2016), Leland Wilkinson (2021), Herman Chernoff
+  (2026), Alfred Inselberg (2019), Niels Keiding (2022), Robert Spence
+  (2024), Vincent Barabba (2026) and Carol Newton (2014); and Armand
+  Joseph Frère de Montizon, recorded as “1788-”, lived 1790-1859 (BnF).
 
 ## Version 0.4.2
 

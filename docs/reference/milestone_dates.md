@@ -92,9 +92,11 @@ for densities of these dates;
 for the epochs of the history of data visualization.
 
 Other milestone plots:
+[`author_dates()`](https://friendly.github.io/milestoneR/reference/author_dates.md),
 [`geom_epochs()`](https://friendly.github.io/milestoneR/reference/geom_epochs.md),
 [`milestone_density()`](https://friendly.github.io/milestoneR/reference/milestone_density.md),
 [`milestone_region()`](https://friendly.github.io/milestoneR/reference/milestone_region.md),
+[`plot_author()`](https://friendly.github.io/milestoneR/reference/plot_author.md),
 [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md)
 
 ## Examples
