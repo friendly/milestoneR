@@ -29,6 +29,12 @@ of it, e.g. for a Cloudflare-hosted site).
 
 ## Done
 
+- [x] (2026-12-22) Section 12 of `fix-data.R`, found checking the YAML for the note to Derek:
+  "La M'ethode Graphique" (1878Marey media title) is "La Méthode Graphique"; the note of
+  1846Lalanne had "Calculatorcombining" and was cut off at a LaTeX accent ("described by
+  Tourn{è"), now "(described by Tournès, 2000)."; the author of `Tournes:2000` is Tournès
+  (grave), not "Tournés".
+
 - [x] (2026-12-22) Authors' lives (section 11 of `fix-data.R`, 35 cells), found while
   designing `plot_author()`:
   - Richard A. Becker (aid 26, S language) had the birth and death of Richard Becker the

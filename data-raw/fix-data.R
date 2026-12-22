@@ -641,6 +641,25 @@ for (i in seq_len(nrow(cell_fixes11))) {
 }
 
 
+# 12. A lost accent, words run together, a note cut off ------------------------------
+# Found 2026-12-22 while checking the YAML for the note to Derek. The note of 1846Lalanne
+# was cut off at a LaTeX accent, "Tourn{\`e}s", like Minard's title in section 8; it cites
+# Tournes:2000, a reference of the milestone, whose author is Dominique Tournès (grave
+# accent, not acute).
+
+text_fixes12 <- list(
+  list("mediaitem", 949, "title", r"-[La M'ethode Graphique]-", r"-[La Méthode Graphique]-",
+       "1878Marey (media): lost accent"),
+  list("milestone", 121, "note", r"-[Calculatorcombining]-", r"-[Calculator combining]-",
+       "1846Lalanne: run together"),
+  list("milestone", 121, "note", r"-[(described by Tourn{è]-",
+       r"-[(described by Tournès, 2000).]-", "1846Lalanne: cut off at a LaTeX accent"),
+  list("reference", 569, "author", r"-[Tournés, D.]-", r"-[Tournès, D.]-",
+       "Tournes:2000: Dominique Tournès")
+)
+d <- apply_text_fixes(d, text_fixes12, "12. accent, run together, cut off")
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {
