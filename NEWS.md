@@ -11,6 +11,11 @@
   (`bw_by = c("group", "common")`, `bw = c(10, 30)`). The epochs are marked, with their
   names along the top.
 
+* `plot_milestone(type = "dots", interactive = TRUE)`: an interactive dot plot (ggiraph).
+  Hovering over a dot shows the milestone's date, tag line, authors and location; clicking
+  it shows the full entry in a box under the plot (`details = TRUE`). Works in the RStudio
+  viewer, a browser, and HTML documents. ggiraph, htmltools and jsonlite are suggested.
+
 * New `geom_epochs()`: epoch boundaries and names, to add to any ggplot of years.
 
 * `milestone()`, and `search_milestones()`, `search_keywords()` and `search_authors()` with

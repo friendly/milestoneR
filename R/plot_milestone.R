@@ -13,7 +13,8 @@
 #' * `"density"`: one density for each group, in its own row (a ridgeline plot), with a rug
 #'   of the milestones' dates under it.
 #' * `"dots"`: one dot for each milestone, in a row for each group, jittered vertically so
-#'   that milestones close in time can be told apart.
+#'   that milestones close in time can be told apart. With `interactive = TRUE` it can be
+#'   explored with the mouse; see below.
 #' * `"binned"`: one dot for each milestone, stacked in bins of `binwidth` years: exact
 #'   counts, without smoothing or jitter (a dot plot, drawn with [ggdist::geom_dots()]).
 #'   Stacks that would be too high for their row are squeezed to fit.
@@ -39,6 +40,14 @@
 #' than one value, e.g. `bw_by = c("group", "common")` or `bw = c(10, 30)`, to draw the
 #' densities for each, in different line types. With type `"density"` the first is filled
 #' and the others are drawn as lines over it.
+#'
+#' **Interactive plot** (`type = "dots"`, `interactive = TRUE`): the plot is made into an
+#' HTML widget with ggiraph, for the RStudio viewer, a browser, or an HTML document
+#' (R Markdown, Quarto, a pkgdown site). Hovering over a dot shows the milestone's date,
+#' tag line, authors and location, and fades the other dots; the plot can be zoomed. With
+#' `details = TRUE`, clicking a dot shows the milestone's full entry (as from
+#' [print_milestone()] with `result = "html"`) in a box under the plot. This needs the
+#' packages ggiraph, htmltools and jsonlite.
 #'
 #' The result is a ggplot object, so it can be changed by adding layers, scales or themes
 #' with `+`. The epoch names are drawn above the panel, outside the plot region
@@ -74,7 +83,13 @@
 #' @param seed The random seed for the jitter of `type = "dots"`, so that the plot is the
 #'   same each time. The random number generator of the session is not affected.
 #'
-#' @return A ggplot object.
+#' @param interactive For `type = "dots"`: make an interactive plot? See Details.
+#' @param details For an interactive plot: show the full entry of a milestone in a box
+#'   under the plot when its dot is clicked?
+#'
+#' @return A ggplot object; for an interactive plot, a ggiraph widget, or with
+#'   `details = TRUE`, the widget and the box for the details as an
+#'   [htmltools::tagList()], which prints in the viewer and in an HTML document.
 #'
 #' @seealso [milestone_dates()], [milestone_density()], [geom_epochs()]
 #' @family milestone plots
@@ -106,6 +121,11 @@
 #' plot_milestone(by = "aspect", type = "density", bw_by = c("group", "common"),
 #'                scale = "max")
 #'
+#' # Interactive: hover over a dot, click it for the full entry
+#' if (interactive() && requireNamespace("ggiraph", quietly = TRUE)) {
+#'   plot_milestone(by = "aspect", type = "dots", interactive = TRUE)
+#' }
+#'
 #' # Europe and North America since 1700, without the epochs
 #' plot_milestone(by = "region", from = 1700, epochs = NULL)
 #'
@@ -123,7 +143,8 @@ plot_milestone <- function(x = milestone(), by = NULL,
                            scale = c("count", "density", "max"), binwidth = NULL,
                            fade = 5,
                            epochs = define_epochs(), epoch_labels = TRUE, rug = TRUE,
-                           colors = NULL, title = NULL, seed = 1) {
+                           colors = NULL, title = NULL, seed = 1,
+                           interactive = FALSE, details = TRUE) {
   type <- match.arg(type)
   scale <- match.arg(scale)
   specs <- .bw_specs(bw, bw_by)
@@ -131,6 +152,11 @@ plot_milestone <- function(x = milestone(), by = NULL,
     stop("Several bandwidths can be compared only with type \"lines\" or \"density\".",
          call. = FALSE)
   if (is.null(binwidth)) binwidth <- if (type == "raincloud") 3 else 5
+  if (interactive) {
+    if (type != "dots")
+      stop("`interactive = TRUE` works only with type \"dots\" for now.", call. = FALSE)
+    .check_interactive()
+  }
 
   if (.is_dates(x)) {
     d <- x
@@ -154,6 +180,7 @@ plot_milestone <- function(x = milestone(), by = NULL,
   }
   if (length(title) != 1 || is.na(title) || identical(title, "")) title <- NULL
 
+  box_id <- if (interactive && details) .next_widget_id()
   dens <- if (type %in% c("lines", "density", "raincloud", "share"))
     .densities(d, specs, adjust)
 
@@ -164,7 +191,7 @@ plot_milestone <- function(x = milestone(), by = NULL,
   p <- p + switch(type,
     lines     = .layers_lines(d, dens, cols, legend_labels, scale, rug),
     density   = .layers_density(d, dens, cols, scale, rug),
-    dots      = .layers_dots(d, cols, seed),
+    dots      = .layers_dots(d, cols, seed, interactive, box_id),
     binned    = .layers_binned(d, cols, binwidth),
     raincloud = .layers_raincloud(d, dens, cols, scale, binwidth),
     share     = .layers_share(d, dens, cols, legend_labels, rug, fade))
@@ -189,6 +216,7 @@ plot_milestone <- function(x = milestone(), by = NULL,
   if (type == "share") {
     p <- p + ggplot2::theme(legend.position = "bottom")
   }
+  if (interactive) return(.girafe_milestone(p, d, box_id, length(groups)))
   p
 }
 
@@ -305,14 +333,26 @@ plot_milestone <- function(x = milestone(), by = NULL,
 }
 
 # "dots": one jittered dot per milestone, in rows
-.layers_dots <- function(d, cols, seed, jitter = 0.3) {
+.layers_dots <- function(d, cols, seed, interactive = FALSE, box_id = NULL,
+                         jitter = 0.3) {
   rows <- .row_positions(d$group)
   d$pos <- rows$pos[match(d$group, rows$group)] +
     .with_seed(seed, stats::runif(nrow(d), -jitter, jitter))
-  list(
+  points <- if (interactive) {
+    d <- .add_interactivity(d, box_id)
+    ggiraph::geom_point_interactive(
+      data = d,
+      ggplot2::aes(x = .data$year, y = .data$pos, colour = .data$group,
+                   tooltip = .data$tooltip, data_id = .data$mid,
+                   onclick = .data$onclick),
+      size = 2.8, alpha = 0.5)
+  } else {
     ggplot2::geom_point(data = d,
                         ggplot2::aes(x = .data$year, y = .data$pos, colour = .data$group),
-                        size = 2.8, alpha = 0.5),
+                        size = 2.8, alpha = 0.5)
+  }
+  list(
+    points,
     ggplot2::scale_colour_manual(values = cols, guide = "none"),
     .row_scale(rows, c(min(rows$pos) - 0.5, max(rows$pos) + 0.5))
   )

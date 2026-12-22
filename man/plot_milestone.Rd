@@ -21,7 +21,9 @@ plot_milestone(
   rug = TRUE,
   colors = NULL,
   title = NULL,
-  seed = 1
+  seed = 1,
+  interactive = FALSE,
+  details = TRUE
 )
 }
 \arguments{
@@ -66,9 +68,16 @@ subject"; \code{NA} or \code{""} for none.}
 
 \item{seed}{The random seed for the jitter of \code{type = "dots"}, so that the plot is the
 same each time. The random number generator of the session is not affected.}
+
+\item{interactive}{For \code{type = "dots"}: make an interactive plot? See Details.}
+
+\item{details}{For an interactive plot: show the full entry of a milestone in a box
+under the plot when its dot is clicked?}
 }
 \value{
-A ggplot object.
+A ggplot object; for an interactive plot, a ggiraph widget, or with
+\code{details = TRUE}, the widget and the box for the details as an
+\code{\link[htmltools:tagList]{htmltools::tagList()}}, which prints in the viewer and in an HTML document.
 }
 \description{
 \code{plot_milestone()} shows how milestones are spread over time, for all milestones or
@@ -85,7 +94,8 @@ compared directly at any year. With \code{by = NULL} this is the density of all 
 \item \code{"density"}: one density for each group, in its own row (a ridgeline plot), with a rug
 of the milestones' dates under it.
 \item \code{"dots"}: one dot for each milestone, in a row for each group, jittered vertically so
-that milestones close in time can be told apart.
+that milestones close in time can be told apart. With \code{interactive = TRUE} it can be
+explored with the mouse; see below.
 \item \code{"binned"}: one dot for each milestone, stacked in bins of \code{binwidth} years: exact
 counts, without smoothing or jitter (a dot plot, drawn with \code{\link[ggdist:geom_dots]{ggdist::geom_dots()}}).
 Stacks that would be too high for their row are squeezed to fit.
@@ -114,6 +124,14 @@ for all groups (\code{bw_by = "common"}), so that the groups are shown in the sa
 than one value, e.g. \code{bw_by = c("group", "common")} or \code{bw = c(10, 30)}, to draw the
 densities for each, in different line types. With type \code{"density"} the first is filled
 and the others are drawn as lines over it.
+
+\strong{Interactive plot} (\code{type = "dots"}, \code{interactive = TRUE}): the plot is made into an
+HTML widget with ggiraph, for the RStudio viewer, a browser, or an HTML document
+(R Markdown, Quarto, a pkgdown site). Hovering over a dot shows the milestone's date,
+tag line, authors and location, and fades the other dots; the plot can be zoomed. With
+\code{details = TRUE}, clicking a dot shows the milestone's full entry (as from
+\code{\link[=print_milestone]{print_milestone()}} with \code{result = "html"}) in a box under the plot. This needs the
+packages ggiraph, htmltools and jsonlite.
 
 The result is a ggplot object, so it can be changed by adding layers, scales or themes
 with \code{+}. The epoch names are drawn above the panel, outside the plot region
@@ -144,6 +162,11 @@ plot_milestone(by = "subject", type = "share")
 # Each group's own bandwidth, against one for all
 plot_milestone(by = "aspect", type = "density", bw_by = c("group", "common"),
                scale = "max")
+
+# Interactive: hover over a dot, click it for the full entry
+if (interactive() && requireNamespace("ggiraph", quietly = TRUE)) {
+  plot_milestone(by = "aspect", type = "dots", interactive = TRUE)
+}
 
 # Europe and North America since 1700, without the epochs
 plot_milestone(by = "region", from = 1700, epochs = NULL)

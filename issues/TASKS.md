@@ -48,10 +48,12 @@ while cleaning the data: [`MF-check.md`](MF-check.md).
 
 ### Visualization
 
-- [ ] Plotting functions? The plan in `dev/plots/milestone-plots.md` proposed functions for
-  four kinds of plot (`dev/mileyears-originals/figs/`). The density plots and the
-  subject/aspect dot plot are now in the vignette as code; decide whether any should become
-  package functions.
+- [x] Plotting functions (0.4.2.9200): `plot_milestone()` with six types, `geom_epochs()`,
+  `milestone_dates()`, `milestone_density()`, `milestone_region()`; class `milestones` with
+  `print()`, `summary()`, `plot()`. Design: `dev/plots/plot-milestone-design.md`. When these
+  are essentially done, revise the vignettes to use them (MF, 2026-12-22).
+- [ ] "Visualizing History: Details Matter" vignette: the displays and method choices
+  (scaling, bandwidth, boundaries) in `dev/subject-aspect-density.md`.
 - [ ] Other plots from the originals not yet redone: author lifespans (`lifespan.png`), author
   biography chart (`timespan.png`).
 
@@ -62,15 +64,12 @@ through time and the epochs, and hover over or click an item for its details. Re
 limited version that works in a pkgdown article or the RStudio viewer, with no server needed. Put
 the widget packages in `Suggests`, and use them only if they're installed.
 
-- [ ] **Step 1: interactive dot plot.** Make the subject/aspect dot plot from the vignette
-  interactive:
-  - Hovering over a dot shows the year, `tag`, author(s) and location.
-  - Clicking a dot shows the full entry from `print_milestone(mid, result = "html")`.
-  - Use [ggiraph](https://davidgohel.github.io/ggiraph/) (ggplot2 + `geom_point_interactive()`,
-    with tooltips, `onclick` and zoom) or `plotly::ggplotly()` (hover, zoom, and a
-    `rangeslider()` for scrolling along the time axis).
-  - This means redrawing the plot in ggplot2. It can be a new section of
-    `vignette("visualizing-milestones")`, or its own article.
+- [x] **Step 1: interactive dot plot.** `plot_milestone(type = "dots", interactive = TRUE)`
+  (ggiraph): tooltips with date, tag, authors and location; a click shows the full entry
+  from `print_milestone(result = "html")` in a box under the plot. Started as the article
+  `exploring-interactivity` (`vignettes/articles/R/interactive-dotplot.R`), which still has
+  its own code, with both panels (subject and aspect) and epoch tooltips; revise it to use
+  the function along with the vignettes.
 - [ ] **Step 2: scrollable timeline.** The closest match to the old site is
   [timevis](https://daattali.com/shiny/timevis-demo/) (vis.js Timeline):
   - The display scrolls and zooms horizontally through time.

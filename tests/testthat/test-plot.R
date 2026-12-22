@@ -144,3 +144,36 @@ test_that(".wrap2() breaks at the space or hyphen nearest the middle", {
   expect_equal(w("Golden Age"), "Golden\nAge")
   expect_equal(w("Prehistory"), "Prehistory")
 })
+
+test_that("plot_milestone(interactive = TRUE): tooltips, clicks, a details box", {
+  skip_if_not_installed("ggiraph")
+  skip_if_not_installed("htmltools")
+  skip_if_not_installed("jsonlite")
+  w <- plot_milestone(by = "aspect", type = "dots", interactive = TRUE)
+  expect_s3_class(w, "shiny.tag.list")
+  html <- as.character(htmltools::renderTags(w)$html)
+  k <- as.integer(sub('.*id="ms-details-([0-9]+)".*', "\\1", html))
+  expect_false(is.na(k))
+  expect_match(html, "function showMilestone\\(mid, k\\)")
+  # a second plot gets its own box
+  w2 <- plot_milestone(by = "subject", type = "dots", interactive = TRUE)
+  expect_match(as.character(htmltools::renderTags(w2)$html),
+               paste0('id="ms-details-', k + 1, '"'))
+
+  # the points: tooltip with date, tag and authors; onclick with the plot's number
+  d <- milestoneR:::.add_interactivity(milestone_dates(by = list(A = c(80, 89))), box_id = 3)
+  expect_match(d$tooltip[1], "<b>1786</b> &nbsp; Bar chart, line graph invented")
+  expect_match(d$tooltip[1], "<i>William Playfair</i>")
+  expect_equal(d$onclick, c("showMilestone(80, 3)", "showMilestone(89, 3)"))
+  expect_true(all(is.na(milestoneR:::.add_interactivity(
+    milestone_dates(by = list(A = 80)))$onclick)))
+
+  # the details: one HTML entry per milestone
+  det <- milestoneR:::.milestone_details(c(89, 80, 80))
+  expect_named(det, c("80", "89"))
+  expect_match(det[["80"]], '<div id="milestone-80">')
+
+  expect_s3_class(plot_milestone(by = "aspect", type = "dots", interactive = TRUE,
+                                 details = FALSE), "girafe")
+  expect_error(plot_milestone(type = "lines", interactive = TRUE), "only with type")
+})

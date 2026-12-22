@@ -12,6 +12,10 @@ and "density" (`bw` and `bw_by` take several values; `bw_by` default is now `"co
 not a `match.arg()` choice). Fading of the share plot added later the same day: `fade = 5` (white strips over years with
 fewer than 5 expected milestones within one bandwidth either side), with a caption.
 MF: keep "dots"; no `autoplot()` method yet.
+Also 2026-12-22: class `milestones` for `milestone()` and `search_*(output = "data")`, with
+`print()`, `summary()` and `plot()` (= `plot_milestone()`) methods (`R/milestones_class.R`);
+`plot_milestone(type = "dots", interactive = TRUE, details = TRUE)` from the code of the
+article `exploring-interactivity` (`R/plot_interactive.R`). The article itself is unchanged.
 Phase 4 (MF, 2026-12-22): leave the vignettes as they are until the plotting functions are
 essentially done; then revise them to use the functions. Replaces the "Priority 1" part of `milestone-plots.md` (separate
 `plot_milestone_timeline()` and `plot_milestone_density()`) with one function and a `type`
