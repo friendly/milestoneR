@@ -78,6 +78,24 @@ test_that("plot_milestone(): share areas stack to 1", {
                rep(1, length(unique(area$data$year))))
 })
 
+test_that("plot_milestone(): the share plot is faded where milestones are few", {
+  has_veil <- function(p) any(vapply(p$layers, function(l) inherits(l$geom, "GeomRect"),
+                                     logical(1)))
+  p <- plot_milestone(by = "subject", type = "share")
+  expect_true(has_veil(p))
+  expect_match(p$labels$caption, "^Faded where there are fewer than 5 milestones")
+  veil <- Filter(function(l) inherits(l$geom, "GeomRect"), p$layers)[[1]]$data
+  expect_true(all(veil$alpha > 0 & veil$alpha <= 0.85))
+  expect_lt(max(veil$xmax), 1700)  # only the early years, with fade = 5
+  # more fading with a higher threshold; none with 0 or NULL
+  veil10 <- Filter(function(l) inherits(l$geom, "GeomRect"),
+                   plot_milestone(by = "subject", type = "share", fade = 10)$layers)[[1]]$data
+  expect_gt(max(veil10$xmax), max(veil$xmax))
+  expect_false(has_veil(plot_milestone(by = "subject", type = "share", fade = 0)))
+  expect_null(plot_milestone(by = "subject", type = "share", fade = NULL)$labels$caption)
+  build(p)
+})
+
 test_that("plot_milestone(): several bandwidths, as line types", {
   p <- plot_milestone(by = "subject", bw_by = c("group", "common"))
   line <- Filter(function(l) inherits(l$geom, "GeomLine"), p$layers)[[1]]

@@ -15,6 +15,7 @@ plot_milestone(
   adjust = 1,
   scale = c("count", "density", "max"),
   binwidth = NULL,
+  fade = 5,
   epochs = define_epochs(),
   epoch_labels = TRUE,
   rug = TRUE,
@@ -44,6 +45,11 @@ Details. Not used for types \code{"dots"}, \code{"binned"} and \code{"share"}.}
 
 \item{binwidth}{The width of the bins, in years, for types \code{"binned"} (default 5) and
 \code{"raincloud"} (default 3).}
+
+\item{fade}{For \code{type = "share"}: fade the plot where there are fewer than this many
+milestones within one bandwidth either side of a year (the expected number, from the
+densities), as the shares there rest on only a few milestones. The fading grows as the
+number falls towards 0, and a caption says what it means. \code{0} or \code{NULL} for none.}
 
 \item{epochs}{The epochs to mark, as from \code{\link[=define_epochs]{define_epochs()}}; \code{NULL} for none.}
 
@@ -87,8 +93,8 @@ Stacks that would be too high for their row are squeezed to fit.
 milestones (the rain).
 \item \code{"share"}: each group's share of the milestones over time, stacked to 100\%. This shows
 the mix of groups in each period, but not how many milestones there were: a share of
-very few milestones looks as solid as a share of many. The rug shows where the
-milestones are.
+very few milestones looks as solid as a share of many. So the plot is faded where
+there are few milestones (see \code{fade}), and the rug shows where the milestones are.
 }
 
 \strong{Scaling} (types \code{"lines"}, \code{"density"} and \code{"raincloud"}): a density has area 1, so

@@ -21,8 +21,8 @@
 #'   milestones (the rain).
 #' * `"share"`: each group's share of the milestones over time, stacked to 100%. This shows
 #'   the mix of groups in each period, but not how many milestones there were: a share of
-#'   very few milestones looks as solid as a share of many. The rug shows where the
-#'   milestones are.
+#'   very few milestones looks as solid as a share of many. So the plot is faded where
+#'   there are few milestones (see `fade`), and the rug shows where the milestones are.
 #'
 #' **Scaling** (types `"lines"`, `"density"` and `"raincloud"`): a density has area 1, so
 #' it shows *when* a group's milestones happened, not *how many* there were.
@@ -59,6 +59,10 @@
 #'   Details. Not used for types `"dots"`, `"binned"` and `"share"`.
 #' @param binwidth The width of the bins, in years, for types `"binned"` (default 5) and
 #'   `"raincloud"` (default 3).
+#' @param fade For `type = "share"`: fade the plot where there are fewer than this many
+#'   milestones within one bandwidth either side of a year (the expected number, from the
+#'   densities), as the shares there rest on only a few milestones. The fading grows as the
+#'   number falls towards 0, and a caption says what it means. `0` or `NULL` for none.
 #' @param epochs The epochs to mark, as from [define_epochs()]; `NULL` for none.
 #' @param epoch_labels Show the names of the epochs along the top?
 #' @param rug Show the dates of the milestones as a rug (types `"lines"`, `"density"` and
@@ -117,6 +121,7 @@ plot_milestone <- function(x = milestone(), by = NULL,
                            from = 1500, to = NULL,
                            bw = "SJ", bw_by = "common", adjust = 1,
                            scale = c("count", "density", "max"), binwidth = NULL,
+                           fade = 5,
                            epochs = define_epochs(), epoch_labels = TRUE, rug = TRUE,
                            colors = NULL, title = NULL, seed = 1) {
   type <- match.arg(type)
@@ -162,7 +167,7 @@ plot_milestone <- function(x = milestone(), by = NULL,
     dots      = .layers_dots(d, cols, seed),
     binned    = .layers_binned(d, cols, binwidth),
     raincloud = .layers_raincloud(d, dens, cols, scale, binwidth),
-    share     = .layers_share(d, dens, cols, legend_labels, rug))
+    share     = .layers_share(d, dens, cols, legend_labels, rug, fade))
 
   p <- p +
     ggplot2::scale_x_continuous("Year", limits = xlim, breaks = .year_breaks(xlim),
@@ -351,8 +356,9 @@ plot_milestone <- function(x = milestone(), by = NULL,
 }
 
 # "share": each group's share of the milestones, stacked to 100%
-.layers_share <- function(d, dens, cols, legend_labels, rug) {
+.layers_share <- function(d, dens, cols, legend_labels, rug, fade, max_alpha = 0.85) {
   dens$share[is.na(dens$share)] <- 0
+  veil <- .share_fade(dens, fade, max_alpha)
   # the first group on top, as in the legend
   dens$group <- factor(dens$group, levels = rev(levels(dens$group)))
   list(
@@ -360,6 +366,14 @@ plot_milestone <- function(x = milestone(), by = NULL,
                        ggplot2::aes(x = .data$year, y = .data$share, fill = .data$group),
                        position = "stack", alpha = 0.75, colour = "white",
                        linewidth = 0.2),
+    if (!is.null(veil)) ggplot2::geom_rect(
+      data = veil, ggplot2::aes(xmin = .data$xmin, xmax = .data$xmax, ymin = 0, ymax = 1,
+                                alpha = .data$alpha),
+      fill = "white", colour = NA, inherit.aes = FALSE),
+    if (!is.null(veil)) ggplot2::scale_alpha_identity(),
+    if (!is.null(veil)) ggplot2::labs(caption = sprintf(
+      "Faded where there are fewer than %s milestones within %.0f years either side.",
+      format(fade), attr(veil, "bw"))),
     if (rug) ggplot2::geom_rug(
       data = d, ggplot2::aes(x = .data$year, colour = .data$group), sides = "b",
       alpha = 0.7, length = ggplot2::unit(0.025, "npc"), inherit.aes = FALSE),
@@ -370,6 +384,26 @@ plot_milestone <- function(x = milestone(), by = NULL,
                                 labels = function(x) paste0(round(100 * x), "%"),
                                 expand = ggplot2::expansion(0))
   )
+}
+
+# For the share plot: white strips over the years where the expected number of milestones
+# within one bandwidth either side, m = (total milestones per year) * 2 * bw, is below
+# `fade`; more opaque as m falls to 0. NULL when nothing is faded.
+.share_fade <- function(dens, fade, max_alpha) {
+  if (is.null(fade) || !(fade > 0)) return(NULL)
+  bw <- mean(unique(dens$bw))  # with bw_by = "group", the mean of the bandwidths
+  years <- sort(unique(dens$year))
+  total <- as.vector(tapply(dens$count, dens$year, sum))
+  m <- total * 2 * bw
+  alpha <- max_alpha * (1 - pmin(1, m / fade))
+  step <- diff(years[1:2])
+  veil <- data.frame(xmin = years - step / 2, xmax = years + step / 2, alpha = alpha)
+  veil$xmin[1] <- years[1]
+  veil$xmax[length(years)] <- years[length(years)]
+  veil <- veil[veil$alpha > 0, ]
+  if (!nrow(veil)) return(NULL)
+  attr(veil, "bw") <- bw
+  veil
 }
 
 # line types for the bandwidth specs: solid, then dashed, dotted, ...

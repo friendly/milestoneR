@@ -4,7 +4,8 @@
   region or a grouping of your own, as ggplot2 plots, of six types: `"lines"` (densities
   overlaid, as milestones per year), `"density"` (one density per group, in rows),
   `"dots"` (every milestone, jittered), `"binned"` (every milestone, stacked in bins),
-  `"raincloud"` (density above binned dots) and `"share"` (each group's share over time).
+  `"raincloud"` (density above binned dots) and `"share"` (each group's share over time,
+  faded where it rests on few milestones).
   Densities are scaled by count, as densities, or to their own maximum (`scale`), with one
   bandwidth for all groups by default. Several bandwidths can be compared in one plot
   (`bw_by = c("group", "common")`, `bw = c(10, 30)`). The epochs are marked, with their

@@ -9,7 +9,9 @@ same densities as "lines". ggplot2 (>= 3.5.0) in Imports; scales not needed yet.
 Phase 3 done (2026-12-22): types "binned" and "raincloud" (dots by `ggdist::geom_dots()`,
 cloud by `geom_ribbon()`), "share"; several bandwidths compared as line types in "lines"
 and "density" (`bw` and `bw_by` take several values; `bw_by` default is now `"common"`,
-not a `match.arg()` choice). Not done: fading the share plot where there are few milestones.
+not a `match.arg()` choice). Fading of the share plot added later the same day: `fade = 5` (white strips over years with
+fewer than 5 expected milestones within one bandwidth either side), with a caption.
+MF: keep "dots"; no `autoplot()` method yet.
 Phase 4 (MF, 2026-12-22): leave the vignettes as they are until the plotting functions are
 essentially done; then revise them to use the functions. Replaces the "Priority 1" part of `milestone-plots.md` (separate
 `plot_milestone_timeline()` and `plot_milestone_density()`) with one function and a `type`
@@ -115,13 +117,12 @@ Decided by MF, 2026-12-22:
 * **Default bandwidth: one common bandwidth** (`bw_by = "common"`); per group is an option.
 * **Scope: milestones over time only.** Author plots later, in `plot_author()`.
 
-Still open:
-
-* Whether `"dots"` (jittered) stays, now that `"binned"` gives exact counts without jitter.
-* Should the existing vignette be rewritten with `plot_milestone()`, or keep base R there
-  and use `plot_milestone()` in the new "Details Matter" vignette?
-* Names: `plot_milestone()` vs. an `autoplot()`/`plot()` method for the milestone data
-  frame (which would need a class on `milestone()`'s result).
+* **Keep `"dots"`** beside `"binned"`.
+* **Vignettes:** unchanged until the plotting functions are essentially done; then revise
+  them to use the functions.
+* **No `autoplot()`/`plot()` method yet.** A class for `milestone()`'s result is a separate
+  topic.
+* (In practice scales was not needed: ggplot2 and ggdist only.)
 
 ## Phases
 
