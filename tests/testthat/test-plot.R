@@ -177,3 +177,18 @@ test_that("plot_milestone(interactive = TRUE): tooltips, clicks, a details box",
                                  details = FALSE), "girafe")
   expect_error(plot_milestone(type = "lines", interactive = TRUE), "only with type")
 })
+
+test_that("geom_epochs(): names too wide for narrow epochs are drawn smaller", {
+  e <- define_epochs()
+  l <- geom_epochs(e, xlim = c(1500, 2010))
+  sizes <- l[[2]]$aes_params$size
+  expect_equal(sizes[1:6], rep(3.2, 6))
+  expect_true(all(sizes[7:8] < 3.2 & sizes[7:8] >= 2))
+  # a wide panel: all at full size; a very narrow one: the minimum
+  expect_equal(geom_epochs(e, panel_width = Inf)[[2]]$aes_params$size, rep(3.2, 8))
+  expect_equal(geom_epochs(e, panel_width = 20, min_size = 1.5)[[2]]$aes_params$size[8],
+               1.5)
+  fit <- milestoneR:::.fit_label_size(c("ab\nabcd", "x"), width = c(5, 100), size = 3,
+                                      min_size = 1)
+  expect_equal(fit, c(2, 3))  # (5 - 1) / (0.5 * 4) = 2; "x" fits at full size
+})

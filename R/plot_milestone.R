@@ -548,7 +548,9 @@ plot_milestone <- function(x = milestone(), by = NULL,
 #'
 #' The names are drawn above the panel, so the plot needs room at the top: a title with a
 #' bottom margin, or a top plot margin, of about 30 points (see the example). They are
-#' broken into two lines, at the space or hyphen nearest the middle, to fit narrow epochs.
+#' broken into two lines, at the space or hyphen nearest the middle; the names of epochs
+#' that are still too narrow for them (such as the 25-year epochs after 1950) are drawn
+#' smaller (see `panel_width`).
 #' To draw them outside the panel, `geom_epochs()` adds `coord_cartesian(clip = "off")`,
 #' which replaces another Cartesian coordinate system in the plot.
 #'
@@ -560,6 +562,11 @@ plot_milestone <- function(x = milestone(), by = NULL,
 #' @param colour,linetype,linewidth The look of the boundary lines.
 #' @param size,label_colour The size (in mm, as for [ggplot2::geom_text()]) and colour of
 #'   the names.
+#' @param panel_width The width of the plot's panel, in mm, that the names are fitted to.
+#'   A name too wide for its epoch at this width is drawn smaller, down to `min_size`. The
+#'   default, 150 mm, suits a figure about 7 inches wide; use a smaller value for a
+#'   narrower figure, or `Inf` to draw all names at `size`.
+#' @param min_size The smallest size for the names of narrow epochs.
 #'
 #' @return A list of ggplot components, to add to a plot with `+`.
 #' @seealso [define_epochs()], [plot_milestone()]
@@ -577,7 +584,8 @@ plot_milestone <- function(x = milestone(), by = NULL,
 #'   theme(plot.margin = margin(t = 30, r = 10, b = 5, l = 5))
 geom_epochs <- function(epochs = define_epochs(), labels = TRUE, xlim = NULL,
                         colour = "grey60", linetype = "dashed", linewidth = 0.3,
-                        size = 3.2, label_colour = "grey30") {
+                        size = 3.2, label_colour = "grey30", panel_width = 150,
+                        min_size = 2) {
   if (!is.data.frame(epochs) || !all(c("start", "end", "label") %in% names(epochs)))
     stop("`epochs` must be a data frame of epochs, as from define_epochs().",
          call. = FALSE)
@@ -588,17 +596,29 @@ geom_epochs <- function(epochs = define_epochs(), labels = TRUE, xlim = NULL,
   bounds <- epoch_boundaries(epochs)
   inner <- bounds[bounds > xlim[1] & bounds < xlim[2]]
   show <- end > start
+  labs <- vapply(epochs$label[show], .wrap2, character(1), USE.NAMES = FALSE)
+  sizes <- .fit_label_size(labs, (end - start)[show] / diff(xlim) * panel_width,
+                           size, min_size)
   list(
     if (length(inner))
       ggplot2::geom_vline(xintercept = inner, colour = colour, linetype = linetype,
                           linewidth = linewidth),
     if (labels && any(show))
       ggplot2::annotate("text", x = ((start + end) / 2)[show], y = Inf,
-                        label = vapply(epochs$label[show], .wrap2, character(1)),
-                        vjust = -0.25, size = size, lineheight = 0.9,
+                        label = labs, vjust = -0.25, size = sizes, lineheight = 0.9,
                         colour = label_colour),
     ggplot2::coord_cartesian(clip = "off")
   )
+}
+
+# The size for each label so that its longest line fits in `width` mm: a character is
+# about 0.5 times the text size wide, plus 1 mm of space; never above size or below
+# min_size.
+.fit_label_size <- function(labels, width, size, min_size) {
+  chars <- vapply(strsplit(labels, "\n", fixed = TRUE), function(l) max(nchar(l)),
+                  numeric(1))
+  fit <- (width - 1) / (0.5 * chars)
+  pmax(min_size, pmin(size, fit))
 }
 
 # break a label into two lines at the space or hyphen nearest the middle

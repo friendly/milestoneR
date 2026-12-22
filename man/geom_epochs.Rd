@@ -12,7 +12,9 @@ geom_epochs(
   linetype = "dashed",
   linewidth = 0.3,
   size = 3.2,
-  label_colour = "grey30"
+  label_colour = "grey30",
+  panel_width = 150,
+  min_size = 2
 )
 }
 \arguments{
@@ -28,6 +30,13 @@ part of each epoch inside it. \code{NULL} for the range of the epochs.}
 
 \item{size, label_colour}{The size (in mm, as for \code{\link[ggplot2:geom_text]{ggplot2::geom_text()}}) and colour of
 the names.}
+
+\item{panel_width}{The width of the plot's panel, in mm, that the names are fitted to.
+A name too wide for its epoch at this width is drawn smaller, down to \code{min_size}. The
+default, 150 mm, suits a figure about 7 inches wide; use a smaller value for a
+narrower figure, or \code{Inf} to draw all names at \code{size}.}
+
+\item{min_size}{The smallest size for the names of narrow epochs.}
 }
 \value{
 A list of ggplot components, to add to a plot with \code{+}.
@@ -41,7 +50,9 @@ years with \code{+}.
 \details{
 The names are drawn above the panel, so the plot needs room at the top: a title with a
 bottom margin, or a top plot margin, of about 30 points (see the example). They are
-broken into two lines, at the space or hyphen nearest the middle, to fit narrow epochs.
+broken into two lines, at the space or hyphen nearest the middle; the names of epochs
+that are still too narrow for them (such as the 25-year epochs after 1950) are drawn
+smaller (see \code{panel_width}).
 To draw them outside the panel, \code{geom_epochs()} adds \code{coord_cartesian(clip = "off")},
 which replaces another Cartesian coordinate system in the plot.
 }
