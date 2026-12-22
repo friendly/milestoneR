@@ -4,7 +4,9 @@
 #' data visualization. This is the primary table in the database. Other tables
 #' are linked to it via the `mid` key.
 #'
-#' @return A data frame with 297 rows and 14 variables:
+#' @return A data frame of class [`milestones`][milestones] (a tibble), with 297 rows and 14
+#'   variables. The class gives short `print()`, `summary()` and `plot()` methods; see
+#'   [milestones].
 #' \describe{
 #'   \item{mid}{milestone id, a numeric vector}
 #'   \item{slug}{title slug, a character vector}
@@ -42,8 +44,7 @@ milestone <- function() {
 
   # TODO: Do we need to export both the date_from & date_from_numeric fields?
 
-  mstones <- .get.mstone()
-  mstones
+  .as_milestones(.get.mstone())
 }
 
 

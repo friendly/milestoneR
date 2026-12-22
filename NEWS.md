@@ -13,15 +13,25 @@
 
 * New `geom_epochs()`: epoch boundaries and names, to add to any ggplot of years.
 
+* `milestone()`, and `search_milestones()`, `search_keywords()` and `search_authors()` with
+  `output = "data"`, now return a data frame of class `milestones` (still a tibble), with
+  methods: `print()` lists the milestones one line each (id, date, tag line), `summary()`
+  counts them by epoch, subject, aspect and region, and `plot()` calls `plot_milestone()`.
+  The class stays when rows are subset. See `?milestones`.
+
 * Data and densities for these plots (design in `dev/plots/plot-milestone-design.md`):
+
   * New `milestone_dates()`: the dates of milestones, grouped by subject, aspect, region,
     a column, a vector, or a named list of milestone ids, as the data for plots over time.
+    
   * New `milestone_density()`: densities of those dates on a common grid of years, also as
     milestones per year and as each group's share. One bandwidth for all groups by default
     (`bw_by = "common"`), or one for each group; boundary correction at the ends of the
     range of years, with `ggdist::density_bounded()`.
+    
   * New `milestone_region()`: Europe, N. America or Other, from a milestone's location, as
     in `vignette("visualizing-milestones")`.
+    
   * `ggdist` and `ggplot2` are now imported; `patchwork` is suggested.
 
 ## Version 0.4.2.9100 (development)

@@ -35,7 +35,8 @@ Depends on \code{output}:
 \item "mid": Numeric vector of matching milestone IDs
 \item "print": Character vector of formatted milestones (invisibly),
 with formatted output printed to console
-\item "data": Data frame of matching milestone rows
+\item "data": Data frame of matching milestone rows, of class
+\code{\link{milestones}}
 }
 }
 \description{

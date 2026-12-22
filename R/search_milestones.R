@@ -20,7 +20,8 @@
 #'     \item "mid": Numeric vector of matching milestone IDs
 #'     \item "print": Character vector of formatted milestones (invisibly),
 #'           with formatted output printed to console
-#'     \item "data": Data frame of matching milestone rows
+#'     \item "data": Data frame of matching milestone rows, of class
+#'           [`milestones`][milestones]
 #'   }
 #'
 #' @details
@@ -114,7 +115,7 @@ search_milestones <- function(pattern,
     if (output == "mid") {
       return(numeric(0))
     } else if (output == "data") {
-      return(ms[0, ])
+      return(.as_milestones(ms[0, ]))
     } else {
       return(invisible(character(0)))
     }
@@ -124,7 +125,7 @@ search_milestones <- function(pattern,
   if (output == "mid") {
     return(matching_mids)
   } else if (output == "data") {
-    return(ms[matches, ])
+    return(.as_milestones(ms[matches, ]))
   } else {  # output == "print"
     result <- print_milestone(matching_mids, ...)
     return(invisible(result))
@@ -186,7 +187,7 @@ search_keywords <- function(pattern,
     } else if (output == "data") {
       .ms.env <- new.env()
       utils::data(milestone, package = 'milestoneR', envir = .ms.env)
-      return(.ms.env$milestone[0, ])
+      return(.as_milestones(.ms.env$milestone[0, ]))
     } else {
       return(invisible(character(0)))
     }
@@ -199,7 +200,7 @@ search_keywords <- function(pattern,
     .ms.env <- new.env()
     utils::data(milestone, package = 'milestoneR', envir = .ms.env)
     ms <- .ms.env$milestone
-    return(ms[ms$mid %in% matching_mids, ])
+    return(.as_milestones(ms[ms$mid %in% matching_mids, ]))
   } else {  # output == "print"
     result <- print_milestone(matching_mids, ...)
     return(invisible(result))
@@ -290,7 +291,7 @@ search_authors <- function(pattern,
     } else if (output == "data") {
       .ms.env <- new.env()
       utils::data(milestone, package = 'milestoneR', envir = .ms.env)
-      return(.ms.env$milestone[0, ])
+      return(.as_milestones(.ms.env$milestone[0, ]))
     } else {
       return(invisible(character(0)))
     }
@@ -310,7 +311,7 @@ search_authors <- function(pattern,
     } else if (output == "data") {
       .ms.env <- new.env()
       utils::data(milestone, package = 'milestoneR', envir = .ms.env)
-      return(.ms.env$milestone[0, ])
+      return(.as_milestones(.ms.env$milestone[0, ]))
     } else {
       return(invisible(character(0)))
     }
@@ -323,7 +324,7 @@ search_authors <- function(pattern,
     .ms.env <- new.env()
     utils::data(milestone, package = 'milestoneR', envir = .ms.env)
     ms <- .ms.env$milestone
-    return(ms[ms$mid %in% matching_mids, ])
+    return(.as_milestones(ms[ms$mid %in% matching_mids, ]))
   } else {  # output == "print"
     result <- print_milestone(matching_mids, ...)
     return(invisible(result))
