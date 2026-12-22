@@ -211,3 +211,87 @@ share_plot <- function(d, main) {
 save_pair(share_plot(subj, "Milestones by subject"),
           share_plot(asp,  "Milestones by aspect"),
           "4-share.png", height = 8)
+
+
+# 5. Bandwidth: one per class vs. one common bandwidth --------------------------------
+# The SJ bandwidth chosen for each class separately ranges from about 10 to 42 years.
+# Here each class's density * n is drawn twice: with its own SJ bandwidth, and with one
+# common bandwidth, the SJ bandwidth of all milestones from 1500 on taken together.
+
+bw_common <- bw.SJ(subj$year)
+bw_class <- function(d) sapply(split(d$year, d$class), bw.SJ)
+message(sprintf("common SJ bandwidth: %.1f years", bw_common))
+print(round(bw_class(subj), 1))
+print(round(bw_class(asp), 1))
+
+dens_common <- density_bounded(bandwidth = bw_common, bounds = xlim, trim = FALSE)
+
+count_density_bw <- function(d, dens_fun, which) {
+  do.call(rbind, lapply(split(d, d$label), function(g) {
+    k <- dens_fun(g$year)
+    data.frame(label = g$label[1], class = g$class[1], x = k$x, y = k$y * nrow(g),
+               bw = which)
+  }))
+}
+
+# (a) small multiples: one panel per class, both curves, so the effect is read directly
+bw_compare <- function(d, main) {
+  bws <- bw_class(d)
+  cd <- rbind(count_density_bw(d, dens_full, "own SJ bandwidth"),
+              count_density_bw(d, dens_common, "common bandwidth"))
+  cd$bw <- factor(cd$bw, levels = c("own SJ bandwidth", "common bandwidth"))
+  strip <- setNames(sprintf("%s (n = %d): own bw = %.0f yrs", levels(d$class),
+                            as.vector(table(d$class)), bws),
+                    levels(d$label))
+  ggplot(cd, aes(x, y, colour = class, linetype = bw)) +
+    epoch_lines +
+    geom_rug(data = d, aes(x = year, y = NULL, linetype = NULL), sides = "b",
+             alpha = 0.6, length = unit(0.04, "npc")) +
+    geom_line(linewidth = 0.9) +
+    facet_wrap(~ label, ncol = 1, scales = "free_y",
+               labeller = as_labeller(strip)) +
+    x_scale +
+    scale_y_continuous("Milestones per year", expand = expansion(c(0, 0.08))) +
+    scale_colour_manual(values = cols4, guide = "none") +
+    scale_linetype_manual(NULL, values = c("solid", "22")) +
+    labs(title = main) +
+    base_theme +
+    theme(legend.position = "top", strip.text = element_text(hjust = 0, size = 12),
+          panel.grid.major.y = element_line(colour = "grey92"))
+}
+p_s <- bw_compare(subj, "By subject")
+p_a <- bw_compare(asp,  "By aspect")
+ggsave(file.path(out_dir, "5-bandwidth-classes.png"),
+       (p_s | p_a) + plot_annotation(
+         title = sprintf("Each class's own SJ bandwidth vs. one common bandwidth (%.0f years)",
+                         bw_common),
+         theme = theme(plot.title = element_text(face = "bold", size = 15))),
+       width = 16, height = 10, dpi = 110, bg = "white")
+message("wrote ", file.path(out_dir, "5-bandwidth-classes.png"))
+
+# (b) the overlaid lines plot (as figure 3) with the common bandwidth, beside the
+# per-class version, to see how the comparison between classes changes
+lines_bw <- function(d, dens_fun, main) {
+  cd <- count_density_bw(d, dens_fun, "")
+  ggplot(cd, aes(x, y, colour = class)) +
+    epoch_lines +
+    geom_line(linewidth = 1) +
+    x_scale +
+    scale_y_continuous("Milestones per year", expand = expansion(c(0, 0.05))) +
+    scale_colour_manual(NULL, values = cols4, labels = one_line(levels(d$label))) +
+    labs(title = main) +
+    base_theme +
+    theme(panel.grid.major.y = element_line(colour = "grey92"),
+          legend.position = "inside", legend.position.inside = c(0.02, 0.98),
+          legend.justification = c(0, 1), legend.text = element_text(size = 10),
+          legend.background = element_rect(fill = alpha("white", 0.85), colour = NA))
+}
+common_lab <- sprintf("common bandwidth (%.0f yrs)", bw_common)
+ggsave(file.path(out_dir, "6-bandwidth-lines.png"),
+       (lines_bw(subj, dens_full,   "Subject: own SJ bandwidth per class") |
+        lines_bw(subj, dens_common, paste("Subject:", common_lab))) /
+       (lines_bw(asp,  dens_full,   "Aspect: own SJ bandwidth per class") |
+        lines_bw(asp,  dens_common, paste("Aspect:", common_lab))) &
+         theme(plot.title = element_text(size = 13)),
+       width = 16, height = 9, dpi = 110, bg = "white")
+message("wrote ", file.path(out_dir, "6-bandwidth-lines.png"))

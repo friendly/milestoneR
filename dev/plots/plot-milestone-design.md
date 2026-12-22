@@ -1,0 +1,122 @@
+# `plot_milestone()`: design
+
+Status: phase 1 done (2026-12-22), in 0.4.2.9200: `milestone_dates()`,
+`milestone_density()`, `milestone_region()`, tests in `tests/testthat/test-dates-density.R`. Replaces the "Priority 1" part of `milestone-plots.md` (separate
+`plot_milestone_timeline()` and `plot_milestone_density()`) with one function and a `type`
+argument. It is based on the displays tried in `dev/subject-aspect-density.R` and the
+base-R plots in `vignette("visualizing-milestones")`.
+
+## Goal
+
+One function to plot **milestones over time**, overall or compared across groups (subject,
+aspect, region, or any user grouping), in several forms. The forms should share the same
+data preparation, epochs, colours and x axis, so that changing `type` is the only change
+needed to see the same data another way. That is also the point of the planned vignette
+"Visualizing History: Details Matter".
+
+Author plots (lifespans, timespans) are a separate function, `plot_author()`, later.
+
+## Three layers
+
+1. **Data:** `milestone_dates()` returns one row per milestone (× group), with columns `mid`,
+   `year` and `group` (a factor). It is exported, so users can make their own plots.
+2. **Computation:** `milestone_density()` returns the densities on a grid of years
+   (`group`, `year`, `density`, `count` = density × n, `share`). It is exported, can be
+   tested without graphics, and can also be used with base graphics.
+3. **Plot:** `plot_milestone()` returns a ggplot object, so users can add layers, themes
+   and scales with `+`.
+
+Helpers: `geom_epochs()` (epoch lines and names, a list of layers that can be added to any
+ggplot of years) and `milestone_region()` (the Europe / N. America classification from
+the vignette, moved into the package).
+
+## Signatures (draft)
+
+```r
+milestone_dates(x = milestone(), by = NULL, from = 1500, to = NULL)
+#   x  : milestone data frame (or a subset of it), or a vector of mids
+#   by : NULL (all), "subject", "aspect", "region", a column name of x, a factor the
+#        length of nrow(x), or a named list of mid vectors (list(Playfair = ..., ...))
+
+milestone_density(d, bw = "SJ", bw_by = c("common", "group"), bounds = NULL,
+                  adjust = 1, n_grid = 512)
+#   d      : result of milestone_dates()
+#   bw     : a bandwidth rule ("SJ", "nrd0", ...) or a number of years
+#   bw_by  : one bandwidth for all groups (from all dates together) or one per group
+#   bounds : boundary correction by reflection at these years (default: the range
+#            from..to used in milestone_dates()); NA for none
+
+plot_milestone(x = milestone(), by = NULL,
+               type = c("dots", "binned", "density", "lines", "share", "raincloud"),
+               from = 1500, to = NULL,
+               bw = "SJ", bw_by = "common", adjust = 1,
+               scale = c("count", "density", "max"),
+               epochs = define_epochs(), epoch_labels = TRUE,
+               rug = TRUE, colors = NULL, title = NULL, ...)
+```
+
+## The types
+
+| `type` | Display | Groups shown as | From |
+|---|---|---|---|
+| `"dots"` | jittered strip of dots, one per milestone | rows | vignette dot plot |
+| `"binned"` | stacked dot plot in bins (`binwidth`, default 5 years) | rows | `2-dots.png` |
+| `"density"` | one density per group, `scale` = count / density / max (a ridgeline when "max") | rows | `1-raincloud.png` without dots |
+| `"lines"` | densities overlaid in one panel (count = milestones per year) | colours | `3-lines.png`, vignette fig6-counts |
+| `"share"` | share of each group over time, stacked to 100% | stacked areas | `4-share.png` |
+| `"raincloud"` | density over a dot strip | rows | `1-raincloud.png` |
+
+With `by = NULL` there is one group (all milestones): "density" and "lines" then give the
+vignette's fig5.
+
+**Comparing bandwidths** (as in `5-bandwidth-classes.png`): `bw` may have several values,
+for example `bw = c("SJ", 15)` or `bw_by = c("group", "common")`. Each value is drawn as a
+different line type, in the "density" and "lines" types only.
+
+## Choices built in from the exploration
+
+* The default `bw_by` is **"common"**: classes are compared at the same resolution (see the
+  bandwidth comparison in `dev/subject-aspect-density.md`).
+* **Boundary correction** is on by default (reflection at `from` and `to`), so densities
+  don't fall off at the ends.
+* Densities are **not trimmed** to each group's dates, so groups can be compared at every
+  year.
+* Colours: Okabe-Ito by default (as in the vignette), with "Other" always grey.
+* Rows and legends show n, for example "Physical (n = 69)".
+
+## Implementation notes
+
+* **ggdist** (Imports) does the densities and dots: `density_bounded()` for the
+  boundary-corrected densities in every type, `stat_slab()` for "density" and the cloud
+  of "raincloud", `stat_dots()` for "binned" and the rain. For "lines" and "share",
+  `milestone_density()` calls `density_bounded()` and the result is drawn with
+  `geom_line()` / `geom_area()`, so that all types use the same density.
+* Epoch names along the top: annotations (`annotate("text")` with `clip = "off"`), not a
+  secondary axis, so that users can still set their own `scale_x_continuous()`.
+* Both subject and aspect in one figure (as in all the figures so far): two calls combined
+  with patchwork, as shown in an example; `plot_milestone()` itself takes one `by`.
+
+## Open questions
+
+Decided by MF, 2026-12-22:
+
+* **ggplot2 and scales in Imports** (not Suggests, not base graphics).
+* **ggdist in Imports**, used throughout (no hand-written density or dot stacking).
+* **Default bandwidth: one common bandwidth** (`bw_by = "common"`); per group is an option.
+* **Scope: milestones over time only.** Author plots later, in `plot_author()`.
+
+Still open:
+
+* Whether `"dots"` (jittered) stays, now that `"binned"` gives exact counts without jitter.
+* Should the existing vignette be rewritten with `plot_milestone()`, or keep base R there
+  and use `plot_milestone()` in the new "Details Matter" vignette?
+* Names: `plot_milestone()` vs. an `autoplot()`/`plot()` method for the milestone data
+  frame (which would need a class on `milestone()`'s result).
+
+## Phases
+
+1. `milestone_dates()`, `milestone_region()`, `milestone_density()` with tests.
+2. `plot_milestone()` with "dots", "density", "lines"; `geom_epochs()`.
+3. "binned", "share", "raincloud"; bandwidth comparison.
+4. Rewrite `vignette("visualizing-milestones")` with these functions (or keep the base-R
+   versions there and use the new functions in the "Details Matter" vignette).

@@ -1,3 +1,16 @@
+## Version 0.4.2.9200 (development)
+
+* First step towards plotting functions (design in `dev/plots/plot-milestone-design.md`):
+  * New `milestone_dates()`: the dates of milestones, grouped by subject, aspect, region,
+    a column, a vector, or a named list of milestone ids, as the data for plots over time.
+  * New `milestone_density()`: densities of those dates on a common grid of years, also as
+    milestones per year and as each group's share. One bandwidth for all groups by default
+    (`bw_by = "common"`), or one for each group; boundary correction at the ends of the
+    range of years, with `ggdist::density_bounded()`.
+  * New `milestone_region()`: Europe, N. America or Other, from a milestone's location, as
+    in `vignette("visualizing-milestones")`.
+  * `ggdist` is now imported.
+
 ## Version 0.4.2.9100 (development)
 
 Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged `v0.4.2`.

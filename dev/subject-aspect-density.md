@@ -62,6 +62,8 @@ Aspects:
   milestones together: about 15). So Mathematical looks "peaky" and Technology flat partly
   because of the bandwidth. Alternatives: one common bandwidth for all classes; or show
   the effect of the bandwidth directly (a small multiple of two or three bandwidths).
+  Compared in `5-bandwidth-classes.png` (one panel per class, own vs. common bandwidth)
+  and `6-bandwidth-lines.png` (figure 3 drawn both ways); see "Bandwidth comparison" below.
 * **Boundaries.** The densities use boundary correction at 1500 and 2010
   (`ggdist::density_bounded()`); without it they fall off at both ends, which would wrongly
   suggest a decline after 1990.
@@ -71,6 +73,29 @@ Aspects:
 * **Small numbers.** Before about 1650 there are few milestones (and only 11 in aspect
   "Other"), so shares there swing on a handful of items. The share plot could fade where
   the total density is low, or start at 1600.
+
+## Bandwidth comparison (2026-12-22)
+
+Common bandwidth: the SJ bandwidth of all 280 milestones taken together, 15.3 years.
+Script section 5; densities × n, bounded, untrimmed, as in figure 3.
+
+* **Wide own bandwidths (Physical, Human, Technology, both Others) hide structure.** With
+  15 years, Human has two peaks (about 1835 and 1875: moral statistics, then the Golden
+  Age) instead of one broad hump. Physical and Cartography have higher, sharper peaks
+  (about 1865 and 1835). Technology is no longer a smooth rise to a plateau: it shows
+  bursts around 1610, 1800–20 and 1880.
+* **Narrow own bandwidth (Mathematical, 10 years) exaggerates.** The 1980 peak drops from
+  1.6 to 1.25 per year, and the 1920 peak gets smaller.
+* **Statistics & Graphics hardly changes** (its own bandwidth, 17 years, is close to 15).
+* **In the overlaid plot the story changes.** With their own bandwidths, Human and
+  Physical look like two smooth, similar humps that Mathematical overtakes around 1900.
+  With the common bandwidth, Human clearly passes Physical around 1870, and the classes
+  can be compared at the same resolution.
+* **Cost of the common bandwidth:** the small classes (Other, n = 11 and 26; Technology)
+  get wiggly, and some of those wiggles are only a few milestones.
+* A possible lesson for the vignette: the per-class SJ choice is "optimal" for each class
+  alone, but makes classes differ in how much detail they show. For comparing classes, use
+  one common bandwidth, perhaps with a note on the noise in the small classes.
 
 ## Data notes
 

@@ -51,6 +51,13 @@ reference:
   - epoch_boundaries
   - get_epoch
 
+- title: "Milestones over time"
+  desc: "Dates of milestones by group, and their densities over time"
+  contents:
+  - milestone_dates
+  - milestone_density
+  - milestone_region
+
 - title: "Search Functions"
   desc: "Functions for searching and filtering milestones"
   contents:
