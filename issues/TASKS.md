@@ -52,8 +52,15 @@ while cleaning the data: [`MF-check.md`](MF-check.md).
   `milestone_dates()`, `milestone_density()`, `milestone_region()`; class `milestones` with
   `print()`, `summary()`, `plot()`. Design: `dev/plots/plot-milestone-design.md`. When these
   are essentially done, revise the vignettes to use them (MF, 2026-12-22).
-- [ ] "Visualizing History: Details Matter" vignette: the displays and method choices
-  (scaling, bandwidth, boundaries) in `dev/subject-aspect-density.md`.
+- [ ] "Visualizing History: Details Matter": **draft** (2026-12-22) as a pkgdown article,
+  `vignettes/articles/details-matter.Rmd`, from the displays and method choices in
+  `dev/subject-aspect-density.md`. To do:
+  - MF to check the account of Rosenberg & Grafton (2010), *Cartographies of Time*
+    (written from general knowledge, not with the book in hand), and the historical
+    readings (moral statistics about 1835; thematic mapping about 1835).
+  - "What the history shows" and "Lessons": in MF's words.
+  - When settled, make it a regular vignette (`vignettes/`), with figure sizes kept
+    down for CRAN.
 - [ ] Other plots from the originals not yet redone: author lifespans (`lifespan.png`), author
   biography chart (`timespan.png`).
 
