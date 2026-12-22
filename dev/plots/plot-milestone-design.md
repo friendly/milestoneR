@@ -132,6 +132,19 @@ Decided by MF, 2026-12-22:
   is made, not when it is drawn, so they suit only one figure width. MF (2026-12-22): this
   may need more thinking (e.g. measure the panel at draw time with a custom grob).
 
+## plot_author() (2026-12-22)
+
+MF agreed: leave organizations out (guessed from the name until there is a field); living
+authors as lines to the present with an arrow, left out of the distribution; milestones as
+dots on the lifespans; an "age" type. Data step `author_dates()`, one row per author.
+
+* "lifespans": rows packed first fit in order of birth, each life taking the room of its
+  name too (0.5 x `label_size` mm a character, at `panel_width`); a name goes left of its
+  line, or right if there is no room before `from`. Groups are facets (`space = "free_y"`),
+  with the epoch names in the top panel only (`.geom_epochs(panel = )`).
+* "distribution": ggdist slab, dots and median with 50%/95% intervals of age at death.
+* "age": milestone year vs author's age, loess curve; posthumous milestones as open circles.
+
 ## Phases
 
 1. `milestone_dates()`, `milestone_region()`, `milestone_density()` with tests.

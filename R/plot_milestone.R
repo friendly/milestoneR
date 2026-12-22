@@ -592,6 +592,16 @@ geom_epochs <- function(epochs = define_epochs(), labels = TRUE, xlim = NULL,
                         colour = "grey60", linetype = "dashed", linewidth = 0.3,
                         size = 3.2, label_colour = "grey30", panel_width = 150,
                         min_size = 2) {
+  .geom_epochs(epochs, labels, xlim, colour, linetype, linewidth, size, label_colour,
+               panel_width, min_size)
+}
+
+# `panel`: for a faceted plot, a list of the facet variables (e.g. list(group = "Europe"))
+# of the one panel to draw the names in; NULL draws them in every panel
+.geom_epochs <- function(epochs = define_epochs(), labels = TRUE, xlim = NULL,
+                         colour = "grey60", linetype = "dashed", linewidth = 0.3,
+                         size = 3.2, label_colour = "grey30", panel_width = 150,
+                         min_size = 2, panel = NULL) {
   if (!is.data.frame(epochs) || !all(c("start", "end", "label") %in% names(epochs)))
     stop("`epochs` must be a data frame of epochs, as from define_epochs().",
          call. = FALSE)
@@ -609,10 +619,16 @@ geom_epochs <- function(epochs = define_epochs(), labels = TRUE, xlim = NULL,
     if (length(inner))
       ggplot2::geom_vline(xintercept = inner, colour = colour, linetype = linetype,
                           linewidth = linewidth),
+    # one layer per name, as each has its own size (not mapped, so no size scale is used)
     if (labels && any(show))
-      ggplot2::annotate("text", x = ((start + end) / 2)[show], y = Inf,
-                        label = labs, vjust = -0.25, size = sizes, lineheight = 0.9,
-                        colour = label_colour),
+      lapply(seq_along(labs), function(k) {
+        lab <- data.frame(x = ((start + end) / 2)[show][k], y = Inf, label = labs[k])
+        if (!is.null(panel)) lab <- cbind(lab, as.data.frame(panel))
+        ggplot2::geom_text(data = lab, ggplot2::aes(x = .data$x, y = .data$y,
+                                                    label = .data$label),
+                           inherit.aes = FALSE, vjust = -0.25, size = sizes[k],
+                           lineheight = 0.9, colour = label_colour)
+      }),
     ggplot2::coord_cartesian(clip = "off")
   )
 }

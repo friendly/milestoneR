@@ -20,6 +20,16 @@
   of narrow epochs are drawn smaller so that they don't run together (`panel_width`, also
   an argument of `plot_milestone()`).
 
+* New `plot_author()`: the lives of milestone authors, with the same epochs and colours,
+  in three types: `"lifespans"`, a line for each author from birth to death with their
+  milestones as dots, after Priestley's *Chart of Biography* (1765), with lives packed into
+  shared rows and a panel for each group; `"distribution"`, their ages at death, by group;
+  and `"age"`, their ages at their milestones over time. Authors still living have lines
+  to the present, ending in an arrow; organizations are left out.
+
+* `geom_epochs()` now draws the epoch names as text layers, which also work in faceted
+  plots.
+
 * `milestone()`, and `search_milestones()`, `search_keywords()` and `search_authors()` with
   `output = "data"`, now return a data frame of class `milestones` (still a tibble), with
   methods: `print()` lists the milestones one line each (id, date, tag line), `summary()`

@@ -192,6 +192,7 @@ Other milestone plots:
 \code{\link[=geom_epochs]{geom_epochs()}},
 \code{\link[=milestone_dates]{milestone_dates()}},
 \code{\link[=milestone_density]{milestone_density()}},
-\code{\link[=milestone_region]{milestone_region()}}
+\code{\link[=milestone_region]{milestone_region()}},
+\code{\link[=plot_author]{plot_author()}}
 }
 \concept{milestone plots}

@@ -61,8 +61,12 @@ while cleaning the data: [`MF-check.md`](MF-check.md).
   - "What the history shows" and "Lessons": in MF's words.
   - When settled, make it a regular vignette (`vignettes/`), with figure sizes kept
     down for CRAN.
-- [ ] Other plots from the originals not yet redone: author lifespans (`lifespan.png`), author
-  biography chart (`timespan.png`).
+- [x] Author plots (2026-12-22): `author_dates()` and `plot_author()`, types "lifespans"
+  (chart of biography, packed rows), "distribution" (age at death) and "age" (age at
+  milestones). Data problems found: `issues/MF-check.md`, "Authors".
+- [ ] `plot_author()` to do: interactive lifespans (hover for name, dates and milestones);
+  a person/organization field in the author table (now guessed from the name); add a
+  section on authors to the Details Matter article?
 
 ### Interactivity
 

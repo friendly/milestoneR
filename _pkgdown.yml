@@ -61,6 +61,7 @@ reference:
   - milestone_dates
   - milestone_density
   - milestone_region
+  - plot_author
   - author_dates
 
 - title: "Search Functions"
