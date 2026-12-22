@@ -23,6 +23,7 @@ plot_milestone(
   fade = 5,
   epochs = define_epochs(),
   epoch_labels = TRUE,
+  panel_width = 150,
   rug = TRUE,
   colors = NULL,
   title = NULL,
@@ -92,6 +93,14 @@ plot_milestone(
 - epoch_labels:
 
   Show the names of the epochs along the top?
+
+- panel_width:
+
+  The width of the plot's panel, in mm, that the epoch names are fitted
+  to: names too wide for their epoch are drawn smaller; see
+  [`geom_epochs()`](https://friendly.github.io/milestoneR/reference/geom_epochs.md).
+  The default suits a figure about 7 inches wide; use e.g. 220 for 10
+  inches, or `Inf` to draw all names at full size.
 
 - rug:
 

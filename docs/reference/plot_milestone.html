@@ -26,6 +26,7 @@ so that changing type shows the same data in another way."><meta property="og:im
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with milestoneR</a></li>
     <li><a class="dropdown-item" href="../articles/visualizing-milestones.html">Visualizing Milestones</a></li>
+    <li><a class="dropdown-item" href="../articles/details-matter.html">Visualizing History: Details Matter</a></li>
     <li><a class="dropdown-item" href="../articles/exploring-interactivity.html">Exploring Interactivity</a></li>
     <li><a class="dropdown-item" href="../articles/finding-graphs.html">How To: Find Historical Graphs for Your Writing</a></li>
   </ul></li>
@@ -68,6 +69,7 @@ so that changing <code>type</code> shows the same data in another way.</p>
 <span>  fade <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  epochs <span class="op">=</span> <span class="fu"><a href="epochs.html">define_epochs</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  epoch_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  panel_width <span class="op">=</span> <span class="fl">150</span>,</span>
 <span>  rug <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  colors <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  title <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -129,6 +131,13 @@ number falls towards 0, and a caption says what it means. <code>0</code> or <cod
 
 <dt id="arg-epoch-labels">epoch_labels<a class="anchor" aria-label="anchor" href="#arg-epoch-labels"></a></dt>
 <dd><p>Show the names of the epochs along the top?</p></dd>
+
+
+<dt id="arg-panel-width">panel_width<a class="anchor" aria-label="anchor" href="#arg-panel-width"></a></dt>
+<dd><p>The width of the plot's panel, in mm, that the epoch names are
+fitted to: names too wide for their epoch are drawn smaller; see <code><a href="geom_epochs.html">geom_epochs()</a></code>. The
+default suits a figure about 7 inches wide; use e.g. 220 for 10 inches, or <code>Inf</code> to
+draw all names at full size.</p></dd>
 
 
 <dt id="arg-rug">rug<a class="anchor" aria-label="anchor" href="#arg-rug"></a></dt>

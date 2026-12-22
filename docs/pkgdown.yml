@@ -2,11 +2,12 @@ pandoc: 3.1.2
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  articles/details-matter: details-matter.html
   articles/exploring-interactivity: exploring-interactivity.html
   finding-graphs: finding-graphs.html
   getting-started: getting-started.html
   visualizing-milestones: visualizing-milestones.html
-last_built: 2026-12-22T18:10Z
+last_built: 2026-12-22T18:57Z
 urls:
   reference: https://friendly.github.io/milestoneR/reference
   article: https://friendly.github.io/milestoneR/articles
