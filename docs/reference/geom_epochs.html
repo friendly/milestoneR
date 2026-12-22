@@ -62,7 +62,9 @@ years with <code>+</code>.</p>
 <span>  linetype <span class="op">=</span> <span class="st">"dashed"</span>,</span>
 <span>  linewidth <span class="op">=</span> <span class="fl">0.3</span>,</span>
 <span>  size <span class="op">=</span> <span class="fl">3.2</span>,</span>
-<span>  label_colour <span class="op">=</span> <span class="st">"grey30"</span></span>
+<span>  label_colour <span class="op">=</span> <span class="st">"grey30"</span>,</span>
+<span>  panel_width <span class="op">=</span> <span class="fl">150</span>,</span>
+<span>  min_size <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -92,6 +94,17 @@ part of each epoch inside it. <code>NULL</code> for the range of the epochs.</p>
 <dd><p>The size (in mm, as for <code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">ggplot2::geom_text()</a></code>) and colour of
 the names.</p></dd>
 
+
+<dt id="arg-panel-width">panel_width<a class="anchor" aria-label="anchor" href="#arg-panel-width"></a></dt>
+<dd><p>The width of the plot's panel, in mm, that the names are fitted to.
+A name too wide for its epoch at this width is drawn smaller, down to <code>min_size</code>. The
+default, 150 mm, suits a figure about 7 inches wide; use a smaller value for a
+narrower figure, or <code>Inf</code> to draw all names at <code>size</code>.</p></dd>
+
+
+<dt id="arg-min-size">min_size<a class="anchor" aria-label="anchor" href="#arg-min-size"></a></dt>
+<dd><p>The smallest size for the names of narrow epochs.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -101,7 +114,9 @@ the names.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The names are drawn above the panel, so the plot needs room at the top: a title with a
 bottom margin, or a top plot margin, of about 30 points (see the example). They are
-broken into two lines, at the space or hyphen nearest the middle, to fit narrow epochs.
+broken into two lines, at the space or hyphen nearest the middle; the names of epochs
+that are still too narrow for them (such as the 25-year epochs after 1950) are drawn
+smaller (see <code>panel_width</code>).
 To draw them outside the panel, <code>geom_epochs()</code> adds <code>coord_cartesian(clip = "off")</code>,
 which replaces another Cartesian coordinate system in the plot.</p>
     </div>

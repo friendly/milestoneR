@@ -17,7 +17,9 @@ geom_epochs(
   linetype = "dashed",
   linewidth = 0.3,
   size = 3.2,
-  label_colour = "grey30"
+  label_colour = "grey30",
+  panel_width = 150,
+  min_size = 2
 )
 ```
 
@@ -49,6 +51,18 @@ geom_epochs(
   [`ggplot2::geom_text()`](https://ggplot2.tidyverse.org/reference/geom_text.html))
   and colour of the names.
 
+- panel_width:
+
+  The width of the plot's panel, in mm, that the names are fitted to. A
+  name too wide for its epoch at this width is drawn smaller, down to
+  `min_size`. The default, 150 mm, suits a figure about 7 inches wide;
+  use a smaller value for a narrower figure, or `Inf` to draw all names
+  at `size`.
+
+- min_size:
+
+  The smallest size for the names of narrow epochs.
+
 ## Value
 
 A list of ggplot components, to add to a plot with `+`.
@@ -58,9 +72,11 @@ A list of ggplot components, to add to a plot with `+`.
 The names are drawn above the panel, so the plot needs room at the top:
 a title with a bottom margin, or a top plot margin, of about 30 points
 (see the example). They are broken into two lines, at the space or
-hyphen nearest the middle, to fit narrow epochs. To draw them outside
-the panel, `geom_epochs()` adds `coord_cartesian(clip = "off")`, which
-replaces another Cartesian coordinate system in the plot.
+hyphen nearest the middle; the names of epochs that are still too narrow
+for them (such as the 25-year epochs after 1950) are drawn smaller (see
+`panel_width`). To draw them outside the panel, `geom_epochs()` adds
+`coord_cartesian(clip = "off")`, which replaces another Cartesian
+coordinate system in the plot.
 
 ## See also
 

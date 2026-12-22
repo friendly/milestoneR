@@ -25,7 +25,9 @@
 
 - New
   [`geom_epochs()`](https://friendly.github.io/milestoneR/reference/geom_epochs.md):
-  epoch boundaries and names, to add to any ggplot of years.
+  epoch boundaries and names, to add to any ggplot of years. The names
+  of narrow epochs are drawn smaller so that they don’t run together
+  (`panel_width`).
 
 - [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md),
   and
