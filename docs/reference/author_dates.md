@@ -144,18 +144,18 @@ head(a[, c("name", "birth", "death", "lifespan", "first")])
 #> 6      Andrews, David F.    NA    NA       NA  1972
 summary(a$lifespan)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
-#>   27.71   63.00   73.72   71.77   82.61  103.01      62 
+#>   27.71   63.15   73.98   71.93   82.61  103.01      62 
 
 # age at first milestone
 summary(a$first - a$birth)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
-#>    1.00   31.00   40.00   40.05   47.00   82.00      56 
+#>     1.0    31.0    40.0    40.3    47.0    82.0      56 
 
 # by country of birth
 table(author_dates(by = "country")$group)
 #> 
 #>          UK         USA      France     Germany       Italy Netherlands 
-#>          46          39          38          28          11           6 
+#>          46          39          38          28          10           6 
 #>       Other 
-#>          38 
+#>          39 
 ```

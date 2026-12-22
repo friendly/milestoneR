@@ -416,6 +416,106 @@ the “Dark age” (about 1945–50), and the rise to a peak around 1980.</li>
 </ul>
 </div>
 <div class="section level2">
+<h2 id="who-made-the-milestones">Who made the milestones?<a class="anchor" aria-label="anchor" href="#who-made-the-milestones"></a>
+</h2>
+<p>The milestones have authors, and their lives can be shown on the same
+axis of time. <code><a href="../reference/author_dates.html">author_dates()</a></code> gives, for each author, the
+years of birth and death, the lifespan, and the dates of the author’s
+milestones. <code><a href="../reference/plot_author.html">plot_author()</a></code> draws them, with the same epochs
+and colours as <code><a href="../reference/plot_milestone.html">plot_milestone()</a></code>.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">au</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/author_dates.html">author_dates</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">au</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 261</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">au</span><span class="op">$</span><span class="va">lifespan</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs </span></span>
+<span><span class="co">#&gt;   27.71   63.15   73.98   71.93   82.61  103.01      62</span></span></code></pre></div>
+<p>Not every author can be shown. Some “authors” are organizations, such
+as the American Statistical Association, whose dates are when they were
+founded; these are left out. Of the 261 people, 48 have no known year of
+birth, and 14 are still living, so they have no lifespan.</p>
+<div class="section level3">
+<h3 id="a-chart-of-biography">A chart of biography<a class="anchor" aria-label="anchor" href="#a-chart-of-biography"></a>
+</h3>
+<p><code>type = "lifespans"</code> follows Joseph Priestley’s <em>A
+Chart of Biography</em> (1765): a line for each person from birth to
+death. Here each line also carries the author’s milestones, as dots, and
+a line for an author still living runs to the present and ends in an
+arrow.</p>
+<p>With all 261 authors such a chart needs a page of its own, and the
+names become too small to read. Priestley met the same problem (his
+chart has about 2,000 names) and solved it by letting lives that don’t
+overlap share a row. <code><a href="../reference/plot_author.html">plot_author()</a></code> does the same
+(<code>pack = TRUE</code>), allowing for the room each name takes. Even
+so, a chart of everyone is too much in one figure; it is better to
+choose a set of authors with a question in mind. For example, who made
+the milestones of the Golden Age, and when did they live?</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">golden</span> <span class="op">&lt;-</span> <span class="va">au</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">au</span><span class="op">$</span><span class="va">first</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">au</span><span class="op">$</span><span class="va">first</span> <span class="op">&gt;=</span> <span class="fl">1850</span> <span class="op">&amp;</span> <span class="va">au</span><span class="op">$</span><span class="va">first</span> <span class="op">&lt;</span> <span class="fl">1900</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span><span class="va">golden</span>, from <span class="op">=</span> <span class="fl">1770</span>,</span>
+<span>            title <span class="op">=</span> <span class="st">"Authors whose first milestone was in 1850-1899"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 1 author not shown (unknown years, or outside 1770-2026).</span></span></code></pre></div>
+<p><img src="details-matter_files/figure-html/golden-1.png" class="r-plt" alt="" width="100%"></p>
+<p>They were born between about 1810 and 1865, and most made their
+milestone in their 30s to 50s; a few, such as Galton, Marey and
+Cheysson, made several, over decades. The authors of milestones in
+cartography reach much further back, but most of them, too, lived
+between about 1780 and 1880, the period of thematic mapping:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">carto</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/author_dates.html">author_dates</a></span><span class="op">(</span>by <span class="op">=</span> <span class="st">"aspect"</span><span class="op">)</span></span>
+<span><span class="va">carto</span> <span class="op">&lt;-</span> <span class="va">carto</span><span class="op">[</span><span class="va">carto</span><span class="op">$</span><span class="va">group</span> <span class="op">==</span> <span class="st">"Cartography"</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span><span class="va">carto</span>, title <span class="op">=</span> <span class="st">"Authors of milestones in cartography"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 10 authors not shown (unknown years, or outside 1500-2026).</span></span></code></pre></div>
+<p><img src="details-matter_files/figure-html/carto-1.png" class="r-plt" alt="" width="100%"></p>
+</div>
+<div class="section level3">
+<h3 id="how-long-did-they-live-and-when-did-they-do-it">How long did they live, and when did they do it?<a class="anchor" aria-label="anchor" href="#how-long-did-they-live-and-when-did-they-do-it"></a>
+</h3>
+<p><code>type = "distribution"</code> shows the authors’ ages at death
+(those still living are left out), and <code>type = "age"</code> their
+ages at their milestones, over time:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span>by <span class="op">=</span> <span class="st">"subject"</span>, type <span class="op">=</span> <span class="st">"distribution"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 69 authors not shown (unknown years, still living, or outside 1500-2026).</span></span>
+<span><span class="co">#&gt; 10 authors with no subject not shown.</span></span></code></pre></div>
+<p><img src="details-matter_files/figure-html/ages-death-1.png" class="r-plt" alt="" width="100%"></p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"age"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 58 authors not shown (unknown years, or outside 1500-2026).</span></span></code></pre></div>
+<p><img src="details-matter_files/figure-html/ages-milestones-1.png" class="r-plt" alt="" width="100%"></p>
+<p>The median age at death is about 74 for Physical and Mathematical
+authors, and a little less for the others. The median age at a milestone
+is about 40, and the smooth curve shows it rising only slowly, to nearly
+50 in recent decades. A few milestones are dated after their author’s
+death (open circles): Bayes’ essay was published in 1763, two years
+after he died, and Lambert’s 1779 book was published after he died in
+1777.</p>
+</div>
+<div class="section level3">
+<h3 id="details-in-the-data">Details in the data<a class="anchor" aria-label="anchor" href="#details-in-the-data"></a>
+</h3>
+<p>These plots are also checks on the data. Drawn as lines and ages,
+some errors became obvious that are hard to see in a table:</p>
+<ul>
+<li>Johann Heinrich Schulze was recorded as dying in 1687, the year he
+was born (he died in 1744).</li>
+<li>Richard A. Becker, of Bell Labs and the S language, had the dates of
+a German physicist of the same name, born in 1887.</li>
+<li>Charles de Fourcroy appeared to make his 1782 table of cities at 16.
+The table is by Charles-René de Fourcroy (1715–1791); the dates were
+those of a younger man of the same name.</li>
+<li>Nine authors recorded as living have died.</li>
+</ul>
+<p>These are now corrected. Others remain to be checked: the 1736
+milestone on polar coordinates is credited to Jacob Bernoulli, who died
+in 1705, and to Gregorio Fontana, who was born in 1735.</p>
+<p>Choosing the authors to show took a few lines of base R each time,
+joining authors to their milestones and the milestones to their subjects
+or aspects. A simpler way of selecting milestones and authors (by date,
+epoch, subject, aspect, place or person) is planned for the package.</p>
+</div>
+</div>
+<div class="section level2">
 <h2 id="lessons">Lessons<a class="anchor" aria-label="anchor" href="#lessons"></a>
 </h2>
 <ul>
@@ -436,6 +536,10 @@ collected.</li>
 <li>
 <strong>Mind small numbers.</strong> Shares and shapes based on a
 few items can look as solid as those based on many.</li>
+<li>
+<strong>Plots check the data.</strong> Lifespans and ages that can’t
+be right (a death in the year of birth, a milestone at 16) stand out in
+a plot, but not in a table.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -446,6 +550,7 @@ A case study in statistical historiography. In C. Weihs &amp; W. Gaul
 (Eds.), <em>Classification: The Ubiquitous Challenge</em> (pp. 34–52).
 Springer. <a href="https://doi.org/10.1007/3-540-28084-7_4" class="external-link">doi:10.1007/3-540-28084-7_4</a>.
 <a href="https://friendly.github.io/papers/gfkl.pdf" class="external-link">PDF</a></p>
+<p>Priestley, J. (1765). <em>A Chart of Biography</em>. London.</p>
 <p>Rosenberg, D. &amp; Grafton, A. (2010). <em>Cartographies of Time: A
 History of the Timeline</em>. Princeton Architectural Press.</p>
 </div>

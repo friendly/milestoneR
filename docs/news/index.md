@@ -257,6 +257,9 @@ the database behind the Milestones website.
   (2026), Alfred Inselberg (2019), Niels Keiding (2022), Robert Spence
   (2024), Vincent Barabba (2026) and Carol Newton (2014); and Armand
   Joseph Frère de Montizon, recorded as “1788-”, lived 1790-1859 (BnF).
+  The 1782 *table poléométrique* is by Charles-René de Fourcroy
+  (1715-1791), not the Charles de Fourcroy born in 1766. Heinz von
+  Foerster was born in Vienna, Austria, not Italy.
 
 ## Version 0.4.2
 
