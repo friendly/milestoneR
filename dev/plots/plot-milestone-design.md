@@ -5,7 +5,13 @@ Status: phase 1 done (2026-12-22), in 0.4.2.9200: `milestone_dates()`,
 Phase 2 done (2026-12-22): `plot_milestone()` with types "lines", "density", "dots";
 `geom_epochs()`; tests in `tests/testthat/test-plot.R`. The "density" rows are drawn with
 `geom_ribbon()` from `milestone_density()` (not `ggdist::stat_slab()`), so they use the
-same densities as "lines". ggplot2 (>= 3.5.0) in Imports; scales not needed yet. Replaces the "Priority 1" part of `milestone-plots.md` (separate
+same densities as "lines". ggplot2 (>= 3.5.0) in Imports; scales not needed yet.
+Phase 3 done (2026-12-22): types "binned" and "raincloud" (dots by `ggdist::geom_dots()`,
+cloud by `geom_ribbon()`), "share"; several bandwidths compared as line types in "lines"
+and "density" (`bw` and `bw_by` take several values; `bw_by` default is now `"common"`,
+not a `match.arg()` choice). Not done: fading the share plot where there are few milestones.
+Phase 4 (MF, 2026-12-22): leave the vignettes as they are until the plotting functions are
+essentially done; then revise them to use the functions. Replaces the "Priority 1" part of `milestone-plots.md` (separate
 `plot_milestone_timeline()` and `plot_milestone_density()`) with one function and a `type`
 argument. It is based on the displays tried in `dev/subject-aspect-density.R` and the
 base-R plots in `vignette("visualizing-milestones")`.

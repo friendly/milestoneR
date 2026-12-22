@@ -7,7 +7,7 @@ build <- function(p) {
 }
 
 test_that("plot_milestone(): each type gives a ggplot that builds without warnings", {
-  for (type in c("lines", "density", "dots")) {
+  for (type in c("lines", "density", "dots", "binned", "raincloud", "share")) {
     p <- plot_milestone(by = "subject", type = type)
     expect_true(ggplot2::is_ggplot(p))
     build(p)
@@ -59,6 +59,46 @@ test_that("plot_milestone(): dots are the same each time, and the RNG is untouch
   p2 <- plot_milestone(by = "aspect", type = "dots")
   expect_equal(p1$layers[[length(p1$layers)]]$data$pos,
                p2$layers[[length(p2$layers)]]$data$pos)
+})
+
+test_that("plot_milestone(): binned and raincloud keep every milestone", {
+  # ggdist's dots reach past the row limits; none may be dropped
+  for (type in c("binned", "raincloud")) {
+    b <- build(plot_milestone(by = "aspect", type = type))
+    dots <- b$data[[which(vapply(b$plot$layers, function(l)
+      inherits(l$geom, "GeomDotsinterval"), logical(1)))]]
+    expect_equal(nrow(dots), nrow(milestone_dates(by = "aspect")))
+  }
+})
+
+test_that("plot_milestone(): share areas stack to 1", {
+  p <- plot_milestone(by = "subject", type = "share")
+  area <- Filter(function(l) inherits(l$geom, "GeomArea"), p$layers)[[1]]
+  expect_equal(as.vector(tapply(area$data$share, area$data$year, sum)),
+               rep(1, length(unique(area$data$year))))
+})
+
+test_that("plot_milestone(): several bandwidths, as line types", {
+  p <- plot_milestone(by = "subject", bw_by = c("group", "common"))
+  line <- Filter(function(l) inherits(l$geom, "GeomLine"), p$layers)[[1]]
+  expect_equal(nlevels(line$data$method), 2)
+  expect_match(levels(line$data$method)[1], "^SJ, per group: \\d+\u2013\\d+ years$")
+  expect_match(levels(line$data$method)[2], "^SJ, common: \\d+ years$")
+  build(p)
+  build(plot_milestone(by = "aspect", type = "density", bw = c(10, 30)))
+  p <- plot_milestone(bw = c("SJ", 15))
+  line <- Filter(function(l) inherits(l$geom, "GeomLine"), p$layers)[[1]]
+  expect_equal(levels(line$data$method)[2], "15 years")
+  expect_error(plot_milestone(type = "dots", bw = c(10, 20)), "only with type")
+  expect_error(plot_milestone(bw_by = "each"), "must be \"common\" or \"group\"")
+})
+
+test_that(".bw_specs(): every combination of bw and bw_by; numbers kept as numbers", {
+  s <- milestoneR:::.bw_specs(c("SJ", 15), c("common", "group"))
+  expect_equal(nrow(s), 4)
+  expect_identical(s$bw[[2]], 15)
+  expect_identical(s$bw[[1]], "SJ")
+  expect_equal(s$bw_by, c("common", "common", "group", "group"))
 })
 
 test_that("plot_milestone(): errors", {

@@ -1,11 +1,14 @@
 ## Version 0.4.2.9200 (development)
 
 * New `plot_milestone()`: milestones over time, for all milestones or by subject, aspect,
-  region or a grouping of your own, as ggplot2 plots: `type = "lines"` (densities
-  overlaid, as milestones per year), `"density"` (one density per group, in rows) or
-  `"dots"` (every milestone, jittered). Densities are scaled by count, as densities, or to
-  their own maximum (`scale`), with one bandwidth for all groups by default. The epochs are
-  marked, with their names along the top.
+  region or a grouping of your own, as ggplot2 plots, of six types: `"lines"` (densities
+  overlaid, as milestones per year), `"density"` (one density per group, in rows),
+  `"dots"` (every milestone, jittered), `"binned"` (every milestone, stacked in bins),
+  `"raincloud"` (density above binned dots) and `"share"` (each group's share over time).
+  Densities are scaled by count, as densities, or to their own maximum (`scale`), with one
+  bandwidth for all groups by default. Several bandwidths can be compared in one plot
+  (`bw_by = c("group", "common")`, `bw = c(10, 30)`). The epochs are marked, with their
+  names along the top.
 
 * New `geom_epochs()`: epoch boundaries and names, to add to any ggplot of years.
 

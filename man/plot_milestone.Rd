@@ -7,13 +7,14 @@
 plot_milestone(
   x = milestone(),
   by = NULL,
-  type = c("lines", "density", "dots"),
+  type = c("lines", "density", "dots", "binned", "raincloud", "share"),
   from = 1500,
   to = NULL,
   bw = "SJ",
-  bw_by = c("common", "group"),
+  bw_by = "common",
   adjust = 1,
   scale = c("count", "density", "max"),
+  binwidth = NULL,
   epochs = define_epochs(),
   epoch_labels = TRUE,
   rug = TRUE,
@@ -30,20 +31,26 @@ it, a vector of milestone ids, or the result of \code{\link[=milestone_dates]{mi
 \item{by}{How to group the milestones; see \code{\link[=milestone_dates]{milestone_dates()}}. \code{NULL} for all
 milestones together.}
 
-\item{type}{The kind of plot: \code{"lines"}, \code{"density"} or \code{"dots"}; see Details.}
+\item{type}{The kind of plot: \code{"lines"}, \code{"density"}, \code{"dots"}, \code{"binned"},
+\code{"raincloud"} or \code{"share"}; see Details.}
 
 \item{from, to}{The range of years; see \code{\link[=milestone_dates]{milestone_dates()}}.}
 
-\item{bw, bw_by, adjust}{The bandwidth of the densities; see \code{\link[=milestone_density]{milestone_density()}}.}
+\item{bw, bw_by, adjust}{The bandwidth of the densities; see \code{\link[=milestone_density]{milestone_density()}}. \code{bw}
+and \code{bw_by} may have more than one value, to compare bandwidths; see Details.}
 
 \item{scale}{How the densities are scaled: \code{"count"}, \code{"density"} or \code{"max"}; see
-Details. Not used for \code{type = "dots"}.}
+Details. Not used for types \code{"dots"}, \code{"binned"} and \code{"share"}.}
+
+\item{binwidth}{The width of the bins, in years, for types \code{"binned"} (default 5) and
+\code{"raincloud"} (default 3).}
 
 \item{epochs}{The epochs to mark, as from \code{\link[=define_epochs]{define_epochs()}}; \code{NULL} for none.}
 
 \item{epoch_labels}{Show the names of the epochs along the top?}
 
-\item{rug}{Show the dates of the milestones as a rug (types \code{"lines"} and \code{"density"})?}
+\item{rug}{Show the dates of the milestones as a rug (types \code{"lines"}, \code{"density"} and
+\code{"share"})?}
 
 \item{colors}{Colours for the groups: a vector, named by group or in the order of the
 groups. By default the Okabe-Ito colours, with a group \code{"Other"} in grey.}
@@ -73,10 +80,19 @@ compared directly at any year. With \code{by = NULL} this is the density of all 
 of the milestones' dates under it.
 \item \code{"dots"}: one dot for each milestone, in a row for each group, jittered vertically so
 that milestones close in time can be told apart.
+\item \code{"binned"}: one dot for each milestone, stacked in bins of \code{binwidth} years: exact
+counts, without smoothing or jitter (a dot plot, drawn with \code{\link[ggdist:geom_dots]{ggdist::geom_dots()}}).
+Stacks that would be too high for their row are squeezed to fit.
+\item \code{"raincloud"}: in each row, the density (the cloud) above the binned dots of the
+milestones (the rain).
+\item \code{"share"}: each group's share of the milestones over time, stacked to 100\%. This shows
+the mix of groups in each period, but not how many milestones there were: a share of
+very few milestones looks as solid as a share of many. The rug shows where the
+milestones are.
 }
 
-\strong{Scaling} (types \code{"lines"} and \code{"density"}): a density has area 1, so it shows \emph{when} a
-group's milestones happened, not \emph{how many} there were.
+\strong{Scaling} (types \code{"lines"}, \code{"density"} and \code{"raincloud"}): a density has area 1, so
+it shows \emph{when} a group's milestones happened, not \emph{how many} there were.
 \itemize{
 \item \code{"count"}: the density times the number of milestones in the group: milestones per
 year. Large groups look large, small groups may look flat.
@@ -87,6 +103,11 @@ the shape can be compared.
 
 \strong{Bandwidth and boundaries}: see \code{\link[=milestone_density]{milestone_density()}}. By default one bandwidth is used
 for all groups (\code{bw_by = "common"}), so that the groups are shown in the same detail.
+
+\strong{Comparing bandwidths} (types \code{"lines"} and \code{"density"}): give \code{bw} or \code{bw_by} more
+than one value, e.g. \code{bw_by = c("group", "common")} or \code{bw = c(10, 30)}, to draw the
+densities for each, in different line types. With type \code{"density"} the first is filled
+and the others are drawn as lines over it.
 
 The result is a ggplot object, so it can be changed by adding layers, scales or themes
 with \code{+}. The epoch names are drawn above the panel, outside the plot region
@@ -104,11 +125,19 @@ plot_milestone(by = "subject")
 plot_milestone(by = "subject", type = "density")
 plot_milestone(by = "subject", type = "density", scale = "max")
 
-# Every milestone, by aspect
+# Every milestone, by aspect: jittered, then stacked in 5-year bins
 plot_milestone(by = "aspect", type = "dots")
+plot_milestone(by = "aspect", type = "binned")
 
-# Each group's own bandwidth, instead of one for all
-plot_milestone(by = "aspect", bw_by = "group")
+# Density and dots together
+plot_milestone(by = "subject", type = "raincloud")
+
+# The mix of subjects over time
+plot_milestone(by = "subject", type = "share")
+
+# Each group's own bandwidth, against one for all
+plot_milestone(by = "aspect", type = "density", bw_by = c("group", "common"),
+               scale = "max")
 
 # Europe and North America since 1700, without the epochs
 plot_milestone(by = "region", from = 1700, epochs = NULL)

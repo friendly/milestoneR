@@ -14,9 +14,18 @@
 #'   of the milestones' dates under it.
 #' * `"dots"`: one dot for each milestone, in a row for each group, jittered vertically so
 #'   that milestones close in time can be told apart.
+#' * `"binned"`: one dot for each milestone, stacked in bins of `binwidth` years: exact
+#'   counts, without smoothing or jitter (a dot plot, drawn with [ggdist::geom_dots()]).
+#'   Stacks that would be too high for their row are squeezed to fit.
+#' * `"raincloud"`: in each row, the density (the cloud) above the binned dots of the
+#'   milestones (the rain).
+#' * `"share"`: each group's share of the milestones over time, stacked to 100%. This shows
+#'   the mix of groups in each period, but not how many milestones there were: a share of
+#'   very few milestones looks as solid as a share of many. The rug shows where the
+#'   milestones are.
 #'
-#' **Scaling** (types `"lines"` and `"density"`): a density has area 1, so it shows *when* a
-#' group's milestones happened, not *how many* there were.
+#' **Scaling** (types `"lines"`, `"density"` and `"raincloud"`): a density has area 1, so
+#' it shows *when* a group's milestones happened, not *how many* there were.
 #' * `"count"`: the density times the number of milestones in the group: milestones per
 #'   year. Large groups look large, small groups may look flat.
 #' * `"density"`: the density itself (area 1). Groups of different sizes look alike in size.
@@ -25,6 +34,11 @@
 #'
 #' **Bandwidth and boundaries**: see [milestone_density()]. By default one bandwidth is used
 #' for all groups (`bw_by = "common"`), so that the groups are shown in the same detail.
+#'
+#' **Comparing bandwidths** (types `"lines"` and `"density"`): give `bw` or `bw_by` more
+#' than one value, e.g. `bw_by = c("group", "common")` or `bw = c(10, 30)`, to draw the
+#' densities for each, in different line types. With type `"density"` the first is filled
+#' and the others are drawn as lines over it.
 #'
 #' The result is a ggplot object, so it can be changed by adding layers, scales or themes
 #' with `+`. The epoch names are drawn above the panel, outside the plot region
@@ -36,14 +50,19 @@
 #'   `by`, `from` and `to` are not used).
 #' @param by How to group the milestones; see [milestone_dates()]. `NULL` for all
 #'   milestones together.
-#' @param type The kind of plot: `"lines"`, `"density"` or `"dots"`; see Details.
+#' @param type The kind of plot: `"lines"`, `"density"`, `"dots"`, `"binned"`,
+#'   `"raincloud"` or `"share"`; see Details.
 #' @param from,to The range of years; see [milestone_dates()].
-#' @param bw,bw_by,adjust The bandwidth of the densities; see [milestone_density()].
+#' @param bw,bw_by,adjust The bandwidth of the densities; see [milestone_density()]. `bw`
+#'   and `bw_by` may have more than one value, to compare bandwidths; see Details.
 #' @param scale How the densities are scaled: `"count"`, `"density"` or `"max"`; see
-#'   Details. Not used for `type = "dots"`.
+#'   Details. Not used for types `"dots"`, `"binned"` and `"share"`.
+#' @param binwidth The width of the bins, in years, for types `"binned"` (default 5) and
+#'   `"raincloud"` (default 3).
 #' @param epochs The epochs to mark, as from [define_epochs()]; `NULL` for none.
 #' @param epoch_labels Show the names of the epochs along the top?
-#' @param rug Show the dates of the milestones as a rug (types `"lines"` and `"density"`)?
+#' @param rug Show the dates of the milestones as a rug (types `"lines"`, `"density"` and
+#'   `"share"`)?
 #' @param colors Colours for the groups: a vector, named by group or in the order of the
 #'   groups. By default the Okabe-Ito colours, with a group `"Other"` in grey.
 #' @param title The title of the plot. `NULL` gives a title from `by`, e.g. "Milestones by
@@ -69,11 +88,19 @@
 #' plot_milestone(by = "subject", type = "density")
 #' plot_milestone(by = "subject", type = "density", scale = "max")
 #'
-#' # Every milestone, by aspect
+#' # Every milestone, by aspect: jittered, then stacked in 5-year bins
 #' plot_milestone(by = "aspect", type = "dots")
+#' plot_milestone(by = "aspect", type = "binned")
 #'
-#' # Each group's own bandwidth, instead of one for all
-#' plot_milestone(by = "aspect", bw_by = "group")
+#' # Density and dots together
+#' plot_milestone(by = "subject", type = "raincloud")
+#'
+#' # The mix of subjects over time
+#' plot_milestone(by = "subject", type = "share")
+#'
+#' # Each group's own bandwidth, against one for all
+#' plot_milestone(by = "aspect", type = "density", bw_by = c("group", "common"),
+#'                scale = "max")
 #'
 #' # Europe and North America since 1700, without the epochs
 #' plot_milestone(by = "region", from = 1700, epochs = NULL)
@@ -85,15 +112,20 @@
 #'     plot_milestone(by = "aspect", type = "density")
 #' }
 plot_milestone <- function(x = milestone(), by = NULL,
-                           type = c("lines", "density", "dots"),
+                           type = c("lines", "density", "dots", "binned", "raincloud",
+                                    "share"),
                            from = 1500, to = NULL,
-                           bw = "SJ", bw_by = c("common", "group"), adjust = 1,
-                           scale = c("count", "density", "max"),
+                           bw = "SJ", bw_by = "common", adjust = 1,
+                           scale = c("count", "density", "max"), binwidth = NULL,
                            epochs = define_epochs(), epoch_labels = TRUE, rug = TRUE,
                            colors = NULL, title = NULL, seed = 1) {
   type <- match.arg(type)
-  bw_by <- match.arg(bw_by)
   scale <- match.arg(scale)
+  specs <- .bw_specs(bw, bw_by)
+  if (nrow(specs) > 1 && !type %in% c("lines", "density"))
+    stop("Several bandwidths can be compared only with type \"lines\" or \"density\".",
+         call. = FALSE)
+  if (is.null(binwidth)) binwidth <- if (type == "raincloud") 3 else 5
 
   if (.is_dates(x)) {
     d <- x
@@ -117,14 +149,20 @@ plot_milestone <- function(x = milestone(), by = NULL,
   }
   if (length(title) != 1 || is.na(title) || identical(title, "")) title <- NULL
 
+  dens <- if (type %in% c("lines", "density", "raincloud", "share"))
+    .densities(d, specs, adjust)
+
   p <- ggplot2::ggplot()
   if (!is.null(epochs))
     p <- p + geom_epochs(epochs, labels = epoch_labels, xlim = xlim)
 
   p <- p + switch(type,
-    lines   = .layers_lines(d, cols, legend_labels, bw, bw_by, adjust, scale, rug),
-    density = .layers_density(d, cols, bw, bw_by, adjust, scale, rug),
-    dots    = .layers_dots(d, cols, seed))
+    lines     = .layers_lines(d, dens, cols, legend_labels, scale, rug),
+    density   = .layers_density(d, dens, cols, scale, rug),
+    dots      = .layers_dots(d, cols, seed),
+    binned    = .layers_binned(d, cols, binwidth),
+    raincloud = .layers_raincloud(d, dens, cols, scale, binwidth),
+    share     = .layers_share(d, dens, cols, legend_labels, rug))
 
   p <- p +
     ggplot2::scale_x_continuous("Year", limits = xlim, breaks = .year_breaks(xlim),
@@ -132,12 +170,19 @@ plot_milestone <- function(x = milestone(), by = NULL,
     ggplot2::labs(title = title) +
     .milestone_theme(epoch_labels = !is.null(epochs) && epoch_labels,
                      has_title = !is.null(title))
-  if (type == "lines" && length(groups) > 1) {
+  several <- nlevels(dens$method) > 1
+  if (type == "lines" && (length(groups) > 1 || several)) {
     p <- p + ggplot2::theme(
       legend.position = "inside", legend.position.inside = c(0.01, 0.99),
       legend.justification = c(0, 1),
       legend.background = ggplot2::element_rect(fill = ggplot2::alpha("white", 0.85),
                                                 colour = NA))
+  }
+  if (type == "density" && several) {
+    p <- p + ggplot2::theme(legend.position = "bottom")
+  }
+  if (type == "share") {
+    p <- p + ggplot2::theme(legend.position = "bottom")
   }
   p
 }
@@ -148,10 +193,52 @@ plot_milestone <- function(x = milestone(), by = NULL,
     !"date_from_numeric" %in% names(x)
 }
 
+# The bandwidths to draw: one row for each combination of bw and bw_by
+.bw_specs <- function(bw, bw_by) {
+  if (!length(bw) || !length(bw_by))
+    stop("`bw` and `bw_by` must have at least one value.", call. = FALSE)
+  bad <- setdiff(bw_by, c("common", "group"))
+  if (length(bad))
+    stop("`bw_by` must be \"common\" or \"group\", not \"", bad[1], "\".", call. = FALSE)
+  bw <- as.list(bw)
+  # c("SJ", 15) makes 15 a string: turn it back into a number
+  bw <- lapply(bw, function(b) {
+    num <- suppressWarnings(as.numeric(b))
+    if (is.character(b) && !is.na(num)) num else b
+  })
+  specs <- expand.grid(i = seq_along(bw), bw_by = unique(bw_by),
+                       stringsAsFactors = FALSE)
+  specs$bw <- bw[specs$i]
+  specs[, c("bw", "bw_by")]
+}
+
+# Densities for each bandwidth spec, with a factor `method` naming the spec
+.densities <- function(d, specs, adjust) {
+  out <- lapply(seq_len(nrow(specs)), function(i) {
+    k <- milestone_density(d, bw = specs$bw[[i]], bw_by = specs$bw_by[i],
+                           adjust = adjust)
+    k$method <- .bw_label(specs$bw[[i]], specs$bw_by[i], attr(k, "bw"))
+    k
+  })
+  labels <- vapply(out, function(k) k$method[1], character(1))
+  dens <- do.call(rbind, out)
+  dens$method <- factor(dens$method, levels = unique(labels))
+  dens
+}
+
+# e.g. "SJ, common: 15 years", "SJ, per group: 10-34 years", "20 years"
+.bw_label <- function(bw, bw_by, values) {
+  r <- range(values)
+  yrs <- if (diff(r) < 0.5) sprintf("%.0f years", r[1]) else
+    sprintf("%.0f\u2013%.0f years", r[1], r[2])
+  if (is.numeric(bw)) return(yrs)
+  sprintf("%s, %s: %s", bw, if (bw_by == "common") "common" else "per group", yrs)
+}
+
 # "lines": the densities overlaid in one panel
-.layers_lines <- function(d, cols, legend_labels, bw, bw_by, adjust, scale, rug) {
-  dens <- milestone_density(d, bw = bw, bw_by = bw_by, adjust = adjust)
+.layers_lines <- function(d, dens, cols, legend_labels, scale, rug) {
   dens$y <- .scale_density(dens, scale)
+  several <- nlevels(dens$method) > 1
   ylab <- c(count = "Milestones per year", density = "Density",
             max = "Density (scaled to its maximum)")[[scale]]
   list(
@@ -159,41 +246,57 @@ plot_milestone <- function(x = milestone(), by = NULL,
       data = d, ggplot2::aes(x = .data$year, colour = .data$group), sides = "b",
       alpha = 0.6, length = ggplot2::unit(0.025, "npc"), inherit.aes = FALSE),
     ggplot2::geom_line(data = dens,
-                       ggplot2::aes(x = .data$year, y = .data$y, colour = .data$group),
+                       ggplot2::aes(x = .data$year, y = .data$y, colour = .data$group,
+                                    linetype = .data$method,
+                                    group = interaction(.data$group, .data$method)),
                        linewidth = 1),
     ggplot2::scale_colour_manual(NULL, values = cols, labels = legend_labels,
-                                 drop = FALSE),
+                                 drop = FALSE,
+                                 guide = if (length(cols) > 1) "legend" else "none"),
+    ggplot2::scale_linetype_manual("Bandwidth", values = .linetypes(dens$method),
+                                   guide = if (several) "legend" else "none"),
     ggplot2::scale_y_continuous(ylab, expand = ggplot2::expansion(c(0, 0.05))),
     ggplot2::expand_limits(y = 0)
   )
 }
 
-# "density": one density per group, in rows (a ridgeline)
-.layers_density <- function(d, cols, bw, bw_by, adjust, scale, rug, height = 0.9) {
-  dens <- milestone_density(d, bw = bw, bw_by = bw_by, adjust = adjust)
-  h <- .scale_density(dens, scale)
-  h <- h / max(h, na.rm = TRUE)
+# "density": one density per group, in rows (a ridgeline). With several bandwidths, the
+# first is filled and the others are drawn as lines over it.
+.layers_density <- function(d, dens, cols, scale, rug, height = 0.9) {
   rows <- .row_positions(d$group)
-  dens$pos <- rows$pos[match(dens$group, rows$group)]
-  dens$top <- dens$pos + height * h
+  dens <- .ridge_tops(dens, rows, scale, height)
+  first <- dens[dens$method == levels(dens$method)[1], ]
+  several <- nlevels(dens$method) > 1
   d$pos <- rows$pos[match(d$group, rows$group)]
   list(
-    ggplot2::geom_ribbon(data = dens,
+    ggplot2::geom_ribbon(data = first,
                          ggplot2::aes(x = .data$year, ymin = .data$pos, ymax = .data$top,
                                       fill = .data$group, group = .data$group),
-                         alpha = 0.55),
+                         alpha = if (several) 0.3 else 0.55),
     ggplot2::geom_line(data = dens,
                        ggplot2::aes(x = .data$year, y = .data$top, colour = .data$group,
-                                    group = .data$group),
-                       linewidth = 0.6),
+                                    linetype = .data$method,
+                                    group = interaction(.data$group, .data$method)),
+                       linewidth = if (several) 0.8 else 0.6),
     if (rug) ggplot2::geom_segment(
       data = d, ggplot2::aes(x = .data$year, xend = .data$year, y = .data$pos - 0.12,
                              yend = .data$pos - 0.02, colour = .data$group),
       alpha = 0.7, linewidth = 0.4),
     ggplot2::scale_fill_manual(values = cols, guide = "none"),
     ggplot2::scale_colour_manual(values = cols, guide = "none"),
+    ggplot2::scale_linetype_manual("Bandwidth", values = .linetypes(dens$method),
+                                   guide = if (several) "legend" else "none"),
     .row_scale(rows, c(min(rows$pos) - 0.2, max(rows$pos) + height))
   )
+}
+
+# the tops of the ridges: scaled densities, the largest `height` above its row
+.ridge_tops <- function(dens, rows, scale, height) {
+  h <- .scale_density(dens, scale)
+  h <- h / max(h, na.rm = TRUE)
+  dens$pos <- rows$pos[match(dens$group, rows$group)]
+  dens$top <- dens$pos + height * h
+  dens
 }
 
 # "dots": one jittered dot per milestone, in rows
@@ -210,12 +313,78 @@ plot_milestone <- function(x = milestone(), by = NULL,
   )
 }
 
-# the density, scaled for display: count, density, or each group to its own maximum
+# "binned": one dot per milestone, stacked in bins, in rows
+.layers_binned <- function(d, cols, binwidth) {
+  rows <- .row_positions(d$group)
+  d$pos <- rows$pos[match(d$group, rows$group)]
+  list(
+    ggdist::geom_dots(data = d,
+                      ggplot2::aes(x = .data$year, y = .data$pos, fill = .data$group,
+                                   colour = .data$group, group = .data$group),
+                      orientation = "horizontal", side = "top", scale = 0.9,
+                      binwidth = binwidth, overflow = "compress", alpha = 0.8),
+    ggplot2::scale_fill_manual(values = cols, guide = "none"),
+    ggplot2::scale_colour_manual(values = cols, guide = "none"),
+    .row_scale(rows, c(min(rows$pos) - 0.1, max(rows$pos) + 0.95))
+  )
+}
+
+# "raincloud": the density above the row line, binned dots below it
+.layers_raincloud <- function(d, dens, cols, scale, binwidth, height = 0.6) {
+  rows <- .row_positions(d$group)
+  dens <- .ridge_tops(dens, rows, scale, height)
+  d$pos <- rows$pos[match(d$group, rows$group)]
+  list(
+    ggplot2::geom_ribbon(data = dens,
+                         ggplot2::aes(x = .data$year, ymin = .data$pos, ymax = .data$top,
+                                      fill = .data$group, group = .data$group),
+                         alpha = 0.55),
+    ggdist::geom_dots(data = d,
+                      ggplot2::aes(x = .data$year, y = .data$pos, fill = .data$group,
+                                   colour = .data$group, group = .data$group),
+                      orientation = "horizontal", side = "bottom", scale = 0.35,
+                      binwidth = binwidth, overflow = "compress", alpha = 0.9),
+    ggplot2::scale_fill_manual(values = cols, guide = "none"),
+    ggplot2::scale_colour_manual(values = cols, guide = "none"),
+    .row_scale(rows, c(min(rows$pos) - 0.4, max(rows$pos) + height + 0.05))
+  )
+}
+
+# "share": each group's share of the milestones, stacked to 100%
+.layers_share <- function(d, dens, cols, legend_labels, rug) {
+  dens$share[is.na(dens$share)] <- 0
+  # the first group on top, as in the legend
+  dens$group <- factor(dens$group, levels = rev(levels(dens$group)))
+  list(
+    ggplot2::geom_area(data = dens,
+                       ggplot2::aes(x = .data$year, y = .data$share, fill = .data$group),
+                       position = "stack", alpha = 0.75, colour = "white",
+                       linewidth = 0.2),
+    if (rug) ggplot2::geom_rug(
+      data = d, ggplot2::aes(x = .data$year, colour = .data$group), sides = "b",
+      alpha = 0.7, length = ggplot2::unit(0.025, "npc"), inherit.aes = FALSE),
+    ggplot2::scale_fill_manual(NULL, values = cols, breaks = names(cols),
+                               labels = legend_labels),
+    ggplot2::scale_colour_manual(values = cols, guide = "none"),
+    ggplot2::scale_y_continuous("Share of milestones",
+                                labels = function(x) paste0(round(100 * x), "%"),
+                                expand = ggplot2::expansion(0))
+  )
+}
+
+# line types for the bandwidth specs: solid, then dashed, dotted, ...
+.linetypes <- function(method) {
+  types <- c("solid", "22", "12", "42", "1242")
+  stats::setNames(rep_len(types, nlevels(method)), levels(method))
+}
+
+# the density, scaled for display: count, density, or each to its own maximum
 .scale_density <- function(dens, scale) {
+  key <- if ("method" %in% names(dens)) interaction(dens$group, dens$method) else dens$group
   switch(scale,
          count   = dens$count,
          density = dens$density,
-         max     = dens$density / stats::ave(dens$density, dens$group, FUN = max))
+         max     = dens$density / stats::ave(dens$density, key, FUN = max))
 }
 
 # one row per group, the first group at the top; labels with n
@@ -227,8 +396,10 @@ plot_milestone <- function(x = milestone(), by = NULL,
 }
 
 .row_scale <- function(rows, limits) {
+  # oob: keep values outside the limits (ggdist's dot geoms extend a whole row past y)
   ggplot2::scale_y_continuous(NULL, breaks = rows$pos, labels = rows$label,
-                              limits = limits, expand = ggplot2::expansion(0))
+                              limits = limits, expand = ggplot2::expansion(0),
+                              oob = function(x, range) x)
 }
 
 # Okabe-Ito colours, in order, with "Other" (or a single group) as given below
