@@ -63,14 +63,12 @@ This package is not yet on CRAN. You can install it from
 [R-universe](https://friendly.r-universe.dev/milestoneR):
 
 ``` r
-
 install.packages("milestoneR", repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
 or the development version from GitHub with:
 
 ``` r
-
 remotes::install_github("friendly/milestoneR")
 ```
 
@@ -197,7 +195,6 @@ Functions for searching and filtering milestones:
 ## Example
 
 ``` r
-
 library(milestoneR)
 
 # Get all milestones
@@ -252,7 +249,6 @@ print_milestone(halley$mid)
 ### Working with references
 
 ``` r
-
 # Get references for a milestone
 refs <- get_milestone_references(53)
 cat("References for milestone 53:\n")
@@ -292,7 +288,6 @@ text, keywords, or authors. The search term can be a regular expression
 (via [`grepl()`](https://rdrr.io/r/base/grep.html)).
 
 ``` r
-
 # Full-text search for "statistical" in descriptions, tags, and notes
 stat_ids <- search_milestones("statistical")
 cat("Found", length(stat_ids), "milestones mentioning 'statistical'\n")
@@ -346,7 +341,6 @@ search_milestones("Florence Nightingale", fields = "description", output = "prin
 ### Filtering by date
 
 ``` r
-
 # Find milestones from a specific time period
 ms_1800s <- ms |>
   subset(date_from_numeric >= 1800 & date_from_numeric < 1900)

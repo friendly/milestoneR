@@ -23,7 +23,13 @@ Harnanansingh (2015),
 
 ## Value
 
-A data frame with 297 rows and 14 variables:
+A data frame of class
+[`milestones`](https://friendly.github.io/milestoneR/reference/milestones.md)
+(a tibble), with 297 rows and 14 variables. The class gives short
+[`print()`](https://rdrr.io/r/base/print.html),
+[`summary()`](https://rdrr.io/r/base/summary.html) and
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods; see
+[milestones](https://friendly.github.io/milestoneR/reference/milestones.md).
 
 - mid:
 

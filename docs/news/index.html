@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9100</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,20 @@
       <small>Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.4.2.9200" id="version-0429200-development">Version 0.4.2.9200 (development)<a class="anchor" aria-label="anchor" href="#version-0429200-development"></a></h2>
+<ul><li><p>New <code><a href="../reference/plot_milestone.html">plot_milestone()</a></code>: milestones over time, for all milestones or by subject, aspect, region or a grouping of your own, as ggplot2 plots, of six types: <code>"lines"</code> (densities overlaid, as milestones per year), <code>"density"</code> (one density per group, in rows), <code>"dots"</code> (every milestone, jittered), <code>"binned"</code> (every milestone, stacked in bins), <code>"raincloud"</code> (density above binned dots) and <code>"share"</code> (each group’s share over time, faded where it rests on few milestones). Densities are scaled by count, as densities, or to their own maximum (<code>scale</code>), with one bandwidth for all groups by default. Several bandwidths can be compared in one plot (<code>bw_by = c("group", "common")</code>, <code>bw = c(10, 30)</code>). The epochs are marked, with their names along the top.</p></li>
+<li><p><code>plot_milestone(type = "dots", interactive = TRUE)</code>: an interactive dot plot (ggiraph). Hovering over a dot shows the milestone’s date, tag line, authors and location; clicking it shows the full entry in a box under the plot (<code>details = TRUE</code>). Works in the RStudio viewer, a browser, and HTML documents. ggiraph, htmltools and jsonlite are suggested.</p></li>
+<li><p>New <code><a href="../reference/geom_epochs.html">geom_epochs()</a></code>: epoch boundaries and names, to add to any ggplot of years.</p></li>
+<li><p><code><a href="../reference/milestone.html">milestone()</a></code>, and <code><a href="../reference/search_milestones.html">search_milestones()</a></code>, <code><a href="../reference/search_keywords.html">search_keywords()</a></code> and <code><a href="../reference/search_authors.html">search_authors()</a></code> with <code>output = "data"</code>, now return a data frame of class <code>milestones</code> (still a tibble), with methods: <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> lists the milestones one line each (id, date, tag line), <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> counts them by epoch, subject, aspect and region, and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> calls <code><a href="../reference/plot_milestone.html">plot_milestone()</a></code>. The class stays when rows are subset. See <code><a href="../reference/milestones.html">?milestones</a></code>.</p></li>
+<li>
+<p>Data and densities for these plots (design in <code>dev/plots/plot-milestone-design.md</code>):</p>
+<ul><li><p>New <code><a href="../reference/milestone_dates.html">milestone_dates()</a></code>: the dates of milestones, grouped by subject, aspect, region, a column, a vector, or a named list of milestone ids, as the data for plots over time.</p></li>
+<li><p>New <code><a href="../reference/milestone_density.html">milestone_density()</a></code>: densities of those dates on a common grid of years, also as milestones per year and as each group’s share. One bandwidth for all groups by default (<code>bw_by = "common"</code>), or one for each group; boundary correction at the ends of the range of years, with <code><a href="https://mjskay.github.io/ggdist/reference/density_bounded.html" class="external-link">ggdist::density_bounded()</a></code>.</p></li>
+<li><p>New <code><a href="../reference/milestone_region.html">milestone_region()</a></code>: Europe, N. America or Other, from a milestone’s location, as in <code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code>.</p></li>
+<li><p><code>ggdist</code> and <code>ggplot2</code> are now imported; <code>patchwork</code> is suggested.</p></li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.2.9100" id="version-0429100-development">Version 0.4.2.9100 (development)<a class="anchor" aria-label="anchor" href="#version-0429100-development"></a></h2>
 <p>Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted is tagged <code>v0.4.2</code>.</p>

@@ -17,7 +17,6 @@ epochs available in a form that makes this easy, and do we see the same
 features in the larger, current database?
 
 ``` r
-
 library(milestoneR)
 ms <- milestone()
 ep <- define_epochs()
@@ -46,7 +45,6 @@ are placed at alternating heights so that those for the short recent
 epochs don’t overlap.
 
 ``` r
-
 add_epochs <- function(epochs, ytop, col = "red", cex = 0.7) {
   bounds <- epoch_boundaries(epochs)
   abline(v = bounds[-c(1, length(bounds))], col = col, lty = 2)
@@ -64,7 +62,6 @@ keep the items from 1500 on, as in the paper. (The earliest items, back
 to 6200 BC, would stretch the scale and say little about trends.)
 
 ``` r
-
 yr <- ms$date_from_numeric
 yr <- yr[yr >= 1500]
 length(yr)
@@ -82,14 +79,12 @@ multimodal distribution. The Sheather–Jones bandwidth (`bw = "SJ"`)
 chosen from the data comes much closer to the paper’s figure.
 
 ``` r
-
 c(nrd0 = bw.nrd0(yr), SJ = bw.SJ(yr))
 #>     nrd0       SJ 
 #> 30.46731 15.32438
 ```
 
 ``` r
-
 d_sj   <- density(yr, bw = "SJ",   from = 1500, to = max(yr))
 d_nrd0 <- density(yr, bw = "nrd0", from = 1500, to = max(yr))
 ytop <- 1.3 * max(d_sj$y)
@@ -133,7 +128,6 @@ Because the epochs differ in length, the rate (milestones per decade) is
 the fairer comparison.
 
 ``` r
-
 ms$epoch <- factor(get_epoch(ms$date_from_numeric, ep), levels = ep$label)
 counts <- table(ms$epoch)
 per_decade <- counts / ((ep$end - ep$start) / 10)
@@ -155,7 +149,6 @@ counted here. Use `define_epochs(extend = "after")` to add a “Digital
 Age” epoch.
 
 ``` r
-
 op <- par(mar = c(4, 10, 1, 1))
 barplot(rev(per_decade), horiz = TRUE, las = 1, cex.names = 0.8,
         xlab = "Milestones per decade", col = "lightblue")
@@ -167,7 +160,6 @@ epoch.](visualizing-milestones_files/figure-html/epoch-barplot-1.png)
 Milestones per decade in each epoch.
 
 ``` r
-
 par(op)
 ```
 
@@ -180,7 +172,6 @@ or `"Bell Labs, USA"`. We take the last comma-separated part as the
 country and classify it by region.
 
 ``` r
-
 country <- trimws(sub(".*,", "", gsub("[()]", "", ms$location)))
 europe <- c("UK", "England", "Scotland", "Ireland", "London", "France", "Germany",
             "Italy", "Netherlands", "Belgium", "Austria", "Switzerland", "Spain",
@@ -198,7 +189,6 @@ The few remaining items are either missing a location or are from
 elsewhere (China, Israel, Libya, New Zealand, Turkey):
 
 ``` r
-
 table(country[is.na(ms$region)], useNA = "ifany")
 #> 
 #>  China Israel  Libya     NZ Turkey   <NA> 
@@ -209,7 +199,6 @@ We estimate a density for each region separately, again with the SJ
 bandwidth, for the items from 1500 on.
 
 ``` r
-
 m <- subset(ms, date_from_numeric >= 1500 & !is.na(region))
 by_region <- split(m$date_from_numeric, m$region)
 lengths(by_region)
@@ -222,7 +211,6 @@ sapply(dens, `[[`, "bw")
 ```
 
 ``` r
-
 cols <- c("Europe" = "blue", "N. America" = "red")
 ytop <- 1.3 * max(sapply(dens, function(d) max(d$y)))
 
@@ -255,17 +243,16 @@ This reproduces the paper’s figure closely, including its main point:
   1920, when graphical methods were popularized in textbooks and applied
   widely, and a large peak after 1950.
 
-The paper had $`n = 131`$ items for Europe and $`n = 76`$ for North
-America. The current database has more for both, but the shapes of the
-curves are essentially unchanged.
+The paper had $n = 131$ items for Europe and $n = 76$ for North America.
+The current database has more for both, but the shapes of the curves are
+essentially unchanged.
 
 Each curve here is a density, with area 1, so it shows *when* each
 region’s milestones occurred, not how many there were. To compare
-numbers, scale each density by its $`n`$, to give the expected number of
+numbers, scale each density by its $n$, to give the expected number of
 milestones per year:
 
 ``` r
-
 ytop <- 1.3 * max(mapply(function(d, n) max(d$y) * n, dens, lengths(by_region)))
 plot(NULL, xlim = range(m$date_from_numeric), ylim = c(0, ytop),
      xlab = "Year", ylab = "Milestones per year", main = "Milestones: Places of development")
@@ -302,7 +289,6 @@ so that items close in time can be seen.
 `vignettes/R/subject-aspect-dotplot.R` in the package sources.)
 
 ``` r
-
 # Dot plot of milestones over time, classified by subject and by aspect
 # Each milestone is a large, jittered, semi-transparent dot, coloured by the level of
 # subject (top panel) or aspect (bottom panel). Epoch boundaries are shown as in the

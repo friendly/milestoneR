@@ -1,5 +1,73 @@
 # Changelog
 
+## Version 0.4.2.9200 (development)
+
+- New
+  [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md):
+  milestones over time, for all milestones or by subject, aspect, region
+  or a grouping of your own, as ggplot2 plots, of six types: `"lines"`
+  (densities overlaid, as milestones per year), `"density"` (one density
+  per group, in rows), `"dots"` (every milestone, jittered), `"binned"`
+  (every milestone, stacked in bins), `"raincloud"` (density above
+  binned dots) and `"share"` (each group’s share over time, faded where
+  it rests on few milestones). Densities are scaled by count, as
+  densities, or to their own maximum (`scale`), with one bandwidth for
+  all groups by default. Several bandwidths can be compared in one plot
+  (`bw_by = c("group", "common")`, `bw = c(10, 30)`). The epochs are
+  marked, with their names along the top.
+
+- `plot_milestone(type = "dots", interactive = TRUE)`: an interactive
+  dot plot (ggiraph). Hovering over a dot shows the milestone’s date,
+  tag line, authors and location; clicking it shows the full entry in a
+  box under the plot (`details = TRUE`). Works in the RStudio viewer, a
+  browser, and HTML documents. ggiraph, htmltools and jsonlite are
+  suggested.
+
+- New
+  [`geom_epochs()`](https://friendly.github.io/milestoneR/reference/geom_epochs.md):
+  epoch boundaries and names, to add to any ggplot of years.
+
+- [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md),
+  and
+  [`search_milestones()`](https://friendly.github.io/milestoneR/reference/search_milestones.md),
+  [`search_keywords()`](https://friendly.github.io/milestoneR/reference/search_keywords.md)
+  and
+  [`search_authors()`](https://friendly.github.io/milestoneR/reference/search_authors.md)
+  with `output = "data"`, now return a data frame of class `milestones`
+  (still a tibble), with methods:
+  [`print()`](https://rdrr.io/r/base/print.html) lists the milestones
+  one line each (id, date, tag line),
+  [`summary()`](https://rdrr.io/r/base/summary.html) counts them by
+  epoch, subject, aspect and region, and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) calls
+  [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md).
+  The class stays when rows are subset. See
+  [`?milestones`](https://friendly.github.io/milestoneR/reference/milestones.md).
+
+- Data and densities for these plots (design in
+  `dev/plots/plot-milestone-design.md`):
+
+  - New
+    [`milestone_dates()`](https://friendly.github.io/milestoneR/reference/milestone_dates.md):
+    the dates of milestones, grouped by subject, aspect, region, a
+    column, a vector, or a named list of milestone ids, as the data for
+    plots over time.
+
+  - New
+    [`milestone_density()`](https://friendly.github.io/milestoneR/reference/milestone_density.md):
+    densities of those dates on a common grid of years, also as
+    milestones per year and as each group’s share. One bandwidth for all
+    groups by default (`bw_by = "common"`), or one for each group;
+    boundary correction at the ends of the range of years, with
+    [`ggdist::density_bounded()`](https://mjskay.github.io/ggdist/reference/density_bounded.html).
+
+  - New
+    [`milestone_region()`](https://friendly.github.io/milestoneR/reference/milestone_region.md):
+    Europe, N. America or Other, from a milestone’s location, as in
+    [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md).
+
+  - `ggdist` and `ggplot2` are now imported; `patchwork` is suggested.
+
 ## Version 0.4.2.9100 (development)
 
 Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted

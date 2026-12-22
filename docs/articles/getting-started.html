@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9100</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
                         <h4 data-toc-skip class="author">Michael
 Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-20</h4>
+            <h4 data-toc-skip class="date">2026-12-22</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>getting-started.Rmd</code></div>
@@ -149,17 +149,19 @@ tables:</p>
 <span><span class="va">ms</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">date_from</span>, <span class="va">tag</span>, <span class="va">location</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    mid date_from                          tag                  location</span></span>
-<span><span class="co">#&gt; 1    1     -6200            Oldest known map?   Museum at Konya, Turkey</span></span>
-<span><span class="co">#&gt; 2    2    550 BC               1st world map?                    Turkey</span></span>
-<span><span class="co">#&gt; 3    3    366 BC                1st route map                      &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 4    4      -240   Diameter of earth measured                     Libya</span></span>
-<span><span class="co">#&gt; 5    5    170 BC       Invention of parchment Pergamon, Bergama, Turkey</span></span>
-<span><span class="co">#&gt; 6    6      -134                   Star chart                    Turkey</span></span>
-<span><span class="co">#&gt; 7    7       105           Invention of paper                     China</span></span>
-<span><span class="co">#&gt; 8    8        90           Latitude/longitude                      &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 9    9       950 Diagram: planetary movements                    Europe</span></span>
-<span><span class="co">#&gt; 10  10      1280  Diagram: paired comparisons                     Spain</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 4</span></span></span>
+<span><span class="co">#&gt;      mid date_from tag                          location                 </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>     1 -6200     Oldest known map?            Museum at Konya, Turkey  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>     2 550 BC    1st world map?               Turkey                   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>     3 366 BC    1st route map                <span style="color: #BB0000;">NA</span>                       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>     4 -240      Diameter of earth measured   Libya                    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>     5 170 BC    Invention of parchment       Pergamon, Bergama, Turkey</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>     6 -134      Star chart                   Turkey                   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>     7 105       Invention of paper           China                    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>     8 90        Latitude/longitude           <span style="color: #BB0000;">NA</span>                       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>     9 950       Diagram: planetary movements Europe                   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>    10 1280      Diagram: paired comparisons  Spain</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="date-range-coverage">Date range coverage<a class="anchor" aria-label="anchor" href="#date-range-coverage"></a>
 </h3>
@@ -518,9 +520,11 @@ output).</p>
 <code class="sourceCode R"><span><span class="co"># Get keywords for a milestone</span></span>
 <span><span class="va">halley_kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_keywords.html">get_milestone_keywords</a></span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">halley_kw</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     mid kid     keyword</span></span>
-<span><span class="co">#&gt; 321  53  38 contour map</span></span>
-<span><span class="co">#&gt; 320  53 128    isogonic</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 3</span></span></span>
+<span><span class="co">#&gt;     mid   kid keyword    </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    53    38 contour map</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    53   128 isogonic</span></span>
 <span></span>
 <span><span class="co"># Get all keywords for Playfair's work</span></span>
 <span><span class="va">playfair_kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_keywords.html">get_milestone_keywords</a></span><span class="op">(</span><span class="va">playfair_ids</span><span class="op">)</span></span>
@@ -540,11 +544,13 @@ output).</p>
 <span><span class="va">halley_media</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">miid</span>, <span class="va">type</span>, <span class="va">title</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     miid  type                                                  title</span></span>
-<span><span class="co">#&gt; 566 1339  link        National maritime museum, Halley magnetic chart</span></span>
-<span><span class="co">#&gt; 567 1340 image                                    Halley isogonic map</span></span>
-<span><span class="co">#&gt; 568 1341  link                                       Halley biography</span></span>
-<span><span class="co">#&gt; 569 1342  link Geomagnetism: early concept of the North Magnetic Pole</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 3</span></span></span>
+<span><span class="co">#&gt;    miid type  title                                                 </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">1</span>339 link  National maritime museum, Halley magnetic chart       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">1</span>340 image Halley isogonic map                                   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>  <span style="text-decoration: underline;">1</span>341 link  Halley biography                                      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>  <span style="text-decoration: underline;">1</span>342 link  Geomagnetism: early concept of the North Magnetic Pole</span></span>
 <span></span>
 <span><span class="co"># Check how many milestones have media</span></span>
 <span><span class="va">all_media</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_media.html">get_milestone_media</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">mid</span><span class="op">)</span></span>
@@ -697,12 +703,14 @@ history of data visualization:</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">date_from</span>, <span class="va">tag</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     mid date_from                       tag</span></span>
-<span><span class="co">#&gt; 94   94      1819            Choropleth map</span></span>
-<span><span class="co">#&gt; 99   99      1826            Choropleth map</span></span>
-<span><span class="co">#&gt; 123 123      1851         Map with diagrams</span></span>
-<span><span class="co">#&gt; 124 124      1852           Graphics in law</span></span>
-<span><span class="co">#&gt; 127 127      1857 Standardization of graphs</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
+<span><span class="co">#&gt;     mid date_from tag                      </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    94 1819      Choropleth map           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    99 1826      Choropleth map           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>   123 1851      Map with diagrams        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>   124 1852      Graphics in law          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>   127 1857      Standardization of graphs</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="summary-statistics">Summary statistics<a class="anchor" aria-label="anchor" href="#summary-statistics"></a>

@@ -7,6 +7,14 @@ Functions to retrieve the main database tables
 - [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md)
   : Milestone data from the Milestones Project
 
+- [`print(`*`<milestones>`*`)`](https://friendly.github.io/milestoneR/reference/milestones.md)
+  [`summary(`*`<milestones>`*`)`](https://friendly.github.io/milestoneR/reference/milestones.md)
+  [`print(`*`<summary.milestones>`*`)`](https://friendly.github.io/milestoneR/reference/milestones.md)
+  [`plot(`*`<milestones>`*`)`](https://friendly.github.io/milestoneR/reference/milestones.md)
+  :
+
+  The `milestones` class: print, summarize and plot a set of milestones
+
 - [`authors()`](https://friendly.github.io/milestoneR/reference/authors.md)
   : Author data from the Milestones Project
 
@@ -84,6 +92,22 @@ Functions to retrieve related information for milestones
   : Extract Epoch Boundaries
 - [`get_epoch()`](https://friendly.github.io/milestoneR/reference/get_epoch.md)
   : Get Epoch for Given Year(s)
+
+## Milestones over time
+
+Plots of milestones over time, the dates and densities they show, and
+epochs
+
+- [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md)
+  : Plot milestones over time
+- [`geom_epochs()`](https://friendly.github.io/milestoneR/reference/geom_epochs.md)
+  : Epochs in a plot of years
+- [`milestone_dates()`](https://friendly.github.io/milestoneR/reference/milestone_dates.md)
+  : Dates of milestones, by group
+- [`milestone_density()`](https://friendly.github.io/milestoneR/reference/milestone_density.md)
+  : Densities of milestone dates over time
+- [`milestone_region()`](https://friendly.github.io/milestoneR/reference/milestone_region.md)
+  : Region of milestones
 
 ## Search Functions
 

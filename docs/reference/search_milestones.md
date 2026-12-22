@@ -52,7 +52,8 @@ Depends on `output`:
 - "print": Character vector of formatted milestones (invisibly), with
   formatted output printed to console
 
-- "data": Data frame of matching milestone rows
+- "data": Data frame of matching milestone rows, of class
+  [`milestones`](https://friendly.github.io/milestoneR/reference/milestones.md)
 
 ## Details
 

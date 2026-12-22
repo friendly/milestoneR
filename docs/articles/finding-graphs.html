@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9100</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
                         <h4 data-toc-skip class="author">Michael
 Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-20</h4>
+            <h4 data-toc-skip class="date">2026-12-22</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/finding-graphs.Rmd" class="external-link"><code>vignettes/finding-graphs.Rmd</code></a></small>
       <div class="d-none name"><code>finding-graphs.Rmd</code></div>
@@ -202,26 +202,30 @@ order:</p>
 <span><span class="va">ms</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/milestone.html">milestone</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">pie_ms</span> <span class="op">&lt;-</span> <span class="va">ms</span><span class="op">[</span><span class="va">ms</span><span class="op">$</span><span class="va">mid</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">pie</span>, <span class="op">]</span></span>
 <span><span class="va">pie_ms</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">pie_ms</span><span class="op">$</span><span class="va">date_from_numeric</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"date_from"</span>, <span class="st">"tag"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;     mid date_from              tag</span></span>
-<span><span class="co">#&gt; 89   89      1801        Pie chart</span></span>
-<span><span class="co">#&gt; 200 200      1926 Test of graphics</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 3</span></span></span>
+<span><span class="co">#&gt;     mid date_from tag             </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    89 1801      Pie chart       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>   200 1926      Test of graphics</span></span></code></pre></div>
 <p>To see which keywords exist, look at the <code><a href="../reference/keyword.html">keyword()</a></code>
 table, e.g. <code>grep("map", keyword()$name, value = TRUE)</code>.</p>
 <p>Many tags mark a “first”, written as “1st”. To list them all:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">firsts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/search_milestones.html">search_milestones</a></span><span class="op">(</span><span class="st">"^1st"</span>, fields <span class="op">=</span> <span class="st">"tag"</span>, output <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">firsts</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">firsts</span><span class="op">$</span><span class="va">date_from_numeric</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date_from"</span>, <span class="st">"tag"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    date_from                        tag</span></span>
-<span><span class="co">#&gt; 2     550 BC             1st world map?</span></span>
-<span><span class="co">#&gt; 3     366 BC              1st route map</span></span>
-<span><span class="co">#&gt; 24      1570           1st modern atlas</span></span>
-<span><span class="co">#&gt; 28      1603 1st world map with isogons</span></span>
-<span><span class="co">#&gt; 34      1623         1st adding machine</span></span>
-<span><span class="co">#&gt; 38      1644             1st data graph</span></span>
-<span><span class="co">#&gt; 41      1654     1st econometric survey</span></span>
-<span><span class="co">#&gt; 42      1657    1st text on probability</span></span>
-<span><span class="co">#&gt; 45      1666        1st complete census</span></span>
-<span><span class="co">#&gt; 49      1686            1st weather map</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 2</span></span></span>
+<span><span class="co">#&gt;    date_from tag                       </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 550 BC    1st world map?            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 366 BC    1st route map             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 1570      1st modern atlas          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 1603      1st world map with isogons</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 1623      1st adding machine        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 1644      1st data graph            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 1654      1st econometric survey    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 1657      1st text on probability   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 1666      1st complete census       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 1686      1st weather map</span></span></code></pre></div>
 <p>(Claims of a “first” are the best available evidence, not
 certainties; many are marked with a “?”.)</p>
 </div>
@@ -236,15 +240,17 @@ other words that contain it.</p>
 <code class="sourceCode R"><span><span class="va">dis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/search_milestones.html">search_milestones</a></span><span class="op">(</span><span class="st">"cholera|disease|epidemic|\\bplague|mortality"</span>,</span>
 <span>                         output <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span></span>
 <span><span class="va">dis</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">dis</span><span class="op">$</span><span class="va">date_from_numeric</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"date_from"</span>, <span class="st">"tag"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;     mid date_from                   tag</span></span>
-<span><span class="co">#&gt; 47   47      1671       Mortality table</span></span>
-<span><span class="co">#&gt; 51   51      1693  1st mortality tables</span></span>
-<span><span class="co">#&gt; 86   86      1798      1st disease maps</span></span>
-<span><span class="co">#&gt; 98   98      1825        Gompertz curve</span></span>
-<span><span class="co">#&gt; 101 101      1828      Mortality curves</span></span>
-<span><span class="co">#&gt; 126 126      1855    Dot map of disease</span></span>
-<span><span class="co">#&gt; 165 165      1884    Alignment diagrams</span></span>
-<span><span class="co">#&gt; 205 205      1929 Electroencephalograph</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 8 × 3</span></span></span>
+<span><span class="co">#&gt;     mid date_from tag                  </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    47 1671      Mortality table      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    51 1693      1st mortality tables </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    86 1798      1st disease maps     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    98 1825      Gompertz curve       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>   101 1828      Mortality curves     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>   126 1855      Dot map of disease   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span>   165 1884      Alignment diagrams   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span>   205 1929      Electroencephalograph</span></span></code></pre></div>
 <p>Check the results, in both directions:</p>
 <ul>
 <li>Some matches are only in passing. The electroencephalograph (1929)
@@ -268,26 +274,28 @@ example, milestones in France from 1820 to 1870:</p>
 <code class="sourceCode R"><span><span class="va">fr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">ms</span>, <span class="va">date_from_numeric</span> <span class="op">&gt;=</span> <span class="fl">1820</span> <span class="op">&amp;</span> <span class="va">date_from_numeric</span> <span class="op">&lt;</span> <span class="fl">1870</span> <span class="op">&amp;</span></span>
 <span>                 <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"France"</span>, <span class="va">location</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fr</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">fr</span><span class="op">$</span><span class="va">date_from_numeric</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"date_from"</span>, <span class="st">"tag"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;     mid date_from                          tag</span></span>
-<span><span class="co">#&gt; 96   96      1821                  Ogive curve</span></span>
-<span><span class="co">#&gt; 99   99      1826               Choropleth map</span></span>
-<span><span class="co">#&gt; 100 100      1827               1st photograph</span></span>
-<span><span class="co">#&gt; 102 102      1829            Polar-area charts</span></span>
-<span><span class="co">#&gt; 103 103      1829   Comparative choropleth map</span></span>
-<span><span class="co">#&gt; 105 105      1830    1st dot map of population</span></span>
-<span><span class="co">#&gt; 107 107      1833             Moral statistics</span></span>
-<span><span class="co">#&gt; 108 108      1833         Graphical rank lists</span></span>
-<span><span class="co">#&gt; 111 111      1836      Industry and population</span></span>
-<span><span class="co">#&gt; 112 112      1836 Mapping prostitutes in Paris</span></span>
-<span><span class="co">#&gt; 116 116      1839         Photographic process</span></span>
-<span><span class="co">#&gt; 117 117      1843      Contour map of 3D table</span></span>
-<span><span class="co">#&gt; 118 118      1843            Polar coordinates</span></span>
-<span><span class="co">#&gt; 120 120      1844            Tableau-graphique</span></span>
-<span><span class="co">#&gt; 121 121      1846             Logarithmic grid</span></span>
-<span><span class="co">#&gt; 123 123      1851            Map with diagrams</span></span>
-<span><span class="co">#&gt; 287 290      1854      Ordonnateur Statistique</span></span>
-<span><span class="co">#&gt; 133 133      1868         Diagrams in textbook</span></span>
-<span><span class="co">#&gt; 135 135      1869                     Flow map</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 19 × 3</span></span></span>
+<span><span class="co">#&gt;      mid date_from tag                         </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>    96 1821      Ogive curve                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>    99 1826      Choropleth map              </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>   100 1827      1st photograph              </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>   102 1829      Polar-area charts           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>   103 1829      Comparative choropleth map  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>   105 1830      1st dot map of population   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>   107 1833      Moral statistics            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>   108 1833      Graphical rank lists        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>   111 1836      Industry and population     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>   112 1836      Mapping prostitutes in Paris</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span>   116 1839      Photographic process        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span>   117 1843      Contour map of 3D table     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span>   118 1843      Polar coordinates           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span>   120 1844      Tableau-graphique           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span>   121 1846      Logarithmic grid            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span>   123 1851      Map with diagrams           </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span>   290 1854      Ordonnateur Statistique     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span>   133 1868      Diagrams in textbook        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">19</span>   135 1869      Flow map</span></span></code></pre></div>
 <p>The periods used in the history of data visualization (the “Golden
 Age”, and so on) are given by <code><a href="../reference/epochs.html">define_epochs()</a></code>; see
 <code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code>.</p>
@@ -302,17 +310,19 @@ them for one or more milestones:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">med</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_milestone_media.html">get_milestone_media</a></span><span class="op">(</span><span class="va">fn</span><span class="op">)</span></span>
 <span><span class="va">med</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"type"</span>, <span class="st">"title"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;      type                                             title</span></span>
-<span><span class="co">#&gt; 634 image                          re-creation of a coxcomb</span></span>
-<span><span class="co">#&gt; 635 image                               Nightingale coxcomb</span></span>
-<span><span class="co">#&gt; 636 image                              Nightingale portrait</span></span>
-<span><span class="co">#&gt; 637  link JSE article: A Dialogue with Florence Nightingale</span></span>
-<span><span class="co">#&gt; 638  link       Florence Nightingale's Statistical Diagrams</span></span>
-<span><span class="co">#&gt; 639  link          Florence Nightingale by I. Bernard Cohen</span></span>
-<span><span class="co">#&gt; 640 image         Coxcomb of Cholera deaths by William Farr</span></span>
-<span><span class="co">#&gt; 641 image          Coxcomb of London Plague by William Farr</span></span>
-<span><span class="co">#&gt; 642  link             Graphs by Andre-Michel Guerry in 1829</span></span>
-<span><span class="co">#&gt; 643 image                             William Farr portrait</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 2</span></span></span>
+<span><span class="co">#&gt;    type  title                                            </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> image re-creation of a coxcomb                         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> image Nightingale coxcomb                              </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> image Nightingale portrait                             </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> link  JSE article: A Dialogue with Florence Nightingale</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> link  Florence Nightingale's Statistical Diagrams      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> link  Florence Nightingale by I. Bernard Cohen         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> image Coxcomb of Cholera deaths by William Farr        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> image Coxcomb of London Plague by William Farr         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> link  Graphs by Andre-Michel Guerry in 1829            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> image William Farr portrait</span></span></code></pre></div>
 <p>The <code>url</code> field gives the address of each image or link.
 The images are on the datavis.ca server; the addresses are stored as
 <code>http://datavis.ca/...</code>, and it is best to use the secure
@@ -321,20 +331,15 @@ form, <code>https://www.datavis.ca/...</code>:</p>
 <code class="sourceCode R"><span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">med</span>, <span class="va">type</span> <span class="op">==</span> <span class="st">"image"</span><span class="op">)</span></span>
 <span><span class="va">img</span><span class="op">$</span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^http://datavis.ca/"</span>, <span class="st">"https://www.datavis.ca/"</span>, <span class="va">img</span><span class="op">$</span><span class="va">url</span><span class="op">)</span></span>
 <span><span class="va">img</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"title"</span>, <span class="st">"url"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;                                         title</span></span>
-<span><span class="co">#&gt; 634                  re-creation of a coxcomb</span></span>
-<span><span class="co">#&gt; 635                       Nightingale coxcomb</span></span>
-<span><span class="co">#&gt; 636                      Nightingale portrait</span></span>
-<span><span class="co">#&gt; 640 Coxcomb of Cholera deaths by William Farr</span></span>
-<span><span class="co">#&gt; 641  Coxcomb of London Plague by William Farr</span></span>
-<span><span class="co">#&gt; 643                     William Farr portrait</span></span>
-<span><span class="co">#&gt;                                                                                            url</span></span>
-<span><span class="co">#&gt; 634                         https://www.datavis.ca/milestones/uploads/images/icons/coxcomb.gif</span></span>
-<span><span class="co">#&gt; 635                              https://www.datavis.ca/milestones/uploads/images/coxcomb3.jpg</span></span>
-<span><span class="co">#&gt; 636                 https://www.datavis.ca/milestones/uploads/images/portraits/nightingale.jpg</span></span>
-<span><span class="co">#&gt; 640 https://www.datavis.ca/milestones/uploads/images/nightingale/coxcomb_cholera-mortality.jpg</span></span>
-<span><span class="co">#&gt; 641    https://www.datavis.ca/milestones/uploads/images/nightingale/coxcomb-plagues-london.jpg</span></span>
-<span><span class="co">#&gt; 643                 https://www.datavis.ca/milestones/uploads/images/portraits/WilliamFarr.jpg</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
+<span><span class="co">#&gt;   title                                     url                                 </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                               </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> re-creation of a coxcomb                  https://www.datavis.ca/milestones/u…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Nightingale coxcomb                       https://www.datavis.ca/milestones/u…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Nightingale portrait                      https://www.datavis.ca/milestones/u…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Coxcomb of Cholera deaths by William Farr https://www.datavis.ca/milestones/u…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Coxcomb of London Plague by William Farr  https://www.datavis.ca/milestones/u…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> William Farr portrait                     https://www.datavis.ca/milestones/u…</span></span></code></pre></div>
 <p>For example, here is the image titled “Nightingale coxcomb”:</p>
 <div class="float">
 <img src="https://www.datavis.ca/milestones/uploads/images/coxcomb3.jpg" style="width:60.0%" alt="Nightingale coxcomb"><div class="figcaption">Nightingale coxcomb</div>

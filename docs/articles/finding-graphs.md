@@ -14,17 +14,16 @@ to answer the same kinds of questions in R. It assumes only a little R;
 you can copy the code and change the search terms.
 
 ``` r
-
 library(milestoneR)
 ```
 
 ## The three search functions
 
-| Function | Searches | Example |
-|----|----|----|
+| Function                                                                                      | Searches                                                                                 | Example                        |
+|-----------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|--------------------------------|
 | [`search_milestones()`](https://friendly.github.io/milestoneR/reference/search_milestones.md) | the text of the milestones: by default the `description`, `tag` (short title) and `note` | `search_milestones("contour")` |
-| [`search_keywords()`](https://friendly.github.io/milestoneR/reference/search_keywords.md) | the keywords attached to each milestone | `search_keywords("pie chart")` |
-| [`search_authors()`](https://friendly.github.io/milestoneR/reference/search_authors.md) | the names of the people (or organizations) credited | `search_authors("Playfair")` |
+| [`search_keywords()`](https://friendly.github.io/milestoneR/reference/search_keywords.md)     | the keywords attached to each milestone                                                  | `search_keywords("pie chart")` |
+| [`search_authors()`](https://friendly.github.io/milestoneR/reference/search_authors.md)       | the names of the people (or organizations) credited                                      | `search_authors("Playfair")`   |
 
 Each returns the ids (`mid`) of the milestones it finds. Add
 `output = "print"` to see them in full, or `output = "data"` to get a
@@ -42,7 +41,6 @@ shows milestones in full, as plain text (the default), Markdown
 Suppose you are writing about Florence Nightingale.
 
 ``` r
-
 fn <- search_authors("Nightingale")
 fn
 #> [1] 129
@@ -84,7 +82,6 @@ gives the dates and places of birth and death, useful for a first
 mention or a caption:
 
 ``` r
-
 aut <- authors()
 print_author(subset(aut, lname == "Nightingale"))
 #> Florence Nightingale; born: Florence, Italy (1820-05-12); died: East Wellow, England
@@ -97,7 +94,6 @@ milestone may be tagged “pie chart” without using those words in its
 description.
 
 ``` r
-
 search_keywords("pie chart")
 #> [1] 200  89
 search_milestones("pie", fields = "tag")
@@ -109,14 +105,15 @@ Combine them with [`union()`](https://rdrr.io/r/base/sets.html), and
 look at the results in date order:
 
 ``` r
-
 pie <- union(search_keywords("pie chart"), search_milestones("pie", fields = "tag"))
 ms <- milestone()
 pie_ms <- ms[ms$mid %in% pie, ]
 pie_ms[order(pie_ms$date_from_numeric), c("mid", "date_from", "tag")]
-#>     mid date_from              tag
-#> 89   89      1801        Pie chart
-#> 200 200      1926 Test of graphics
+#> # A tibble: 2 × 3
+#>     mid date_from tag             
+#>   <dbl> <chr>     <chr>           
+#> 1    89 1801      Pie chart       
+#> 2   200 1926      Test of graphics
 ```
 
 To see which keywords exist, look at the
@@ -126,20 +123,21 @@ table, e.g. `grep("map", keyword()$name, value = TRUE)`.
 Many tags mark a “first”, written as “1st”. To list them all:
 
 ``` r
-
 firsts <- search_milestones("^1st", fields = "tag", output = "data")
 head(firsts[order(firsts$date_from_numeric), c("date_from", "tag")], 10)
-#>    date_from                        tag
-#> 2     550 BC             1st world map?
-#> 3     366 BC              1st route map
-#> 24      1570           1st modern atlas
-#> 28      1603 1st world map with isogons
-#> 34      1623         1st adding machine
-#> 38      1644             1st data graph
-#> 41      1654     1st econometric survey
-#> 42      1657    1st text on probability
-#> 45      1666        1st complete census
-#> 49      1686            1st weather map
+#> # A tibble: 10 × 2
+#>    date_from tag                       
+#>    <chr>     <chr>                     
+#>  1 550 BC    1st world map?            
+#>  2 366 BC    1st route map             
+#>  3 1570      1st modern atlas          
+#>  4 1603      1st world map with isogons
+#>  5 1623      1st adding machine        
+#>  6 1644      1st data graph            
+#>  7 1654      1st econometric survey    
+#>  8 1657      1st text on probability   
+#>  9 1666      1st complete census       
+#> 10 1686      1st weather map
 ```
 
 (Claims of a “first” are the best available evidence, not certainties;
@@ -152,19 +150,20 @@ used, separated by `|`. Use `\\b` to match the start of a word, so that,
 e.g., `"\\bplague"` does not match other words that contain it.
 
 ``` r
-
 dis <- search_milestones("cholera|disease|epidemic|\\bplague|mortality",
                          output = "data")
 dis[order(dis$date_from_numeric), c("mid", "date_from", "tag")]
-#>     mid date_from                   tag
-#> 47   47      1671       Mortality table
-#> 51   51      1693  1st mortality tables
-#> 86   86      1798      1st disease maps
-#> 98   98      1825        Gompertz curve
-#> 101 101      1828      Mortality curves
-#> 126 126      1855    Dot map of disease
-#> 165 165      1884    Alignment diagrams
-#> 205 205      1929 Electroencephalograph
+#> # A tibble: 8 × 3
+#>     mid date_from tag                  
+#>   <dbl> <chr>     <chr>                
+#> 1    47 1671      Mortality table      
+#> 2    51 1693      1st mortality tables 
+#> 3    86 1798      1st disease maps     
+#> 4    98 1825      Gompertz curve       
+#> 5   101 1828      Mortality curves     
+#> 6   126 1855      Dot map of disease   
+#> 7   165 1884      Alignment diagrams   
+#> 8   205 1929      Electroencephalograph
 ```
 
 Check the results, in both directions:
@@ -187,30 +186,31 @@ table by date (`date_from_numeric`) or by `location`. For example,
 milestones in France from 1820 to 1870:
 
 ``` r
-
 fr <- subset(ms, date_from_numeric >= 1820 & date_from_numeric < 1870 &
                  grepl("France", location))
 fr[order(fr$date_from_numeric), c("mid", "date_from", "tag")]
-#>     mid date_from                          tag
-#> 96   96      1821                  Ogive curve
-#> 99   99      1826               Choropleth map
-#> 100 100      1827               1st photograph
-#> 102 102      1829            Polar-area charts
-#> 103 103      1829   Comparative choropleth map
-#> 105 105      1830    1st dot map of population
-#> 107 107      1833             Moral statistics
-#> 108 108      1833         Graphical rank lists
-#> 111 111      1836      Industry and population
-#> 112 112      1836 Mapping prostitutes in Paris
-#> 116 116      1839         Photographic process
-#> 117 117      1843      Contour map of 3D table
-#> 118 118      1843            Polar coordinates
-#> 120 120      1844            Tableau-graphique
-#> 121 121      1846             Logarithmic grid
-#> 123 123      1851            Map with diagrams
-#> 287 290      1854      Ordonnateur Statistique
-#> 133 133      1868         Diagrams in textbook
-#> 135 135      1869                     Flow map
+#> # A tibble: 19 × 3
+#>      mid date_from tag                         
+#>    <dbl> <chr>     <chr>                       
+#>  1    96 1821      Ogive curve                 
+#>  2    99 1826      Choropleth map              
+#>  3   100 1827      1st photograph              
+#>  4   102 1829      Polar-area charts           
+#>  5   103 1829      Comparative choropleth map  
+#>  6   105 1830      1st dot map of population   
+#>  7   107 1833      Moral statistics            
+#>  8   108 1833      Graphical rank lists        
+#>  9   111 1836      Industry and population     
+#> 10   112 1836      Mapping prostitutes in Paris
+#> 11   116 1839      Photographic process        
+#> 12   117 1843      Contour map of 3D table     
+#> 13   118 1843      Polar coordinates           
+#> 14   120 1844      Tableau-graphique           
+#> 15   121 1846      Logarithmic grid            
+#> 16   123 1851      Map with diagrams           
+#> 17   290 1854      Ordonnateur Statistique     
+#> 18   133 1868      Diagrams in textbook        
+#> 19   135 1869      Flow map
 ```
 
 The periods used in the history of data visualization (the “Golden Age”,
@@ -227,20 +227,21 @@ Most milestones have images, and links to further information, in the
 gets them for one or more milestones:
 
 ``` r
-
 med <- get_milestone_media(fn)
 med[, c("type", "title")]
-#>      type                                             title
-#> 634 image                          re-creation of a coxcomb
-#> 635 image                               Nightingale coxcomb
-#> 636 image                              Nightingale portrait
-#> 637  link JSE article: A Dialogue with Florence Nightingale
-#> 638  link       Florence Nightingale's Statistical Diagrams
-#> 639  link          Florence Nightingale by I. Bernard Cohen
-#> 640 image         Coxcomb of Cholera deaths by William Farr
-#> 641 image          Coxcomb of London Plague by William Farr
-#> 642  link             Graphs by Andre-Michel Guerry in 1829
-#> 643 image                             William Farr portrait
+#> # A tibble: 10 × 2
+#>    type  title                                            
+#>    <chr> <chr>                                            
+#>  1 image re-creation of a coxcomb                         
+#>  2 image Nightingale coxcomb                              
+#>  3 image Nightingale portrait                             
+#>  4 link  JSE article: A Dialogue with Florence Nightingale
+#>  5 link  Florence Nightingale's Statistical Diagrams      
+#>  6 link  Florence Nightingale by I. Bernard Cohen         
+#>  7 image Coxcomb of Cholera deaths by William Farr        
+#>  8 image Coxcomb of London Plague by William Farr         
+#>  9 link  Graphs by Andre-Michel Guerry in 1829            
+#> 10 image William Farr portrait
 ```
 
 The `url` field gives the address of each image or link. The images are
@@ -249,24 +250,18 @@ on the datavis.ca server; the addresses are stored as
 `https://www.datavis.ca/...`:
 
 ``` r
-
 img <- subset(med, type == "image")
 img$url <- sub("^http://datavis.ca/", "https://www.datavis.ca/", img$url)
 img[, c("title", "url")]
-#>                                         title
-#> 634                  re-creation of a coxcomb
-#> 635                       Nightingale coxcomb
-#> 636                      Nightingale portrait
-#> 640 Coxcomb of Cholera deaths by William Farr
-#> 641  Coxcomb of London Plague by William Farr
-#> 643                     William Farr portrait
-#>                                                                                            url
-#> 634                         https://www.datavis.ca/milestones/uploads/images/icons/coxcomb.gif
-#> 635                              https://www.datavis.ca/milestones/uploads/images/coxcomb3.jpg
-#> 636                 https://www.datavis.ca/milestones/uploads/images/portraits/nightingale.jpg
-#> 640 https://www.datavis.ca/milestones/uploads/images/nightingale/coxcomb_cholera-mortality.jpg
-#> 641    https://www.datavis.ca/milestones/uploads/images/nightingale/coxcomb-plagues-london.jpg
-#> 643                 https://www.datavis.ca/milestones/uploads/images/portraits/WilliamFarr.jpg
+#> # A tibble: 6 × 2
+#>   title                                     url                                 
+#>   <chr>                                     <chr>                               
+#> 1 re-creation of a coxcomb                  https://www.datavis.ca/milestones/u…
+#> 2 Nightingale coxcomb                       https://www.datavis.ca/milestones/u…
+#> 3 Nightingale portrait                      https://www.datavis.ca/milestones/u…
+#> 4 Coxcomb of Cholera deaths by William Farr https://www.datavis.ca/milestones/u…
+#> 5 Coxcomb of London Plague by William Farr  https://www.datavis.ca/milestones/u…
+#> 6 William Farr portrait                     https://www.datavis.ca/milestones/u…
 ```
 
 For example, here is the image titled “Nightingale coxcomb”:
@@ -289,7 +284,6 @@ finds them, and
 formats them, as text or as BibTeX for a reference manager or LaTeX:
 
 ``` r
-
 refs <- get_milestone_references(fn)
 print_reference(refs)
 #> Nightingale, Florence. (1857). _Mortality of the British Army_. London: Harrison and Sons 
@@ -310,7 +304,6 @@ To cite the Milestones Project itself, cite Friendly et al. (2015) or
 Friendly (2005) (see the README), or this package:
 
 ``` r
-
 citation("milestoneR")
 ```
 
@@ -320,7 +313,6 @@ citation("milestoneR")
 into a document, or written to a file of notes for a set of milestones:
 
 ``` r
-
 notes <- capture.output(print_milestone(dis$mid[1:2], result = "md"))
 cat(head(notes, 12), sep = "\n")
 #> ## [1671] Mortality table
@@ -338,14 +330,12 @@ cat(head(notes, 12), sep = "\n")
 ```
 
 ``` r
-
 writeLines(capture.output(print_milestone(dis$mid, result = "md")), "disease-graphs.md")
 ```
 
 To keep the results as a table, e.g. for a spreadsheet:
 
 ``` r
-
 write.csv(dis[, c("mid", "date_from", "tag", "location", "description")],
           "disease-graphs.csv", row.names = FALSE)
 ```
@@ -355,15 +345,15 @@ write.csv(dis[, c("mid", "date_from", "tag", "location", "description")],
 The website’s search box had a query language. Here is how to do the
 same things in R.
 
-| On the website | In R |
-|----|----|
-| `Minard` | `search_milestones("Minard")` (text) or `search_authors("Minard")` (people) |
-| `map AND contour` | `intersect(search_milestones("map"), search_milestones("contour"))` |
-| `map OR chart` | `search_milestones("map|chart")` |
-| `map NOT weather` | `setdiff(search_milestones("map"), search_milestones("weather"))` |
-| `"flow map"` (a phrase) | `search_milestones("flow map")` |
-| `statist*` (wildcard) | `search_milestones("\\bstatist")` (any word starting with “statist”) |
-| Sort by date | `output = "data"`, then `res[order(res$date_from_numeric), ]` |
+| On the website          | In R                                                                        |
+|-------------------------|-----------------------------------------------------------------------------|
+| `Minard`                | `search_milestones("Minard")` (text) or `search_authors("Minard")` (people) |
+| `map AND contour`       | `intersect(search_milestones("map"), search_milestones("contour"))`         |
+| `map OR chart`          | `search_milestones("map|chart")`                                            |
+| `map NOT weather`       | `setdiff(search_milestones("map"), search_milestones("weather"))`           |
+| `"flow map"` (a phrase) | `search_milestones("flow map")`                                             |
+| `statist*` (wildcard)   | `search_milestones("\\bstatist")` (any word starting with “statist”)        |
+| Sort by date            | `output = "data"`, then `res[order(res$date_from_numeric), ]`               |
 
 Fuzzy matching (e.g. allowing for misspellings) is not available, but
 [`agrep()`](https://rdrr.io/r/base/agrep.html) in base R can do
