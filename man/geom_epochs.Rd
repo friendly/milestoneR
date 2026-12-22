@@ -70,6 +70,7 @@ ggplot(d, aes(x = year)) +
 \code{\link[=define_epochs]{define_epochs()}}, \code{\link[=plot_milestone]{plot_milestone()}}
 
 Other milestone plots:
+\code{\link[=author_dates]{author_dates()}},
 \code{\link[=milestone_dates]{milestone_dates()}},
 \code{\link[=milestone_density]{milestone_density()}},
 \code{\link[=milestone_region]{milestone_region()}},

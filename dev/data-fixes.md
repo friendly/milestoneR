@@ -16,11 +16,28 @@ of it, e.g. for a Cloudflare-hosted site).
 
 ## Open
 
+- [ ] (2026-12-22) Authors that are organizations (ASA, ASME, ISI, International
+  Statistical Congress, U.S. Bureau of the Census, OMB, Ministère de Travaux Publics,
+  Employees of New York City) have their founding years in `lived`, as if born. There is no
+  field to say which authors are organizations; `author_dates()` guesses from the name. A
+  field (e.g. `type: person | organization`) would be better. See `issues/MF-check.md`.
+- [ ] (2026-12-22) Other author problems found by `author_dates()`: see `issues/MF-check.md`,
+  "Authors".
 - [ ] 37 references are cited by no milestone (including `Pearson:1978`, Quetelet 1831,
   Dupin 1827, Stigler 1986, and a junk "Test, A (2008)", rid 591). Some may be lost
   links. Unresolved.
 
 ## Done
+
+- [x] (2026-12-22) Authors' lives (section 11 of `fix-data.R`, 35 cells), found while
+  designing `plot_author()`:
+  - Richard A. Becker (aid 26, S language) had the birth and death of Richard Becker the
+    German physicist (1887-1955, Hamburg, Bad Schwalbach); cleared.
+  - Schulze (aid 259) had lived "1687-1687" and died 1687-10-10; died 1744-10-10.
+  - Recorded as living, but died (year, and date where found, with sources in the script):
+    Rosling, Fienberg, Wilkinson, Chernoff, Inselberg, Keiding, Spence, Barabba, Carol
+    Newton. Spence's birthplace began with the word "Birthplace".
+  - Frère de Montizon (aid 94): "1788-" is 1790-1859 (BnF authority record).
 
 - [x] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
   which are not in `authors()`. Dropped authors, or missing rows? Mostly fixed

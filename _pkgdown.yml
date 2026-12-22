@@ -54,13 +54,14 @@ reference:
   - get_epoch
 
 - title: "Milestones over time"
-  desc: "Plots of milestones over time, the dates and densities they show, and epochs"
+  desc: "Plots of milestones over time, the dates and densities they show, epochs, and the lives of authors"
   contents:
   - plot_milestone
   - geom_epochs
   - milestone_dates
   - milestone_density
   - milestone_region
+  - author_dates
 
 - title: "Search Functions"
   desc: "Functions for searching and filtering milestones"

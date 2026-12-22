@@ -556,6 +556,76 @@ text_fixes10 <- list(
 d <- apply_text_fixes(d, text_fixes10, "10. lost accents")
 
 
+# 11. Author lives: wrong person, wrong dates, deaths not recorded ----------------------
+# Found 2026-12-22 while designing plot_author() (lifespans from `lived`, and authors'
+# ages at their milestones). Sources in the notes. Same form as section 5: each row sets
+# `field` of author `id` from `old` to `new`, only if it still has the old value.
+#
+# 11a. Richard A. Becker (aid 26), of Bell Labs and the S language (milestones 1978, 1987),
+#      had the dates and places of Richard Becker the German physicist (born Hamburg
+#      1887-12-03, died Bad Schwalbach 1955). His own dates are not known: cleared.
+# 11b. Johann Heinrich Schulze (aid 259): died 1744-10-10, not 1687 (lived "1687-1687").
+# 11c. Authors recorded as living who have died; and Frere de Montizon, whose dates
+#      the BnF gives as 1790-1859.
+
+cell_fixes11 <- read.csv(text = r"-(
+table,id,field,old,new,note
+author,26,lived,1887-1955,NA,11a: Becker: dates of Richard Becker the physicist
+author,26,birthdate,1887-12-03,NA,11a: (same)
+author,26,birthplace,"Hamburg, Germany",NA,11a: (same)
+author,26,birthlat,53.5510846,NA,11a: (same)
+author,26,birthlong,9.9936818,NA,11a: (same)
+author,26,deathplace,"Bad Schwalbach, Germany",NA,11a: (same)
+author,26,deathlat,50.1416283,NA,11a: (same)
+author,26,deathlong,8.0674608,NA,11a: (same)
+author,259,lived,1687-1687,1687-1744,11b: Schulze died 10 Oct 1744 in Halle (Wikipedia; Encyclopedia.com)
+author,259,deathdate,1687-10-10,1744-10-10,11b: (same)
+author,322,lived,1948-,1948-2017,11c: Rosling: born 27 Jul 1948; died 7 Feb 2017 (Gapminder; Karolinska Institutet)
+author,322,birthdate,NA,1948-07-27,11c: (same)
+author,322,deathdate,NA,2017-02-07,11c: (same)
+author,85,lived,1942-,1942-2016,11c: Fienberg: born 27 Nov 1942; died 14 Dec 2016 (Carnegie Mellon obituary)
+author,85,birthdate,NA,1942-11-27,11c: (same)
+author,85,deathdate,NA,2016-12-14,11c: (same)
+author,304,lived,1944-,1944-2021,11c: Wilkinson: died 10 Dec 2021 (FlowingData; ASA Amstat News Feb 2022)
+author,304,deathdate,NA,2021-12-10,11c: (same)
+author,53,lived,1923-,1923-2026,11c: Chernoff: died 6 Jul 2026 (Harvard and Stanford statistics departments)
+author,53,deathdate,NA,2026-07-06,11c: (same)
+author,154,lived,1936-,1936-2019,11c: Inselberg: born 22 Oct 1936; died 30 Dec 2019 (Univ. of Illinois Aerospace Engineering tribute; Wikipedia)
+author,154,birthdate,NA,1936-10-22,11c: (same)
+author,154,deathdate,NA,2019-12-30,11c: (same)
+author,160,lived,1944-,1944-2022,11c: Keiding: born 14 May 1944; died 3 Mar 2022 (ISI in memoriam; JRSS A 185:1456)
+author,160,birthdate,NA,1944-05-14,11c: (same)
+author,160,deathdate,NA,2022-03-03,11c: (same)
+author,324,lived,1933-,1933-2024,11c: Spence: died 20 Sep 2024 (Imperial College obituary)
+author,324,deathdate,NA,2024-09-20,11c: (same)
+author,324,birthplace,"Birthplace Hull, Yorkshire, England","Hull, Yorkshire, England",11c: (same); 'Birthplace' was part of the value
+author,21,lived,1934-,1934-2026,11c: Barabba: died 21 Sep 2026 (Legacy.com obituary; Census Bureau director's blog)
+author,21,deathdate,NA,2026-09-21,11c: (same)
+author,219,lived,1925-,1925-2014,11c: Carol M. Newton: 1925-2014 (UC Academic Senate in memoriam); day not known
+author,94,lived,1788-,1790-1859,11c: Frere de Montizon: born Paris 8 Jan 1790; died Paris 28 Feb 1859 (BnF authority record)
+author,94,birthdate,NA,1790-01-08,11c: (same)
+author,94,deathdate,NA,1859-02-28,11c: (same)
+)-", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
+   colClasses = "character")
+
+for (i in seq_len(nrow(cell_fixes11))) {
+  f <- cell_fixes11[i, ]
+  tab <- f$table
+  row <- which(d[[tab]][[1]] == as.numeric(f$id))
+  stopifnot(length(row) == 1, f$field %in% names(d[[tab]]))
+  x <- d[[tab]][[f$field]]
+  cur <- as.character(x[row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
+  x[row] <- if (inherits(x, "Date")) as.Date(f$new)
+            else if (is.numeric(x)) as.numeric(f$new)
+            else f$new
+  d[[tab]][[f$field]] <- x
+  log_fix("11. author lives", paste0(tab, "$", f$field), 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

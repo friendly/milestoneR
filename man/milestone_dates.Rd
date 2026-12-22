@@ -72,6 +72,7 @@ tapply(d$year, d$group, median)
 \code{\link[=define_epochs]{define_epochs()}} for the epochs of the history of data visualization.
 
 Other milestone plots:
+\code{\link[=author_dates]{author_dates()}},
 \code{\link[=geom_epochs]{geom_epochs()}},
 \code{\link[=milestone_density]{milestone_density()}},
 \code{\link[=milestone_region]{milestone_region()}},

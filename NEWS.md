@@ -39,6 +39,12 @@
   * New `milestone_region()`: Europe, N. America or Other, from a milestone's location, as
     in `vignette("visualizing-milestones")`.
     
+  * New `author_dates()`: the lives of milestone authors, one row per author: years of
+    birth and death (from `lived`, including years BC), lifespan, whether still living, the
+    dates of their milestones, and a group (country or region of birth, or the subject or
+    aspect of their milestones). Organizations, whose `lived` gives when they were
+    founded, are left out by default. It is the data for a coming `plot_author()`.
+    
   * `ggdist` and `ggplot2` are now imported; `patchwork` is suggested.
 
 ## Version 0.4.2.9100 (development)
@@ -159,6 +165,16 @@ apply equally to the database behind the Milestones website.
 * Accents restored where a LaTeX backslash had been lost: Léon Lalanne (was "L'eon") as
   the author of two references, "Répartition" and "où" in a title by de Martonne, the
   journal *Annales de Géographie*, and "Découverte" in a media title.
+
+* Authors' lives, checked while preparing plots of lifespans:
+  Richard A. Becker, of Bell Labs and the S language, had the dates and places of birth and
+  death of Richard Becker the German physicist (1887-1955); these are removed. Johann
+  Heinrich Schulze died in 1744, not in 1687, the year he was born. Ten authors recorded as
+  living have died, and their years (and dates, where known) are added: Hans Rosling
+  (2017), Stephen Fienberg (2016), Leland Wilkinson (2021), Herman Chernoff (2026), Alfred
+  Inselberg (2019), Niels Keiding (2022), Robert Spence (2024), Vincent Barabba (2026) and
+  Carol Newton (2014); and Armand Joseph Frère de Montizon, recorded as "1788-", lived
+  1790-1859 (BnF).
 
 ## Version 0.4.2
 

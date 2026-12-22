@@ -62,6 +62,39 @@ table), then `source("data-raw/export-yaml.R")` and run the tests; see `dev/data
 - [ ] **Images without a source**: none of the 449 images has `source:` (where it comes
   from, rights). See `help-wanted.md`, rights.
 
+## Authors
+
+Found by `author_dates()` (2026-12-22), while preparing `plot_author()`. The easy ones and
+those that could be looked up are fixed (`fix-data.R` section 11; `dev/data-fixes.md`).
+
+- [ ] **1736Bernoulli (mid 60), polar coordinates**: the authors are Jacob Bernoulli
+  (1655-1705) and Gregorio Fontana (1735-1803), who was a baby in 1736; Bernoulli was dead.
+  The description is muddled too. Who should the authors be, and is 1736 the right date
+  (Bernoulli's work on polar coordinates is from 1691; Newton's from the 1670s, published
+  1736)?
+- [ ] **Organizations as authors**: ASA (1839-), ASME (1880-), ISI (1885-), International
+  Statistical Congress (1853-1876), U.S. Bureau of the Census (1903-), OMB (1970-),
+  Ministère de Travaux Publics (1830-1870), Employees of New York City. Their `lived` is
+  when they were founded. Add a field to the author table (`type: person | organization`)?
+  `author_dates()` now guesses from the name. Also: ISI (founded 1885) is credited with
+  "1853ISI" (mid 125), and the Bureau of the Census (1903) with "1872USCensus" (mid 139);
+  should those be the International Statistical Congress and the Census Office?
+- [ ] **Still living?** Recorded as living (`lived` like "1945-"); no obituary found for
+  these, but please check those you know: Hartigan, Wegman, Mihalisin, Ramana Rao (also,
+  "1963-" may be a guess), Monmonier, Tierney, Tufte, Wainer, Shneiderman, Buja, Cook,
+  Freeth, Wickham, Friendly.
+- [ ] **No years at all** (42 people): e.g. Andrews, Asimov, Card, Chambers, Cleveland,
+  Costelloe, Croxton, Fowlkes, J. H. Friedman, Furnas, Haskell, Hurley, Karsten, Kleiner,
+  McDonald, Stigler, P. Tukey, Unwin, Wills, and now Richard A. Becker. These can't appear in
+  plots of lifespans. Birth years for the living would be enough (and only if they are
+  public).
+- [ ] **Vague years**: Buxton and Carla-Boniface ("1700s"), Cubberly and Fontaine ("1900s"),
+  Serjev ("1800s"), Krzywinski ("1971", born?). Fourcroy "1766-c.1810" and H. P. Friedman
+  "c. 1930-2010" are read as 1766-1810 and 1930-2010.
+- [ ] **Posthumous milestones**: Bayes (died 1761; "1763" is the posthumous essay) and
+  Lambert's 1779 work (he died 1777) are fine as dated, but a plot of authors' ages will
+  show them past their deaths. Keep as is (and mark them in the plot)?
+
 ## Missing information
 
 `milestone_record()` flags these; filling them in needs sources.

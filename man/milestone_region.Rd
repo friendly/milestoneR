@@ -37,6 +37,7 @@ case study in statistical historiography. In C. Weihs and W. Gaul (eds.),
 }
 \seealso{
 Other milestone plots:
+\code{\link[=author_dates]{author_dates()}},
 \code{\link[=geom_epochs]{geom_epochs()}},
 \code{\link[=milestone_dates]{milestone_dates()}},
 \code{\link[=milestone_density]{milestone_density()}},
