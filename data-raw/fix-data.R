@@ -567,6 +567,8 @@ d <- apply_text_fixes(d, text_fixes10, "10. lost accents")
 # 11b. Johann Heinrich Schulze (aid 259): died 1744-10-10, not 1687 (lived "1687-1687").
 # 11c. Authors recorded as living who have died; and Frere de Montizon, whose dates
 #      the BnF gives as 1790-1859.
+# 11d. Found by plot_author(type = "age"): Fourcroy was 16 at his 1782 milestone, as the
+#      wrong Fourcroy. And smaller things: an accent; Vienna in Italy.
 
 cell_fixes11 <- read.csv(text = r"-(
 table,id,field,old,new,note
@@ -605,6 +607,19 @@ author,219,lived,1925-,1925-2014,11c: Carol M. Newton: 1925-2014 (UC Academic Se
 author,94,lived,1788-,1790-1859,11c: Frere de Montizon: born Paris 8 Jan 1790; died Paris 28 Feb 1859 (BnF authority record)
 author,94,birthdate,NA,1790-01-08,11c: (same)
 author,94,deathdate,NA,1859-02-28,11c: (same)
+author,94,lname,Frere de Montizon,Frère de Montizon,11d: accent (BnF)
+author,94,lnames,Frere de Montizon,Frère de Montizon,11d: (same)
+author,91,givennames,Charles de,Charles-René de,11d: Fourcroy: the 1782 table is by Charles-René de Fourcroy (1715-1791) (Dainville 1958; Wikipedia)
+author,91,lived,1766-c.1810,1715-1791,11d: (same); 1766 was Charles Louis de Fourcroy
+author,91,birthdate,NA,1715-01-19,11d: (same)
+author,91,deathdate,NA,1791-01-12,11d: (same)
+author,91,birthplace,France,"Paris, France",11d: (same)
+author,91,birthlat,46.227638,48.856614,11d: (same)
+author,91,birthlong,2.213749,2.3522219,11d: (same)
+author,91,note,Death year some time after 1810,NA,11d: (same)
+author,294,birthplace,"Vienna, Italy","Vienna, Austria",11d: Von Foerster: born in Vienna (Wikipedia)
+author,294,birthlat,43.777227,48.2081743,11d: (same)
+author,294,birthlong,7.348692,16.3738189,11d: (same)
 )-", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
    colClasses = "character")
 

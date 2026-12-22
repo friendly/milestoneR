@@ -64,6 +64,8 @@ while cleaning the data: [`MF-check.md`](MF-check.md).
 - [x] Author plots (2026-12-22): `author_dates()` and `plot_author()`, types "lifespans"
   (chart of biography, packed rows), "distribution" (age at death) and "age" (age at
   milestones). Data problems found: `issues/MF-check.md`, "Authors".
+- [ ] Selecting milestones and authors by attribute (subject, aspect, epoch, place, author),
+  across the link tables: design notes and decisions for MF in `dev/filter-design.md`.
 - [ ] `plot_author()` to do: interactive lifespans (hover for name, dates and milestones);
   a person/organization field in the author table (now guessed from the name); add a
   section on authors to the Details Matter article?

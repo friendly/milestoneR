@@ -37,7 +37,12 @@ of it, e.g. for a Cloudflare-hosted site).
   - Recorded as living, but died (year, and date where found, with sources in the script):
     Rosling, Fienberg, Wilkinson, Chernoff, Inselberg, Keiding, Spence, Barabba, Carol
     Newton. Spence's birthplace began with the word "Birthplace".
-  - Frère de Montizon (aid 94): "1788-" is 1790-1859 (BnF authority record).
+  - Frère de Montizon (aid 94): "1788-" is 1790-1859 (BnF authority record); and "Frere"
+    lost its accent.
+  - Found by `plot_author(type = "age")` (11d): Fourcroy (aid 91) was 16 at his 1782 table,
+    as the wrong man ("1766-c.1810", Charles Louis); the table is by Charles-René de
+    Fourcroy, 1715-1791. Von Foerster was born in "Vienna, Italy" (now Austria, and its
+    latitude and longitude).
 
 - [x] `milestone2author` links 16 rows to `aid` 1 (15 milestones) and `aid` 45 (mid 237),
   which are not in `authors()`. Dropped authors, or missing rows? Mostly fixed

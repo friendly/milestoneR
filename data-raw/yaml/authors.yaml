@@ -717,14 +717,16 @@
     place: Milan, Italy
     lat: 45.4654542
     long: 9.186516
-- name: Fourcroy, Charles de
+- name: Fourcroy, Charles-René de
   id: 91
-  lived: 1766-c.1810
+  lived: 1715-1791
   born:
-    place: France
-    lat: 46.227638
-    long: 2.213749
-  note: Death year some time after 1810
+    date: 1715-01-19
+    place: Paris, France
+    lat: 48.856614
+    long: 2.3522219
+  died:
+    date: 1791-01-12
 - name: Fourier, Jean Baptiste Joseph
   id: 92
   lived: 1768-1830
@@ -740,7 +742,7 @@
     long: 2.3522219
 - name: Fowlkes, E. B.
   id: 93
-- name: Frere de Montizon, Armand Joseph
+- name: Frère de Montizon, Armand Joseph
   id: 94
   lived: 1790-1859
   born:
@@ -2167,9 +2169,9 @@
   id: 294
   lived: 1911-2002
   born:
-    place: Vienna, Italy
-    lat: 43.777227
-    long: 7.348692
+    place: Vienna, Austria
+    lat: 48.2081743
+    long: 16.3738189
   died:
     date: 2002-10-02
     place: Pescadero, California, USA

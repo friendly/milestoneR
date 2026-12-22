@@ -72,6 +72,10 @@ those that could be looked up are fixed (`fix-data.R` section 11; `dev/data-fixe
   The description is muddled too. Who should the authors be, and is 1736 the right date
   (Bernoulli's work on polar coordinates is from 1691; Newton's from the 1670s, published
   1736)?
+- [ ] **1930vonFoerster (mid 206), timeline on a log scale**: Heinz von Foerster was born in
+  1911, so this has him at 19. No reference is given. The table of historical events on
+  logarithmic paper may be later (his doomsday paper with Mora and Amiot is from 1960).
+  What is the date and the source?
 - [ ] **Organizations as authors**: ASA (1839-), ASME (1880-), ISI (1885-), International
   Statistical Congress (1853-1876), U.S. Bureau of the Census (1903-), OMB (1970-),
   Ministère de Travaux Publics (1830-1870), Employees of New York City. Their `lived` is
