@@ -17,7 +17,8 @@
   viewer, a browser, and HTML documents. ggiraph, htmltools and jsonlite are suggested.
 
 * New `geom_epochs()`: epoch boundaries and names, to add to any ggplot of years. The names
-  of narrow epochs are drawn smaller so that they don't run together (`panel_width`).
+  of narrow epochs are drawn smaller so that they don't run together (`panel_width`, also
+  an argument of `plot_milestone()`).
 
 * `milestone()`, and `search_milestones()`, `search_keywords()` and `search_authors()` with
   `output = "data"`, now return a data frame of class `milestones` (still a tibble), with

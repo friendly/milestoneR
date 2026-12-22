@@ -18,6 +18,7 @@ plot_milestone(
   fade = 5,
   epochs = define_epochs(),
   epoch_labels = TRUE,
+  panel_width = 150,
   rug = TRUE,
   colors = NULL,
   title = NULL,
@@ -56,6 +57,11 @@ number falls towards 0, and a caption says what it means. \code{0} or \code{NULL
 \item{epochs}{The epochs to mark, as from \code{\link[=define_epochs]{define_epochs()}}; \code{NULL} for none.}
 
 \item{epoch_labels}{Show the names of the epochs along the top?}
+
+\item{panel_width}{The width of the plot's panel, in mm, that the epoch names are
+fitted to: names too wide for their epoch are drawn smaller; see \code{\link[=geom_epochs]{geom_epochs()}}. The
+default suits a figure about 7 inches wide; use e.g. 220 for 10 inches, or \code{Inf} to
+draw all names at full size.}
 
 \item{rug}{Show the dates of the milestones as a rug (types \code{"lines"}, \code{"density"} and
 \code{"share"})?}

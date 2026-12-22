@@ -127,6 +127,10 @@ Decided by MF, 2026-12-22:
 * **No `autoplot()`/`plot()` method yet.** A class for `milestone()`'s result is a separate
   topic.
 * (In practice scales was not needed: ggplot2 and ggdist only.)
+* **Epoch name sizes:** `geom_epochs()` shrinks names too wide for their epoch, fitted to
+  `panel_width` (150 mm), which `plot_milestone()` passes on. Sizes are fixed when the plot
+  is made, not when it is drawn, so they suit only one figure width. MF (2026-12-22): this
+  may need more thinking (e.g. measure the panel at draw time with a custom grob).
 
 ## Phases
 

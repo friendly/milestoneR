@@ -192,3 +192,13 @@ test_that("geom_epochs(): names too wide for narrow epochs are drawn smaller", {
                                       min_size = 1)
   expect_equal(fit, c(2, 3))  # (5 - 1) / (0.5 * 4) = 2; "x" fits at full size
 })
+
+test_that("plot_milestone(): panel_width is passed to geom_epochs()", {
+  text_size <- function(p)
+    Filter(function(l) inherits(l$geom, "GeomText"), p$layers)[[1]]$aes_params$size
+  expect_true(any(text_size(plot_milestone()) < 3.2))
+  expect_equal(text_size(plot_milestone(panel_width = Inf)), rep(3.2, 8))
+  expect_equal(text_size(plot_milestone(panel_width = 220)),
+               geom_epochs(xlim = c(1500, max(milestone_dates()$year)),
+                           panel_width = 220)[[2]]$aes_params$size)
+})

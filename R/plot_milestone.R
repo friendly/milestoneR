@@ -74,6 +74,10 @@
 #'   number falls towards 0, and a caption says what it means. `0` or `NULL` for none.
 #' @param epochs The epochs to mark, as from [define_epochs()]; `NULL` for none.
 #' @param epoch_labels Show the names of the epochs along the top?
+#' @param panel_width The width of the plot's panel, in mm, that the epoch names are
+#'   fitted to: names too wide for their epoch are drawn smaller; see [geom_epochs()]. The
+#'   default suits a figure about 7 inches wide; use e.g. 220 for 10 inches, or `Inf` to
+#'   draw all names at full size.
 #' @param rug Show the dates of the milestones as a rug (types `"lines"`, `"density"` and
 #'   `"share"`)?
 #' @param colors Colours for the groups: a vector, named by group or in the order of the
@@ -142,7 +146,8 @@ plot_milestone <- function(x = milestone(), by = NULL,
                            bw = "SJ", bw_by = "common", adjust = 1,
                            scale = c("count", "density", "max"), binwidth = NULL,
                            fade = 5,
-                           epochs = define_epochs(), epoch_labels = TRUE, rug = TRUE,
+                           epochs = define_epochs(), epoch_labels = TRUE,
+                           panel_width = 150, rug = TRUE,
                            colors = NULL, title = NULL, seed = 1,
                            interactive = FALSE, details = TRUE) {
   type <- match.arg(type)
@@ -186,7 +191,8 @@ plot_milestone <- function(x = milestone(), by = NULL,
 
   p <- ggplot2::ggplot()
   if (!is.null(epochs))
-    p <- p + geom_epochs(epochs, labels = epoch_labels, xlim = xlim)
+    p <- p + geom_epochs(epochs, labels = epoch_labels, xlim = xlim,
+                         panel_width = panel_width)
 
   p <- p + switch(type,
     lines     = .layers_lines(d, dens, cols, legend_labels, scale, rug),
