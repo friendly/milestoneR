@@ -27,11 +27,6 @@ while cleaning the data: [`MF-check.md`](MF-check.md).
     (chunk `media-show`): drop it or use another source.
   - Data: `mediaitem()$url` and the YAML `file:`/`url:` values, and so the links that
     `print_milestone()` prints. Not a CRAN issue, but they need the same paths to be served.
-- [ ] **Publishing the data to the new site** (Derek, Part 2): how corrections here reach
-  the Cloudflare site. Proposal: a "Publish site data" pull request from here to
-  `friendly/milestones` when MF chooses, not a rebuild on every push to master. Plan and
-  MF's decisions in [`site-publishing.md`](site-publishing.md); sent to Derek 2026-12-22
-  (with the branch and where the period and page text lives left to him). Awaiting his reply.
 - [ ] Interactive timeline to replace SIMILE: prototype on the `timeline` branch
   (`view_timeline()`), parked for now. Notes,
   and what to settle before merging: `dev/interactive-timeline.md` (also on `master`).

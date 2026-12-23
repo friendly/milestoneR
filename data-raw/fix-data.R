@@ -642,7 +642,7 @@ for (i in seq_len(nrow(cell_fixes11))) {
 
 
 # 12. A lost accent, words run together, a note cut off ------------------------------
-# Found 2026-12-22 while checking the YAML for the note to Derek. The note of 1846Lalanne
+# Found 2026-12-22 while checking the YAML. The note of 1846Lalanne
 # was cut off at a LaTeX accent, "Tourn{\`e}s", like Minard's title in section 8; it cites
 # Tournes:2000, a reference of the milestone, whose author is Dominique Tournès (grave
 # accent, not acute).
