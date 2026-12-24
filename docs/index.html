@@ -72,7 +72,7 @@
 </h1>
 </div>
 <!-- explicit version number now dynamic -->
-<p>Version 0.4.2.9100; documentation built for <code>pkgdown</code> 2026-12-20</p>
+<p>Version 0.4.2.9200; documentation built for <code>pkgdown</code> 2026-12-24</p>
 <div class="section level2">
 <h2 id="an-r-companion-to-milestones-in-the-history-of-data-visualization-and-thematic-cartography">An R Companion to Milestones in the History of Data Visualization and Thematic Cartography<a class="anchor" aria-label="anchor" href="#an-r-companion-to-milestones-in-the-history-of-data-visualization-and-thematic-cartography"></a>
 </h2>
@@ -80,9 +80,23 @@
 <p>The project began as the <a href="https://www.datavis.ca/milestones/" class="external-link">Milestones website</a>, which is offline while it moves to a new home. It is described in <a href="https://friendly.github.io/papers/MilestonesProject.pdf" class="external-link">Friendly et al. (2015)</a>; earlier papers are Friendly (2005, 2008a).</p>
 <p>The package has two main goals:</p>
 <ul>
-<li><p>To make the Milestones database, with its source images, external links and references, available in R and useful for further research.</p></li>
-<li><p>To explore ways to analyze and visualize this history, for example with categories for milestones events (<code>subject</code>, <code>aspect</code>) and various kinds of timelines. This part is a work in progress. <a href="https://github.com/friendly/milestoneR/issues" class="external-link">Suggestions, comments and issues</a> are welcome!</p></li>
+<li><p>To make the Milestones database, with its source images, external links and references, available in R and useful for further research. If you are a graphically-minded statistician, graphic designer or developer, you might want to find earlier antecedents of a new graphic method. Indeed, the very idea of the <em>Milestones Project</em> arose when I was working on mosaic displays (<a href="https://doi.org/10.1080/01621459.1994.10476460" class="external-link">Friendly, 1994</a>), and I was surprised to learn that one essential idea— frequency in a cross-classified table could be displayed as the area of nested rectangles— had been illustrated back in the late 1800s (<a href="https://doi.org/10.1198/106186002317375631" class="external-link">Friendly, 2002</a>).</p></li>
+<li>
+<p>To explore ways to analyze and visualize this history, for example with categories for milestones events (<code>subject</code>, <code>aspect</code>) and various kinds of timelines.</p>
+<ul>
+<li>
+<a href="https://friendly.github.io/milestoneR/articles/visualizing-milestones.html">Visualizing Milestones</a> treats the history of data visualization as data, with density plots of milestones over time and by subject and aspect.</li>
+<li>
+<a href="https://friendly.github.io/milestoneR/articles/details-matter.html">Visualizing History: Details Matter</a> shows how the details of a plot (dots or densities, bandwidth, scaling, epochs) change what it says, and what plots of the authors’ lives reveal.</li>
+<li>
+<a href="https://friendly.github.io/milestoneR/articles/exploring-interactivity.html">Exploring Interactivity</a> gives a first look at an interactive plot of the milestones.</li>
 </ul>
+</li>
+</ul>
+<p>This part is a work in progress. <a href="https://github.com/friendly/milestoneR/issues" class="external-link">Suggestions, comments and issues</a> are welcome!</p>
+<div class="section level3">
+<h3 id="not-included-here">Not included here<a class="anchor" aria-label="anchor" href="#not-included-here"></a>
+</h3>
 <p>No attempt is made here to replicate the interactive features of the Milestones website. When it is back online, these include:</p>
 <ul>
 <li>overview pages for time periods, such as <a href="https://www.datavis.ca/milestones/index.php?group=1700s" class="external-link">“1700-1799: New graphic forms”</a>, <a href="https://www.datavis.ca/milestones/index.php?group=1850%2B" class="external-link">“1850-1899: Golden Age of data graphics”</a>, or <a href="https://www.datavis.ca/milestones/index.php?group=1900%2B" class="external-link">“1900-1949: Modern Dark Ages”</a>
@@ -93,6 +107,7 @@
 <li><a href="https://www.datavis.ca/milestones/index.php?page=related" class="external-link">Related resources</a></li>
 <li>A search of the milestones, e.g. for <a href="https://www.datavis.ca/milestones/index.php?query=Playfair" class="external-link">Playfair</a> (see <code><a href="articles/finding-graphs.html">vignette("finding-graphs")</a></code> for how to do this in R)</li>
 </ul>
+</div>
 <div class="section level3">
 <h3 id="dev-note">Dev Note<a class="anchor" aria-label="anchor" href="#dev-note"></a>
 </h3>
@@ -374,7 +389,7 @@ Milestones database schema
 <span><span class="co">#&gt; [1829] Polar-area charts</span></span>
 <span><span class="co">#&gt; Authors: André Michel Guerry</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Polar-area charts (predating those by Florence Nightingale cite{Nightingale:1857}), showing frequency of events for cyclic phenomena</span></span>
+<span><span class="co">#&gt; Polar-area charts (predating those by Florence Nightingale [1857]), showing frequency of events for cyclic phenomena</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Location: France</span></span>
 <span><span class="co">#&gt; Keywords: chart!polar, coxcomb</span></span>
@@ -385,7 +400,7 @@ Milestones database schema
 <span><span class="co">#&gt;   - [image] Guerry's polar diagrams</span></span>
 <span><span class="co">#&gt;   - [image] Guerry barcharts and polar diagrams</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Note: The plate shows six polar diagrams for daily phenomena: direction of the wind in 8 sectors, births and deaths by hour of theday.</span></span>
+<span><span class="co">#&gt; Note: The plate shows six polar diagrams for daily phenomena: direction of the wind in 8 sectors, births and deaths by hour of the day.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; References:</span></span>
 <span><span class="co">#&gt;   - Balbi, Adriano &amp; Guerry, André-Michel. (1829). "Tableau des Variations météorologique comparées aux phénomènes physiologiques, d'aprés les observations faites à l'Obervatoire royal, et les recherches statistique les plus récentes". _Annales d'Hygiène Publique et de Médecine Légale_. 1. pp. 228-</span></span></code></pre></div>
@@ -405,10 +420,12 @@ Milestones database schema
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span>select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">date_from</span>, <span class="va">tag</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    mid date_from                         tag</span></span>
-<span><span class="co">#&gt; 87  87      1800            Coordinate paper</span></span>
-<span><span class="co">#&gt; 88  88      1800 Automatic time-series graph</span></span>
-<span><span class="co">#&gt; 89  89      1801                   Pie chart</span></span></code></pre></div>
+<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
+<span><span class="co">#&gt;     mid date_from tag                        </span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;                      </span></span>
+<span><span class="co">#&gt; 1    87 1800      Coordinate paper           </span></span>
+<span><span class="co">#&gt; 2    88 1800      Automatic time-series graph</span></span>
+<span><span class="co">#&gt; 3    89 1801      Pie chart</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -421,6 +438,8 @@ Milestones database schema
 <a href="https://friendly.github.io/milestoneR/articles/visualizing-milestones.html">Visualizing Milestones</a>: the history of data visualization as data, reproducing the density plots of Friendly (2005) and showing milestones by subject and aspect over time.</li>
 <li>
 <a href="https://friendly.github.io/milestoneR/articles/finding-graphs.html">How To: Find Historical Graphs for Your Writing</a>: a guide for writers and scholars to finding milestones, images and references.</li>
+<li>
+<a href="https://friendly.github.io/milestoneR/articles/details-matter.html">Visualizing History: Details Matter</a> (on the website only; a draft): how the details of a plot (dots or densities, bandwidth, scaling, epochs) change what it says, and plots of the authors of the milestones with <code><a href="reference/plot_author.html">plot_author()</a></code>.</li>
 <li>
 <a href="https://friendly.github.io/milestoneR/articles/exploring-interactivity.html">Exploring Interactivity</a> (on the website only): a first look at an interactive plot of the milestones, made with <code>ggiraph</code>.</li>
 </ul>
@@ -438,6 +457,8 @@ Milestones database schema
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <p>Friendly, M. &amp; Denis, D. J. (2001). Milestones in the History of Thematic Cartography, Statistical Graphics, and Data Visualization. <a href="https://www.datavis.ca/milestones/" class="external-link uri">https://www.datavis.ca/milestones/</a></p>
+<p>Friendly, M. (1994). Mosaic Displays for Multi-way Contingency Tables. <em>Journal of the American Statistical Association</em>, 89, 190–200. <a href="https://doi.org/10.1080/01621459.1994.10476460" class="external-link">doi:10.1080/01621459.1994.10476460</a>. <a href="https://friendly.github.io/papers/jasa94-mosaics.pdf" class="external-link">PDF</a></p>
+<p>Friendly, M. (2002). A Brief History of the Mosaic Display. <em>Journal of Computational and Graphical Statistics</em>, 11(1), 89–107. <a href="https://doi.org/10.1198/106186002317375631" class="external-link">doi:10.1198/106186002317375631</a>. <a href="https://friendly.github.io/papers/moshist.pdf" class="external-link">PDF</a></p>
 <p>Friendly, M. (2005). Milestones in the History of Data Visualization: A Case Study in Statistical Historiography. In C. Weihs &amp; W. Gaul (Eds.), <em>Classification: The Ubiquitous Challenge</em> (pp. 34–52). Springer. <a href="https://doi.org/10.1007/3-540-28084-7_4" class="external-link">doi:10.1007/3-540-28084-7_4</a>. <a href="https://friendly.github.io/papers/gfkl.pdf" class="external-link">PDF</a></p>
 <p>Friendly, M. (2008a). A Brief History of Data Visualization. In C. Chen, W. Härdle, &amp; A. Unwin (Eds.), <em>Handbook of Data Visualization</em> (pp. 15–56). Springer-Verlag. <a href="https://doi.org/10.1007/978-3-540-33037-0_2" class="external-link">doi:10.1007/978-3-540-33037-0_2</a>. <a href="https://friendly.github.io/papers/hbook.pdf" class="external-link">PDF</a></p>
 <p>Friendly, M. (2008b). The Golden Age of Statistical Graphics. <em>Statistical Science</em>, 23(4), 502–535. <a href="https://doi.org/10.1214/08-STS268" class="external-link">doi:10.1214/08-STS268</a>. <a href="https://friendly.github.io/papers/golden-STS268.pdf" class="external-link">PDF</a></p>

@@ -261,6 +261,12 @@ the database behind the Milestones website.
   (1715-1791), not the Charles de Fourcroy born in 1766. Heinz von
   Foerster was born in Vienna, Austria, not Italy.
 
+- The note of “1846Lalanne”, cut off at a LaTeX accent, is completed
+  (“described by Tournès, 2000”), and two words run together in it are
+  separated; the author of that reference is Dominique Tournès, not
+  “Tournés”. “La Méthode Graphique” restored in a media title of
+  “1878Marey”.
+
 ## Version 0.4.2
 
 - New article on the package website, “Exploring Interactivity”
