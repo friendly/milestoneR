@@ -12,7 +12,7 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 <!-- explicit version number now dynamic -->
 
-Version 0.4.2.9100; documentation built for `pkgdown` 2026-12-20
+Version 0.4.2.9200; documentation built for `pkgdown` 2026-12-24
 
 ## An R Companion to Milestones in the History of Data Visualization and Thematic Cartography
 
@@ -33,12 +33,37 @@ The package has two main goals:
 
 - To make the Milestones database, with its source images, external
   links and references, available in R and useful for further research.
+  If you are a graphically-minded statistician, graphic designer or
+  developer, you might want to find earlier antecedents of a new graphic
+  method. Indeed, the very idea of the *Milestones Project* arose when I
+  was working on mosaic displays ([Friendly,
+  1994](https://doi.org/10.1080/01621459.1994.10476460)), and I was
+  surprised to learn that one essential idea— frequency in a
+  cross-classified table could be displayed as the area of nested
+  rectangles— had been illustrated back in the late 1800s ([Friendly,
+  2002](https://doi.org/10.1198/106186002317375631)).
 
 - To explore ways to analyze and visualize this history, for example
   with categories for milestones events (`subject`, `aspect`) and
-  various kinds of timelines. This part is a work in progress.
-  [Suggestions, comments and
-  issues](https://github.com/friendly/milestoneR/issues) are welcome!
+  various kinds of timelines.
+
+  - [Visualizing
+    Milestones](https://friendly.github.io/milestoneR/articles/visualizing-milestones.html)
+    treats the history of data visualization as data, with density plots
+    of milestones over time and by subject and aspect.
+  - [Visualizing History: Details
+    Matter](https://friendly.github.io/milestoneR/articles/details-matter.html)
+    shows how the details of a plot (dots or densities, bandwidth,
+    scaling, epochs) change what it says, and what plots of the authors’
+    lives reveal.
+  - [Exploring
+    Interactivity](https://friendly.github.io/milestoneR/articles/exploring-interactivity.html)
+    gives a first look at an interactive plot of the milestones.
+
+This part is a work in progress. [Suggestions, comments and
+issues](https://github.com/friendly/milestoneR/issues) are welcome!
+
+### Not included here
 
 No attempt is made here to replicate the interactive features of the
 Milestones website. When it is back online, these include:
@@ -331,7 +356,7 @@ search_milestones("Florence Nightingale", fields = "description", output = "prin
 #> [1829] Polar-area charts
 #> Authors: André Michel Guerry
 #> 
-#> Polar-area charts (predating those by Florence Nightingale cite{Nightingale:1857}), showing frequency of events for cyclic phenomena
+#> Polar-area charts (predating those by Florence Nightingale [1857]), showing frequency of events for cyclic phenomena
 #> 
 #> Location: France
 #> Keywords: chart!polar, coxcomb
@@ -342,7 +367,7 @@ search_milestones("Florence Nightingale", fields = "description", output = "prin
 #>   - [image] Guerry's polar diagrams
 #>   - [image] Guerry barcharts and polar diagrams
 #> 
-#> Note: The plate shows six polar diagrams for daily phenomena: direction of the wind in 8 sectors, births and deaths by hour of theday.
+#> Note: The plate shows six polar diagrams for daily phenomena: direction of the wind in 8 sectors, births and deaths by hour of the day.
 #> 
 #> References:
 #>   - Balbi, Adriano & Guerry, André-Michel. (1829). "Tableau des Variations météorologique comparées aux phénomènes physiologiques, d'aprés les observations faites à l'Obervatoire royal, et les recherches statistique les plus récentes". _Annales d'Hygiène Publique et de Médecine Légale_. 1. pp. 228-
@@ -362,10 +387,12 @@ ms_1800s |>
   subset(select = c(mid, date_from, tag)) |>
   head(3) |>
   print()
-#>    mid date_from                         tag
-#> 87  87      1800            Coordinate paper
-#> 88  88      1800 Automatic time-series graph
-#> 89  89      1801                   Pie chart
+#> # A tibble: 3 × 3
+#>     mid date_from tag                        
+#>   <dbl> <chr>     <chr>                      
+#> 1    87 1800      Coordinate paper           
+#> 2    88 1800      Automatic time-series graph
+#> 3    89 1801      Pie chart
 ```
 
 ## Vignettes
@@ -382,6 +409,11 @@ ms_1800s |>
   Writing](https://friendly.github.io/milestoneR/articles/finding-graphs.html):
   a guide for writers and scholars to finding milestones, images and
   references.
+- [Visualizing History: Details
+  Matter](https://friendly.github.io/milestoneR/articles/details-matter.html)
+  (on the website only; a draft): how the details of a plot (dots or
+  densities, bandwidth, scaling, epochs) change what it says, and plots
+  of the authors of the milestones with `plot_author()`.
 - [Exploring
   Interactivity](https://friendly.github.io/milestoneR/articles/exploring-interactivity.html)
   (on the website only): a first look at an interactive plot of the
@@ -407,6 +439,16 @@ ms_1800s |>
 Friendly, M. & Denis, D. J. (2001). Milestones in the History of
 Thematic Cartography, Statistical Graphics, and Data Visualization.
 <https://www.datavis.ca/milestones/>
+
+Friendly, M. (1994). Mosaic Displays for Multi-way Contingency Tables.
+*Journal of the American Statistical Association*, 89, 190–200.
+[doi:10.1080/01621459.1994.10476460](https://doi.org/10.1080/01621459.1994.10476460).
+[PDF](https://friendly.github.io/papers/jasa94-mosaics.pdf)
+
+Friendly, M. (2002). A Brief History of the Mosaic Display. *Journal of
+Computational and Graphical Statistics*, 11(1), 89–107.
+[doi:10.1198/106186002317375631](https://doi.org/10.1198/106186002317375631).
+[PDF](https://friendly.github.io/papers/moshist.pdf)
 
 Friendly, M. (2005). Milestones in the History of Data Visualization: A
 Case Study in Statistical Historiography. In C. Weihs & W. Gaul (Eds.),
