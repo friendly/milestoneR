@@ -17,7 +17,7 @@ milestones over time and of authors' lives) and corrections to the data; see NEW
 ## Test environments
 
 * local Windows 11 x64, R 4.6.2 (2026-10-29 ucrt)
-* win-builder (R-devel, WINBUILDER_DATE)
+* win-builder (R-devel, 2026-12-27 r91164 ucrt)
 
 ## R CMD check results
 
