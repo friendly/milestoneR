@@ -47,14 +47,15 @@ milestone2keyword table and returns matching milestones.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Find milestones tagged with "contour"
 search_keywords("contour")
+#> [1]  65 117 145  83  53
 
 # Find milestones with statistical keywords
 search_keywords("statistic")
+#>  [1] 107 172 181 228 232  61  98  44 126 198
 
 # Print formatted results
 search_keywords("visualization", output = "print")
-} # }
+#> No milestones found with keyword matching: visualization
 ```

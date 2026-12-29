@@ -338,7 +338,7 @@ dotplot_class <- function(d, var, cols, main, jitter = 0.3, cex = 1.7, seed = 12
 
 cols <- palette.colors(9, "Okabe-Ito")[c(6, 7, 4, 9)]   # blue, vermillion, green, grey
 
-par(mfrow = c(2, 1), mar = c(4, 10, 4.5, 1))
+op <- par(mfrow = c(2, 1), mar = c(4, 10, 4.5, 1))
 dotplot_class(subj, "subject", cols, "Milestones by subject")
 dotplot_class(asp,  "aspect",  cols, "Milestones by aspect")
 ```
@@ -349,6 +349,10 @@ epochs.](visualizing-milestones_files/figure-html/subject-aspect-1.png)
 
 Milestones from 1500 on, by subject (top) and aspect (bottom). Dashed
 lines mark the epochs.
+
+``` r
+par(op)
+```
 
 Some trends stand out that the overall density hides:
 

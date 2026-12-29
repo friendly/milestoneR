@@ -9,7 +9,7 @@ HTML, or BibTeX."><meta property="og:image" content="https://friendly.github.io/
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,29 +92,47 @@ each reference is printed on a separate line with a blank line between them.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Get references and print the first one</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get references and print the first one</span></span></span>
 <span class="r-in"><span><span class="va">refs</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference.html">reference</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">print_reference</span><span class="op">(</span><span class="va">refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> LLull, Ramon. (1274-1283). "Artifitium Electionis Personarum". [Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v] </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Print multiple references</span></span></span>
 <span class="r-in"><span><span class="fu">print_reference</span><span class="op">(</span><span class="va">refs</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> LLull, Ramon. (1274-1283). "Artifitium Electionis Personarum". [Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v] </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Oresme, Nicole. (1482). "Tractatus De Latitudinibus Formarum". Padova. [Loc{BL: IA 3Q024}] </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> da Vinci, Leonardo. (1500). _Notebooks_. Vol. M, Verso 40. Paris: Manuscripts of the Institute of France. [(c. 1500)] </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Print as HTML</span></span></span>
 <span class="r-in"><span><span class="fu">print_reference</span><span class="op">(</span><span class="va">refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, result <span class="op">=</span> <span class="st">"html"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;strong&gt;LLull, Ramon&lt;/strong&gt;. (1274-1283). "Artifitium Electionis Personarum". [Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v] </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Print as markdown</span></span></span>
 <span class="r-in"><span><span class="fu">print_reference</span><span class="op">(</span><span class="va">refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, result <span class="op">=</span> <span class="st">"md"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> **LLull, Ramon**. (1274-1283). "Artifitium Electionis Personarum". [Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v] </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Print as BibTeX</span></span></span>
 <span class="r-in"><span><span class="fu">print_reference</span><span class="op">(</span><span class="va">refs</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, bibtex <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> @article{Llull:1280,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   author = {LLull, Ramon},</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   title = {Artifitium Electionis Personarum},</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   year = {1274-1283},</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   note = {Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v}</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> } </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Look up by reference ID</span></span></span>
 <span class="r-in"><span><span class="fu">print_reference</span><span class="op">(</span><span class="fl">261</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> LLull, Ramon. (1274-1283). "Artifitium Electionis Personarum". [Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v] </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Look up multiple IDs</span></span></span>
 <span class="r-in"><span><span class="fu">print_reference</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">261</span>, <span class="fl">262</span>, <span class="fl">263</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> LLull, Ramon. (1274-1283). "Artifitium Electionis Personarum". [Biblioteca Apostolica Vaticana, Cod. Vat. lat. 9332, f. 11r-12v] </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Oresme, Nicole. (1482). "Tractatus De Latitudinibus Formarum". Padova. [Loc{BL: IA 3Q024}] </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> da Vinci, Leonardo. (1500). _Notebooks_. Vol. M, Verso 40. Paris: Manuscripts of the Institute of France. [(c. 1500)] </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

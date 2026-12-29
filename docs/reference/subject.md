@@ -47,8 +47,6 @@ to link milestones to their subjects.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get all subjects
 subj <- subject()
-} # }
 ```

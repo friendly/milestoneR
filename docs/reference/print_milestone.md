@@ -66,27 +66,202 @@ formatting.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get milestones and print one
 ms <- milestone()
 print_milestone(ms[1, ])
+#> [-6200] Oldest known map?
+#> 
+#> The oldest known map? (There are several claimants for this honor.)
+#> 
+#> Location: Museum at Konya, Turkey
+#> Keywords: map
+#> Subjects: Physical
+#> Aspects: Cartography
+#> 
+#> Media:
+#>   - [image] Konya town map
+#>   - [link] Town map, with an errupting volcano (Hasan Daö?) and the Konya plain
+#>   - [link] An extended description of the most ancient maps 
 
 # Print by milestone ID
 print_milestone(53)
+#> [1701] 1st contour map?
+#> Authors: Edmond Halley
+#> 
+#> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
+#> 
+#> Keywords: contour map, isogonic
+#> Subjects: Physical
+#> Aspects: Statistics & Graphics
+#> 
+#> Media:
+#>   - [link] National maritime museum, Halley magnetic chart
+#>   - [image] Halley isogonic map
+#>   - [link] Halley biography
+#>   - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.
+#> 
+#> References:
+#>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+#>   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
 
 # Print multiple milestones
 print_milestone(c(53, 54, 55))
+#> [1701] 1st contour map?
+#> Authors: Edmond Halley
+#> 
+#> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
+#> 
+#> Keywords: contour map, isogonic
+#> Subjects: Physical
+#> Aspects: Statistics & Graphics
+#> 
+#> Media:
+#>   - [link] National maritime museum, Halley magnetic chart
+#>   - [image] Halley isogonic map
+#>   - [link] Halley biography
+#>   - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.
+#> 
+#> References:
+#>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+#>   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
+#> 
+#> [1710] Three-color printing
+#> Authors: Jacob Cristoph Le Blon
+#> 
+#> Invention of three-color printing
+#> 
+#> Keywords: printing!three-color
+#> Subjects: Other
+#> Aspects: Technology
+#> 
+#> Media:
+#>   - [link] Le Blon biography
+#>   - [link] Origins of the art of colour reproduction
+#>   - [link] Color reproduction 
+#> 
+#> [1711] Statistical significance
+#> Authors: John Arbuthnot
+#> 
+#> First test of statistical significance based on deviation between observed data and a null hypothesis (used to show that the guiding hand of a devine being could be discerned in the nearly constant ratio of male to female births in London over 1629--1710)
+#> 
+#> Location: England, UK
+#> Keywords: significance test
+#> Subjects: Physical
+#> Aspects: Statistics & Graphics
+#> 
+#> Media:
+#>   - [image] Graph of the sex ratio from 1620--1710
+#>   - [image] Arbuthnot portrait
+#>   - [link] Arbuthnot biography
+#> 
+#> References:
+#>   - Bellhouse, D. R. (1989). "A manuscript on chance written by John Arbuthnot". _International Statistical Review_. 57(3). pp. 249-259
+#>   - Arbuthnot, John. (1710). "An argument for Devine Providence, taken from the constant Regularity observ'd in the Births of both Sexes". _Philosophical Transactions_. 27. pp. 186-190 
 
 # Print as HTML
 print_milestone(53, result = "html")
+#> <div id="milestone-53">
+#>   <div class="milestone-header">
+#>     <span class="date">1701</span> <span class="authors">Edmond Halley</span> <span class="tag">1st contour map?</span>
+#>   </div>
+#>   <div class="milestone-detail">
+#>     <p>Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)</p>
+#>     <p><strong>Keywords:</strong> contour map, isogonic</p>
+#>     <p><strong>Subjects:</strong> Physical</p>
+#>     <p><strong>Aspects:</strong> Statistics &amp; Graphics</p>
+#>     <div class="media">
+#>       <h3>Media</h3>
+#>       <p><a href="http://www.nmm.ac.uk/collections/explore/object.cfm?ID=G201%3A1%2F1">National maritime museum, Halley magnetic chart</a>
+#> </p>
+#>       <p><a href="http://datavis.ca/milestones/uploads/images/palsky/halley-map.jpg">Halley isogonic map</a>
+#> </p>
+#>       <p><a href="http://galileo.rice.edu/Catalog/NewFiles/halley.html">Halley biography</a>
+#> </p>
+#>       <p><a href="http://gsc.nrcan.gc.ca/geomag/nmp/early_nmp_e.php">Geomagnetism: early concept of the North Magnetic Pole</a>
+#>  - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.
+#> </p>
+#>     </div>
+#>     <div class="references">
+#>       <p><strong>References:</strong></p>
+#>       <ul>
+#>         <li><strong>Halley, Edmund</strong>. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</li>
+#>         <li><strong>Thrower, N. J. W. (Ed.)</strong>. (1981). <em>The Three Voyages of Edmond Halley in the Paramore 1698 - 1701</em>. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)]</li>
+#>       </ul>
+#>     </div>
+#>   </div>
+#> </div> 
 
 # Print as markdown
 print_milestone(53, result = "md")
+#> ## [1701] 1st contour map?
+#> **Authors:** Edmond Halley
+#> 
+#> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
+#> 
+#> **Keywords:** contour map, isogonic
+#> 
+#> **Subjects:** Physical
+#> 
+#> **Aspects:** Statistics & Graphics
+#> 
+#> ### Media
+#> - **National maritime museum, Halley magnetic chart**
+#> - **Halley isogonic map**
+#> - **Halley biography**
+#> - **Geomagnetism: early concept of the North Magnetic Pole** - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.
+#> 
+#> ### References
+#> - **Halley, Edmund**. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+#> - **Thrower, N. J. W. (Ed.)**. (1981). *The Three Voyages of Edmond Halley in the Paramore 1698 - 1701*. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
 
 # Print with enhanced CLI formatting (clickable links)
 print_milestone(53, result = "cli")
+#> 
+#> ── [1701] 1st contour map? ─────────────────────────────────────────────────────
+#> Authors: Edmond Halley
+#> 
+#> Contour maps showing curves of equal value (an isogonic map, lines of equal
+#> magnetic declination for the world, possibly the first contour map of a
+#> data-based variable)
+#> 
+#> Keywords: contour map, isogonic
+#> Subjects: Physical
+#> Aspects: Statistics & Graphics
+#> 
+#> 
+#> ── Media ──
+#> 
+#> • National maritime museum, Halley magnetic chart
+#> (<http://www.nmm.ac.uk/collections/explore/object.cfm?ID=G201%3A1%2F1>) [link]
+#> • Halley isogonic map
+#> (<http://datavis.ca/milestones/uploads/images/palsky/halley-map.jpg>) [image]
+#> • Halley biography (<http://galileo.rice.edu/Catalog/NewFiles/halley.html>)
+#> [link]
+#> • Geomagnetism: early concept of the North Magnetic Pole
+#> (<http://gsc.nrcan.gc.ca/geomag/nmp/early_nmp_e.php>) [link] - The concept of
+#> the North Magnetic Pole arose from the desire of early European navigators to
+#> explain the directional properties of the compass. Chines used compass at least
+#> as early as the 1st century and it was imported to Europe in the 12th century.
+#> 
+#> 
+#> ── References ──
+#> 
+#>   • Halley, Edmund. (1701). "The Description and Uses of a New, and Correct
+#>   Sea-Chart of the Whole World, Shewing Variations of the Compass". London:
+#>   Author
+#>   • Thrower, N. J. W. (Ed.). (1981). The Three Voyages of Edmond Halley in the
+#>   Paramore 1698 - 1701. London: Hakluyt Society. [2nd series, vol 156-157 (2
+#>   vols)]
 
 # Print with only selected sections
 print_milestone(53, include = c("authors", "references"))
-} # }
+#> [1701] 1st contour map?
+#> Authors: Edmond Halley
+#> 
+#> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
+#> 
+#> 
+#> References:
+#>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
+#>   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] 
 ```

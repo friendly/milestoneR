@@ -1,6 +1,20 @@
 # Changelog
 
-## Version 0.4.2.9200 (development)
+## Version 0.5.0
+
+First CRAN release. 0.4.2, submitted to CRAN on 2026-12-01 and tagged
+`v0.4.2`, was not accepted; this version includes the changes since
+then.
+
+- The examples now run: none is wrapped in `\dontrun{}`. The example of
+  reading a folder of YAML files with
+  [`milestone_record()`](https://friendly.github.io/milestoneR/reference/milestone_record.md)
+  exports one to a temporary folder first. `export_milestones_yaml(dir)`
+  in the examples has `overwrite = TRUE`, so they can be run again.
+
+- [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md):
+  the dot plot by subject and aspect restores the graphical parameters
+  ([`par()`](https://rdrr.io/r/graphics/par.html)) it changes.
 
 - New
   [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md):
@@ -94,11 +108,6 @@
     [`plot_author()`](https://friendly.github.io/milestoneR/reference/plot_author.md).
 
   - `ggdist` and `ggplot2` are now imported; `patchwork` is suggested.
-
-## Version 0.4.2.9100 (development)
-
-Development version after submitting 0.4.2 to CRAN; 0.4.2 as submitted
-is tagged `v0.4.2`.
 
 - The package now has tests (`testthat`, edition 3): data integrity of
   the 12 tables, epochs, the `get_milestone_*()` and `search_*()`
@@ -266,6 +275,16 @@ the database behind the Milestones website.
   separated; the author of that reference is Dominique Tournès, not
   “Tournés”. “La Méthode Graphique” restored in a media title of
   “1878Marey”.
+
+- Pierre-Simon Laplace died on 5 March 1827, not 5 February. Athanasius
+  Kircher was spelled “Kirscher”, in his name, the text of his
+  milestone, its slug (now “1646Kircher”) and the key of his reference
+  (now `Kircher:1646`).
+
+- Two references cited on the Milestones website but missing from the
+  data are added: Hoff & Geddes (1959), “Graphic Recording Before Carl
+  Ludwig”, and Mendeleev (1889), “The Periodic Law of the Chemical
+  Elements”.
 
 ## Version 0.4.2
 

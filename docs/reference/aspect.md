@@ -48,8 +48,13 @@ to link milestones to their aspects.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get all aspects
 aspect()
-} # }
+#> # A tibble: 4 × 2
+#>    asid name                 
+#>   <dbl> <chr>                
+#> 1     1 Cartography          
+#> 2     2 Statistics & Graphics
+#> 3     3 Technology           
+#> 4     4 Other                
 ```

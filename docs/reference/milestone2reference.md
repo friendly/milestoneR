@@ -40,8 +40,6 @@ to get reference information.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get milestone-reference links
 m2r <- milestone2reference()
-} # }
 ```

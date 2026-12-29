@@ -46,8 +46,6 @@ table).
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get milestone-aspect links
 m2a <- milestone2aspect()
-} # }
 ```

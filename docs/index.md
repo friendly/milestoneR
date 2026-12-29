@@ -1,6 +1,6 @@
 # milestoneR
 
-Version 0.4.2.9200; documentation built for `pkgdown` 2026-12-24
+Version 0.5.0; documentation built for `pkgdown` 2026-12-29
 
 ## An R Companion to Milestones in the History of Data Visualization and Thematic Cartography
 
@@ -77,9 +77,12 @@ Milestones website. When it is back online, these include:
 
 ### Dev Note
 
-Version 0.4.2 was submitted to CRAN on 2026-11-30 and is awaiting manual
-checks as a new (“newbie”) package. Since then, the development version
-has added tests and a number of fixes to the data; see
+Version 0.5.0 was submitted to CRAN on 2026-12-29 and is awaiting manual
+checks as a new (“newbie”) package. It replaces 0.4.2, which was not
+accepted, and adds plots of the milestones and their authors
+([`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md),
+[`plot_author()`](https://friendly.github.io/milestoneR/reference/plot_author.md)),
+tests, and a number of fixes to the data; see
 [NEWS.md](https://github.com/friendly/milestoneR/blob/master/NEWS.md).
 
 ## Installation

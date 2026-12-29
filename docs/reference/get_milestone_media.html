@@ -9,7 +9,7 @@ which contains the mid field directly (no linking table needed)."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,13 +68,31 @@ type, url, title, caption, source, and type2</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Get media items for a single milestone</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get media items for a single milestone</span></span></span>
 <span class="r-in"><span><span class="fu">get_milestone_media</span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 4 × 8</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    miid type  url                               title caption source   mid type2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">1</span>339 link  http://www.nmm.ac.uk/collections… Nati… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        53 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">1</span>340 image http://datavis.ca/milestones/upl… Hall… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        53 image</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>  <span style="text-decoration: underline;">1</span>341 link  http://galileo.rice.edu/Catalog/… Hall… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        53 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>  <span style="text-decoration: underline;">1</span>342 link  http://gsc.nrcan.gc.ca/geomag/nm… Geom… The co… <span style="color: #BB0000;">NA</span>        53 link </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get media items for multiple milestones</span></span></span>
 <span class="r-in"><span><span class="fu">get_milestone_media</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">53</span>, <span class="fl">54</span>, <span class="fl">55</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 10 × 8</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     miid type  url                              title caption source   mid type2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>  <span style="text-decoration: underline;">1</span>339 link  http://www.nmm.ac.uk/collection… Nati… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        53 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>  <span style="text-decoration: underline;">1</span>340 image http://datavis.ca/milestones/up… Hall… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        53 image</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>  <span style="text-decoration: underline;">1</span>341 link  http://galileo.rice.edu/Catalog… Hall… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        53 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>  <span style="text-decoration: underline;">1</span>342 link  http://gsc.nrcan.gc.ca/geomag/n… Geom… The co… <span style="color: #BB0000;">NA</span>        53 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>  <span style="text-decoration: underline;">1</span>068 link  http://www.artnet.com/library/0… Le B… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        54 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>  <span style="text-decoration: underline;">1</span>069 link  http://www.nature.com/nature/jo… Orig… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        54 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>  <span style="text-decoration: underline;">1</span>070 link  http://www.wmich.edu/ppse/color/ Colo… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        54 link </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>    50 image http://datavis.ca/milestones/up… Grap… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        55 image</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   312 image http://datavis.ca/milestones/up… Arbu… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        55 image</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   502 link  http://www-groups.dcs.st-and.ac… Arbu… <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>        55 link </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

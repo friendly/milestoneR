@@ -46,8 +46,6 @@ table).
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get milestone-subject links
 m2s <- milestone2subject()
-} # }
 ```

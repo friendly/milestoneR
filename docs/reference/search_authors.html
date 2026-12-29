@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -96,19 +96,51 @@ a milestone is returned if ANY associated author matches.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Find milestones by Halley</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Find milestones by Halley</span></span></span>
 <span class="r-in"><span><span class="fu">search_authors</span><span class="op">(</span><span class="st">"Halley"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 48 49 51 52 53</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Find milestones by authors with "John" in their name</span></span></span>
 <span class="r-in"><span><span class="fu">search_authors</span><span class="op">(</span><span class="st">"John"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  55 119 158 180 216 224 249 251 252 266  31 106 242 247 281  44 260  84 219</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20] 236 126</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Search only last names</span></span></span>
 <span class="r-in"><span><span class="fu">search_authors</span><span class="op">(</span><span class="st">"Playfair"</span>, name_fields <span class="op">=</span> <span class="st">"lname"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 80 89</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Print formatted results</span></span></span>
 <span class="r-in"><span><span class="fu">search_authors</span><span class="op">(</span><span class="st">"Nightingale"</span>, output <span class="op">=</span> <span class="st">"print"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1857] Coxcombs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Authors: Florence Nightingale</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Polar area charts, known as "coxcombs" (used in a campaign to improve sanitary conditions of army)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Location: England, UK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Keywords: chart!polar, coordinates!polar, coxcomb</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Subjects: Human</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Aspects: Statistics &amp; Graphics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Media:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] re-creation of a coxcomb</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Nightingale coxcomb</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Nightingale portrait</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] JSE article: A Dialogue with Florence Nightingale</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Florence Nightingale's Statistical Diagrams</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Florence Nightingale by I. Bernard Cohen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Coxcomb of Cholera deaths by William Farr</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Coxcomb of London Plague by William Farr</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Graphs by Andre-Michel Guerry in 1829</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] William Farr portrait</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Note: Florence Nightingale is often credited with the invention of this form of a polar area chart,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> however it is likely that she got the idea from William Farr.  The earliest known use of this</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> graphic form is by Andre-Michel Guerry in 1829.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> See the link above.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> References:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Nightingale, Florence. (1857). _Mortality of the British Army_. London: Harrison and Sons</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Farr, William. (1852). _Report on the Mortality from Cholera in England, 1848-1849_. London: HMSO </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

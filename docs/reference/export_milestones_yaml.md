@@ -80,10 +80,43 @@ Some cleaning is applied on export:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 dir <- file.path(tempdir(), "milestones-yaml")
-export_milestones_yaml(dir)
+export_milestones_yaml(dir, overwrite = TRUE)
+#> Wrote 297 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml
 list.files(dir, recursive = TRUE)[1:5]
+#> [1] "authors.yaml"                 "milestones/0Utrilla.yaml"    
+#> [3] "milestones/100BCUnknown.yaml" "milestones/105Lun.yaml"      
+#> [5] "milestones/1280Llull.yaml"   
 cat(readLines(file.path(dir, "milestones", "1786Playfair.yaml")), sep = "\n")
-} # }
+#> slug: 1786Playfair
+#> id: 80
+#> date: 1786
+#> tag: Bar chart, line graph invented
+#> description: Bar chart, line graphs of economic data
+#> aspect: Statistics & Graphics
+#> subject: Human
+#> keywords:
+#>   - line graph
+#>   - bar chart
+#> authors:
+#>   - Playfair, William
+#> references:
+#>   - Playfair:1786
+#> media:
+#>   - type: link
+#>     url: http://www.docstoc.com/docs/2167615/Graphical-Presentation-of-Longitudinal-Data
+#>     title: 'Playfair line graph: chart of national debt'
+#>   - type: image
+#>     file: playfair-wheat1.gif
+#>     title: 'Playfair bar/line chart: price of wheat and wages'
+#>   - type: image
+#>     file: icons/isis/fg4-t.gif
+#>     title: 'Playfair line graph: chart of national debt'
+#>   - type: image
+#>     file: icons/playfair1.gif
+#>     title: 'Playfair bar/line chart: price of wheat and wages'
+#> status: published
+#> added: 2008-07-17
+#> modified: 2009-07-08
 ```

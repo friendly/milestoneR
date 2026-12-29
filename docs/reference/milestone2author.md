@@ -40,8 +40,6 @@ to get author information.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get milestone-author links
 m2a <- milestone2author()
-} # }
 ```

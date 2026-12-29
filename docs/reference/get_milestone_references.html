@@ -9,7 +9,7 @@ milestone2reference linking table with the reference table."><meta property="og:
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,13 +68,59 @@ including mid, rid, and all reference fields (author, title, year, etc.)</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Get references for a single milestone</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get references for a single milestone</span></span></span>
 <span class="r-in"><span><span class="fu">get_milestone_references</span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rid mid extra    type         author</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 290  53  &lt;NA&gt; article Halley, Edmund</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 458  53  &lt;NA&gt;    book           &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                            title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                 The Three Voyages of Edmond Halley in the Paramore 1698 - 1701</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   journal month year volume number pages       publisher address</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    &lt;NA&gt;  &lt;NA&gt; 1701   &lt;NA&gt;   &lt;NA&gt;  &lt;NA&gt;          Author  London</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    &lt;NA&gt;  &lt;NA&gt; 1981   &lt;NA&gt;   &lt;NA&gt;  &lt;NA&gt; Hakluyt Society  London</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              editor</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1              &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 Thrower, N. J. W.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                        booktitle    bibtexkey</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                           &lt;NA&gt;  Halley:1701</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 The Three Voyages of Edmond Halley in the Paramore 1698 - 1701 Thrower:1981</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   abstract                             note</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     &lt;NA&gt;                             &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     &lt;NA&gt; 2nd series, vol 156-157 (2 vols)</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get references for multiple milestones</span></span></span>
 <span class="r-in"><span><span class="fu">get_milestone_references</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">53</span>, <span class="fl">54</span>, <span class="fl">55</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rid mid extra    type          author</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 290  53  &lt;NA&gt; article  Halley, Edmund</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 458  53  &lt;NA&gt;    book            &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 483  55  &lt;NA&gt; article Bellhouse, D. R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 542  55  &lt;NA&gt; article Arbuthnot, John</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                            title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                 The Three Voyages of Edmond Halley in the Paramore 1698 - 1701</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                               A manuscript on chance written by John Arbuthnot</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     An argument for Devine Providence, taken from the constant Regularity observ'd in the Births of both Sexes</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                            journal month year volume number   pages</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                             &lt;NA&gt;  &lt;NA&gt; 1701   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                             &lt;NA&gt;  &lt;NA&gt; 1981   &lt;NA&gt;   &lt;NA&gt;    &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 International Statistical Review  &lt;NA&gt; 1989     57      3 249-259</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       Philosophical Transactions  &lt;NA&gt; 1710     27   &lt;NA&gt; 186-190</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         publisher address            editor</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          Author  London              &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 Hakluyt Society  London Thrower, N. J. W.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            &lt;NA&gt;    &lt;NA&gt;              &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            &lt;NA&gt;    &lt;NA&gt;              &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                        booktitle      bibtexkey</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                           &lt;NA&gt;    Halley:1701</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 The Three Voyages of Edmond Halley in the Paramore 1698 - 1701   Thrower:1981</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                           &lt;NA&gt; Bellhouse:1989</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                           &lt;NA&gt; Arbuthnot:1710</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   abstract                             note</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     &lt;NA&gt;                             &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     &lt;NA&gt; 2nd series, vol 156-157 (2 vols)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     &lt;NA&gt;                             &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     &lt;NA&gt;                             &lt;NA&gt;</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -40,24 +40,36 @@ between them.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get authors and print the first one
 aut <- authors()
 print_author(aut[1, ])
+#> Edwin A. Abbott; born: Marylebone, Middlesex, England (1838-12-20); died: London, England (1926-10-12) 
 
 # Print multiple authors
 print_author(aut[1:3, ])
+#> Edwin A. Abbott; born: Marylebone, Middlesex, England (1838-12-20); died: London, England (1926-10-12) 
+#> 
+#> Gottfried Achenwall; born: Elbing, Germany (1719-10-20); died: Göttingen, Germany (1772-05-01) 
+#> 
+#> Howard H. Aiken; born: Hoboken, NJ, USA (1900-03-09); died: St Louis, MO, USA 
 
 # Print as HTML
 print_author(aut[1, ], result = "html")
+#> <strong>Edwin A. Abbott</strong>; <strong>born</strong>: Marylebone, Middlesex, England (1838-12-20); <strong>died</strong>: London, England (1926-10-12) 
 
 # Print as markdown
 print_author(aut[1, ], result = "md")
+#> **Edwin A. Abbott**; **born**: Marylebone, Middlesex, England (1838-12-20); **died**: London, England (1926-10-12) 
 
 # Look up by author ID
 print_author(2)
+#> Edwin A. Abbott; born: Marylebone, Middlesex, England (1838-12-20); died: London, England (1926-10-12) 
 
 # Look up multiple IDs
 print_author(c(2, 3, 4))
-} # }
+#> Edwin A. Abbott; born: Marylebone, Middlesex, England (1838-12-20); died: London, England (1926-10-12) 
+#> 
+#> Gottfried Achenwall; born: Elbing, Germany (1719-10-20); died: Göttingen, Germany (1772-05-01) 
+#> 
+#> Howard H. Aiken; born: Hoboken, NJ, USA (1900-03-09); died: St Louis, MO, USA 
 ```

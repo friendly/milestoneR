@@ -9,7 +9,7 @@ specified fields in the milestone table."><meta property="og:image" content="htt
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -110,28 +110,151 @@ flexible searching:</p><ul><li><p>Simple text: "contour" finds "contour map", "c
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Find milestones mentioning "statistical"</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Find milestones mentioning "statistical"</span></span></span>
 <span class="r-in"><span><span class="fu">search_milestones</span><span class="op">(</span><span class="st">"statistical"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  36  38  55  76  94  99 123 124 127 128 133 139 140 144 145 152 157 160 165</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20] 168 176 179 180 181 184 186 190 193 194 198 199 200 201 208 210 211 218 223</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [39] 228 233 241 245 247 259 262 264 268 282 290 299 301</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Search in specific fields</span></span></span>
 <span class="r-in"><span><span class="fu">search_milestones</span><span class="op">(</span><span class="st">"Halley"</span>, fields <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"description"</span>, <span class="st">"note"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> No milestones found matching pattern: Halley</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> numeric(0)</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use regex to find chart OR graph</span></span></span>
 <span class="r-in"><span><span class="fu">search_milestones</span><span class="op">(</span><span class="st">"chart|graph"</span>, fields <span class="op">=</span> <span class="st">"description"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1]   6   9  12  13  14  15  29  35  37  43  44  45  46  48  49  56  57  58</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [19]  61  69  70  72  75  76  77  78  80  82  83  85  87  88  89  90  92  93</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [37]  95 100 102 104 106 107 108 111 114 116 118 119 120 124 127 128 129 130</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [55] 131 135 138 139 140 142 143 147 152 153 154 156 157 159 161 165 168 169</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] 173 176 179 180 181 184 185 186 187 188 189 191 192 193 194 196 198 199</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [91] 200 201 204 205 210 211 218 221 222 223 224 228 232 233 236 237 241 243</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [109] 245 247 248 254 256 259 260 261 262 264 272 274 275 276 279 282 284 285</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [127] 292 299 301 303</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get and print formatted results</span></span></span>
 <span class="r-in"><span><span class="fu">search_milestones</span><span class="op">(</span><span class="st">"contour"</span>, output <span class="op">=</span> <span class="st">"print"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1701] 1st contour map?</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Authors: Edmond Halley</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Keywords: contour map, isogonic</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Subjects: Physical</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Aspects: Statistics &amp; Graphics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Media:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] National maritime museum, Halley magnetic chart</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Halley isogonic map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Halley biography</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Geomagnetism: early concept of the North Magnetic Pole - The concept of the North Magnetic Pole arose from the desire of early European navigators to explain the directional properties of the compass. Chines used compass at least as early as the 1st century and it was imported to Europe in the 12th century.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> References:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Thrower, N. J. W. (Ed.). (1981). _The Three Voyages of Edmond Halley in the Paramore 1698 - 1701_. London: Hakluyt Society. [2nd series, vol 156-157 (2 vols)] </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1752] Contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Authors: Phillippe Buache</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Location: France</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Keywords: contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Subjects: Physical</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Aspects: Cartography</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Media:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Buache's 1770 Carte physique ou Geographie naturelle de la France</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Buache contour map icon</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> References:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Buache, Phillippe. (1752). "Essai De Géographie Physique". _Mémoires de L'Académie Royale des Sciences_. pp. 399-416. [Loc{BNF: Ge.FF-8816-8822}] </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1795] Proto-nomogram</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Authors: Louis Ézéchiel Pouchet</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Multi-number graphical calculation (proto-nomogram: contours applied to multiplication table, later rectified by Lalanne [1846])</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Keywords: contour, nomogram, table!multiplication</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Subjects: Mathematical</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Aspects: Statistics &amp; Graphics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Media:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Pouchet's chart of the multiplication table</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Pouchet chart icon</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> References:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Pouchet, Louis 'Ezéchiel. (1795). "Arithmétique Linéaire". In: _Echelle Graphique des Nouveaux Poids, Mesures et Monnaies de la République Française_. Rouen: Seyer. [(Appendix)] </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1843] Contour map of 3D table</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Authors: Léon Lalanne</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Contour map of a 3D table, temperature x hour x month (published in 1845)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Location: France</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Keywords: contour map, map!contour, table!contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Subjects: Physical</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Aspects: Statistics &amp; Graphics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Media:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Lalanne contour diagram</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Lalanne contour diagram</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Lalanne biography</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> References:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Lalanne, Léon. (1845). "Appendice Sur La Representation Graphique Des Tableaux Météorologiques Et Des Lois Naturelles En Général". In: _Cours Complet de Météorologie_. (Ed. L. F. Kaemtz). pp. 1-35. Paulin </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1874] Statistical contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Authors: Louis-Léger Vauthier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Population contour map (population density shown by contours), the first statistical use of a contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Location: France</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Keywords: contour map, population density</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Subjects: Human</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Aspects: Cartography</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Media:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Estuaire de la Seine en 1834</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Vauthier contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Vauthier contour map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Vauthier portrait</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Wikipedia: Louis-Léger Vauthier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> References:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Vauthier, L. L. (1874). "Note sur une Carte Statistique Figurant La Répartition de la Population de {Paris}". 78. pp. 264-267 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1885] Correlation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Authors: Francis Galton</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Normal correlation surface and regression, the idea that in a bivariate normal distribution, contours of equal frequency formed concentric ellipses, with the regression line connecting points of vertical tangents</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Location: England, UK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Keywords: correlation surface, regression</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Subjects: Mathematical</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Aspects: Statistics &amp; Graphics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Media:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Galton diagram of bivariate normal distribution</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [image] Galton portrait</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Galton biography</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] A comprehensive Galton web site, with many publications and images</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - [link] Karl Pearson's biography of Galton, online</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> References:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Galton, Francis. (1886). "Regression Towards Mediocrity in Hereditary Stature". _Journal of the Anthropological Institute_. 15. pp. 246-263 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get full data frame of matches</span></span></span>
 <span class="r-in"><span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu">search_milestones</span><span class="op">(</span><span class="st">"visualization"</span>, output <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Search tags for specific terms</span></span></span>
 <span class="r-in"><span><span class="fu">search_milestones</span><span class="op">(</span><span class="st">"^1st"</span>, fields <span class="op">=</span> <span class="st">"tag"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]   2   3  24  28  34  38  41  42  45  49  51  53  75  76  86  93 100 105 113</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20] 125 170 173 213 226</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Case-sensitive search</span></span></span>
 <span class="r-in"><span><span class="fu">search_milestones</span><span class="op">(</span><span class="st">"Map"</span>, ignore.case <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   8 112 123 253 303</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -166,8 +166,31 @@ milestone_record(53)
 #>   ! no location
 #> -- from package data -----------------------------------------------------------
 
-if (FALSE) { # \dontrun{
-# from the YAML files in a clone of the repository
-milestone_record("1786Playfair", dir = "data-raw/yaml")
-} # }
+# from a folder of YAML files, here exported to a temporary folder
+dir <- file.path(tempdir(), "milestones-yaml")
+export_milestones_yaml(dir, overwrite = TRUE)
+#> Wrote 297 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml
+milestone_record("1786Playfair", dir = dir)
+#> -- 1786Playfair (id 80) --------------------------------------------------------
+#> date         1786
+#> tag          Bar chart, line graph invented
+#> location     -
+#> aspect       Statistics & Graphics
+#> subject      Human
+#> status       published, added 2008-07-17, modified 2009-07-08
+#> description:
+#>   Bar chart, line graphs of economic data
+#> authors      Playfair, William
+#> keywords     line graph; bar chart
+#> references   Playfair:1786
+#> media (4):
+#>   1. link  http://www.docstoc.com/docs/2167615/Graphical-Presentation-of-Long...
+#>   2. image playfair-wheat1.gif  "Playfair bar/line chart: price of wheat and ...
+#>   3. image icons/isis/fg4-t.gif  "Playfair line graph: chart of national debt"
+#>   4. image icons/playfair1.gif  "Playfair bar/line chart: price of wheat and ...
+#> credit       -
+#> flags (1):
+#>   ! no location
+#> -- from C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/m...----
 ```

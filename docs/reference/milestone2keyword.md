@@ -45,8 +45,6 @@ table).
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Get milestone-keyword links
 m2k <- milestone2keyword()
-} # }
 ```

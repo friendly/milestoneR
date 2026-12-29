@@ -11,7 +11,7 @@ formatting, and visual structure."><meta property="og:image" content="https://fr
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -101,19 +101,196 @@ each milestone is printed separately with visual separation.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Print a single milestone</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Print a single milestone</span></span></span>
 <span class="r-in"><span><span class="fu">print_milestone_cli</span><span class="op">(</span><span class="fl">53</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">[1701] 1st contour map?</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Authors:</span> Edmond Halley</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Contour maps showing curves of equal value (an isogonic map, lines of equal</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> magnetic declination for the world, possibly the first contour map of a</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> data-based variable)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Keywords:</span> contour map, isogonic</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Subjects:</span> Physical</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Aspects:</span> Statistics &amp; Graphics</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Media</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • National maritime museum, Halley magnetic chart</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://www.nmm.ac.uk/collections/explore/object.cfm?ID=G201%3A1%2F1&gt;</span>) [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Halley isogonic map</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://datavis.ca/milestones/uploads/images/palsky/halley-map.jpg&gt;</span>) [image]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Halley biography (<span style="color: #0000BB; font-style: italic;">&lt;http://galileo.rice.edu/Catalog/NewFiles/halley.html&gt;</span>)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Geomagnetism: early concept of the North Magnetic Pole</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://gsc.nrcan.gc.ca/geomag/nmp/early_nmp_e.php&gt;</span>) [link] - The concept of</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> the North Magnetic Pole arose from the desire of early European navigators to</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> explain the directional properties of the compass. Chines used compass at least</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> as early as the 1st century and it was imported to Europe in the 12th century.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">References</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Halley, Edmund</span>. (1701). "The Description and Uses of a New, and Correct</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   Sea-Chart of the Whole World, Shewing Variations of the Compass". London:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   Author</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Thrower, N. J. W. (Ed.)</span>. (1981). <span style="font-style: italic;">The Three Voyages of Edmond Halley in the</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="font-style: italic;">Paramore 1698 - 1701</span>. London: Hakluyt Society. [2nd series, vol 156-157 (2</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   vols)]</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Print multiple milestones</span></span></span>
 <span class="r-in"><span><span class="fu">print_milestone_cli</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">53</span>, <span class="fl">54</span>, <span class="fl">55</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">[1701] 1st contour map?</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Authors:</span> Edmond Halley</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Contour maps showing curves of equal value (an isogonic map, lines of equal</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> magnetic declination for the world, possibly the first contour map of a</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> data-based variable)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Keywords:</span> contour map, isogonic</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Subjects:</span> Physical</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Aspects:</span> Statistics &amp; Graphics</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Media</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • National maritime museum, Halley magnetic chart</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://www.nmm.ac.uk/collections/explore/object.cfm?ID=G201%3A1%2F1&gt;</span>) [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Halley isogonic map</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://datavis.ca/milestones/uploads/images/palsky/halley-map.jpg&gt;</span>) [image]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Halley biography (<span style="color: #0000BB; font-style: italic;">&lt;http://galileo.rice.edu/Catalog/NewFiles/halley.html&gt;</span>)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Geomagnetism: early concept of the North Magnetic Pole</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://gsc.nrcan.gc.ca/geomag/nmp/early_nmp_e.php&gt;</span>) [link] - The concept of</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> the North Magnetic Pole arose from the desire of early European navigators to</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> explain the directional properties of the compass. Chines used compass at least</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> as early as the 1st century and it was imported to Europe in the 12th century.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">References</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Halley, Edmund</span>. (1701). "The Description and Uses of a New, and Correct</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   Sea-Chart of the Whole World, Shewing Variations of the Compass". London:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   Author</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Thrower, N. J. W. (Ed.)</span>. (1981). <span style="font-style: italic;">The Three Voyages of Edmond Halley in the</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="font-style: italic;">Paramore 1698 - 1701</span>. London: Hakluyt Society. [2nd series, vol 156-157 (2</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   vols)]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ────────────────────────────────────────────────────────────────────────────────</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">[1710] Three-color printing</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Authors:</span> Jacob Cristoph Le Blon</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Invention of three-color printing</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Keywords:</span> printing!three-color</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Subjects:</span> Other</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Aspects:</span> Technology</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Media</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Le Blon biography (<span style="color: #0000BB; font-style: italic;">&lt;http://www.artnet.com/library/04/0498/T049838.asp&gt;</span>)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Origins of the art of colour reproduction</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://www.nature.com/nature/journal/v407/n6807/full/407946a0.html&gt;</span>) [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Color reproduction (<span style="color: #0000BB; font-style: italic;">&lt;http://www.wmich.edu/ppse/color/&gt;</span>) [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ────────────────────────────────────────────────────────────────────────────────</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">[1711] Statistical significance</span> <span style="color: #00BBBB;">─────────────────────────────────────────────</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Authors:</span> John Arbuthnot</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> First test of statistical significance based on deviation between observed data</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> and a null hypothesis (used to show that the guiding hand of a devine being</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> could be discerned in the nearly constant ratio of male to female births in</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> London over 1629--1710)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Location:</span> England, UK</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Keywords:</span> significance test</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Subjects:</span> Physical</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Aspects:</span> Statistics &amp; Graphics</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Media</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Graph of the sex ratio from 1620--1710</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://datavis.ca/milestones/uploads/images/arbuthnot11.gif&gt;</span>) [image]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Arbuthnot portrait</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://datavis.ca/milestones/uploads/images/portraits/arbuthnot.jpg&gt;</span>) [image]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Arbuthnot biography</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Arbuthnot.html&gt;</span>)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">References</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Bellhouse, D. R</span>. (1989). "A manuscript on chance written by John</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   Arbuthnot". <span style="font-style: italic;">International Statistical Review</span>. 57(3). pp. 249-259</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Arbuthnot, John</span>. (1710). "An argument for Devine Providence, taken from the</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   constant Regularity observ'd in the Births of both Sexes". <span style="font-style: italic;">Philosophical</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="font-style: italic;">Transactions</span>. 27. pp. 186-190</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Print with only selected sections</span></span></span>
 <span class="r-in"><span><span class="fu">print_milestone_cli</span><span class="op">(</span><span class="fl">53</span>, include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"authors"</span>, <span class="st">"references"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">[1701] 1st contour map?</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Authors:</span> Edmond Halley</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Contour maps showing curves of equal value (an isogonic map, lines of equal</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> magnetic declination for the world, possibly the first contour map of a</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> data-based variable)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">References</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • <span style="font-weight: bold;">Halley, Edmund</span>. (1701). "The Description and Uses of a New, and Correct</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Sea-Chart of the Whole World, Shewing Variations of the Compass". London:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Author</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • <span style="font-weight: bold;">Thrower, N. J. W. (Ed.)</span>. (1981). <span style="font-style: italic;">The Three Voyages of Edmond Halley in the</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-style: italic;">Paramore 1698 - 1701</span>. London: Hakluyt Society. [2nd series, vol 156-157 (2</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> vols)]</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Equivalent using print_milestone directly</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="print_milestone.html">print_milestone</a></span><span class="op">(</span><span class="fl">53</span>, result <span class="op">=</span> <span class="st">"cli"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">[1701] 1st contour map?</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Authors:</span> Edmond Halley</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Contour maps showing curves of equal value (an isogonic map, lines of equal</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> magnetic declination for the world, possibly the first contour map of a</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> data-based variable)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Keywords:</span> contour map, isogonic</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Subjects:</span> Physical</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Aspects:</span> Statistics &amp; Graphics</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Media</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • National maritime museum, Halley magnetic chart</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://www.nmm.ac.uk/collections/explore/object.cfm?ID=G201%3A1%2F1&gt;</span>) [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Halley isogonic map</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://datavis.ca/milestones/uploads/images/palsky/halley-map.jpg&gt;</span>) [image]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Halley biography (<span style="color: #0000BB; font-style: italic;">&lt;http://galileo.rice.edu/Catalog/NewFiles/halley.html&gt;</span>)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [link]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> • Geomagnetism: early concept of the North Magnetic Pole</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> (<span style="color: #0000BB; font-style: italic;">&lt;http://gsc.nrcan.gc.ca/geomag/nmp/early_nmp_e.php&gt;</span>) [link] - The concept of</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> the North Magnetic Pole arose from the desire of early European navigators to</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> explain the directional properties of the compass. Chines used compass at least</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> as early as the 1st century and it was imported to Europe in the 12th century.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">References</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Halley, Edmund</span>. (1701). "The Description and Uses of a New, and Correct</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   Sea-Chart of the Whole World, Shewing Variations of the Compass". London:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   Author</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   • <span style="font-weight: bold;">Thrower, N. J. W. (Ed.)</span>. (1981). <span style="font-style: italic;">The Three Voyages of Edmond Halley in the</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="font-style: italic;">Paramore 1698 - 1701</span>. London: Hakluyt Society. [2nd series, vol 156-157 (2</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   vols)]</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
