@@ -27,10 +27,8 @@ This table links milestones to authors. Use with \code{\link[=authors]{authors()
 to get author information.
 }
 \examples{
-\dontrun{
 # Get milestone-author links
 m2a <- milestone2author()
-}
 
 }
 \seealso{

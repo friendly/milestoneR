@@ -19,10 +19,8 @@
 #' @seealso [authors()], [milestone()]
 #'
 #' @examples
-#' \dontrun{
 #' # Get milestone-author links
 #' m2a <- milestone2author()
-#' }
 #'
 milestone2author <- function() {
   .m2a.env <- new.env()

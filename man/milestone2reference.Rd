@@ -27,10 +27,8 @@ This table links milestones to references. Use with \code{\link[=reference]{refe
 to get reference information.
 }
 \examples{
-\dontrun{
 # Get milestone-reference links
 m2r <- milestone2reference()
-}
 
 }
 \seealso{

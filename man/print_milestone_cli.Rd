@@ -45,7 +45,6 @@ If multiple milestones are provided (either as multiple rows or multiple IDs),
 each milestone is printed separately with visual separation.
 }
 \examples{
-\dontrun{
 # Print a single milestone
 print_milestone_cli(53)
 
@@ -57,7 +56,6 @@ print_milestone_cli(53, include = c("authors", "references"))
 
 # Equivalent using print_milestone directly
 print_milestone(53, result = "cli")
-}
 
 }
 \seealso{

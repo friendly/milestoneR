@@ -1187,7 +1187,7 @@
     date: 2022-03-03
 - name: Keith, Alexander
   id: 161
-- name: Kirscher, Athanasius
+- name: Kircher, Athanasius
   id: 162
   lived: 1602-1680
   born:
@@ -2440,7 +2440,7 @@
     lat: 49.278363
     long: 0.111144
   died:
-    date: 1827-02-05
+    date: 1827-03-05
     place: Paris, France
     lat: 48.856614
     long: 2.3522219

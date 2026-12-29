@@ -35,7 +35,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get milestones and print one
 #' ms <- milestone()
 #' print_milestone(ms[1, ])
@@ -57,7 +56,6 @@
 #'
 #' # Print with only selected sections
 #' print_milestone(53, include = c("authors", "references"))
-#' }
 #'
 print_milestone <- function(ms,
                            result = c("text", "html", "md", "markdown", "cli"),

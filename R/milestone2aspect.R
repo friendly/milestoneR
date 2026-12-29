@@ -20,10 +20,8 @@
 #' @seealso [aspect()], [milestone()]
 #'
 #' @examples
-#' \dontrun{
 #' # Get milestone-aspect links
 #' m2a <- milestone2aspect()
-#' }
 #'
 milestone2aspect <- function() {
   .m2a.env <- new.env()

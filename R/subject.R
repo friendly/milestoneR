@@ -21,10 +21,8 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get all subjects
 #' subj <- subject()
-#' }
 #'
 subject <- function() {
   .subject.env <- new.env()

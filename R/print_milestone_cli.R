@@ -34,7 +34,6 @@
 #' @seealso [print_milestone()] for the main print function with multiple output formats
 #'
 #' @examples
-#' \dontrun{
 #' # Print a single milestone
 #' print_milestone_cli(53)
 #'
@@ -46,7 +45,6 @@
 #'
 #' # Equivalent using print_milestone directly
 #' print_milestone(53, result = "cli")
-#' }
 #'
 print_milestone_cli <- function(ms,
                                 include = c("authors", "keywords", "subjects", "aspects", "media", "references"),

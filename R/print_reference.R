@@ -25,7 +25,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get references and print the first one
 #' refs <- reference()
 #' print_reference(refs[1, ])
@@ -47,7 +46,6 @@
 #'
 #' # Look up multiple IDs
 #' print_reference(c(261, 262, 263))
-#' }
 #'
 print_reference <- function(ref, result = c("text", "html", "md", "markdown", "bibtex"), bibtex = FALSE) {
 

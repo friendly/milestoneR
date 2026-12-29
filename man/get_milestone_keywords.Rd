@@ -17,12 +17,10 @@ Retrieves keyword information for one or more milestones from the
 milestone2keyword table, which already includes keyword names.
 }
 \examples{
-\dontrun{
 # Get keywords for a single milestone
 get_milestone_keywords(53)
 
 # Get keywords for multiple milestones
 get_milestone_keywords(c(53, 54, 55))
-}
 
 }

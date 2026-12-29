@@ -38,7 +38,6 @@ If multiple references are provided (either as multiple rows or multiple IDs),
 each reference is printed on a separate line with a blank line between them.
 }
 \examples{
-\dontrun{
 # Get references and print the first one
 refs <- reference()
 print_reference(refs[1, ])
@@ -60,6 +59,5 @@ print_reference(261)
 
 # Look up multiple IDs
 print_reference(c(261, 262, 263))
-}
 
 }

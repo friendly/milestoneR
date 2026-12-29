@@ -21,7 +21,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get authors and print the first one
 #' aut <- authors()
 #' print_author(aut[1, ])
@@ -40,7 +39,6 @@
 #'
 #' # Look up multiple IDs
 #' print_author(c(2, 3, 4))
-#' }
 #'
 print_author <- function(aut, result = c("text", "html", "md", "markdown")) {
 

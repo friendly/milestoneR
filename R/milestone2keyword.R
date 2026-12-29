@@ -20,10 +20,8 @@
 #' @seealso [keyword()], [milestone()]
 #'
 #' @examples
-#' \dontrun{
 #' # Get milestone-keyword links
 #' m2k <- milestone2keyword()
-#' }
 #'
 milestone2keyword <- function() {
   .m2k.env <- new.env()

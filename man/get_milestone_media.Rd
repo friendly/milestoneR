@@ -18,12 +18,10 @@ Retrieves media item information for one or more milestones from the mediaitem t
 which contains the mid field directly (no linking table needed).
 }
 \examples{
-\dontrun{
 # Get media items for a single milestone
 get_milestone_media(53)
 
 # Get media items for multiple milestones
 get_milestone_media(c(53, 54, 55))
-}
 
 }

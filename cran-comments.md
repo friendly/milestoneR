@@ -1,7 +1,23 @@
+## Resubmission
+
+This is a resubmission of milestoneR (0.4.2, submitted 2026-12-01), now version 0.5.0.
+In response to the review (Leonie Gamer):
+
+* `\dontrun{}` is removed from all examples. They all run, each in well under 5 seconds.
+  The one example that read a folder not in the installed package now first writes that
+  folder to `tempdir()`.
+
+* The vignette "Visualizing Milestones" now resets `par()` after changing it
+  (`op <- par(...)` ... `par(op)`). No other example, vignette or function changes
+  `par()`, `options()` or the working directory.
+
+The version also has new functions developed since the first submission (plots of
+milestones over time and of authors' lives) and corrections to the data; see NEWS.md.
+
 ## Test environments
 
 * local Windows 11 x64, R 4.6.2 (2026-10-29 ucrt)
-* win-builder (R-devel, 2026-11-17 r90926 ucrt)
+* win-builder (R-devel, WINBUILDER_DATE)
 
 ## R CMD check results
 
@@ -27,26 +43,3 @@ visualization, with functions to search, print and classify them.
 The project's website, <https://www.datavis.ca/milestones/>, was down for a time after a
 server move. It is back online, and its URLs in the package pass the URL check (also with
 R's curl using OpenSSL).
-
-## Recent changes (from NEWS.md)
-
-### Version 0.4.2
-
-* New vignette, "How To: Find Historical Graphs for Your Writing"
-  (`vignette("finding-graphs")`): finding milestones by person, kind of graph, topic,
-  period or place; images and links; references and BibTeX for citation.
-* "Visualizing Milestones" has a new section: a dot plot of milestones over time by subject
-  and by aspect, with the epochs labeled.
-* New article on the package website only, "Exploring Interactivity": an interactive dot plot
-  made with `ggiraph`. It is not a vignette because, as a self-contained HTML file, it is
-  too large (over 9 MB) for CRAN; its packages are in `Config/Needs/website`, not `Suggests`.
-* README: install from R-universe, a list of the vignettes, and updated references with DOIs.
-
-### Version 0.4.1
-
-* New vignette, "Visualizing Milestones" (`vignette("visualizing-milestones")`), reproducing
-  Figs. 5 and 6 of Friendly (2005): density plots of milestone dates with the epochs marked,
-  and a comparison of Europe with North America.
-* Fixed: `get_epoch()` returned `NA` for a year equal to the start of the last epoch (e.g.
-  1975), dropping 7 milestones from any count by epoch. Epochs are now documented as
-  `[start, end)`, and the code is vectorized.

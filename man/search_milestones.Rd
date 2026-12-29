@@ -58,7 +58,6 @@ flexible searching:
 }
 }
 \examples{
-\dontrun{
 # Find milestones mentioning "statistical"
 search_milestones("statistical")
 
@@ -79,6 +78,5 @@ search_milestones("^1st", fields = "tag")
 
 # Case-sensitive search
 search_milestones("Map", ignore.case = FALSE)
-}
 
 }

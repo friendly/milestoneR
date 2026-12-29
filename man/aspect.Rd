@@ -32,10 +32,8 @@ of data visualization. Use \code{\link[=milestone2aspect]{milestone2aspect()}} t
 to their aspects.
 }
 \examples{
-\dontrun{
 # Get all aspects
 aspect()
-}
 
 }
 \seealso{

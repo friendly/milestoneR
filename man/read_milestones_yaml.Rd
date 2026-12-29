@@ -34,13 +34,11 @@ the next free id. Media item ids (\code{miid}) are assigned in order, so they ar
 across edits.
 }
 \examples{
-\dontrun{
 dir <- file.path(tempdir(), "milestones-yaml")
 export_milestones_yaml(dir, overwrite = TRUE)
 tabs <- read_milestones_yaml(dir)
 names(tabs)
 head(tabs$milestone)
-}
 }
 \seealso{
 \code{\link[=export_milestones_yaml]{export_milestones_yaml()}}

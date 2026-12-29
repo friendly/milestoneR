@@ -660,6 +660,73 @@ text_fixes12 <- list(
 d <- apply_text_fixes(d, text_fixes12, "12. accent, run together, cut off")
 
 
+# 13. Laplace's death date; Kircher misspelled; two references not in the data ---------
+# Found 2026-12-26/27 while moving the Milestones site pages and the calendar.
+# 13a. Laplace died 5 March 1827 in Paris (MacTutor; Britannica), not 5 February.
+# 13b. Athanasius Kircher was spelled "Kirscher": his name, the milestone's text, slug
+#      (and YAML file name) and the key of his reference. As for 1944Harman (section 5),
+#      the slug changes.
+# 13c. Two references cited by the Milestones site pages and the calendar, but not in the
+#      data: HoffGeddes:1959 and Mendeleev:1889 (from MF's timeref.bib). No milestone
+#      cites them.
+
+cell_fixes13 <- read.csv(text = r"-(
+table,id,field,old,new,note
+author,330,deathdate,1827-02-05,1827-03-05,13a: Laplace died 5 Mar 1827 (MacTutor; Britannica)
+author,162,lname,Kirscher,Kircher,13b: Athanasius Kircher
+author,162,lnames,Kirscher,Kircher,13b: (same)
+milestone,39,slug,1646Kirscher,1646Kircher,13b: (same); the key of the milestone and of its YAML file
+reference,278,author,"Kirscher, Athanasius","Kircher, Athanasius",13b: (same)
+reference,278,bibtexkey,Kirscher:1646,Kircher:1646,13b: (same)
+)-", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
+   colClasses = "character")
+
+for (i in seq_len(nrow(cell_fixes13))) {
+  f <- cell_fixes13[i, ]
+  tab <- f$table
+  row <- which(d[[tab]][[1]] == as.numeric(f$id))
+  stopifnot(length(row) == 1, f$field %in% names(d[[tab]]))
+  x <- d[[tab]][[f$field]]
+  cur <- as.character(x[row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
+  x[row] <- if (inherits(x, "Date")) as.Date(f$new)
+            else if (is.numeric(x)) as.numeric(f$new)
+            else f$new
+  d[[tab]][[f$field]] <- x
+  log_fix("13. Laplace, Kircher", paste0(tab, "$", f$field), 1)
+}
+
+text_fixes13 <- list(
+  list("milestone", 39, "description", "Kirscher, a Jesuit", "Kircher, a Jesuit",
+       "13b: Kircher in the text")
+)
+d <- apply_text_fixes(d, text_fixes13, "13. Kircher")
+
+new_refs13 <- list(
+  list(rid = 627, type = "article", author = "Hoff, Hebbel E. & Geddes, L. A.",
+       title = "Graphic Recording Before Carl Ludwig: An Historical Summary",
+       journal = "Archives Internationales d'Histoire des Sciences", year = "1959",
+       volume = "12", pages = "3-25", bibtexkey = "HoffGeddes:1959"),
+  list(rid = 628, type = "article", author = "Mendeleev, Dmitri",
+       title = "The Periodic Law of the Chemical Elements",
+       journal = "Journal of the Chemical Society", year = "1889", volume = "55",
+       pages = "634-656", bibtexkey = "Mendeleev:1889",
+       note = paste("Faraday lecture delivered before the Fellows of the Chemical Society,",
+                    "Tuesday, June 4th, 1889"))
+)
+for (r in new_refs13) {
+  if (r$bibtexkey %in% d$reference$bibtexkey) next      # already added
+  stopifnot(!r$rid %in% d$reference$rid)
+  new_ref <- d$reference[1, ]
+  new_ref[] <- NA
+  for (v in names(r)) new_ref[[v]] <- r[[v]]
+  d$reference <- rbind(d$reference, new_ref)
+  log_fix("13. new references", "reference", 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

@@ -18,12 +18,10 @@ Retrieves reference information for one or more milestones by joining the
 milestone2reference linking table with the reference table.
 }
 \examples{
-\dontrun{
 # Get references for a single milestone
 get_milestone_references(53)
 
 # Get references for multiple milestones
 get_milestone_references(c(53, 54, 55))
-}
 
 }

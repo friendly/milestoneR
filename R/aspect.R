@@ -22,10 +22,8 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get all aspects
 #' aspect()
-#' }
 #'
 aspect <- function() {
   .aspect.env <- new.env()

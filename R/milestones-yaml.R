@@ -47,12 +47,10 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' dir <- file.path(tempdir(), "milestones-yaml")
-#' export_milestones_yaml(dir)
+#' export_milestones_yaml(dir, overwrite = TRUE)
 #' list.files(dir, recursive = TRUE)[1:5]
 #' cat(readLines(file.path(dir, "milestones", "1786Playfair.yaml")), sep = "\n")
-#' }
 export_milestones_yaml <- function(dir, overwrite = FALSE, quiet = FALSE) {
   ms   <- .ms_data("milestone")
   au   <- .ms_data("author")
@@ -252,13 +250,11 @@ export_milestones_yaml <- function(dir, overwrite = FALSE, quiet = FALSE) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' dir <- file.path(tempdir(), "milestones-yaml")
 #' export_milestones_yaml(dir, overwrite = TRUE)
 #' tabs <- read_milestones_yaml(dir)
 #' names(tabs)
 #' head(tabs$milestone)
-#' }
 read_milestones_yaml <- function(dir) {
   rd <- function(f) yaml::read_yaml(file.path(dir, f), fileEncoding = "UTF-8")
   files <- sort(list.files(file.path(dir, "milestones"), "\\.ya?ml$", full.names = TRUE))

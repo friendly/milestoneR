@@ -28,10 +28,8 @@ This table links milestones to keywords. The \code{keyword} field is included
 for convenience (joined from the \code{\link[=keyword]{keyword()}} table).
 }
 \examples{
-\dontrun{
 # Get milestone-keyword links
 m2k <- milestone2keyword()
-}
 
 }
 \seealso{

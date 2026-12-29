@@ -31,10 +31,8 @@ The subject classification indicates the substantive context of the milestone ev
 Use \code{\link[=milestone2subject]{milestone2subject()}} to link milestones to their subjects.
 }
 \examples{
-\dontrun{
 # Get all subjects
 subj <- subject()
-}
 
 }
 \seealso{

@@ -20,10 +20,8 @@
 #' @seealso [subject()], [milestone()]
 #'
 #' @examples
-#' \dontrun{
 #' # Get milestone-subject links
 #' m2s <- milestone2subject()
-#' }
 #'
 milestone2subject <- function() {
   .m2s.env <- new.env()

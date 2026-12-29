@@ -17,12 +17,10 @@ Retrieves aspect information for one or more milestones from the
 milestone2aspect table, which already includes aspect names.
 }
 \examples{
-\dontrun{
 # Get aspects for a single milestone
 get_milestone_aspects(53)
 
 # Get aspects for multiple milestones
 get_milestone_aspects(c(53, 54, 55))
-}
 
 }

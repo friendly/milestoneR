@@ -33,7 +33,6 @@ This is a convenience function that searches the keyword field in the
 milestone2keyword table and returns matching milestones.
 }
 \examples{
-\dontrun{
 # Find milestones tagged with "contour"
 search_keywords("contour")
 
@@ -42,6 +41,5 @@ search_keywords("statistic")
 
 # Print formatted results
 search_keywords("visualization", output = "print")
-}
 
 }

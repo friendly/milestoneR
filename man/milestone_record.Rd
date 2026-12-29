@@ -84,10 +84,10 @@ rec$flags
 # by id
 milestone_record(53)
 
-\dontrun{
-# from the YAML files in a clone of the repository
-milestone_record("1786Playfair", dir = "data-raw/yaml")
-}
+# from a folder of YAML files, here exported to a temporary folder
+dir <- file.path(tempdir(), "milestones-yaml")
+export_milestones_yaml(dir, overwrite = TRUE)
+milestone_record("1786Playfair", dir = dir)
 }
 \seealso{
 \code{\link[=print_milestone]{print_milestone()}} for the reader's view; \code{\link[=read_milestones_yaml]{read_milestones_yaml()}} to check a

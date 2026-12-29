@@ -41,7 +41,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Find milestones mentioning "statistical"
 #' search_milestones("statistical")
 #'
@@ -62,7 +61,6 @@
 #'
 #' # Case-sensitive search
 #' search_milestones("Map", ignore.case = FALSE)
-#' }
 #'
 search_milestones <- function(pattern,
                              fields = c("description", "tag", "note"),
@@ -153,7 +151,6 @@ search_milestones <- function(pattern,
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Find milestones tagged with "contour"
 #' search_keywords("contour")
 #'
@@ -162,7 +159,6 @@ search_milestones <- function(pattern,
 #'
 #' # Print formatted results
 #' search_keywords("visualization", output = "print")
-#' }
 #'
 search_keywords <- function(pattern,
                            ignore.case = TRUE,
@@ -232,7 +228,6 @@ search_keywords <- function(pattern,
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Find milestones by Halley
 #' search_authors("Halley")
 #'
@@ -244,7 +239,6 @@ search_keywords <- function(pattern,
 #'
 #' # Print formatted results
 #' search_authors("Nightingale", output = "print")
-#' }
 #'
 search_authors <- function(pattern,
                           name_fields = c("givennames", "lname"),

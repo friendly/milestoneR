@@ -29,7 +29,6 @@ If multiple authors are provided (either as multiple rows or multiple IDs),
 each author is printed on a separate line with a blank line between them.
 }
 \examples{
-\dontrun{
 # Get authors and print the first one
 aut <- authors()
 print_author(aut[1, ])
@@ -48,6 +47,5 @@ print_author(2)
 
 # Look up multiple IDs
 print_author(c(2, 3, 4))
-}
 
 }

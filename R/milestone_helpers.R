@@ -11,13 +11,11 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get authors for a single milestone
 #' get_milestone_authors(53)
 #'
 #' # Get authors for multiple milestones
 #' get_milestone_authors(c(53, 54, 55))
-#' }
 #'
 get_milestone_authors <- function(mid) {
   # Load linking table
@@ -61,13 +59,11 @@ get_milestone_authors <- function(mid) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get references for a single milestone
 #' get_milestone_references(53)
 #'
 #' # Get references for multiple milestones
 #' get_milestone_references(c(53, 54, 55))
-#' }
 #'
 get_milestone_references <- function(mid) {
   # Load linking table
@@ -111,13 +107,11 @@ get_milestone_references <- function(mid) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get media items for a single milestone
 #' get_milestone_media(53)
 #'
 #' # Get media items for multiple milestones
 #' get_milestone_media(c(53, 54, 55))
-#' }
 #'
 get_milestone_media <- function(mid) {
   # Load mediaitem table (contains mid field directly - no linking table needed)
@@ -152,13 +146,11 @@ get_milestone_media <- function(mid) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get keywords for a single milestone
 #' get_milestone_keywords(53)
 #'
 #' # Get keywords for multiple milestones
 #' get_milestone_keywords(c(53, 54, 55))
-#' }
 #'
 get_milestone_keywords <- function(mid) {
   # Load milestone2keyword table (already has keyword field)
@@ -188,13 +180,11 @@ get_milestone_keywords <- function(mid) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get subjects for a single milestone
 #' get_milestone_subjects(53)
 #'
 #' # Get subjects for multiple milestones
 #' get_milestone_subjects(c(53, 54, 55))
-#' }
 #'
 get_milestone_subjects <- function(mid) {
   # Load milestone2subject table (already has subject field)
@@ -224,13 +214,11 @@ get_milestone_subjects <- function(mid) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Get aspects for a single milestone
 #' get_milestone_aspects(53)
 #'
 #' # Get aspects for multiple milestones
 #' get_milestone_aspects(c(53, 54, 55))
-#' }
 #'
 get_milestone_aspects <- function(mid) {
   # Load milestone2aspect table (already has aspect field)

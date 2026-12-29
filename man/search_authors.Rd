@@ -39,7 +39,6 @@ matching authors. The search is performed across specified name fields, and
 a milestone is returned if ANY associated author matches.
 }
 \examples{
-\dontrun{
 # Find milestones by Halley
 search_authors("Halley")
 
@@ -51,6 +50,5 @@ search_authors("Playfair", name_fields = "lname")
 
 # Print formatted results
 search_authors("Nightingale", output = "print")
-}
 
 }

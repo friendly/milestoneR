@@ -66,10 +66,10 @@
 #' # by id
 #' milestone_record(53)
 #'
-#' \dontrun{
-#' # from the YAML files in a clone of the repository
-#' milestone_record("1786Playfair", dir = "data-raw/yaml")
-#' }
+#' # from a folder of YAML files, here exported to a temporary folder
+#' dir <- file.path(tempdir(), "milestones-yaml")
+#' export_milestones_yaml(dir, overwrite = TRUE)
+#' milestone_record("1786Playfair", dir = dir)
 milestone_record <- function(x, dir = NULL) {
   if (length(x) != 1 || is.na(x) || !(is.numeric(x) || is.character(x)))
     stop("`x` must be one milestone id (a number) or one slug (a string).", call. = FALSE)

@@ -28,10 +28,8 @@ This table links milestones to subjects. The \code{subject} field is included
 for convenience (joined from the \code{\link[=subject]{subject()}} table).
 }
 \examples{
-\dontrun{
 # Get milestone-subject links
 m2s <- milestone2subject()
-}
 
 }
 \seealso{

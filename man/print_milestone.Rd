@@ -48,7 +48,6 @@ The "cli" format uses the \code{cli} package to provide enhanced console output 
 clickable hyperlinks, better visual structure, and improved formatting.
 }
 \examples{
-\dontrun{
 # Get milestones and print one
 ms <- milestone()
 print_milestone(ms[1, ])
@@ -70,6 +69,5 @@ print_milestone(53, result = "cli")
 
 # Print with only selected sections
 print_milestone(53, include = c("authors", "references"))
-}
 
 }

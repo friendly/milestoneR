@@ -28,10 +28,8 @@ This table links milestones to aspects. The \code{aspect} field is included
 for convenience (joined from the \code{\link[=aspect]{aspect()}} table).
 }
 \examples{
-\dontrun{
 # Get milestone-aspect links
 m2a <- milestone2aspect()
-}
 
 }
 \seealso{

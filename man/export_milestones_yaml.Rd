@@ -57,12 +57,10 @@ path relative to that folder.
 }
 }
 \examples{
-\dontrun{
 dir <- file.path(tempdir(), "milestones-yaml")
-export_milestones_yaml(dir)
+export_milestones_yaml(dir, overwrite = TRUE)
 list.files(dir, recursive = TRUE)[1:5]
 cat(readLines(file.path(dir, "milestones", "1786Playfair.yaml")), sep = "\n")
-}
 }
 \seealso{
 \code{\link[=read_milestones_yaml]{read_milestones_yaml()}}

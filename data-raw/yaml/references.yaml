@@ -138,10 +138,10 @@
   publisher: (n.p.)
   address: Antwerp
   note: 'Loc{BL: 716.i.6}'
-- key: Kirscher:1646
+- key: Kircher:1646
   id: 278
   type: book
-  author: Kirscher, Athanasius
+  author: Kircher, Athanasius
   title: Ars Magna Lucis et Umbrae
   year: '1646'
   publisher: (n.p.)
@@ -3473,3 +3473,23 @@
   year: '1900'
   publisher: n.p.
   booktitle: 'The Georgia Negro: A Social Study'
+- key: HoffGeddes:1959
+  id: 627
+  type: article
+  author: Hoff, Hebbel E. & Geddes, L. A.
+  title: 'Graphic Recording Before Carl Ludwig: An Historical Summary'
+  journal: Archives Internationales d'Histoire des Sciences
+  year: '1959'
+  volume: '12'
+  pages: 3-25
+- key: Mendeleev:1889
+  id: 628
+  type: article
+  author: Mendeleev, Dmitri
+  title: The Periodic Law of the Chemical Elements
+  journal: Journal of the Chemical Society
+  year: '1889'
+  volume: '55'
+  pages: 634-656
+  note: Faraday lecture delivered before the Fellows of the Chemical Society, Tuesday,
+    June 4th, 1889

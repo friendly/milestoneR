@@ -17,12 +17,10 @@ Retrieves subject information for one or more milestones from the
 milestone2subject table, which already includes subject names.
 }
 \examples{
-\dontrun{
 # Get subjects for a single milestone
 get_milestone_subjects(53)
 
 # Get subjects for multiple milestones
 get_milestone_subjects(c(53, 54, 55))
-}
 
 }

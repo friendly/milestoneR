@@ -19,10 +19,8 @@
 #' @seealso [reference()], [milestone()]
 #'
 #' @examples
-#' \dontrun{
 #' # Get milestone-reference links
 #' m2r <- milestone2reference()
-#' }
 #'
 milestone2reference <- function() {
   .m2r.env <- new.env()
