@@ -1,0 +1,222 @@
+---
+title: "Themes in the History of Data Visualization"
+author: "Michael Friendly"
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 8,
+  fig.height = 6,
+  out.width = "100%",
+  dpi = 96
+)
+```
+
+```{r codes, include = FALSE}
+codes <- read.csv("../../dev/categories-themes/themes.csv", encoding = "UTF-8", na.strings = "")
+n_checked <- sum(codes$theme_source == "MF")
+```
+
+> **Draft.** The themes used here are provisional: a first coding of the 297 milestones from
+> their tag lines and descriptions, of which `r n_checked` have been corrected so far. The
+> numbers and plots will change as the codes are checked.
+
+## Introduction
+
+Each item in the Milestones database is classified by its *subject* (Physical, Mathematical,
+Human, Other) and its *aspect* (Cartography, Statistics & Graphics, Technology, Other).
+`vignette("visualizing-milestones")` and
+[Visualizing History: Details Matter](details-matter.html) show how these changed over time,
+treating time as continuous.
+
+Here we do two things differently. We add a third classification, by *theme*, and we treat
+time as a category too, using the epochs of `define_epochs()`. The history then becomes a set
+of frequency tables, and the methods for categorical data apply: mosaic displays,
+correspondence analysis and loglinear models. This closes a circle, since the Milestones
+Project itself began with a question about the history of mosaic displays (Friendly, 2002).
+
+## Why another classification?
+
+```{r data}
+library(milestoneR)
+library(vcd)
+library(ca)
+
+ms <- as.data.frame(milestone())
+ms$aspect <- with(milestone2aspect(), aspect[match(ms$mid, mid)])
+sort(table(ms$aspect), decreasing = TRUE)
+```
+
+One aspect, Statistics & Graphics, has `r round(100 * mean(ms$aspect == "Statistics & Graphics"))`%
+of the milestones. It puts the invention of the bar chart, the theory of probability, the
+first modern census and a college course on graphs in the same class.
+
+Friendly (2005), in "What counts as a milestone?", described six themes that guided which
+items were included, but they were never recorded in the database:
+
+| Theme | What it covers |
+|:------|:---------------|
+| Content | Data collection and recording: measurement, census, vital and social statistics |
+| Theory | Probability, errors, estimation, modelling, exploratory data analysis |
+| Technology | Printing, imaging, computing, display |
+| Forms | New or extended graphic forms: charts, diagrams, thematic maps |
+| Dissemination | Software, textbooks, courses, albums, exhibitions, wide use |
+| Standards | Perception of graphs, graphical standards, theories of graphs |
+
+Each milestone was given one main theme, and some a second one. Only the main theme is used
+here, so that each milestone is counted once.
+
+```{r theme}
+themes <- c("Content", "Theory", "Technology", "Forms", "Dissemination", "Standards")
+i <- match(ms$mid, codes$mid)
+ms$theme <- factor(codes$theme[i], levels = themes)
+ms$region <- factor(codes$region[i], levels = c("Europe", "N. America", "Other"))
+
+ep <- define_epochs()
+ms$epoch <- factor(ep$label[findInterval(ms$date_from_numeric, ep$start[-1]) + 1],
+                   levels = ep$label)
+```
+
+Milestones before 1500 are counted here in the first epoch, and those from 2000 on in the last.
+
+## Themes by epoch
+
+```{r table}
+tab <- xtabs(~ epoch + theme, data = ms)
+addmargins(tab)
+```
+
+In the mosaic display, the height of each row shows the number of milestones in that epoch,
+and the widths show how they divide among the themes. Shading shows the residuals from
+independence: blue for more milestones than expected if the mix of themes had never changed,
+and red for fewer.
+
+```{r mosaic, fig.height = 6.5}
+#| fig.alt: "Mosaic display of epoch by theme, shaded by residuals from independence."
+short <- tab
+dimnames(short) <- list(
+  epoch = c("-1599", "1600-99", "1700-99", "1800-49", "1850-99", "1900-49", "1950-74", "1975-"),
+  theme = c("Content", "Theory", "Techn.", "Forms", "Dissem.", "Stand."))
+lab <- short
+# The last two themes have no milestones in the first epoch, so their labels would overlap:
+# leading spaces move the last one out along its slope
+colnames(lab)[6] <- paste0(strrep(" ", 16), "Stand.")
+mosaic(lab, shade = TRUE, gp = shading_Friendly,
+       labeling_args = list(rot_labels = c(top = 35, left = 0),
+                            offset_labels = c(top = 0.3, left = 0.8),
+                            just_labels = c(top = "left", left = "right"),
+                            offset_varnames = c(top = 3, left = 3.5)),
+       margins = c(top = 6, right = 1, bottom = 1, left = 7))
+```
+
+```{r assoc, include = FALSE}
+set.seed(1597)
+test <- chisq.test(tab, simulate.p.value = TRUE, B = 9999)
+small <- mean(chisq.test(tab)$expected < 5)
+```
+
+The mix of themes did change (chi-squared = `r round(test$statistic)`, simulated
+*p* `r if (test$p.value < 0.001) "< 0.001" else sprintf("= %.3f", test$p.value)`):
+
+* **Collecting data** comes first. Measuring the earth and the heavens, and then counting
+  people, stand out up to 1700.
+* **Theory** stands out in the 1700s: probability, errors of measurement, estimation.
+* **Graphic forms** are the largest theme in nearly every epoch.
+* **Dissemination** begins only after 1800, and stands out in 1900--1949 and again from 1975.
+
+The first half of the 20th century has been called the "modern dark ages" of data
+visualization (Friendly & Denis, 2000). The themes qualify that name. The epoch has fewer new
+forms than expected, but more work that spread the use of graphs (textbooks, courses,
+exhibitions) than any before it. In this view it was a time when graphs were taught and put to use, more than invented.
+
+With `r length(tab)` cells for `r sum(tab)` milestones, `r round(100 * small)`% of the expected
+frequencies are below 5, so single cells should not be taken too seriously.
+
+## The path of history: correspondence analysis
+
+Correspondence analysis places the epochs and themes in the same plot, so that epochs with a
+similar mix of themes are close together. The analysis doesn't know the order of the epochs;
+the line joining them in order is added afterwards.
+
+```{r ca}
+#| fig.alt: "Correspondence analysis plot of themes, with the epochs joined in time order."
+fit <- ca(unclass(short))
+pct <- round(100 * fit$sv^2 / sum(fit$sv^2))
+op <- par(mar = c(4, 4, 1, 1))
+plot(fit, lines = c(TRUE, FALSE), xlim = c(-1.2, 1.2))
+par(op)
+```
+
+The first dimension has `r pct[1]`% of the association, and it is close to time itself (rank
+correlation of the epochs' positions with their order:
+`r sprintf("%.2f", abs(cor(fit$rowcoord[, 1], seq_len(nrow(short)), method = "spearman")))`).
+It runs from collecting data and theory to dissemination and standards. Forms are near the
+center, because they were invented in all epochs.
+
+## Europe and North America
+
+Where milestones took place changed even more than what they were about. (The shading has the
+same meaning as before.)
+
+```{r region, fig.height = 5}
+#| fig.alt: "Mosaic display of epoch by region, Europe and North America, from 1800."
+late <- droplevels(subset(ms, date_from_numeric >= 1800 & region %in% c("Europe", "N. America")))
+levels(late$epoch) <- c("1800-49", "1850-99", "1900-49", "1950-74", "1975-")
+mosaic(xtabs(~ epoch + region, data = late), shade = TRUE, gp = shading_Friendly, legend = FALSE,
+       labeling_args = list(rot_labels = c(top = 0, left = 0), offset_varnames = c(left = 3),
+                            offset_labels = c(left = 0.6), just_labels = c(left = "right")),
+       margins = c(top = 3, right = 1, bottom = 1, left = 6))
+```
+
+Did the two regions also contribute different *kinds* of milestones? Taken together over the
+years since 1800, it seems so. But an American milestone is also likely to be a later one.
+Loglinear models separate the two. All of these allow region to change over time, and differ in
+what they let theme depend on:
+
+```{r loglin}
+tab3 <- xtabs(~ theme + region + epoch, data = late)
+models <- list("nothing"          = ~ theme + region * epoch,
+               "region"           = ~ theme * region + region * epoch,
+               "epoch"            = ~ theme * epoch + region * epoch,
+               "epoch and region" = ~ theme * epoch + theme * region + region * epoch)
+fits <- lapply(models, MASS::loglm, data = tab3)
+data.frame(`theme depends on` = names(fits),
+           G2 = round(sapply(fits, `[[`, "lrt"), 1),
+           df = sapply(fits, `[[`, "df"),
+           p = round(sapply(fits, function(f) pchisq(f$lrt, f$df, lower.tail = FALSE)), 3),
+           check.names = FALSE, row.names = NULL)
+```
+
+Letting theme depend on the epoch improves the fit by
+G² = `r round(fits[[1]]$lrt - fits[[3]]$lrt, 1)` on `r fits[[1]]$df - fits[[3]]$df` df. Adding region
+after that improves it by only `r sprintf("%.1f", fits[[3]]$lrt - fits[[4]]$lrt)` on
+`r fits[[3]]$df - fits[[4]]$df` df. As far as these data can show, the regions differ in their
+themes mainly because their milestones belong to different periods. The tables are sparse, so
+this is a description more than a test.
+
+## What the picture depends on
+
+* **The codes.** A theme is a judgment, and many items could have another.
+* **The epochs.** Their boundaries were chosen by people who knew this history, and other
+  boundaries would give other tables. See [Details Matter](details-matter.html).
+* **The collection.** The milestones are not a random sample of history. They are what one
+  project thought worth recording, and coverage is thin after about 1990.
+* **Regions.** Some milestones have no location in the database; for these, the region
+  was taken from where the authors lived.
+
+## References
+
+Friendly, M. (2002). A brief history of the mosaic display. *Journal of Computational and
+Graphical Statistics*, 11(1), 89--107. [doi:10.1198/106186002317375631](https://doi.org/10.1198/106186002317375631)
+
+Friendly, M. (2005). Milestones in the history of data visualization: A case study in
+statistical historiography. In C. Weihs & W. Gaul (Eds.), *Classification: The Ubiquitous
+Challenge* (pp. 34--52). Springer. [doi:10.1007/3-540-28084-7_4](https://doi.org/10.1007/3-540-28084-7_4)
+
+Friendly, M. & Denis, D. (2000). The roots and branches of statistical graphics. *Journal de
+la Société Française de Statistique*, 141(4), 51--60.
