@@ -727,6 +727,51 @@ for (r in new_refs13) {
 }
 
 
+# 14. Text pasted from Word; a garbled place name; the date of the palaeolithic map -----
+# Found 2026-12-30 while coding themes for the milestones.
+# 14a. The description of the Antikythera mechanism (mid 283) began with settings pasted
+#      from Word.
+# 14b. Chladni's place of death, Wrocław, was UTF-8 read as Windows-1252.
+# 14c. The palaeolithic map of Abauntz (mid 296) was dated 0. Its reference, Utrilla:2009,
+#      gives 13,660 calBP, that is, calibrated years before 1950: 13660 - 1950 = 11710 BC.
+#      The slug (and YAML file name) has the date in it, so it changes too.
+
+text_fixes14 <- list(
+  list("milestone", 283, "description",
+       "  Normal 0   false false false        MicrosoftInternetExplorer4       The Antikythera",
+       "The Antikythera", "14a: 100BCUnknown: settings pasted from Word"),
+  list("milestone", 283, "description", "luni-solar calendar. ", "luni-solar calendar.",
+       "14a: (same) space at the end"),
+  list("author", 58, "deathplace", "Wroc\u00c5\u201aaw", "Wroc\u0142aw", "14b: Chladni")
+)
+d <- apply_text_fixes(d, text_fixes14, "14. pasted or garbled text")
+
+cell_fixes14 <- read.csv(text = r"-(
+table,id,field,old,new,note
+milestone,296,date_from_numeric,0,-11710,14c: 13660 calBP (Utrilla:2009)
+milestone,296,date_to_numeric,0,-11710,14c: (same)
+milestone,296,date_from,0,11710 BC,14c: (same)
+milestone,296,date_to,0,ca. 11710 BC,14c: (same)
+milestone,296,slug,0Utrilla,11710BCUtrilla,14c: (same); the key of the milestone and of its YAML file
+)-", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
+   colClasses = "character")
+
+for (i in seq_len(nrow(cell_fixes14))) {
+  f <- cell_fixes14[i, ]
+  tab <- f$table
+  row <- which(d[[tab]][[1]] == as.numeric(f$id))
+  stopifnot(length(row) == 1, f$field %in% names(d[[tab]]))
+  x <- d[[tab]][[f$field]]
+  cur <- as.character(x[row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
+  x[row] <- if (is.numeric(x)) as.numeric(f$new) else f$new
+  d[[tab]][[f$field]] <- x
+  log_fix("14. palaeolithic map", paste0(tab, "$", f$field), 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

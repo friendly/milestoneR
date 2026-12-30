@@ -103,7 +103,7 @@ those that could be looked up are fixed (`fix-data.R` section 11; `dev/data-fixe
 
 `milestone_record()` flags these; filling them in needs sources.
 
-- [ ] **No `added` date (6)**: 1924Ezekial, 1854Minard, 1843Lovelace, 0Utrilla, 1816Brandes,
+- [ ] **No `added` date (6)**: 1924Ezekial, 1854Minard, 1843Lovelace, 11710BCUtrilla, 1816Brandes,
   2006Wickham
 - [ ] **No location (29)**: 335BCPeutinger, 90Ptolemy, 1500Vinci, 1569Mercator,
   1570Ortelius, 1572Brahe, 1581Galilei, 1603Scheiner, 1620Gunter, 1623Schickard,

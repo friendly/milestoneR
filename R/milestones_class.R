@@ -118,7 +118,7 @@ plot.milestones <- function(x, ...) {
   x
 }
 
-# "297 milestones, 6200 BC to 2009"
+# "297 milestones, 11710 BC to 2009"
 .milestones_header <- function(x = NULL, n = nrow(x), range = NULL) {
   if (is.null(range) && !is.null(x)) {
     yrs <- x$date_from_numeric

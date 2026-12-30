@@ -20,7 +20,7 @@ test_that("print(): header, one line per milestone, footer", {
   ms <- milestone()
   out <- capture.output(print(ms, n = 3, width = 60))
   expect_length(out, 5)
-  expect_match(out[1], "^# \\d+ milestones, 6200 BC to \\d{4}$")
+  expect_match(out[1], "^# \\d+ milestones, 11710 BC to \\d{4}$")
   expect_match(out[2], "^  1  6200 BC  Oldest known map")
   expect_match(out[5], "^# \\.\\.\\. and \\d+ more\\. Full entries: print_milestone")
   expect_true(all(nchar(out[2:4]) <= 60))

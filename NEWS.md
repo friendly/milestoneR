@@ -1,3 +1,16 @@
+## Version 0.5.0.9000
+
+Development version, after 0.5.0 was submitted to CRAN on 2026-12-29.
+
+### Data fixes
+
+* The palaeolithic map of Abauntz was dated 0; now 11710 BC (13,660 calBP), which makes it the
+  earliest milestone. Its slug is now "11710BCUtrilla".
+
+* Settings pasted from Word removed from the description of the Antikythera mechanism.
+
+* Chladni's place of death, "Wrocław", was garbled.
+
 ## Version 0.5.0
 
 First CRAN release. 0.4.2, submitted to CRAN on 2026-12-01 and tagged `v0.4.2`, was not
