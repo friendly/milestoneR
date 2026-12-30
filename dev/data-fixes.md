@@ -29,6 +29,16 @@ of it, e.g. for a Cloudflare-hosted site).
 
 ## Done
 
+- [x] (2026-12-30) Section 14 of `fix-data.R`, found while coding themes for the milestones:
+  - The description of the Antikythera mechanism (100BCUnknown) began with settings pasted
+    from Word ("Normal 0 false false false MicrosoftInternetExplorer4"); removed.
+  - Chladni's (aid 58) place of death was garbled, "WrocÅ‚aw" (UTF-8 read as Windows-1252);
+    now "Wrocław".
+  - The palaeolithic map of Abauntz (mid 296) was dated 0. Its reference, Utrilla:2009, gives
+    13,660 calBP, years before 1950, so 11710 BC. It is now the earliest milestone. Its slug
+    has the date in it, and changes from `0Utrilla` to `11710BCUtrilla`.
+  - A search of all text columns for the same kinds of damage found no others.
+
 - [x] (2026-12-22) Section 12 of `fix-data.R`, found checking the YAML:
   "La M'ethode Graphique" (1878Marey media title) is "La Méthode Graphique"; the note of
   1846Lalanne had "Calculatorcombining" and was cut off at a LaTeX accent ("described by

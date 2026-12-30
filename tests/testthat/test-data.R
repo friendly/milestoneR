@@ -162,3 +162,14 @@ test_that("author birth and death dates agree with lived", {
     (!is.na(year(a$deathdate)) & !is.na(lived_to) & year(a$deathdate) != lived_to)
   expect_in(a$aid[bad], known$bad_dates_aid)
 })
+
+test_that("text has no pasted Word settings or garbled (double-encoded) characters", {
+  # e.g. "Normal 0 false false false MicrosoftInternetExplorer4"; UTF-8 read as Windows-1252
+  bad <- "MicrosoftInternetExplorer|mso-|[\u00c3\u00c5][\u0080-\u00bf\u201a\u201e\u2020]|\u00e2\u20ac"
+  for (tab in names(tables)) {
+    for (v in names(tables[[tab]])) {
+      x <- tables[[tab]][[v]]
+      if (is.character(x)) expect_length(grep(bad, x), 0)
+    }
+  }
+})

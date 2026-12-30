@@ -59,7 +59,7 @@ add_epochs <- function(epochs, ytop, col = "red", cex = 0.7) {
 ## The time course of developments
 
 Here we use `date_from_numeric`, the start date of each milestone, and keep the items
-from 1500 on, as in the paper. (The earliest items, back to 6200 BC, would stretch the
+from 1500 on, as in the paper. (The earliest items, back to 11710 BC, would stretch the
 scale and say little about trends.)
 
 ```{r years}
