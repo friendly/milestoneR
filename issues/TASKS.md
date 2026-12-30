@@ -233,6 +233,19 @@ the widget packages in `Suggests`, and use them only if they're installed.
   repository that edits the YAML files. Design: [`admin-editing.md`](admin-editing.md).
   - [x] (2026-12-20) `milestone_record()`, on branch `milestone-record`.
   - [ ] The admin app.
+- [ ] (2026-12-28) **Candidate: Pen's Parade (1971).** Jan Pen, *Income Distribution* (Allen
+  Lane, 1971), Fig. 1 "A parade", p. 59: incomes shown as people's heights, in a parade lasting
+  one hour, ordered from poorest to richest. Not in the database yet. Raised by Paul Kahn's "Case 1" in the
+  Infographia Hungarica thread (`C:\Dropbox\Documents\InfographiaHungarica\`).
+  - Images: Fig. 1 (Internet Archive copy, borrow only), and the hardcover dust jacket by
+    Martin Bassett (five columns of stretched and squashed figures).
+  - Related, possibly for links or the "Evolution of a graphical idea" item below: Neurath,
+    *Modern Man in the Making* (1939), "Profile of Family Income in Columbia, SC, 1933"
+    (Isotype; see `1924Neurath`, `1933Neurath`); the 1913 NYC "Parade of graphics"
+    (`1913City`); Wittenberg's South Africa 1993 video; S. J. Rey (2025) "pengrams" in
+    *REGION*; G. Wezerek, "This Is American Income Inequality", NYT, 2026-12-27.
+  - Check the date and the details against the book before adding it. As the database stands,
+    a 1971 entry is recent.
   
 ### Evolution of a graphical idea 
   - A logical extension of the `finding-graphs.Rmd` vignette
