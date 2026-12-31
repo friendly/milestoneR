@@ -30,7 +30,7 @@ n_changed <- sum(codes$theme_source == "MF")
 This article is another short study in methods to curate, tabulate and visualize the history of
 data visualization and thematic cartography through the data recorded for the _Milestones Project_.
 It is also another example of _statistical historiography_ (Friendly, 2005), here relating to questions of
-how events in this history should be coded to allow scholarly analysis to capture trends and
+how **events in this history should be coded** to allow scholarly analysis to capture trends and
 provide novel graphic displays.
 
 Each item in the Milestones database is classified by its *subject* (Physical, Mathematical,
@@ -61,9 +61,11 @@ ms$aspect <- with(milestone2aspect(), aspect[match(ms$mid, mid)])
 sort(table(ms$aspect), decreasing = TRUE)
 ```
 
-One aspect, Statistics & Graphics, has `r round(100 * mean(ms$aspect == "Statistics & Graphics"))`%
+One aspect, **Statistics & Graphics**, has `r round(100 * mean(ms$aspect == "Statistics & Graphics"))`%
 of the milestones. It puts the invention of the bar chart, the theory of probability, the
-first modern census and a college course on graphs in the same class.
+first modern census and a college course on graphs in the same class. That finding could be an argument
+for splitting this category into its' separate labels, but that would affect the entire database
+and all 
 
 Friendly (2005), in "What counts as a milestone?", described six themes that guided which
 items were included, but they were never recorded in the database:
