@@ -26,6 +26,7 @@ Decided with MF, 2026-12-31, going through the 68 doubtful ones (10 changed):
 
 - Early maps and atlases: Forms.
 - Graph paper: Technology for a new kind of paper, Dissemination for using or explaining it.
+- Recording devices: Content, with Technology second (Southern, Muybridge, Marey, EEG).
 - Software: Forms if it gave a new way to see data (PRIM-9, linked graphics, grand tours,
   Gapminder), Dissemination if a general tool (S, Lisp-Stat, ggplot2). This matters: with the
   first kind as Dissemination, that theme would stand out from 1975 on.
@@ -54,7 +55,8 @@ first epoch, and those from 2000 on in the last.
 ## To do
 
 - [x] MF: check the 68 doubtful codes in `milestone-themes.xlsx` (2026-12-31).
-- [ ] MF: skim the other 229, and the proposed regions.
+- [x] MF: skim the other 229 (2026-12-31; 2 main themes and 2 second ones changed).
+- [ ] MF: check the 28 proposed regions.
 - [ ] Read any further corrections, and revise the article.
 - [ ] Put theme in the package: a field in the YAML files, a table like `milestone2aspect()`, and
       `by = "theme"` in `milestone_dates()` and `plot_milestone()`.

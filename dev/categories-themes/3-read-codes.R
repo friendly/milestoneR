@@ -8,7 +8,7 @@ d <- read.xlsx(file.path(dir, "milestone-themes.xlsx"), sheet = "Codes", na.stri
 p <- read.csv(file.path(dir, "themes-proposed.csv"), encoding = "UTF-8", na.strings = "")
 themes <- c("Forms", "Content", "Technology", "Theory", "Standards", "Dissemination")
 d <- d[match(p$mid, d$mid), ]
-stopifnot(!anyNA(d$mid), nrow(d) == 297)
+stopifnot(!anyNA(d$mid))
 
 theme <- ifelse(is.na(d$your_theme), p$theme_proposed, d$your_theme)
 theme2 <- ifelse(is.na(d$your_second), p$second_proposed, d$your_second)

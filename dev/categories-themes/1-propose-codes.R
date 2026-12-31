@@ -1,4 +1,4 @@
-# Proposed themes (and regions, where missing) for the 297 milestones -> themes-proposed.csv
+# Proposed themes (and regions, where missing) for the milestones -> themes-proposed.csv
 # Run from the package root. Coded by Claude from the tag lines and descriptions, 2026-12-30;
 # MF's corrections are made in milestone-themes.xlsx, not here. See README.md.
 devtools::load_all(quiet = TRUE)

@@ -20,13 +20,10 @@ knitr::opts_chunk$set(
 ```{r codes, include = FALSE}
 codes <- read.csv("../../dev/categories-themes/themes.csv", encoding = "UTF-8", na.strings = "")
 n_changed <- sum(codes$theme_source == "MF")
-n_checked <- sum(codes$theme_source == "MF" | !is.na(codes$comment))
 ```
 
-> **Draft.** The themes used here are provisional: a first coding of the 297 milestones from
-> their tag lines and descriptions. So far `r n_checked` have been checked, including all the
-> doubtful ones, and `r n_changed` of these were changed. The numbers and plots will change as
-> the rest are checked.
+> **Draft.** The `r nrow(codes)` milestones were first given themes by Claude, from their tag
+> lines and descriptions. I then checked them all, and changed the main theme of `r n_changed`.
 
 ## Introduction
 
