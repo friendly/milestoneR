@@ -14,6 +14,21 @@ still there, so the script can be run again safely. After running it: re-export 
 The same fixes apply to the database behind the Milestones website (and any new version
 of it, e.g. for a Cloudflare-hosted site).
 
+## Rule for `location`
+
+`location` is the place **where the work was most likely done**, which can differ from:
+
+- where it was *published*: Chladni worked in Wittenberg, and published in Leipzig (1787). The place
+  of publication belongs in the reference (`address`);
+- where the author was *born*: Phillips was born in New Zealand, and worked in London (1958);
+- where a copy *is now*.
+
+Give a city if a source supports it, otherwise the country, last ("Wittenberg, Germany"). Use
+"Europe" or "North America" if no more is known, and leave it out if there was no place. (Decided by
+MF, 2026-12-31. Followed for the 28 locations filled in then; the older ones haven't been checked,
+and some are where the author was born, e.g. Libya for 240BCEratosthenes, who measured the earth in
+Egypt.)
+
 ## Open
 
 - [ ] (2026-12-22) Authors that are organizations (ASA, ASME, ISI, International
@@ -29,9 +44,13 @@ of it, e.g. for a Cloudflare-hosted site).
 
 ## Done
 
+- [x] (2026-12-31) Section 17 of `fix-data.R`: the Peutinger map was dated 366-335 BC; it is AD
+  335-366 (Dilke's date for the lost original, which shows Constantinople). The slug changes from
+  `335BCPeutinger` to `335Peutinger`.
+
 - [x] (2026-12-31) Section 16 of `fix-data.R`, found checking the regions for the themes article:
-  - 28 of the 29 milestones without a `location` now have one: where the work was done or
-    published, with the basis for each in the script. A city where a source was found for it,
+  - 28 of the 29 milestones without a `location` now have one: where the work was most
+    likely done (see the rule above), with the basis for each in the script. A city where a source was found for it,
     otherwise the country. 1935Unknown (lapse of interest) has no place. 2002Flanagan has
     only "North America": no definite source was found (MF).
   - 1958Phillips had "NZ", where Phillips was born; the work was done in London.

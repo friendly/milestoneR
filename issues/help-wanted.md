@@ -54,7 +54,7 @@ it "needs rights before further use".
 
 ## 4. A country for each milestone
 
-Milestones have a free-text `location` (e.g. "Paris", "London, England"); 29 have none.
+Milestones have a free-text `location` (e.g. "Paris", "London, England"); one has none.
 `vignette("visualizing-milestones")` derives a country from it ad hoc.
 
 **Task:** assign a country (as of the milestone's date, or the modern one; to be decided

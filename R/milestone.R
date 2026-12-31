@@ -16,7 +16,8 @@
 #'   \item{date_to}{end date text, a character vector}
 #'   \item{tag}{tag line, a character vector}
 #'   \item{description}{description of the milestone, a character vector}
-#'   \item{location}{location, a character vector}
+#'   \item{location}{place where the work was most likely done, which may not be where it was
+#'     published, a character vector}
 #'   \item{add_date}{date added to database, a character vector}
 #'   \item{modified_date}{date last modified, a character vector}
 #'   \item{status}{publication status, a character vector}

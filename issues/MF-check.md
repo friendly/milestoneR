@@ -105,12 +105,10 @@ those that could be looked up are fixed (`fix-data.R` section 11; `dev/data-fixe
 
 - [ ] **No `added` date (6)**: 1924Ezekial, 1854Minard, 1843Lovelace, 11710BCUtrilla, 1816Brandes,
   2006Wickham
-- [ ] **No location (29)**: 335BCPeutinger, 90Ptolemy, 1500Vinci, 1569Mercator,
-  1570Ortelius, 1572Brahe, 1581Galilei, 1603Scheiner, 1620Gunter, 1623Schickard,
-  1632Galilei, 1646Kirscher, 1654Petty, 1663Wren, 1701Halley, 1710Blon, 1733deMoivre,
-  1741Sussmilch, 1782Carla-Boniface, 1782Fourcroy, 1786Playfair, 1787Chladni,
-  1795Pouchet, 1796Southern, 1798Seaman, 1800Howard, 1820sFaraday, 1935Unknown,
-  2002Flanagan
+- [x] **No location**: 28 of 29 filled in 2026-12-31 (`fix-data.R`, section 16); 1935Unknown has no
+  place.
+- [ ] **Location by the rule** in `dev/data-fixes.md` (where the work was most likely done): the
+  older locations haven't been checked; some are where the author was born.
 - [ ] **No image (70)**: 240BCEratosthenes, 170BCparchment, 134BCHipparchus, 1550Rheticus,
   1581Galilei, 1600sUnknown, 1666Talon, 1693Halley, 1710Blon, 1712Hauksbee, 1724Cruquius,
   1736Newton, 1748Achenwall, 1752Euler, 1758Mayer, 1765Lambert, 1778Charpentier,

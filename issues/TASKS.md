@@ -38,7 +38,7 @@ while cleaning the data: [`MF-check.md`](MF-check.md).
 - [ ] `read_milestones_txt()`: read additions/edits in a statquotes-style tagged format. The
   format is sketched in `milestones-text-format/`.
 - [ ] A clean `country` (or region) field for each milestone. `vignette("visualizing-milestones")`
-  derives one ad hoc from the free-text `location`; 29 milestones have no location.
+  derives one ad hoc from the free-text `location`; one milestone has no location.
 - [ ] Leftover HTML entities in the data, e.g. `authors()` has the Lumière brothers as
   `Lumi&egrave;re`. Check all text fields for `&[a-z]+;`.
 - [ ] Wrong links? Halley's 1701 contour map (mid 53) lists Abbott's *Flatland* (1884) among
