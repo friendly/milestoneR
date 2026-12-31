@@ -22,7 +22,7 @@ codes <- read.csv("../../dev/categories-themes/themes.csv", encoding = "UTF-8", 
 n_changed <- sum(codes$theme_source == "MF")
 ```
 
-> **Draft.** The `r nrow(codes)` milestones were first given themes by Claude, from their tag
+> The `r nrow(codes)` milestones were first given themes by Claude, from their tag
 > lines and descriptions. I then checked them all, and changed the main theme of `r n_changed`.
 
 ## Introduction
