@@ -39,33 +39,46 @@ Human, Other) and its *aspect* (Cartography, Statistics & Graphics, Technology, 
 [Visualizing History: Details Matter](details-matter.html) show how these changed over time,
 treating time as continuous.
 
-Here we do two things differently. We add a third classification, by *theme*, and we treat
-time as a category too, using the epochs of `define_epochs()`. The history then becomes a set
+Here we do two things differently:
+
+* we add a third classification, by *theme*, and 
+* we *treat time as a category too*, using the epochs of `define_epochs()`, in order, as an ordered
+  factor.
+
+The history then becomes a set
 of frequency tables, and the methods for categorical data apply: mosaic displays,
-correspondence analysis and loglinear models. This closes a circle, since the Milestones
+correspondence analysis and loglinear models. 
+
+This closes a circle, since the Milestones
 Project itself began with a question about the history of mosaic displays (Friendly, 2002).
 
 ## Why another classification?
 
 The code below loads the packages used in this article: `milestoneR` for the data, `vcd` for
-mosaic displays and `ca` for correspondence analysis. It then gets the milestones, looks up the
-aspect of each one in `milestone2aspect()`, and counts how many there are of each aspect.
+mosaic displays, `ca` for correspondence analysis and `vcdExtra` for tests and loglinear
+models.
+
+The milestones and their aspects are in two tables, `milestone()` and `milestone2aspect()`. Both
+have the milestone's id, `mid`, so `merge()` can put them together, to give one row for each
+milestone, with its aspect. We then count how many there are of each aspect.
 
 ```{r data}
 library(milestoneR)
 library(vcd)
 library(ca)
+library(vcdExtra)
 
-ms <- as.data.frame(milestone())
-ms$aspect <- with(milestone2aspect(), aspect[match(ms$mid, mid)])
-sort(table(ms$aspect), decreasing = TRUE)
+ms <- merge(as.data.frame(milestone()), milestone2aspect(), by = "mid")
+
+table(ms$aspect) |>
+  sort(decreasing = TRUE)
 ```
 
 One aspect, **Statistics & Graphics**, has `r round(100 * mean(ms$aspect == "Statistics & Graphics"))`%
 of the milestones. It puts the invention of the bar chart, the theory of probability, the
 first modern census and a college course on graphs in the same class. That finding could be an argument
-for splitting this category into its' separate labels, but that would affect the entire database
-and all 
+for splitting this category into its separate labels, but that would affect the entire database
+and all the work that already uses it.
 
 Friendly (2005), in "What counts as a milestone?", described six themes that guided which
 items were included, but they were never recorded in the database:
@@ -82,23 +95,37 @@ items were included, but they were never recorded in the database:
 Each milestone was given one main theme, and some a second one. Only the main theme is used
 here, so that each milestone is counted once.
 
-The next step adds three categorical variables to the milestones. The theme and region come from
-`codes`, a working table with one row for each milestone, which is not yet part of the package.
-The epoch is found from the starting date, by comparing it with the starting years given by
-`define_epochs()`.
+The next step adds the theme and region of each milestone. They come from `codes`, a working table
+that is not yet part of the package, which is merged in the same way. The themes are put in the
+order of the table above, instead of alphabetical order.
 
 ```{r theme}
-themes <- c("Content", "Theory", "Technology", "Forms", "Dissemination", "Standards")
-i <- match(ms$mid, codes$mid)
-ms$theme <- factor(codes$theme[i], levels = themes)
-ms$region <- factor(codes$region[i], levels = c("Europe", "N. America", "Other"))
+ms <- merge(ms, codes[, c("mid", "theme", "region")], by = "mid")
 
-ep <- define_epochs()
-ms$epoch <- factor(ep$label[findInterval(ms$date_from_numeric, ep$start[-1]) + 1],
-                   levels = ep$label)
+ms$theme <- factor(ms$theme,
+  levels = c("Content", "Theory", "Technology", "Forms", "Dissemination", "Standards"))
 ```
 
-Milestones before 1500 are counted here in the first epoch, and those from 2000 on in the last.
+Then we find the epoch of each milestone. `define_epochs()` gives the epochs, from 1500 to 2000, and
+`get_epoch()` finds the one that a year belongs to. Milestones before 1500 are counted in the first
+epoch, and those from 2000 on in the last, by treating them as if they were from 1500 and 1999.
+
+```{r epoch}
+epochs <- define_epochs()
+
+year <- ms$date_from_numeric
+year[year < 1500] <- 1500
+year[year >= 2000] <- 1999
+
+ms$epoch <- factor(get_epoch(year, epochs), levels = epochs$label, ordered = TRUE)
+levels(ms$epoch)
+```
+
+The epochs are an *ordered* factor, because they follow each other in time. This keeps them in
+order in the tables and plots. But most of the methods used here don't make use of the order: they
+would give the same results if the epochs were shuffled. That makes it more telling when time shows
+up in the results, as it does below. The exception is a test of whether the themes differ in their
+average epoch.
 
 ## Themes by epoch
 
@@ -115,25 +142,32 @@ and the widths show how they divide among the themes. Shading shows the residual
 independence: blue for more milestones than expected if the mix of themes had never changed,
 and red for fewer.
 
-In the code, `short` is the same table with shorter labels, to fit the plot. `mosaic()` draws it,
-with `shade = TRUE` and `gp = shading_Friendly` for the shading. The other arguments only place
-the labels and set the margins.
+First, a copy of the table with shorter labels, to fit the plot:
 
-```{r mosaic, fig.height = 6.5}
-#| fig.alt: "Mosaic display of epoch by theme, shaded by residuals from independence."
+```{r short}
 short <- tab
 dimnames(short) <- list(
   epoch = c("-1599", "1600-99", "1700-99", "1800-49", "1850-99", "1900-49", "1950-74", "1975-"),
   theme = c("Content", "Theory", "Techn.", "Forms", "Dissem.", "Stand."))
-lab <- short
-# The last two themes have no milestones in the first epoch, so their labels would overlap:
-# leading spaces move the last one out along its slope
-colnames(lab)[6] <- paste0(strrep(" ", 16), "Stand.")
-mosaic(lab, shade = TRUE, gp = shading_Friendly,
-       labeling_args = list(rot_labels = c(top = 35, left = 0),
-                            offset_labels = c(top = 0.3, left = 0.8),
-                            just_labels = c(top = "left", left = "right"),
-                            offset_varnames = c(top = 3, left = 3.5)),
+```
+
+`mosaic()` draws the plot, and `shade = TRUE` with `gp = shading_Friendly` gives the shading. All the
+rest is only for looks: it turns the labels at the top and makes room for them.
+
+```{r mosaic, fig.height = 6.5}
+#| fig.alt: "Mosaic display of epoch by theme, shaded by residuals from independence."
+label_style <- list(
+  rot_labels      = c(top = 35, left = 0),
+  just_labels     = c(top = "left", left = "right"),
+  offset_labels   = c(top = 0.3, left = 0.8),
+  offset_varnames = c(top = 3, left = 3.5))
+
+# Spaces before the last label keep it from overlapping the one before
+to_plot <- short
+colnames(to_plot)[6] <- paste0(strrep(" ", 16), "Stand.")
+
+mosaic(to_plot, shade = TRUE, gp = shading_Friendly,
+       labeling_args = label_style,
        margins = c(top = 6, right = 1, bottom = 1, left = 7))
 ```
 
@@ -166,24 +200,51 @@ exhibitions) than any before it. In this view it was a time when graphs were tau
 With `r length(tab)` cells for `r sum(tab)` milestones, `r round(100 * small)`% of the expected
 frequencies are below 5, so single cells should not be taken too seriously.
 
+### Using the order of the epochs
+
+The chi-squared test asks only whether the mix of themes changed in *any* way. Since the epochs are
+ordered, we can ask a more specific question: did some themes come earlier, on average, than others?
+Number the epochs from 1 to 8, and find the average for each theme:
+
+```{r mean-epoch}
+tapply(as.numeric(ms$epoch), ms$theme, mean) |>
+  sort() |>
+  round(1)
+```
+
+The themes follow each other much as in the bullet points above, from collecting data to
+dissemination and standards. A Cochran-Mantel-Haenszel test compares these averages. The themes are
+the columns of the table, so this is the test for column means, `"cmeans"`:
+
+```{r cmh}
+cmh <- CMHtest(tab, types = c("cmeans", "general"))
+cmh
+```
+
+The averages clearly differ. The second line is the test for any kind of association, as in the
+chi-squared test. The differences between the averages account for
+`r round(100 * cmh$table["cmeans", "Chisq"] / cmh$table["general", "Chisq"])`% of that association,
+with only `r cmh$table["cmeans", "Df"]` of its `r cmh$table["general", "Df"]` degrees of freedom. So
+more than half of the change in themes was from earlier to later themes, in one direction.
+
 ## The path of history: correspondence analysis
 
 Correspondence analysis places the epochs and themes in the same plot, so that epochs with a
 similar mix of themes are close together. The analysis doesn't know the order of the epochs;
 the line joining them in order is added afterwards.
 
-In the code, `ca()` analyzes the same table of epoch by theme. `pct` is the percentage of the
-association that each dimension accounts for, from the squared singular values. In the call to
-`plot()`, `lines = c(TRUE, FALSE)` joins the row points (epochs) but not the column points
-(themes).
+`ca()` analyzes the same table of epoch by theme. In the call to `plot()`, `lines = c(TRUE, FALSE)`
+joins the points for the rows (epochs) but not those for the columns (themes).
 
 ```{r ca}
 #| fig.alt: "Correspondence analysis plot of themes, with the epochs joined in time order."
 fit <- ca(unclass(short))
-pct <- round(100 * fit$sv^2 / sum(fit$sv^2))
-op <- par(mar = c(4, 4, 1, 1))
 plot(fit, lines = c(TRUE, FALSE), xlim = c(-1.2, 1.2))
-par(op)
+```
+
+```{r ca-pct, include = FALSE}
+# percent of the association for each dimension, from the squared singular values
+pct <- round(100 * fit$sv^2 / sum(fit$sv^2))
 ```
 
 The first dimension has `r pct[1]`% of the association, and it is close to time itself (rank
@@ -197,17 +258,28 @@ center, because they were invented in all epochs.
 Where milestones took place changed even more than what they were about. (The shading has the
 same meaning as before.)
 
-To show this, the code below selects the milestones from 1800 on that took place in Europe or
-North America, since there are few elsewhere. It then makes a table of epoch by region, and
-draws it as a mosaic display.
+To show this, we select the milestones from 1800 on that took place in Europe or North America,
+since there are few elsewhere. `droplevels()` removes the epochs before 1800, which are now empty,
+and the others get shorter labels.
+
+```{r late}
+late <- subset(ms, date_from_numeric >= 1800 & region %in% c("Europe", "N. America"))
+late$epoch <- droplevels(late$epoch)
+levels(late$epoch) <- c("1800-49", "1850-99", "1900-49", "1950-74", "1975-")
+
+tab_region <- xtabs(~ epoch + region, data = late)
+tab_region
+```
+
+The mosaic display of this table is drawn as before:
 
 ```{r region, fig.height = 5}
 #| fig.alt: "Mosaic display of epoch by region, Europe and North America, from 1800."
-late <- droplevels(subset(ms, date_from_numeric >= 1800 & region %in% c("Europe", "N. America")))
-levels(late$epoch) <- c("1800-49", "1850-99", "1900-49", "1950-74", "1975-")
-mosaic(xtabs(~ epoch + region, data = late), shade = TRUE, gp = shading_Friendly, legend = FALSE,
-       labeling_args = list(rot_labels = c(top = 0, left = 0), offset_varnames = c(left = 3),
-                            offset_labels = c(left = 0.6), just_labels = c(left = "right")),
+mosaic(tab_region, shade = TRUE, gp = shading_Friendly, legend = FALSE,
+       labeling_args = list(rot_labels      = c(top = 0, left = 0),
+                            just_labels     = c(left = "right"),
+                            offset_labels   = c(left = 0.6),
+                            offset_varnames = c(left = 3)),
        margins = c(top = 3, right = 1, bottom = 1, left = 6))
 ```
 
@@ -216,31 +288,37 @@ years since 1800, it seems so. But an American milestone is also likely to be a 
 Loglinear models separate the two. All of these allow region to change over time, and differ in
 what they let theme depend on:
 
-The code makes the three-way table of theme, region and epoch, and lists the four models as
-formulas, where `*` means that two variables are associated. `MASS::loglm()` fits each one. The
-result shows the likelihood ratio statistic, G², for each model, with its degrees of freedom and
-*p*-value. A small G² means that the model fits well.
+* `nothing`: the mix of themes is always the same;
+* `region`: it differs between the regions, but doesn't change over time;
+* `epoch`: it changes over time, in the same way in both regions;
+* `both`: it depends on both.
+
+`MASS::loglm()` fits each model to the three-way table of theme, region and epoch. In the formulas,
+`*` means that two variables are associated. `LRstats()` then compares the models: `LR Chisq` is the
+likelihood ratio statistic, G², and a small one, for its degrees of freedom, means that the model
+fits well.
 
 ```{r loglin}
 tab3 <- xtabs(~ theme + region + epoch, data = late)
-models <- list("nothing"          = ~ theme + region * epoch,
-               "region"           = ~ theme * region + region * epoch,
-               "epoch"            = ~ theme * epoch + region * epoch,
-               "epoch and region" = ~ theme * epoch + theme * region + region * epoch)
-fits <- lapply(models, MASS::loglm, data = tab3)
-data.frame(`theme depends on` = names(fits),
-           G2 = round(sapply(fits, `[[`, "lrt"), 1),
-           df = sapply(fits, `[[`, "df"),
-           p = round(sapply(fits, function(f) pchisq(f$lrt, f$df, lower.tail = FALSE)), 3),
-           check.names = FALSE, row.names = NULL)
+
+nothing <- MASS::loglm(~ theme + region * epoch,                                  data = tab3)
+region  <- MASS::loglm(~ theme * region + region * epoch,                         data = tab3)
+epoch   <- MASS::loglm(~ theme * epoch + region * epoch,                          data = tab3)
+both    <- MASS::loglm(~ theme * epoch + theme * region + region * epoch,         data = tab3)
+
+LRstats(nothing, region, epoch, both)
 ```
 
 Letting theme depend on the epoch improves the fit by
-G² = `r round(fits[[1]]$lrt - fits[[3]]$lrt, 1)` on `r fits[[1]]$df - fits[[3]]$df` df. Adding region
-after that improves it by only `r sprintf("%.1f", fits[[3]]$lrt - fits[[4]]$lrt)` on
-`r fits[[3]]$df - fits[[4]]$df` df. As far as these data can show, the regions differ in their
-themes mainly because their milestones belong to different periods. The tables are sparse, so
-this is a description more than a test.
+G² = `r round(nothing$lrt - epoch$lrt, 1)` on `r nothing$df - epoch$df` df. Adding region
+after that improves it by only `r sprintf("%.1f", epoch$lrt - both$lrt)` on
+`r epoch$df - both$df` df. As far as these data can show, the regions differ in their
+themes mainly because their milestones belong to different periods.
+
+But the evidence that the themes changed since 1800 is modest. AIC is lowest for the model `epoch`,
+while BIC, which has a larger penalty for each parameter, is lowest for `nothing`. Much of the change
+came before 1800, which these models leave out. The tables are also sparse, so this is a description
+more than a test.
 
 ## What the picture depends on
 
