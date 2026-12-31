@@ -8,6 +8,7 @@
       
       Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
       
+      Location: London, England, UK
       Keywords: contour map, isogonic
       Subjects: Physical
       Aspects: Statistics & Graphics
@@ -31,6 +32,8 @@
       **Authors:** Edmond Halley
       
       Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
+      
+      **Location:** London, England, UK
       
       **Keywords:** contour map, isogonic
       
@@ -59,6 +62,7 @@
         </div>
         <div class="milestone-detail">
           <p>Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)</p>
+          <p><strong>Location:</strong> London, England, UK</p>
           <p><strong>Keywords:</strong> contour map, isogonic</p>
           <p><strong>Subjects:</strong> Physical</p>
           <p><strong>Aspects:</strong> Statistics &amp; Graphics</p>
@@ -97,6 +101,7 @@
       magnetic declination for the world, possibly the first contour map of a
       data-based variable)
       
+      Location: London, England, UK
       Keywords: contour map, isogonic
       Subjects: Physical
       Aspects: Statistics & Graphics

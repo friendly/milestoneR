@@ -1,7 +1,7 @@
 # milestone_record(): the editor's view of one milestone, from the package data or from a
 # folder of YAML files, with flags for problems. Fixtures: Playfair's 1786 bar chart (mid
-# 80, no location), his 1801 pie chart (no flags), Miletus
-# (a BC date with a label) and Ptolemy (a date range).
+# 80) and 1801 pie chart (no flags), Miletus (a BC date with a label) and Ptolemy (a date
+# range).
 #
 # The snapshot (tests/testthat/_snaps/record.md) records the printed layout; after a
 # deliberate change, accept it with testthat::snapshot_accept("record"). Snapshot tests are
@@ -52,8 +52,9 @@ test_that("dates: a range, and a label when the number alone isn't how it is sho
   expect_equal(miletus$date_label, c("550 BC", "ca. 550 BC"))
 })
 
-test_that("flags: Playfair 1786 has no location; his 1801 pie chart has no flags", {
-  expect_equal(milestone_record(80)$flags, "no location")
+test_that("flags: 1935Unknown has no location; Playfair 1786 and 1801 have no flags", {
+  expect_true("no location" %in% milestone_record("1935Unknown")$flags)
+  expect_length(milestone_record(80)$flags, 0)
   expect_length(milestone_record("1801Playfair")$flags, 0)
 })
 
@@ -93,8 +94,8 @@ test_that("quotes: a straight quote pairs with any closing quote; '' and `` as i
 })
 
 test_that("flags in the package data: only the expected kinds", {
-  # Known gaps in the data (2026-12-21): 70 milestones without an image, 29 without a
-  # location, 6 without an `added` date. (Quotes, LaTeX in references and links with a file
+  # Known gaps in the data (2026-12-21): 70 milestones without an image, one without a
+  # location (1935Unknown), 6 without an `added` date. (Quotes, LaTeX in references and links with a file
   # path were fixed in data-raw/fix-data.R, section 8.) A new kind of flag means a new
   # problem.
   skip_on_cran()

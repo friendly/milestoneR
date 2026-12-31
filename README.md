@@ -1,5 +1,6 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
+
 <!-- badges: start -->
 
 [![Lifecycle:
@@ -12,7 +13,7 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 <!-- explicit version number now dynamic -->
 
-Version 0.5.0; documentation built for `pkgdown` 2026-12-29
+Version 0.5.0.9000; documentation built for `pkgdown` 2026-12-31
 
 ## An R Companion to Milestones in the History of Data Visualization and Thematic Cartography
 
@@ -268,6 +269,7 @@ print_milestone(halley$mid)
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -328,9 +330,9 @@ text, keywords, or authors. The search term can be a regular expression
 # Full-text search for "statistical" in descriptions, tags, and notes
 stat_ids <- search_milestones("statistical")
 cat("Found", length(stat_ids), "milestones mentioning 'statistical'\n")
-#> Found 51 milestones mentioning 'statistical'
+#> Found 50 milestones mentioning 'statistical'
 cat("First 5:", paste(head(stat_ids, 5), collapse = ", "), "\n")
-#> First 5: 36, 38, 55, 76, 94
+#> First 5: 36, 38, 55, 76, 99
 
 # Use regex to find "chart" OR "graph"
 chart_ids <- search_milestones("chart|graph", fields = c("description", "tag"))
@@ -382,7 +384,7 @@ search_milestones("Florence Nightingale", fields = "description", output = "prin
 ms_1800s <- ms |>
   subset(date_from_numeric >= 1800 & date_from_numeric < 1900)
 cat("Number of milestones from 1800-1899:", nrow(ms_1800s), "\n")
-#> Number of milestones from 1800-1899: 98
+#> Number of milestones from 1800-1899: 97
 cat("First few:\n")
 #> First few:
 ms_1800s |>

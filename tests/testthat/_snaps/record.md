@@ -6,7 +6,7 @@
       -- 1786Playfair (id 80) --------------------------------------------------------
       date         1786
       tag          Bar chart, line graph invented
-      location     -
+      location     London, England, UK
       aspect       Statistics & Graphics
       subject      Human
       status       published, added 2008-07-17, modified 2009-07-08
@@ -21,8 +21,7 @@
         3. image icons/isis/fg4-t.gif  "Playfair line graph: chart of national debt"
         4. image icons/playfair1.gif  "Playfair bar/line chart: price of wheat and ...
       credit       -
-      flags (1):
-        ! no location
+      flags: none
       -- from package data -----------------------------------------------------------
 
 ---

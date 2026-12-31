@@ -4,6 +4,7 @@ date: 1663
 tag: Weather clock
 description: Automatic recording device (the weather clock) producing a moving graph
   of temperature and wind direction (in polar coordinates)
+location: England, UK
 aspect: Technology
 subject: Physical
 keywords:

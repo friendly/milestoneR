@@ -29,6 +29,14 @@ of it, e.g. for a Cloudflare-hosted site).
 
 ## Done
 
+- [x] (2026-12-31) Section 16 of `fix-data.R`, found checking the regions for the themes article:
+  - 28 of the 29 milestones without a `location` now have one: where the work was done or
+    published, with the basis for each in the script. A city where a source was found for it,
+    otherwise the country. 1935Unknown (lapse of interest) has no place. 2002Flanagan has
+    only "North America": no definite source was found (MF).
+  - 1958Phillips had "NZ", where Phillips was born; the work was done in London.
+  - Ortelius was born and died in "Antwerp, France"; now Belgium.
+
 - [x] (2026-12-31) Section 15 of `fix-data.R`: Dupin's choropleth map was in the data twice, as
   1819Dupin (mid 94) and 1826Dupin (mid 99). The 1819 entry said itself that the map dates from
   1826, and that it was "now deprecated", but was still published. Removed; its two images and

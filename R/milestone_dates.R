@@ -139,8 +139,8 @@ milestone_dates <- function(x = milestone(), by = NULL, from = 1500, to = NULL) 
 #'
 #' The country is taken as the last part of the `location`, after the last comma.
 #' Locations in the UK and the rest of Europe (including Russia) count as `"Europe"`, those
-#' in the USA and Canada as `"N. America"`. Other locations (e.g. China, Israel, Libya, New
-#' Zealand and Turkey) are `"Other"`; milestones without a location are `NA`.
+#' in the USA and Canada as `"N. America"`. Other locations (e.g. China, Egypt, Israel,
+#' Libya and Turkey) are `"Other"`; milestones without a location are `NA`.
 #'
 #' @param x A data frame of milestones, like [milestone()] or a subset of it, with the
 #'   column `location`.
@@ -163,7 +163,8 @@ milestone_region <- function(x = milestone()) {
   europe <- c("UK", "England", "Scotland", "Ireland", "London", "France", "Germany",
               "Italy", "Netherlands", "Belgium", "Austria", "Switzerland", "Spain",
               "Russia", "Denmark", "Sweden", "Hungary", "Greece", "Rhone Valley", "Europe")
-  n_america <- c("USA", "Canada", "Iowa", "American Statistical Association")
+  n_america <- c("USA", "Canada", "Iowa", "American Statistical Association",
+                 "North America")
   country <- trimws(sub(".*,", "", gsub("[()]", "", x$location)))
   region <- ifelse(country %in% europe, "Europe",
                    ifelse(country %in% n_america, "N. America", "Other"))

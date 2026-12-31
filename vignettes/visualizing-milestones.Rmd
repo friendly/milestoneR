@@ -142,14 +142,15 @@ country <- trimws(sub(".*,", "", gsub("[()]", "", ms$location)))
 europe <- c("UK", "England", "Scotland", "Ireland", "London", "France", "Germany",
             "Italy", "Netherlands", "Belgium", "Austria", "Switzerland", "Spain",
             "Russia", "Denmark", "Sweden", "Hungary", "Greece", "Rhone Valley", "Europe")
-n_america <- c("USA", "Canada", "Iowa", "American Statistical Association")
+n_america <- c("USA", "Canada", "Iowa", "American Statistical Association",
+               "North America")
 ms$region <- ifelse(country %in% europe, "Europe",
                     ifelse(country %in% n_america, "N. America", NA))
 table(ms$region, useNA = "ifany")
 ```
 
-The few remaining items are either missing a location or are from elsewhere
-(China, Israel, Libya, New Zealand, Turkey):
+The few remaining items are from elsewhere (China, Egypt, Israel, Libya, Turkey), and one
+has no location:
 
 ```{r region-other}
 table(country[is.na(ms$region)], useNA = "ifany")
@@ -184,8 +185,9 @@ legend("left", lwd = 2, col = cols, bty = "n",
 This reproduces the paper's figure closely, including its main point:
 
 * Developments in Europe rise steadily to a peak in the Golden Age, then decline.
-* North America has almost nothing before 1850, apart from one item: Jean Talon's
-  census of New France in 1666, the small bump in the red curve.
+* North America has almost nothing before 1850, apart from two items: Jean Talon's
+  census of New France in 1666, and Valentine Seaman's maps of yellow fever in New York in
+  1798, the small bumps in the red curve.
 * That rise in North America comes in three waves: around 1870, around 1920, when
   graphical methods were popularized in textbooks and applied widely, and a large peak
   after 1950.
