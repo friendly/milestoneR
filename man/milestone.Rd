@@ -16,7 +16,7 @@ The database of the Milestones Project (website:
 milestone()
 }
 \value{
-A data frame of class \code{\link{milestones}} (a tibble), with 297 rows and 14
+A data frame of class \code{\link{milestones}} (a tibble), with 296 rows and 14
 variables. The class gives short \code{print()}, \code{summary()} and \code{plot()} methods; see
 \link{milestones}.
 \describe{

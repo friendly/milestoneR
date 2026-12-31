@@ -4,7 +4,7 @@
 #' data visualization. This is the primary table in the database. Other tables
 #' are linked to it via the `mid` key.
 #'
-#' @return A data frame of class [`milestones`][milestones] (a tibble), with 297 rows and 14
+#' @return A data frame of class [`milestones`][milestones] (a tibble), with 296 rows and 14
 #'   variables. The class gives short `print()`, `summary()` and `plot()` methods; see
 #'   [milestones].
 #' \describe{

@@ -28,6 +28,10 @@ tables <- c("milestone", "author", "reference", "mediaitem", "keyword", "subject
 d <- setNames(lapply(tables, load_table), tables)
 orig <- d
 
+# Milestones removed by a later section: when the script is run again, earlier fixes to their
+# text are skipped
+removed_mid <- 94   # section 15
+
 log_fix <- function(fix, table, n) {
   message(sprintf("%-28s %-20s %3d row(s)/cell(s) changed", fix, table, n))
 }
@@ -387,6 +391,7 @@ apply_text_fixes <- function(d, fixes, label) {
   for (f in fixes) {
     names(f) <- c("table", "id", "field", "old", "new", "note")
     row <- which(d[[f$table]][[1]] == f$id)
+    if (length(row) == 0 && f$table == "milestone" && f$id %in% removed_mid) next
     stopifnot(length(row) == 1, f$field %in% names(d[[f$table]]))
     x <- d[[f$table]][[f$field]][row]
     if (grepl(f$old, x, fixed = TRUE)) {
@@ -769,6 +774,31 @@ for (i in seq_len(nrow(cell_fixes14))) {
   x[row] <- if (is.numeric(x)) as.numeric(f$new) else f$new
   d[[tab]][[f$field]] <- x
   log_fix("14. palaeolithic map", paste0(tab, "$", f$field), 1)
+}
+
+
+# 15. A milestone in the data twice: Dupin's choropleth map ----------------------------
+# Found 2026-12-31 while checking the themes of the milestones. 1819Dupin (mid 94) and
+# 1826Dupin (mid 99) are the same map. The text of 1819Dupin says that it dates from 1826,
+# and its note was "This entry is now deprecated." 1819Dupin is removed (setting its status
+# to draft would not do: drafts are left out only when the tables are first built). Its two
+# images, and what it said about the date, go to 1826Dupin.
+
+if (94 %in% d$milestone$mid) {
+  stopifnot(d$milestone$slug[d$milestone$mid == 94] == "1819Dupin",
+            d$milestone$slug[d$milestone$mid == 99] == "1826Dupin",
+            is.na(d$milestone$note[d$milestone$mid == 99]))
+  d$milestone$note[d$milestone$mid == 99] <- paste(
+    "This map dates from 1826 [Dupin, 1827, vol. 2, Plate 1] according to Robinson",
+    "[1982, p. 232], rather than 1819 according to Funkhouser [1937].")
+  img <- which(d$mediaitem$mid == 94)
+  d$mediaitem$mid[img] <- 99
+  log_fix("15. Dupin: images moved", "mediaitem", length(img))
+  for (tab in c("milestone", grep("^milestone2", tables, value = TRUE))) {
+    drop <- d[[tab]]$mid == 94
+    d[[tab]] <- d[[tab]][!drop, ]
+    log_fix("15. Dupin, 1819 removed", tab, sum(drop))
+  }
 }
 
 
