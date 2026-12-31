@@ -131,7 +131,7 @@ body:
     id: location
     attributes:
       label: Where
-      description: Place (city, country) where the work was done or published.
+      description: Place (city, country) where the work was most likely done, even if it was published elsewhere.
       placeholder: "Stanford, California, USA"
 
   - type: input

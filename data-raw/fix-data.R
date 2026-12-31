@@ -805,8 +805,9 @@ if (94 %in% d$milestone$mid) {
 # 16. Milestones without a location; the Phillips curve; Ortelius ---------------------
 # Found 2026-12-31 while checking the regions of the milestones for the themes article.
 # 16a. 29 milestones had no location. 28 are filled in, with the place where the work was
-#      done or published, only as exactly as a source was found for it (a city, or else the
-#      country). 1935Unknown (mid 210, the lapse of interest) has no place, and stays NA.
+#      most likely done, which may not be where it was published (rule of MF; see
+#      dev/data-fixes.md), and only as exactly as a source was found for it (a city, or else
+#      the country). 1935Unknown (mid 210, the lapse of interest) has no place, and stays NA.
 # 16b. 1958Phillips had "NZ", where Phillips was born. The work was done at the London School
 #      of Economics, and published in its journal, Economica.
 # 16c. Ortelius was born and died in Antwerp, which is in Belgium, not France.
@@ -816,26 +817,26 @@ table,id,field,old,new,note
 milestone,3,location,NA,Europe,16a: no author; where the lost Roman original was made is not known
 milestone,8,location,NA,"Alexandria, Egypt",16a: Ptolemy worked there
 milestone,16,location,NA,Italy,16a: Paris Manuscripts; the city is not known
-milestone,23,location,NA,"Duisburg, Germany",16a: map published there
-milestone,24,location,NA,"Antwerp, Belgium",16a: atlas published there
+milestone,23,location,NA,"Duisburg, Germany",16a: lived there from 1552
+milestone,24,location,NA,"Antwerp, Belgium",16a: lived there; atlas published there
 milestone,25,location,NA,Denmark,"16a: Herrevad Abbey (now in Sweden), then Hven"
 milestone,26,location,NA,"Pisa, Italy",16a: by tradition (Viviani)
 milestone,29,location,NA,"Dillingen, Germany",16a: taught there from 1603 (MacTutor)
 milestone,33,location,NA,"London, England, UK",16a: Gresham College (MacTutor)
 milestone,34,location,NA,"Tübingen, Germany",16a: built there
-milestone,36,location,NA,"Florence, Italy",16a: Dialogo printed there by Landini
-milestone,39,location,NA,"Rome, Italy",16a: Ars Magna Lucis et Umbrae printed there by Grignani
+milestone,36,location,NA,"Florence, Italy",16a: lived there or near by; Dialogo printed there
+milestone,39,location,NA,"Rome, Italy",16a: worked there; Ars Magna Lucis et Umbrae printed there
 milestone,41,location,NA,Ireland,16a: the Down Survey
 milestone,43,location,NA,"England, UK",16a: in Oxford; read to the Royal Society in London
-milestone,53,location,NA,"London, England, UK",16a: chart published there (Halley:1701)
+milestone,53,location,NA,"London, England, UK",16a: from his Atlantic voyages; chart published in London
 milestone,54,location,NA,"Amsterdam, Netherlands",16a: first trials there about 1710
 milestone,59,location,NA,"England, UK",16a: lived in London; place of printing not confirmed
-milestone,61,location,NA,"Berlin, Germany",16a: book published there by Spener
-milestone,77,location,NA,"Paris, France",16a: published there (its reference)
-milestone,78,location,NA,"Paris, France",16a: published there (its reference)
-milestone,80,location,NA,"London, England, UK",16a: Atlas published there (its reference)
-milestone,81,location,NA,"Leipzig, Germany",16a: book published there (its reference)
-milestone,83,location,NA,"Rouen, France",16a: book published there (its reference)
+milestone,61,location,NA,Germany,"16a: army chaplain, then pastor at Etzin; published in Berlin"
+milestone,77,location,NA,France,16a: city not known; published in Paris
+milestone,78,location,NA,France,16a: military engineer; published in Paris
+milestone,80,location,NA,"London, England, UK",16a: Atlas published there; lived in London
+milestone,81,location,NA,"Wittenberg, Germany",16a: lectured there 1783-1792; published in Leipzig
+milestone,83,location,NA,"Rouen, France",16a: manufacturer there; book published there
 milestone,84,location,NA,"England, UK",16a: Boulton & Watt (Science Museum)
 milestone,86,location,NA,"New York, USA",16a: maps of New York
 milestone,87,location,NA,"England, UK",16a: lived in London; place of publication not confirmed
@@ -858,6 +859,37 @@ for (i in seq_len(nrow(cell_fixes16))) {
     stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
   d[[tab]][[f$field]][row] <- f$new
   log_fix("16. places", paste0(tab, "$", f$field), 1)
+}
+
+
+# 17. The Peutinger map is AD, not BC ---------------------------------------------------
+# Found 2026-12-31 while looking for its location. 335BCPeutinger was dated 366-335 BC. The
+# lost original of the map shows Constantinople (founded AD 328-330); Dilke dated it to
+# AD 335-366, the same years. The surviving copy is from about 1200. The slug (and YAML file
+# name) changes too.
+
+cell_fixes17 <- read.csv(text = r"-(
+table,id,field,old,new,note
+milestone,3,date_from_numeric,-366,335,17: AD 335-366 (Dilke)
+milestone,3,date_to_numeric,-335,366,17: (same)
+milestone,3,date_from,366 BC,335,17: (same)
+milestone,3,date_to,335 BC,366,17: (same)
+milestone,3,slug,335BCPeutinger,335Peutinger,17: (same); the key of the milestone and of its YAML file
+)-", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
+   colClasses = "character")
+
+for (i in seq_len(nrow(cell_fixes17))) {
+  f <- cell_fixes17[i, ]
+  row <- which(d$milestone$mid == as.numeric(f$id))
+  stopifnot(length(row) == 1, f$field %in% names(d$milestone))
+  x <- d$milestone[[f$field]]
+  cur <- as.character(x[row])
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop("milestone ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
+  x[row] <- if (is.numeric(x)) as.numeric(f$new) else f$new
+  d$milestone[[f$field]] <- x
+  log_fix("17. Peutinger: AD", paste0("milestone$", f$field), 1)
 }
 
 

@@ -54,7 +54,8 @@ modified: <YYYY-MM-DD>
 
 # Recommended ----------------------------------------------------------------
 
-# Place where the work was done or published.
+# Place where the work was most likely done (not where it was published, if that differs:
+# that belongs in the reference). Only the country if the city is not known.
 location: <City, Country>
 
 # Each as "Family, Given", exactly as in data-raw/yaml/authors.yaml. Add new authors there

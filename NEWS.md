@@ -19,6 +19,8 @@ Development version, after 0.5.0 was submitted to CRAN on 2026-12-29.
 
 * Ortelius was born and died in Antwerp, Belgium, not France.
 
+* The Peutinger map was dated 366-335 BC; it is AD 335-366. Its slug is now "335Peutinger".
+
 ## Version 0.5.0
 
 First CRAN release. 0.4.2, submitted to CRAN on 2026-12-01 and tagged `v0.4.2`, was not
