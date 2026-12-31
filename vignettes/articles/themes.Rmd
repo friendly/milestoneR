@@ -32,6 +32,9 @@ n_checked <- sum(codes$theme_source == "MF" | !is.na(codes$comment))
 
 This article is another short study in methods to curate, tabulate and visualize the history of
 data visualization and thematic cartography through the data recorded for the _Milestones Project_.
+It is also another example of _statistical historiography_ (Friendly, 2005), here relating to questions of
+how events in this history should be coded to allow scholarly analysis to capture trends and
+provide novel graphic displays.
 
 Each item in the Milestones database is classified by its *subject* (Physical, Mathematical,
 Human, Other) and its *aspect* (Cartography, Statistics & Graphics, Technology, Other).
