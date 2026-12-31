@@ -135,7 +135,7 @@ The `milestoneR` package provides three main categories of functions:
 
 These functions retrieve the main tables from the package:
 
-* `milestone()` - Get the main milestone table (297 milestones)
+* `milestone()` - Get the main milestone table (296 milestones)
 * `authors()` - Get the author table (268 authors)
 * `reference()` - Get the reference table (352 references)
 * `mediaitem()` - Get the media items table

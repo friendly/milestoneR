@@ -24,11 +24,19 @@ media:
     file: dupin2.gif
     title: Dupin cartogram map of France
   - type: image
+    file: dupin.gif
+    title: Dupin choropleth map of France
+  - type: image
     file: portraits/dupin-portrait.jpg
     title: Dupin portrait
+  - type: image
+    file: portraits/dupin-withmap.jpg
+    title: Dupin portrait, with his map
   - type: link
     url: http://www-groups.dcs.st-and.ac.uk/~history/Mathematicians/Dupin.html
     title: Dupin biography
 status: published
 added: 2008-07-17
 modified: 2008-07-17
+note: This map dates from 1826 [Dupin, 1827, vol. 2, Plate 1] according to Robinson
+  [1982, p. 232], rather than 1819 according to Funkhouser [1937].

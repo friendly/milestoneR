@@ -29,6 +29,11 @@ of it, e.g. for a Cloudflare-hosted site).
 
 ## Done
 
+- [x] (2026-12-31) Section 15 of `fix-data.R`: Dupin's choropleth map was in the data twice, as
+  1819Dupin (mid 94) and 1826Dupin (mid 99). The 1819 entry said itself that the map dates from
+  1826, and that it was "now deprecated", but was still published. Removed; its two images and
+  its remark on the date moved to 1826Dupin. There are now 296 milestones.
+
 - [x] (2026-12-30) Section 14 of `fix-data.R`, found while coding themes for the milestones:
   - The description of the Antikythera mechanism (100BCUnknown) began with settings pasted
     from Word ("Normal 0 false false false MicrosoftInternetExplorer4"); removed.

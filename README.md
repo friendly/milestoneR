@@ -157,7 +157,7 @@ The `milestoneR` package provides three main categories of functions:
 
 These functions retrieve the main tables from the package:
 
-- `milestone()` - Get the main milestone table (297 milestones)
+- `milestone()` - Get the main milestone table (296 milestones)
 - `authors()` - Get the author table (268 authors)
 - `reference()` - Get the reference table (352 references)
 - `mediaitem()` - Get the media items table
@@ -237,7 +237,7 @@ library(milestoneR)
 # Get all milestones
 ms <- milestone()
 cat("Total milestones:", nrow(ms), "\n")
-#> Total milestones: 297
+#> Total milestones: 296
 
 # Look at Halley's 1701 contour map milestone
 halley <- ms |>
