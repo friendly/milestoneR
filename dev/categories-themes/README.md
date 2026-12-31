@@ -42,10 +42,10 @@ Other candidates considered:
 
 ## Region
 
-`milestone_region()` gives `NA` for the 29 milestones without a location. The workbook proposes a
-region for 28 of them, from where the authors lived; `210` (Lapse of interest) has none. `8`
-(Ptolemy) and `288` (Flanagan) are the doubtful ones. Better in the end: fill in `location`
-in the database.
+From `milestone_region()`. 29 milestones had no location; 28 were filled in on 2026-12-31
+(`fix-data.R`, section 16), and the regions agreed with those first proposed from where the authors
+lived. `210` (Lapse of interest) has no place. `288` (Flanagan) is "North America" only: MF found no
+definite source.
 
 ## Epoch
 
@@ -56,7 +56,7 @@ first epoch, and those from 2000 on in the last.
 
 - [x] MF: check the 68 doubtful codes in `milestone-themes.xlsx` (2026-12-31).
 - [x] MF: skim the other 229 (2026-12-31; 2 main themes and 2 second ones changed).
-- [ ] MF: check the 28 proposed regions.
+- [x] MF: check the 28 proposed regions (2026-12-31); locations now in the data.
 - [ ] Read any further corrections, and revise the article.
 - [ ] Put theme in the package: a field in the YAML files, a table like `milestone2aspect()`, and
       `by = "theme"` in `milestone_dates()` and `plot_milestone()`.

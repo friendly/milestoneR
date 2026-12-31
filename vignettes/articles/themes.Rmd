@@ -247,8 +247,8 @@ this is a description more than a test.
   boundaries would give other tables. See [Details Matter](details-matter.html).
 * **The collection.** The milestones are not a random sample of history. They are what one
   project thought worth recording, and coverage is thin after about 1990.
-* **Regions.** Some milestones have no location in the database; for these, the region
-  was taken from where the authors lived.
+* **Regions.** These come from the location of each milestone, usually where the work was done or
+  published. For some that is known only as a country, and one milestone has no place.
 
 ## References
 

@@ -1,4 +1,4 @@
-# Proposed themes (and regions, where missing) for the milestones -> themes-proposed.csv
+# Proposed themes for the milestones -> themes-proposed.csv
 # Run from the package root. Coded by Claude from the tag lines and descriptions, 2026-12-30;
 # MF's corrections are made in milestone-themes.xlsx, not here. See README.md.
 devtools::load_all(quiet = TRUE)
@@ -43,19 +43,13 @@ unsure <- list(
   "A display that depends on a technology" = c(225, 285),
   "First wide use, rather than something new" = c(95, 104, 111, 124))
 
-# Regions for milestones without a location, from where their authors lived
-region_new <- list(
-  Europe = c(3, 16, 23, 24, 25, 26, 29, 33, 34, 36, 39, 41, 43, 53, 54, 59, 61, 77, 78, 80, 81,
-             83, 84, 87, 95),
-  "N. America" = c(86, 288), Other = 8)
-region_unsure <- c("3" = "Roman; no author given", "8" = "Ptolemy, Alexandria",
-                   "210" = "No author or place: not proposed",
-                   "288" = "Flanagan: nothing in the database, a guess")
+# Regions come from the locations, all but one filled in on 2026-12-31 (fix-data.R, section 16)
+region_unsure <- c("210" = "No author or place: not proposed")
 
 m <- as.data.frame(milestone())
 flat <- function(x) setNames(rep(names(x), lengths(x)), unlist(x))
 key <- as.character(m$mid)
-for (x in list(main, second, unsure, region_new))
+for (x in list(main, second, unsure))
   stopifnot(!anyDuplicated(unlist(x)), all(unlist(x) %in% m$mid))
 
 theme <- unname(flat(main)[key]); theme[is.na(theme)] <- "Forms"
@@ -67,7 +61,6 @@ ep <- define_epochs()$start[-1]
 lab <- define_epochs()$label
 stopifnot(length(lab) == length(ep) + 1)
 region <- as.character(milestone_region(m))
-stopifnot(all(is.na(region[m$mid %in% unlist(region_new)])))
 
 s <- milestone2subject(); a <- milestone2aspect()
 out <- data.frame(
@@ -75,7 +68,7 @@ out <- data.frame(
   epoch = lab[findInterval(m$date_from_numeric, ep) + 1],
   tag = trimws(m$tag), description = trimws(gsub("\\s+", " ", m$description)),
   subject = s$subject[match(m$mid, s$mid)], aspect = a$aspect[match(m$mid, a$mid)],
-  region = region, region_proposed = unname(flat(region_new)[key]),
+  region = region, region_proposed = NA_character_,
   region_note = unname(region_unsure[key]),
   theme_proposed = theme, second_proposed = sec, unsure = unname(flat(unsure)[key]))
 out <- out[order(out$year, out$mid), ]
