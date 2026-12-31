@@ -1,8 +1,8 @@
 "mid","slug","theme","theme2","region","theme_source","region_source","comment"
-296,"11710BCUtrilla","Forms",,"Europe","proposed","location",
-1,"6200BCUnknown","Forms",,"Other","proposed","location",
-2,"550BCMiletus","Forms",,"Other","proposed","location",
-3,"335BCPeutinger","Forms",,"Europe","proposed","author",
+296,"11710BCUtrilla","Forms",,"Europe","proposed","location","ok"
+1,"6200BCUnknown","Forms",,"Other","proposed","location","ok"
+2,"550BCMiletus","Forms",,"Other","proposed","location","ok"
+3,"335BCPeutinger","Forms",,"Europe","proposed","author","ok"
 4,"240BCEratosthenes","Content",,"Other","proposed","location",
 5,"170BCparchment","Technology",,"Other","proposed","location",
 6,"134BCHipparchus","Content",,"Other","proposed","location",
@@ -13,25 +13,25 @@
 10,"1280Llull","Forms",,"Europe","proposed","location",
 11,"1305Llull","Forms","Theory","Europe","proposed","location",
 12,"1350Oresme","Forms","Theory","Europe","proposed","location",
-13,"1375Cresques","Forms",,"Europe","proposed","location",
+13,"1375Cresques","Forms",,"Europe","proposed","location","ok"
 14,"1450Cusa","Forms",,"Europe","proposed","location",
 15,"1453Gutenberg","Technology",,"Europe","proposed","location",
 16,"1500Vinci","Theory",,"Europe","proposed","author",
 17,"1530Gemma-Frisius","Content","Theory","Europe","proposed","location",
 18,"1533Gemma-Frisius","Content",,"Europe","proposed","location",
 19,"1545Gemma-Frisius","Technology",,"Europe","proposed","location",
-20,"1550Rheticus","Theory",,"Europe","proposed","location",
+20,"1550Rheticus","Theory",,"Europe","proposed","location","ok"
 21,"1556Tartaglia","Content",,"Europe","proposed","location",
 22,"1663Cardano","Theory",,"Europe","proposed","location",
 23,"1569Mercator","Forms",,"Europe","proposed","author",
-24,"1570Ortelius","Forms","Dissemination","Europe","proposed","author",
+24,"1570Ortelius","Forms","Dissemination","Europe","proposed","author","ok"
 25,"1572Brahe","Content","Technology","Europe","proposed","author",
 26,"1581Galilei","Content","Technology","Europe","proposed","author",
 27,"1600sUnknown","Content","Dissemination","Europe","proposed","location",
 28,"1603Nautonier","Forms","Content","Europe","proposed","location",
 29,"1603Scheiner","Technology",,"Europe","proposed","author",
 30,"1610Galilei","Content","Technology","Europe","proposed","location",
-31,"1614Napier","Theory","Technology","Europe","proposed","location",
+31,"1614Napier","Theory","Technology","Europe","proposed","location","ok"
 32,"1617Snell","Content",,"Europe","proposed","location",
 33,"1620Gunter","Technology",,"Europe","proposed","author",
 34,"1623Schickard","Technology",,"Europe","proposed","author",
@@ -46,10 +46,10 @@
 44,"1662Graunt","Content","Theory","Europe","proposed","location",
 43,"1663Wren","Content","Forms","Europe","proposed","author",
 45,"1666Talon","Content",,"N. America","proposed","location",
-46,"1669Huygens","Forms","Theory","Europe","proposed","location",
+46,"1669Huygens","Forms","Theory","Europe","proposed","location","ok"
 47,"1671Witt","Theory","Content","Europe","proposed","location",
 281,"1679Adams","Forms",,"Europe","proposed","location",
-48,"1686Halley","Forms","Theory","Europe","proposed","location",
+48,"1686Halley","Forms","Theory","Europe","proposed","location","ok"
 49,"1686aHalley","Forms",,"Europe","proposed","location",
 50,"1687Petty","Content",,"Europe","proposed","location",
 51,"1693Halley","Content",,"Europe","proposed","location",
@@ -63,42 +63,42 @@
 59,"1733deMoivre","Theory",,"Europe","proposed","author",
 60,"1736Newton","Theory","Forms","Europe","proposed","location",
 61,"1741Sussmilch","Content",,"Europe","proposed","author",
-62,"1748Achenwall","Theory",,"Europe","proposed","location",
+62,"1748Achenwall","Theory",,"Europe","proposed","location","ok"
 63,"1750Boscovich","Theory",,"Europe","proposed","location",
-64,"1752Euler","Theory",,"Europe","proposed","location",
+64,"1752Euler","Theory",,"Europe","proposed","location","ok"
 65,"1752Buache","Forms",,"Europe","proposed","location",
 66,"1753Barbeu-Dubourg","Forms",,"Europe","proposed","location",
-67,"1758Mayer","Standards",,"Europe","proposed","location",
+67,"1758Mayer","Standards",,"Europe","proposed","location","ok"
 68,"1760Lambert","Theory",,"Europe","proposed","location",
 69,"1763Bayes","Forms","Theory","Europe","proposed","location",
 70,"1765Lambert","Theory",,"Europe","proposed","location",
 71,"1765Priestley","Forms",,"Europe","proposed","location",
 72,"1767Lambert","Theory","Dissemination","Europe","proposed","location",
-73,"1776Monge","Theory","Forms","Europe","proposed","location",
+73,"1776Monge","Forms","Theory","Europe","MF","location","changed 2026-12-31"
 74,"1778Charpentier","Forms",,"Europe","proposed","location",
 75,"1779Lambert","Forms",,"Europe","proposed","location",
 76,"1782Crome","Forms",,"Europe","proposed","location",
-77,"1782Carla-Boniface","Forms",,"Europe","proposed","author",
+77,"1782Carla-Boniface","Forms",,"Europe","proposed","author","ok"
 78,"1782Fourcroy","Forms",,"Europe","proposed","author",
 79,"1785Crome","Forms",,"Europe","proposed","location",
 80,"1786Playfair","Forms",,"Europe","proposed","author",
-81,"1787Chladni","Forms","Content","Europe","proposed","author",
-82,"1794Buxton","Technology","Dissemination","Europe","proposed","location",
+81,"1787Chladni","Forms","Content","Europe","proposed","author","ok"
+82,"1794Buxton","Technology","Dissemination","Europe","proposed","location","ok"
 83,"1795Pouchet","Forms","Theory","Europe","proposed","author",
 84,"1796Southern","Content","Technology","Europe","proposed","author",
 85,"1798Senefelder","Technology",,"Europe","proposed","location",
 86,"1798Seaman","Forms",,"N. America","proposed","author",
-87,"1800Howard","Dissemination","Forms","Europe","proposed","author",
+87,"1800Howard","Dissemination","Forms","Europe","proposed","author","ok"
 88,"1800Keith","Content","Technology","Europe","proposed","location",
 89,"1801Playfair","Forms",,"Europe","proposed","location",
-90,"1801Smith","Forms",,"Europe","proposed","location",
+90,"1801Smith","Forms",,"Europe","proposed","location","ok"
 91,"1809Gauss","Theory",,"Europe","proposed","location",
 291,"1810Laplace","Theory",,"Europe","proposed","location",
 92,"1811Humboldt","Forms",,"Europe","proposed","location",
 298,"1816Brandes","Forms",,"Europe","proposed","location",
 93,"1817Humboldt","Forms",,"Europe","proposed","location",
 94,"1819Dupin","Forms",,"Europe","proposed","location",
-95,"1820sFaraday","Dissemination",,"Europe","proposed","author",
+95,"1820sFaraday","Dissemination",,"Europe","proposed","author","ok"
 96,"1821Fourier","Forms",,"Europe","proposed","location",
 97,"1822Babbage","Technology",,"Europe","proposed","location",
 98,"1825Gompertz","Theory",,"Europe","proposed","location",
@@ -107,17 +107,17 @@
 101,"1828Quetelet","Forms",,"Europe","proposed","location",
 102,"1829Guerry","Forms",,"Europe","proposed","location",
 103,"1829aGuerry","Forms",,"Europe","proposed","location",
-104,"1830Faraday","Dissemination",,"Europe","proposed","location",
+104,"1830Faraday","Dissemination",,"Europe","proposed","location","ok"
 105,"1830Montizon","Forms",,"Europe","proposed","location",
 106,"1832Herschel","Theory","Forms","Europe","proposed","location",
-107,"1833Guerry","Content","Forms","Europe","proposed","location",
+107,"1833Guerry","Content","Forms","Europe","proposed","location","ok"
 108,"1833aGuerry","Forms",,"Europe","proposed","location",
 109,"1833Scrope","Forms",,"Europe","proposed","location",
 110,"1833Wheatstone","Technology",,"Europe","proposed","location",
-111,"1836Angeville","Dissemination",,"Europe","proposed","location",
-112,"1836Parent-Duchatelet","Content","Forms","Europe","proposed","location",
+111,"1836Angeville","Dissemination",,"Europe","proposed","location","ok"
+112,"1836Parent-Duchatelet","Content","Forms","Europe","proposed","location","ok"
 113,"1837Harness","Forms",,"Europe","proposed","location",
-114,"1838Berghaus","Dissemination","Forms","Europe","proposed","location",
+114,"1838Berghaus","Dissemination","Forms","Europe","proposed","location","ok"
 115,"1839Verhulst","Theory",,"Europe","proposed","location",
 116,"1839Daguerre","Technology",,"Europe","proposed","location",
 117,"1843Lalanne","Forms",,"Europe","proposed","location",
@@ -127,17 +127,17 @@
 120,"1844Minard","Forms",,"Europe","proposed","location",
 121,"1846Lalanne","Forms","Theory","Europe","proposed","location",
 122,"1846Quetelet","Theory","Forms","Europe","proposed","location",
-284,"1850Helmholtz","Content","Forms","Europe","proposed","location",
+284,"1850Helmholtz","Content","Forms","Europe","proposed","location","ok"
 123,"1851Minard","Forms","Dissemination","Europe","proposed","location",
-124,"1852Unknown","Dissemination",,"Europe","proposed","location",
-125,"1853ISI","Dissemination","Standards","Europe","proposed","location",
+124,"1852Unknown","Dissemination",,"Europe","proposed","location","ok"
+125,"1853ISI","Dissemination","Standards","Europe","proposed","location","ok"
 290,"1854Guerry","Technology","Theory","Europe","proposed","location",
 292,"1854Serjev","Forms",,"Europe","proposed","location",
 294,"1854Minard","Forms",,"Europe","proposed","location",
 126,"1855Snow","Forms","Content","Europe","proposed","location",
-303,"1855Stummer","Forms","Dissemination","Europe","proposed","location",
+303,"1855Stummer","Forms","Dissemination","Europe","proposed","location","ok"
 127,"1857ISI","Standards",,"Europe","proposed","location",
-128,"1857aISI","Dissemination",,"Europe","proposed","location",
+128,"1857aISI","Dissemination",,"Europe","proposed","location","ok"
 129,"1857Nightingale","Forms","Dissemination","Europe","proposed","location",
 130,"1861Galton","Forms","Content","Europe","proposed","location",
 131,"1861Maxwell","Technology",,"Europe","proposed","location",
@@ -145,7 +145,7 @@
 133,"1868Levasseur","Dissemination",,"Europe","proposed","location",
 134,"1869Zeuner","Forms",,"Europe","proposed","location",
 135,"1869Minard","Forms",,"Europe","proposed","location",
-136,"1869Mendeleev","Forms","Theory","Europe","proposed","location",
+136,"1869Mendeleev","Forms","Theory","Europe","proposed","location","ok"
 137,"1870Montigny","Forms",,"Europe","proposed","location",
 138,"1872USCongress","Dissemination",,"N. America","proposed","location",
 139,"1872USCensus","Dissemination",,"N. America","proposed","location",
@@ -153,31 +153,31 @@
 141,"1872Muybridge","Technology","Content","N. America","proposed","location",
 142,"1873Gibbs","Forms",,"N. America","proposed","location",
 143,"1873Loua","Forms",,"Europe","proposed","location",
-144,"1874Walker","Forms","Dissemination","N. America","proposed","location",
+144,"1874Walker","Forms","Dissemination","N. America","proposed","location","ok"
 145,"1874Vauthier","Forms",,"Europe","proposed","location",
 146,"1874Mayr","Forms",,"Europe","proposed","location",
 147,"1874Galton","Forms",,"Europe","proposed","location",
 148,"1875Lexis","Forms",,"Europe","proposed","location",
-149,"1875Galton","Theory","Forms","Europe","proposed","location",
+149,"1875Galton","Theory","Forms","Europe","proposed","location","ok"
 150,"1877Mayr","Forms",,"Europe","proposed","location",
 151,"1877aMayr","Forms",,"Europe","proposed","location",
-152,"1877Bowditch","Content","Forms","N. America","proposed","location",
-287,"1877Galton","Theory","Forms","Europe","proposed","location",
+152,"1877Bowditch","Content","Forms","N. America","proposed","location","ok"
+287,"1877Galton","Theory","Forms","Europe","proposed","location","ok"
 153,"1878Marey","Standards","Dissemination","Europe","proposed","location",
-154,"1878Sylvester","Standards",,"Europe","proposed","location",
+154,"1878Sylvester","Standards",,"Europe","proposed","location","ok"
 155,"1879Perozzo","Forms",,"Europe","proposed","location",
-156,"1879Jevons","Dissemination","Technology","Europe","proposed","location",
-157,"1879Cheysson","Dissemination","Forms","Europe","proposed","location",
+156,"1879Jevons","Dissemination","Technology","Europe","proposed","location","ok"
+157,"1879Cheysson","Dissemination","Forms","Europe","proposed","location","ok"
 158,"1880Venn","Forms","Theory","Europe","proposed","location",
 159,"1882Marey","Technology","Content","Europe","proposed","location",
-160,"1882Bertillon","Content","Theory","Europe","proposed","location",
-161,"1883Unknown","Technology","Forms","Europe","proposed","location",
+160,"1882Bertillon","Content","Theory","Europe","proposed","location","ok"
+161,"1883Unknown","Technology","Forms","Europe","proposed","location","ok"
 162,"1885Lallemand","Forms","Theory","Europe","proposed","location",
 163,"1884Mulhall","Forms",,"Europe","proposed","location",
 164,"1884Hollerith","Technology","Content","N. America","proposed","location",
 165,"1884Ocagne","Forms","Theory","Europe","proposed","location",
-166,"1884Abbott","Standards",,"Europe","proposed","location",
-167,"1885Galton","Theory","Forms","Europe","proposed","location",
+166,"1884Abbott","Dissemination",,"Europe","MF","location","changed 2026-12-31"
+167,"1885Galton","Theory","Forms","Europe","proposed","location","ok"
 168,"1885Levasseur","Standards",,"Europe","proposed","location",
 169,"1885Marey","Forms",,"Europe","proposed","location",
 170,"1888Cheysson","Forms",,"Europe","proposed","location",
@@ -185,19 +185,19 @@
 172,"1892Geddes","Dissemination",,"Europe","proposed","location",
 173,"1895Lumieres","Technology",,"Europe","proposed","location",
 174,"1896Bertillon","Forms",,"Europe","proposed","location",
-175,"1899Galton","Technology","Forms","Europe","proposed","location",
-301,"1900Du Bois","Dissemination","Content","Europe","proposed","location",
+175,"1899Galton","Technology","Forms","Europe","proposed","location","ok"
+301,"1900Du Bois","Dissemination","Content","Europe","proposed","location","ok"
 176,"1901Cheysson","Standards",,"Europe","proposed","location",
-282,"1901Bowley","Theory","Forms","Europe","proposed","location",
+282,"1901Bowley","Theory","Forms","Europe","proposed","location","ok"
 177,"1904Maunder","Forms","Content","Europe","proposed","location",
 178,"1905Lorenz","Forms","Theory","N. America","proposed","location",
 179,"1910Unknown","Dissemination",,"N. America","proposed","location",
 180,"1910Peddle","Dissemination",,"N. America","proposed","location",
 181,"1911Roesle","Dissemination",,"Europe","proposed","location",
 182,"1911Hertzsprung","Forms","Theory","Europe","proposed","location",
-183,"1913Hazen","Technology","Forms","N. America","proposed","location",
+183,"1913Hazen","Technology","Forms","N. America","proposed","location","ok"
 184,"1913City","Dissemination",,"N. America","proposed","location",
-185,"1913Moseley","Theory",,"Europe","proposed","location",
+185,"1913Moseley","Theory",,"Europe","proposed","location","ok"
 186,"1913Costelloe","Dissemination",,"N. America","proposed","location",
 187,"1914Engineers","Standards",,"N. America","proposed","location",
 188,"1914Brinton","Forms",,"N. America","proposed","location",
@@ -221,26 +221,26 @@
 204,"1928Anderson","Forms",,"N. America","proposed","location",
 205,"1929Berger","Content","Technology","Europe","proposed","location",
 206,"1930vonFoerster","Forms",,"Europe","proposed","location",
-207,"1931Martin","Technology","Forms","N. America","proposed","location",
+207,"1931Martin","Technology","Forms","N. America","proposed","location","ok"
 208,"1933Neurath","Standards","Dissemination","Europe","proposed","location",
 209,"1933Beck","Forms","Standards","Europe","proposed","location",
-210,"1935Unknown","Dissemination",,,"proposed",,
+210,"1935Unknown","Dissemination",,,"proposed",,"ok"
 211,"1937Funkhouser","Dissemination",,"N. America","proposed","location",
-212,"1939Bush","Technology",,"N. America","proposed","location",
+212,"1939Bush","Technology",,"N. America","proposed","location","ok"
 213,"1944Aiken","Technology",,"N. America","proposed","location",
 214,"1944Harman","Technology","Theory","N. America","proposed","location",
 215,"1957Anderson","Forms",,"N. America","proposed","location",
 216,"1957Backus","Technology",,"N. America","proposed","location",
-217,"1958Phillips","Theory","Forms","Other","proposed","location",
-221,"1960sFisher","Technology","Dissemination","N. America","proposed","location",
+217,"1958Phillips","Theory","Forms","Other","proposed","location","ok"
+221,"1960sFisher","Technology","Dissemination","N. America","proposed","location","ok"
 218,"1962Kruskal","Forms",,"N. America","proposed","location",
-219,"1965Tukey","Theory","Forms","N. America","proposed","location",
+219,"1965Tukey","Theory","Forms","N. America","proposed","location","ok"
 220,"1966Pickett","Forms",,"N. America","proposed","location",
 222,"1967Bertin","Standards",,"Europe","proposed","location",
 223,"1968Bachi","Standards",,"Other","proposed","location",
 224,"1969Tukey","Forms",,"N. America","proposed","location",
-225,"1969Barnard","Forms","Technology","Europe","proposed","location",
-226,"1969Fowlkes","Dissemination","Technology","N. America","proposed","location",
+225,"1969Barnard","Forms","Technology","Europe","proposed","location","ok"
+226,"1969Fowlkes","Forms","Dissemination","N. America","MF","location","changed 2026-12-31"
 227,"1971Siegel","Forms",,"N. America","proposed","location",
 228,"1971Biderman","Dissemination",,"N. America","proposed","location",
 229,"1971Gabriel","Forms","Theory","N. America","proposed","location",
@@ -250,7 +250,7 @@
 233,"1973Barabba","Dissemination","Forms","N. America","proposed","location",
 234,"1974USCensus","Forms",,"N. America","proposed","location",
 235,"1974Wainer","Standards",,"N. America","proposed","location",
-236,"1974Fishkeller","Dissemination","Forms","N. America","proposed","location",
+236,"1974Fishkeller","Forms","Dissemination","N. America","MF","location","changed 2026-12-31"
 237,"1975Census","Dissemination",,"N. America","proposed","location",
 238,"1975Fienberg","Forms","Standards","N. America","proposed","location",
 239,"1975Cleveland","Forms",,"N. America","proposed","location",
@@ -259,9 +259,9 @@
 242,"1975Hartigan","Forms",,"N. America","proposed","location",
 243,"1976USCensus","Dissemination",,"N. America","proposed","location",
 244,"1977Reiser","Forms","Standards","N. America","proposed","location",
-245,"1977Association","Dissemination","Standards","N. America","proposed","location",
+245,"1977Association","Dissemination","Standards","N. America","proposed","location","ok"
 246,"1978Newton","Forms",,"N. America","proposed","location",
-247,"1978Becker","Dissemination","Technology","N. America","proposed","location",
+247,"1978Becker","Dissemination","Technology","N. America","proposed","location","ok"
 248,"1979Monmonier","Forms",,"N. America","proposed","location",
 286,"1980Apperley","Forms",,"Europe","proposed","location",
 249,"1981Hartigan","Forms",,"N. America","proposed","location",
@@ -274,25 +274,25 @@
 256,"1983Tufte","Standards",,"N. America","proposed","location",
 257,"1985Asimov","Forms","Theory","N. America","proposed","location",
 258,"1985Inselberg","Forms","Theory","N. America","proposed","location",
-259,"1987Becker","Dissemination","Forms","N. America","proposed","location",
-260,"1988Asimov","Dissemination","Forms","N. America","proposed","location",
-261,"1988Unwin","Dissemination","Forms","Europe","proposed","location",
-262,"1989Craig","Dissemination","Forms","Europe","proposed","location",
+259,"1987Becker","Forms","Dissemination","N. America","MF","location","changed 2026-12-31"
+260,"1988Asimov","Forms","Dissemination","N. America","MF","location","changed 2026-12-31"
+261,"1988Unwin","Forms","Dissemination","Europe","MF","location","changed 2026-12-31"
+262,"1989Craig","Forms","Dissemination","Europe","MF","location","changed 2026-12-31"
 263,"1989Mihalisin","Forms",,"N. America","proposed","location",
-264,"1990Tierney","Dissemination","Technology","N. America","proposed","location",
+264,"1990Tierney","Dissemination","Technology","N. America","proposed","location","ok"
 265,"1990Hurley","Forms","Theory","N. America","proposed","location",
 266,"1990Tukey","Forms",,"N. America","proposed","location",
 267,"1990Keiding","Forms",,"Europe","proposed","location",
 268,"1990Wegman","Theory","Forms","N. America","proposed","location",
 269,"1991Friendly","Forms","Theory","N. America","proposed","location",
 270,"1991Shneiderman","Forms",,"N. America","proposed","location",
-271,"1991Buja","Dissemination","Technology","N. America","proposed","location",
-272,"1992Friendly","Theory","Forms","N. America","proposed","location",
+271,"1991Buja","Dissemination","Technology","N. America","proposed","location","ok"
+272,"1992Friendly","Forms","Theory","N. America","MF","location","changed 2026-12-31"
 273,"1994Rao","Forms",,"N. America","proposed","location",
-274,"1996Dykes","Dissemination",,"Europe","proposed","location",
+274,"1996Dykes","Dissemination",,"Europe","proposed","location","ok"
 275,"1999Wilkinson","Standards","Dissemination","N. America","proposed","location",
 288,"2002Flanagan","Forms",,"N. America","proposed","author",
 276,"2004Tufte","Forms",,"N. America","proposed","location",
-285,"2005Rosling","Dissemination","Forms","Europe","proposed","location",
-299,"2006Wickham","Dissemination","Standards","N. America","proposed","location",
+285,"2005Rosling","Forms","Dissemination","Europe","MF","location","changed 2026-12-31"
+299,"2006Wickham","Dissemination","Standards","N. America","proposed","location","ok"
 289,"2009Krzywinski","Forms",,"N. America","proposed","location",

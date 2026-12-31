@@ -19,14 +19,19 @@ knitr::opts_chunk$set(
 
 ```{r codes, include = FALSE}
 codes <- read.csv("../../dev/categories-themes/themes.csv", encoding = "UTF-8", na.strings = "")
-n_checked <- sum(codes$theme_source == "MF")
+n_changed <- sum(codes$theme_source == "MF")
+n_checked <- sum(codes$theme_source == "MF" | !is.na(codes$comment))
 ```
 
 > **Draft.** The themes used here are provisional: a first coding of the 297 milestones from
-> their tag lines and descriptions, of which `r n_checked` have been corrected so far. The
-> numbers and plots will change as the codes are checked.
+> their tag lines and descriptions. So far `r n_checked` have been checked, including all the
+> doubtful ones, and `r n_changed` of these were changed. The numbers and plots will change as
+> the rest are checked.
 
 ## Introduction
+
+This article is another short study in methods to curate, tabulate and visualize the history of
+data visualization and thematic cartography through the data recorded for the _Milestones Project_.
 
 Each item in the Milestones database is classified by its *subject* (Physical, Mathematical,
 Human, Other) and its *aspect* (Cartography, Statistics & Graphics, Technology, Other).
@@ -41,6 +46,10 @@ correspondence analysis and loglinear models. This closes a circle, since the Mi
 Project itself began with a question about the history of mosaic displays (Friendly, 2002).
 
 ## Why another classification?
+
+The code below loads the packages used in this article: `milestoneR` for the data, `vcd` for
+mosaic displays and `ca` for correspondence analysis. It then gets the milestones, looks up the
+aspect of each one in `milestone2aspect()`, and counts how many there are of each aspect.
 
 ```{r data}
 library(milestoneR)
@@ -71,6 +80,11 @@ items were included, but they were never recorded in the database:
 Each milestone was given one main theme, and some a second one. Only the main theme is used
 here, so that each milestone is counted once.
 
+The next step adds three categorical variables to the milestones. The theme and region come from
+`codes`, a working table with one row for each milestone, which is not yet part of the package.
+The epoch is found from the starting date, by comparing it with the starting years given by
+`define_epochs()`.
+
 ```{r theme}
 themes <- c("Content", "Theory", "Technology", "Forms", "Dissemination", "Standards")
 i <- match(ms$mid, codes$mid)
@@ -86,6 +100,9 @@ Milestones before 1500 are counted here in the first epoch, and those from 2000 
 
 ## Themes by epoch
 
+We start with the frequency table of epoch by theme. `xtabs()` counts the milestones in each
+combination, and `addmargins()` adds the row and column totals.
+
 ```{r table}
 tab <- xtabs(~ epoch + theme, data = ms)
 addmargins(tab)
@@ -95,6 +112,10 @@ In the mosaic display, the height of each row shows the number of milestones in 
 and the widths show how they divide among the themes. Shading shows the residuals from
 independence: blue for more milestones than expected if the mix of themes had never changed,
 and red for fewer.
+
+In the code, `short` is the same table with shorter labels, to fit the plot. `mosaic()` draws it,
+with `shade = TRUE` and `gp = shading_Friendly` for the shading. The other arguments only place
+the labels and set the margins.
 
 ```{r mosaic, fig.height = 6.5}
 #| fig.alt: "Mosaic display of epoch by theme, shaded by residuals from independence."
@@ -126,8 +147,14 @@ The mix of themes did change (chi-squared = `r round(test$statistic)`, simulated
 * **Collecting data** comes first. Measuring the earth and the heavens, and then counting
   people, stand out up to 1700.
 * **Theory** stands out in the 1700s: probability, errors of measurement, estimation.
-* **Graphic forms** are the largest theme in nearly every epoch.
-* **Dissemination** begins only after 1800, and stands out in 1900--1949 and again from 1975.
+* **Dissemination** begins only after 1800, and stands out in 1900--1949.
+* **Graphic forms** are the largest theme in nearly every epoch, and are
+  `r sum(tab[nrow(tab), "Forms"])` of the `r sum(tab[nrow(tab), ])` milestones from 1975 on.
+
+The last point depends on how software is coded. Interactive systems that gave a new way to see
+data, such as PRIM-9 and linked graphics, are counted here as forms, and general tools, such as S
+and ggplot2, as dissemination. If the interactive systems were counted as dissemination too, that
+theme would stand out from 1975 on.
 
 The first half of the 20th century has been called the "modern dark ages" of data
 visualization (Friendly & Denis, 2000). The themes qualify that name. The epoch has fewer new
@@ -142,6 +169,11 @@ frequencies are below 5, so single cells should not be taken too seriously.
 Correspondence analysis places the epochs and themes in the same plot, so that epochs with a
 similar mix of themes are close together. The analysis doesn't know the order of the epochs;
 the line joining them in order is added afterwards.
+
+In the code, `ca()` analyzes the same table of epoch by theme. `pct` is the percentage of the
+association that each dimension accounts for, from the squared singular values. In the call to
+`plot()`, `lines = c(TRUE, FALSE)` joins the row points (epochs) but not the column points
+(themes).
 
 ```{r ca}
 #| fig.alt: "Correspondence analysis plot of themes, with the epochs joined in time order."
@@ -163,6 +195,10 @@ center, because they were invented in all epochs.
 Where milestones took place changed even more than what they were about. (The shading has the
 same meaning as before.)
 
+To show this, the code below selects the milestones from 1800 on that took place in Europe or
+North America, since there are few elsewhere. It then makes a table of epoch by region, and
+draws it as a mosaic display.
+
 ```{r region, fig.height = 5}
 #| fig.alt: "Mosaic display of epoch by region, Europe and North America, from 1800."
 late <- droplevels(subset(ms, date_from_numeric >= 1800 & region %in% c("Europe", "N. America")))
@@ -177,6 +213,11 @@ Did the two regions also contribute different *kinds* of milestones? Taken toget
 years since 1800, it seems so. But an American milestone is also likely to be a later one.
 Loglinear models separate the two. All of these allow region to change over time, and differ in
 what they let theme depend on:
+
+The code makes the three-way table of theme, region and epoch, and lists the four models as
+formulas, where `*` means that two variables are associated. `MASS::loglm()` fits each one. The
+result shows the likelihood ratio statistic, G², for each model, with its degrees of freedom and
+*p*-value. A small G² means that the model fits well.
 
 ```{r loglin}
 tab3 <- xtabs(~ theme + region + epoch, data = late)

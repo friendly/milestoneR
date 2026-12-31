@@ -9,6 +9,7 @@ displays, correspondence analysis, loglinear models) to show the history of data
 |---|---|
 | 1. Proposed codes, with doubtful ones marked | `1-propose-codes.R` → `themes-proposed.csv` |
 | 2. Workbook to correct (stops if it exists, so corrections aren't lost) | `2-make-review-sheet.R` → **`milestone-themes.xlsx`** |
+| 2b. Drop-down lists, with a note of the choices (already in the workbook) | `2b-dropdowns.ps1` |
 | 3. Read the corrections (workbook closed) | `3-read-codes.R` → `themes.csv` |
 | 4. Article, which reads `themes.csv` | `vignettes/articles/themes.Rmd` |
 
@@ -20,6 +21,16 @@ provisional codes, so read it again then.** The numbers in it are computed, the 
 The six themes of Friendly (2005), "What counts as a milestone?", also in the nomination form.
 One main theme for each milestone, and an optional second one (decided 2026-12-30; all six kept).
 The first codes are Claude's, from the tag lines and descriptions.
+
+Decided with MF, 2026-12-31, going through the 68 doubtful ones (10 changed):
+
+- Early maps and atlases: Forms.
+- Graph paper: Technology for a new kind of paper, Dissemination for using or explaining it.
+- Software: Forms if it gave a new way to see data (PRIM-9, linked graphics, grand tours,
+  Gapminder), Dissemination if a general tool (S, Lisp-Stat, ggplot2). This matters: with the
+  first kind as Dissemination, that theme would stand out from 1975 on.
+
+Checked milestones have "ok" or "changed" in `your_comment`.
 
 Other candidates considered:
 
@@ -42,8 +53,9 @@ first epoch, and those from 2000 on in the last.
 
 ## To do
 
-- [ ] MF: correct `milestone-themes.xlsx`.
-- [ ] Read the corrections, and revise the article.
+- [x] MF: check the 68 doubtful codes in `milestone-themes.xlsx` (2026-12-31).
+- [ ] MF: skim the other 229, and the proposed regions.
+- [ ] Read any further corrections, and revise the article.
 - [ ] Put theme in the package: a field in the YAML files, a table like `milestone2aspect()`, and
       `by = "theme"` in `milestone_dates()` and `plot_milestone()`.
 - [ ] Then the article could become a vignette (`vcd` and `ca` in Suggests).
