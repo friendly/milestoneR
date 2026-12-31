@@ -14,7 +14,9 @@ test_that("plot_milestone(): each type gives a ggplot that builds without warnin
   }
   build(plot_milestone())
   build(plot_milestone(by = "aspect", type = "density", scale = "max"))
-  build(plot_milestone(by = "region", from = 1700, epochs = NULL))
+  # only one milestone since 1700 is from elsewhere (1968Bachi, Israel)
+  expect_warning(ggplot2::ggplot_build(plot_milestone(by = "region", from = 1700, epochs = NULL)),
+                 "fewer than two milestones: Other")
 })
 
 test_that("plot_milestone(): lines are the densities of milestone_density()", {

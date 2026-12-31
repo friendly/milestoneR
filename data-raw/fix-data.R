@@ -802,6 +802,65 @@ if (94 %in% d$milestone$mid) {
 }
 
 
+# 16. Milestones without a location; the Phillips curve; Ortelius ---------------------
+# Found 2026-12-31 while checking the regions of the milestones for the themes article.
+# 16a. 29 milestones had no location. 28 are filled in, with the place where the work was
+#      done or published, only as exactly as a source was found for it (a city, or else the
+#      country). 1935Unknown (mid 210, the lapse of interest) has no place, and stays NA.
+# 16b. 1958Phillips had "NZ", where Phillips was born. The work was done at the London School
+#      of Economics, and published in its journal, Economica.
+# 16c. Ortelius was born and died in Antwerp, which is in Belgium, not France.
+
+cell_fixes16 <- read.csv(text = r"-(
+table,id,field,old,new,note
+milestone,3,location,NA,Europe,16a: no author; where the lost Roman original was made is not known
+milestone,8,location,NA,"Alexandria, Egypt",16a: Ptolemy worked there
+milestone,16,location,NA,Italy,16a: Paris Manuscripts; the city is not known
+milestone,23,location,NA,"Duisburg, Germany",16a: map published there
+milestone,24,location,NA,"Antwerp, Belgium",16a: atlas published there
+milestone,25,location,NA,Denmark,"16a: Herrevad Abbey (now in Sweden), then Hven"
+milestone,26,location,NA,"Pisa, Italy",16a: by tradition (Viviani)
+milestone,29,location,NA,"Dillingen, Germany",16a: taught there from 1603 (MacTutor)
+milestone,33,location,NA,"London, England, UK",16a: Gresham College (MacTutor)
+milestone,34,location,NA,"Tübingen, Germany",16a: built there
+milestone,36,location,NA,"Florence, Italy",16a: Dialogo printed there by Landini
+milestone,39,location,NA,"Rome, Italy",16a: Ars Magna Lucis et Umbrae printed there by Grignani
+milestone,41,location,NA,Ireland,16a: the Down Survey
+milestone,43,location,NA,"England, UK",16a: in Oxford; read to the Royal Society in London
+milestone,53,location,NA,"London, England, UK",16a: chart published there (Halley:1701)
+milestone,54,location,NA,"Amsterdam, Netherlands",16a: first trials there about 1710
+milestone,59,location,NA,"England, UK",16a: lived in London; place of printing not confirmed
+milestone,61,location,NA,"Berlin, Germany",16a: book published there by Spener
+milestone,77,location,NA,"Paris, France",16a: published there (its reference)
+milestone,78,location,NA,"Paris, France",16a: published there (its reference)
+milestone,80,location,NA,"London, England, UK",16a: Atlas published there (its reference)
+milestone,81,location,NA,"Leipzig, Germany",16a: book published there (its reference)
+milestone,83,location,NA,"Rouen, France",16a: book published there (its reference)
+milestone,84,location,NA,"England, UK",16a: Boulton & Watt (Science Museum)
+milestone,86,location,NA,"New York, USA",16a: maps of New York
+milestone,87,location,NA,"England, UK",16a: lived in London; place of publication not confirmed
+milestone,95,location,NA,"London, England, UK",16a: Faraday at the Royal Institution
+milestone,288,location,NA,"North America",16a: MF: no definite source for where Flanagan lived
+milestone,217,location,NZ,"London, England, UK",16b: London School of Economics
+author,227,birthplace,"Antwerp, France","Antwerp, Belgium",16c: Ortelius
+author,227,deathplace,"Antwerp, France","Antwerp, Belgium",16c: (same)
+)-", stringsAsFactors = FALSE, strip.white = TRUE, na.strings = "NA",
+   colClasses = "character", encoding = "UTF-8")
+
+for (i in seq_len(nrow(cell_fixes16))) {
+  f <- cell_fixes16[i, ]
+  tab <- f$table
+  row <- which(d[[tab]][[1]] == as.numeric(f$id))
+  stopifnot(length(row) == 1, f$field %in% names(d[[tab]]))
+  cur <- d[[tab]][[f$field]][row]
+  if (identical(cur, f$new)) next                       # already fixed
+  if (!identical(cur, f$old))
+    stop(tab, " ", f$id, " ", f$field, ": expected ", f$old, ", found ", cur)
+  d[[tab]][[f$field]][row] <- f$new
+  log_fix("16. places", paste0(tab, "$", f$field), 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

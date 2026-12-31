@@ -23,8 +23,8 @@ each row of \code{x}.
 \details{
 The country is taken as the last part of the \code{location}, after the last comma.
 Locations in the UK and the rest of Europe (including Russia) count as \code{"Europe"}, those
-in the USA and Canada as \code{"N. America"}. Other locations (e.g. China, Israel, Libya, New
-Zealand and Turkey) are \code{"Other"}; milestones without a location are \code{NA}.
+in the USA and Canada as \code{"N. America"}. Other locations (e.g. China, Egypt, Israel,
+Libya and Turkey) are \code{"Other"}; milestones without a location are \code{NA}.
 }
 \examples{
 ms <- milestone()
