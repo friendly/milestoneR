@@ -17,6 +17,7 @@ epochs available in a form that makes this easy, and do we see the same
 features in the larger, current database?
 
 ``` r
+
 library(milestoneR)
 ms <- milestone()
 ep <- define_epochs()
@@ -45,6 +46,7 @@ are placed at alternating heights so that those for the short recent
 epochs don’t overlap.
 
 ``` r
+
 add_epochs <- function(epochs, ytop, col = "red", cex = 0.7) {
   bounds <- epoch_boundaries(epochs)
   abline(v = bounds[-c(1, length(bounds))], col = col, lty = 2)
@@ -59,16 +61,17 @@ add_epochs <- function(epochs, ytop, col = "red", cex = 0.7) {
 
 Here we use `date_from_numeric`, the start date of each milestone, and
 keep the items from 1500 on, as in the paper. (The earliest items, back
-to 6200 BC, would stretch the scale and say little about trends.)
+to 11710 BC, would stretch the scale and say little about trends.)
 
 ``` r
+
 yr <- ms$date_from_numeric
 yr <- yr[yr >= 1500]
 length(yr)
-#> [1] 280
+#> [1] 279
 summary(yr)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>    1500    1798    1874    1852    1938    2009
+#>    1500    1797    1874    1852    1938    2009
 ```
 
 A kernel density estimate shows the distribution of these dates, and a
@@ -79,12 +82,14 @@ multimodal distribution. The Sheather–Jones bandwidth (`bw = "SJ"`)
 chosen from the data comes much closer to the paper’s figure.
 
 ``` r
+
 c(nrd0 = bw.nrd0(yr), SJ = bw.SJ(yr))
 #>     nrd0       SJ 
-#> 30.46731 15.32438
+#> 30.70690 15.29145
 ```
 
 ``` r
+
 d_sj   <- density(yr, bw = "SJ",   from = 1500, to = max(yr))
 d_nrd0 <- density(yr, bw = "nrd0", from = 1500, to = max(yr))
 ytop <- 1.3 * max(d_sj$y)
@@ -128,6 +133,7 @@ Because the epochs differ in length, the rate (milestones per decade) is
 the fairer comparison.
 
 ``` r
+
 ms$epoch <- factor(get_epoch(ms$date_from_numeric, ep), levels = ep$label)
 counts <- table(ms$epoch)
 per_decade <- counts / ((ep$end - ep$start) / 10)
@@ -137,7 +143,7 @@ data.frame(n = as.vector(counts), per_decade = round(as.vector(per_decade), 1),
 #> Early maps & diagrams 11        1.1
 #> Measurement & theory  27        2.7
 #> New graphic forms     34        3.4
-#> Modern age            39        7.8
+#> Modern age            38        7.6
 #> Golden Age            59       11.8
 #> Dark age              43        8.6
 #> Re-birth              22        8.8
@@ -149,6 +155,7 @@ counted here. Use `define_epochs(extend = "after")` to add a “Digital
 Age” epoch.
 
 ``` r
+
 op <- par(mar = c(4, 10, 1, 1))
 barplot(rev(per_decade), horiz = TRUE, las = 1, cex.names = 0.8,
         xlab = "Milestones per decade", col = "lightblue")
@@ -160,6 +167,7 @@ epoch.](visualizing-milestones_files/figure-html/epoch-barplot-1.png)
 Milestones per decade in each epoch.
 
 ``` r
+
 par(op)
 ```
 
@@ -172,45 +180,50 @@ or `"Bell Labs, USA"`. We take the last comma-separated part as the
 country and classify it by region.
 
 ``` r
+
 country <- trimws(sub(".*,", "", gsub("[()]", "", ms$location)))
 europe <- c("UK", "England", "Scotland", "Ireland", "London", "France", "Germany",
             "Italy", "Netherlands", "Belgium", "Austria", "Switzerland", "Spain",
             "Russia", "Denmark", "Sweden", "Hungary", "Greece", "Rhone Valley", "Europe")
-n_america <- c("USA", "Canada", "Iowa", "American Statistical Association")
+n_america <- c("USA", "Canada", "Iowa", "American Statistical Association",
+               "North America")
 ms$region <- ifelse(country %in% europe, "Europe",
                     ifelse(country %in% n_america, "N. America", NA))
 table(ms$region, useNA = "ifany")
 #> 
 #>     Europe N. America       <NA> 
-#>        171         89         37
+#>        196         91          9
 ```
 
-The few remaining items are either missing a location or are from
-elsewhere (China, Israel, Libya, New Zealand, Turkey):
+The few remaining items are from elsewhere (China, Egypt, Israel, Libya,
+Turkey), and one has no location:
 
 ``` r
+
 table(country[is.na(ms$region)], useNA = "ifany")
 #> 
-#>  China Israel  Libya     NZ Turkey   <NA> 
-#>      1      1      1      1      4     29
+#>  China  Egypt Israel  Libya Turkey   <NA> 
+#>      1      1      1      1      4      1
 ```
 
 We estimate a density for each region separately, again with the SJ
 bandwidth, for the items from 1500 on.
 
 ``` r
+
 m <- subset(ms, date_from_numeric >= 1500 & !is.na(region))
 by_region <- split(m$date_from_numeric, m$region)
 lengths(by_region)
 #>     Europe N. America 
-#>        162         89
+#>        186         91
 dens <- lapply(by_region, density, bw = "SJ", from = 1500, to = max(m$date_from_numeric))
 sapply(dens, `[[`, "bw")
 #>     Europe N. America 
-#>  18.430580   6.741702
+#>  21.519636   6.756061
 ```
 
 ``` r
+
 cols <- c("Europe" = "blue", "N. America" = "red")
 ytop <- 1.3 * max(sapply(dens, function(d) max(d$y)))
 
@@ -236,23 +249,24 @@ This reproduces the paper’s figure closely, including its main point:
 
 - Developments in Europe rise steadily to a peak in the Golden Age, then
   decline.
-- North America has almost nothing before 1850, apart from one item:
-  Jean Talon’s census of New France in 1666, the small bump in the red
-  curve.
+- North America has almost nothing before 1850, apart from two items:
+  Jean Talon’s census of New France in 1666, and Valentine Seaman’s maps
+  of yellow fever in New York in 1798, the small bumps in the red curve.
 - That rise in North America comes in three waves: around 1870, around
   1920, when graphical methods were popularized in textbooks and applied
   widely, and a large peak after 1950.
 
-The paper had $n = 131$ items for Europe and $n = 76$ for North America.
-The current database has more for both, but the shapes of the curves are
-essentially unchanged.
+The paper had $`n = 131`$ items for Europe and $`n = 76`$ for North
+America. The current database has more for both, but the shapes of the
+curves are essentially unchanged.
 
 Each curve here is a density, with area 1, so it shows *when* each
 region’s milestones occurred, not how many there were. To compare
-numbers, scale each density by its $n$, to give the expected number of
+numbers, scale each density by its $`n`$, to give the expected number of
 milestones per year:
 
 ``` r
+
 ytop <- 1.3 * max(mapply(function(d, n) max(d$y) * n, dens, lengths(by_region)))
 plot(NULL, xlim = range(m$date_from_numeric), ylim = c(0, ytop),
      xlab = "Year", ylab = "Milestones per year", main = "Milestones: Places of development")
@@ -289,6 +303,7 @@ so that items close in time can be seen.
 `vignettes/R/subject-aspect-dotplot.R` in the package sources.)
 
 ``` r
+
 # Dot plot of milestones over time, classified by subject and by aspect
 # Each milestone is a large, jittered, semi-transparent dot, coloured by the level of
 # subject (top panel) or aspect (bottom panel). Epoch boundaries are shown as in the
@@ -351,6 +366,7 @@ Milestones from 1500 on, by subject (top) and aspect (bottom). Dashed
 lines mark the epochs.
 
 ``` r
+
 par(op)
 ```
 

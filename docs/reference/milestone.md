@@ -25,7 +25,7 @@ Harnanansingh (2015),
 
 A data frame of class
 [`milestones`](https://friendly.github.io/milestoneR/reference/milestones.md)
-(a tibble), with 297 rows and 14 variables. The class gives short
+(a tibble), with 296 rows and 14 variables. The class gives short
 [`print()`](https://rdrr.io/r/base/print.html),
 [`summary()`](https://rdrr.io/r/base/summary.html) and
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods; see
@@ -65,7 +65,8 @@ A data frame of class
 
 - location:
 
-  location, a character vector
+  place where the work was most likely done, which may not be where it
+  was published, a character vector
 
 - add_date:
 
@@ -100,9 +101,9 @@ subset(m, date_from_numeric < 0, select = c(slug, date_from, tag))
 #>   <chr>             <chr>     <chr>                          
 #> 1 6200BCUnknown     -6200     Oldest known map?              
 #> 2 550BCMiletus      550 BC    1st world map?                 
-#> 3 335BCPeutinger    366 BC    1st route map                  
-#> 4 240BCEratosthenes -240      Diameter of earth measured     
-#> 5 170BCparchment    170 BC    Invention of parchment         
-#> 6 134BCHipparchus   -134      Star chart                     
-#> 7 100 BCUnknown     100 BC    The first mechanical calculator
+#> 3 240BCEratosthenes -240      Diameter of earth measured     
+#> 4 170BCparchment    170 BC    Invention of parchment         
+#> 5 134BCHipparchus   -134      Star chart                     
+#> 6 100 BCUnknown     100 BC    The first mechanical calculator
+#> 7 11710BCUtrilla    11710 BC  Oldest known palaeolithic map  
 ```

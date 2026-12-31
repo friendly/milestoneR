@@ -13,7 +13,7 @@ source of the data. read_milestones_yaml() reads them back into the package's ta
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,7 +85,7 @@ whose slug has changed), so that the folder holds exactly the current milestones
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The layout is:</p>
 <p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="sc">&lt;</span>dir<span class="sc">&gt;</span><span class="er">/</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  milestones<span class="sc">/</span><span class="er">&lt;</span>slug<span class="sc">&gt;</span>.yaml   one per milestone, e.g. 1786Playfair<span class="fu">.yaml</span> (characters other</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  milestones<span class="sc">/</span><span class="er">&lt;</span>slug<span class="sc">&gt;</span>.yaml   one per milestone, e.g. <span class="dv">1786</span><span class="fu">Playfair.yaml</span> (characters other</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>                           than letters, digits, <span class="st">`</span><span class="at">_</span><span class="st">`</span>, <span class="st">`</span><span class="at">.</span><span class="st">`</span>, <span class="st">`</span><span class="at">-</span><span class="st">`</span> are dropped from the name)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  authors.yaml             all authors, keyed by <span class="st">"Family, Given"</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  references.yaml          all references, keyed by BibTeX key</span>
@@ -115,18 +115,19 @@ path relative to that folder.</p></li>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"milestones-yaml"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">export_milestones_yaml</span><span class="op">(</span><span class="va">dir</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote 297 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/milestones</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml/milestones</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">dir</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "authors.yaml"                 "milestones/0Utrilla.yaml"    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "milestones/100BCUnknown.yaml" "milestones/105Lun.yaml"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "milestones/1280Llull.yaml"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "authors.yaml"                   "milestones/100BCUnknown.yaml"  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "milestones/105Lun.yaml"         "milestones/11710BCUtrilla.yaml"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "milestones/1280Llull.yaml"     </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">dir</span>, <span class="st">"milestones"</span>, <span class="st">"1786Playfair.yaml"</span><span class="op">)</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> slug: 1786Playfair</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> id: 80</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> date: 1786</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> tag: Bar chart, line graph invented</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> description: Bar chart, line graphs of economic data</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> location: London, England, UK</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> aspect: Statistics &amp; Graphics</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> subject: Human</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> keywords:</span>

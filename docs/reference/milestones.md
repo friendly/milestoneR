@@ -96,10 +96,10 @@ frame as usual; [`summary()`](https://rdrr.io/r/base/summary.html) and
 ``` r
 ms <- milestone()
 ms
-#> # 297 milestones, 6200 BC to 2009
+#> # 296 milestones, 11710 BC to 2009
 #>   1  6200 BC  Oldest known map?
 #>   2  550 BC   1st world map?
-#>   3  366 BC   1st route map
+#>   3  335      1st route map
 #>   4  240 BC   Diameter of earth measured
 #>   5  170 BC   Invention of parchment
 #>   6  134 BC   Star chart
@@ -107,23 +107,23 @@ ms
 #>   8  90       Latitude/longitude
 #>   9  950      Diagram: planetary movements
 #>  10  1280     Diagram: paired comparisons
-#> # ... and 287 more. Full entries: print_milestone(); the table: as.data.frame().
+#> # ... and 286 more. Full entries: print_milestone(); the table: as.data.frame().
 print(ms, n = 3)
-#> # 297 milestones, 6200 BC to 2009
+#> # 296 milestones, 11710 BC to 2009
 #>   1  6200 BC  Oldest known map?
 #>   2  550 BC   1st world map?
-#>   3  366 BC   1st route map
-#> # ... and 294 more. Full entries: print_milestone(); the table: as.data.frame().
+#>   3  335      1st route map
+#> # ... and 293 more. Full entries: print_milestone(); the table: as.data.frame().
 
 # a subset keeps the class
 maps <- search_keywords("map", output = "data")
 class(maps)
 #> [1] "milestones" "tbl_df"     "tbl"        "data.frame"
 maps
-#> # 34 milestones, 6200 BC to 1991
+#> # 33 milestones, 11710 BC to 1991
 #>   1  6200 BC  Oldest known map?
 #>   2  550 BC   1st world map?
-#>   3  366 BC   1st route map
+#>   3  335      1st route map
 #>   8  90       Latitude/longitude
 #>  49  1686     1st weather map
 #>  53  1701     1st contour map?
@@ -131,16 +131,16 @@ maps
 #>  74  1778     Geological map
 #>  76  1782     1st thematic map?
 #>  77  1782     First topographical map
-#> # ... and 24 more. Full entries: print_milestone(); the table: as.data.frame().
+#> # ... and 23 more. Full entries: print_milestone(); the table: as.data.frame().
 summary(maps)
-#> # 34 milestones, 6200 BC to 1991
+#> # 33 milestones, 11710 BC to 1991
 #> 
 #> By epoch:
 #>   Prehistory               5
 #>   Early maps & diagrams    0
 #>   Measurement & theory     1
 #>   New graphic forms        6
-#>   Modern age               9
+#>   Modern age               8
 #>   Golden Age               9
 #>   Dark age                 1
 #>   Re-birth                 1
@@ -150,19 +150,18 @@ summary(maps)
 #> By subject:
 #>   Physical       19
 #>   Mathematical    1
-#>   Human          14
+#>   Human          13
 #>   Other           0
 #> 
 #> By aspect:
-#>   Cartography             27
+#>   Cartography             26
 #>   Statistics & Graphics    7
 #>   Technology               0
 #>   Other                    0
 #> 
 #> By region:
-#>   Europe          24
-#>   N. America       3
-#>   Other            2
-#>   (no location)    5
+#>   Europe       26
+#>   N. America    4
+#>   Other         3
 plot(maps, by = "subject", type = "binned")
 ```

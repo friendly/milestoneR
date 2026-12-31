@@ -217,7 +217,7 @@ table(ms$epoch, useNA = "ifany")
 #>            Golden Age            Hi-Dim Vis  Measurement & theory 
 #>                    59                    40                    27 
 #>            Modern age     New graphic forms            Prehistory 
-#>                    39                    34                    17 
+#>                    38                    34                    17 
 #>              Re-birth 
 #>                    22 
 
@@ -230,7 +230,7 @@ as.data.frame(table(epoch = ms$epoch))
 #> 4             Golden Age   59
 #> 5             Hi-Dim Vis   40
 #> 6   Measurement & theory   27
-#> 7             Modern age   39
+#> 7             Modern age   38
 #> 8      New graphic forms   34
 #> 9             Prehistory   17
 #> 10              Re-birth   22
@@ -242,11 +242,11 @@ data.frame(n        = lengths(by_epoch),
            min_year = sapply(by_epoch, min),
            max_year = sapply(by_epoch, max))
 #>                        n min_year max_year
-#> Prehistory            17    -6200     1453
+#> Prehistory            17   -11710     1453
 #> Early maps & diagrams 11     1500     1581
 #> Measurement & theory  27     1600     1693
 #> New graphic forms     34     1701     1798
-#> Modern age            39     1800     1846
+#> Modern age            38     1800     1846
 #> Golden Age            59     1850     1899
 #> Dark age              43     1900     1944
 #> Re-birth              22     1957     1974

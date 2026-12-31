@@ -114,13 +114,13 @@ head(d)
 table(d$group)
 #> 
 #>     Physical Mathematical        Human        Other 
-#>           69          125           60           26 
+#>           69          125           59           26 
 
 # by region, and by a grouping of your own
 table(milestone_dates(by = "region")$group)
 #> 
 #>     Europe N. America      Other 
-#>        162         89          2 
+#>        186         91          1 
 
 ms <- milestone()
 maps <- search_keywords("map")
@@ -128,5 +128,5 @@ others <- setdiff(ms$mid, maps)
 d <- milestone_dates(by = list(Maps = maps, Others = others))
 tapply(d$year, d$group, median)
 #>   Maps Others 
-#>   1837   1878 
+#>   1840   1878 
 ```

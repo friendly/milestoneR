@@ -68,7 +68,7 @@ table(ms$epoch)
 #>              Dark age Early maps & diagrams            Golden Age 
 #>                    43                    11                    59 
 #>            Hi-Dim Vis  Measurement & theory            Modern age 
-#>                    40                    27                    39 
+#>                    40                    27                    38 
 #>     New graphic forms            Prehistory              Re-birth 
 #>                    34                    17                    22 
 
@@ -83,7 +83,7 @@ table(ms_with_subject$epoch, ms_with_subject$subject)
 #>   Golden Age               22           12     8       17
 #>   Hi-Dim Vis                3           36     1        0
 #>   Measurement & theory      0           11     3       13
-#>   Modern age               14            6     4       15
+#>   Modern age               13            6     4       15
 #>   New graphic forms         6           10     5       13
 #>   Prehistory                2            3     4        8
 #>   Re-birth                  4           17     0        1

@@ -81,6 +81,7 @@ makes such plots readable, and that is easy to leave out:
   display, with “Other” always in grey.
 
 ``` r
+
 library(milestoneR)
 library(ggplot2)
 library(patchwork)
@@ -95,6 +96,7 @@ Milestones](https://friendly.github.io/milestoneR/articles/visualizing-milestone
 we use the milestones from 1500 on; before then there are few.
 
 ``` r
+
 subj <- milestone_dates(by = "subject")
 asp  <- milestone_dates(by = "aspect")
 head(subj)
@@ -108,11 +110,11 @@ head(subj)
 table(subj$group)
 #> 
 #>     Physical Mathematical        Human        Other 
-#>           69          125           60           26
+#>           69          125           59           26
 table(asp$group)
 #> 
 #>           Cartography Statistics & Graphics            Technology 
-#>                    38                   186                    45 
+#>                    37                   186                    45 
 #>                 Other 
 #>                    11
 ```
@@ -128,6 +130,7 @@ each group. Dots at nearly the same date overlap, so they are
 *jittered*: moved up or down a little, at random.
 
 ``` r
+
 plot_milestone(subj, type = "dots")
 ```
 
@@ -139,6 +142,7 @@ not in the data. Another way is to **stack** the dots in bins of a few
 years, as in a histogram:
 
 ``` r
+
 plot_milestone(subj, type = "binned") / plot_milestone(asp, type = "binned")
 ```
 
@@ -177,6 +181,7 @@ A density can be drawn in three ways (the argument `scale`):
   row, and only the *shape* can be compared.
 
 ``` r
+
 plot_milestone(asp, type = "density", scale = "count",
                title = 'Aspect: scale = "count"') /
   plot_milestone(asp, type = "density", scale = "density",
@@ -206,6 +211,7 @@ the one most often left at its default. Here are the densities of all
 milestones with three bandwidths:
 
 ``` r
+
 plot_milestone(bw = c(5, 15, 40))
 ```
 
@@ -222,12 +228,13 @@ or one for each. The SJ bandwidth chosen for each group separately
 differs a lot:
 
 ``` r
+
 round(attr(milestone_density(subj, bw_by = "group"), "bw"), 1)
 #>     Physical Mathematical        Human        Other 
-#>         31.8         10.6         26.9         33.8
+#>         31.8         10.6         26.3         33.8
 round(attr(milestone_density(asp, bw_by = "group"), "bw"), 1)
 #>           Cartography Statistics & Graphics            Technology 
-#>                  27.9                  16.6                  41.9 
+#>                  28.9                  16.6                  41.9 
 #>                 Other 
 #>                  24.9
 ```
@@ -240,6 +247,7 @@ uses one common bandwidth by default (`bw_by = "common"`), chosen from
 all the milestones together. Here are both, for each aspect:
 
 ``` r
+
 plot_milestone(asp, type = "density", scale = "max", bw_by = c("group", "common"))
 ```
 
@@ -251,6 +259,7 @@ peaks. Statistics & Graphics hardly changes: its own bandwidth is close
 to the common one. The comparison between groups changes too:
 
 ``` r
+
 plot_milestone(subj, bw_by = c("group", "common"))
 ```
 
@@ -280,6 +289,7 @@ directly, with
 to mark the epochs:
 
 ``` r
+
 all <- milestone_dates()
 corrected <- milestone_density(all)
 uncorrected <- milestone_density(all, bounds = NA)
@@ -317,6 +327,7 @@ in the milestones of that period. `type = "share"` stacks the
 count-scaled densities to 100%:
 
 ``` r
+
 plot_milestone(subj, type = "share") / plot_milestone(asp, type = "share")
 ```
 
@@ -337,6 +348,7 @@ milestones (the rain), so the smooth shape can be checked against the
 data it comes from:
 
 ``` r
+
 plot_milestone(subj, type = "raincloud")
 ```
 
@@ -375,6 +387,7 @@ draws them, with the same epochs and colours as
 [`plot_milestone()`](https://friendly.github.io/milestoneR/reference/plot_milestone.md).
 
 ``` r
+
 au <- author_dates()
 nrow(au)
 #> [1] 261
@@ -406,6 +419,7 @@ choose a set of authors with a question in mind. For example, who made
 the milestones of the Golden Age, and when did they live?
 
 ``` r
+
 golden <- au[!is.na(au$first) & au$first >= 1850 & au$first < 1900, ]
 plot_author(golden, from = 1770,
             title = "Authors whose first milestone was in 1850-1899")
@@ -421,6 +435,7 @@ cartography reach much further back, but most of them, too, lived
 between about 1780 and 1880, the period of thematic mapping:
 
 ``` r
+
 carto <- author_dates(by = "aspect")
 carto <- carto[carto$group == "Cartography", ]
 plot_author(carto, title = "Authors of milestones in cartography")
@@ -436,6 +451,7 @@ living are left out), and `type = "age"` their ages at their milestones,
 over time:
 
 ``` r
+
 plot_author(by = "subject", type = "distribution")
 #> 69 authors not shown (unknown years, still living, or outside 1500-2026).
 #> 10 authors with no subject not shown.
@@ -444,6 +460,7 @@ plot_author(by = "subject", type = "distribution")
 ![](details-matter_files/figure-html/ages-death-1.png)
 
 ``` r
+
 plot_author(type = "age")
 #> 58 authors not shown (unknown years, or outside 1500-2026).
 ```

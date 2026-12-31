@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,7 +72,7 @@
 </h1>
 </div>
 <!-- explicit version number now dynamic -->
-<p>Version 0.5.0; documentation built for <code>pkgdown</code> 2026-12-29</p>
+<p>Version 0.5.0.9000; documentation built for <code>pkgdown</code> 2026-12-31</p>
 <div class="section level2">
 <h2 id="an-r-companion-to-milestones-in-the-history-of-data-visualization-and-thematic-cartography">An R Companion to Milestones in the History of Data Visualization and Thematic Cartography<a class="anchor" aria-label="anchor" href="#an-r-companion-to-milestones-in-the-history-of-data-visualization-and-thematic-cartography"></a>
 </h2>
@@ -156,7 +156,7 @@ Milestones database schema
 <p>These functions retrieve the main tables from the package:</p>
 <ul>
 <li>
-<code><a href="reference/milestone.html">milestone()</a></code> - Get the main milestone table (297 milestones)</li>
+<code><a href="reference/milestone.html">milestone()</a></code> - Get the main milestone table (296 milestones)</li>
 <li>
 <code><a href="reference/authors.html">authors()</a></code> - Get the author table (268 authors)</li>
 <li>
@@ -272,7 +272,7 @@ Milestones database schema
 <span><span class="co"># Get all milestones</span></span>
 <span><span class="va">ms</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/milestone.html">milestone</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Total milestones:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">ms</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total milestones: 297</span></span>
+<span><span class="co">#&gt; Total milestones: 296</span></span>
 <span></span>
 <span><span class="co"># Look at Halley's 1701 contour map milestone</span></span>
 <span><span class="va">halley</span> <span class="op">&lt;-</span> <span class="va">ms</span> <span class="op">|&gt;</span></span>
@@ -303,6 +303,7 @@ Milestones database schema
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Location: London, England, UK</span></span>
 <span><span class="co">#&gt; Keywords: contour map, isogonic</span></span>
 <span><span class="co">#&gt; Subjects: Physical</span></span>
 <span><span class="co">#&gt; Aspects: Statistics &amp; Graphics</span></span>
@@ -359,9 +360,9 @@ Milestones database schema
 <code class="sourceCode R"><span><span class="co"># Full-text search for "statistical" in descriptions, tags, and notes</span></span>
 <span><span class="va">stat_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/search_milestones.html">search_milestones</a></span><span class="op">(</span><span class="st">"statistical"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Found"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">stat_ids</span><span class="op">)</span>, <span class="st">"milestones mentioning 'statistical'\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Found 51 milestones mentioning 'statistical'</span></span>
+<span><span class="co">#&gt; Found 50 milestones mentioning 'statistical'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"First 5:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">stat_ids</span>, <span class="fl">5</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">", "</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; First 5: 36, 38, 55, 76, 94</span></span>
+<span><span class="co">#&gt; First 5: 36, 38, 55, 76, 99</span></span>
 <span></span>
 <span><span class="co"># Use regex to find "chart" OR "graph"</span></span>
 <span><span class="va">chart_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/search_milestones.html">search_milestones</a></span><span class="op">(</span><span class="st">"chart|graph"</span>, fields <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"description"</span>, <span class="st">"tag"</span><span class="op">)</span><span class="op">)</span></span>
@@ -413,7 +414,7 @@ Milestones database schema
 <span><span class="va">ms_1800s</span> <span class="op">&lt;-</span> <span class="va">ms</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">date_from_numeric</span> <span class="op">&gt;=</span> <span class="fl">1800</span> <span class="op">&amp;</span> <span class="va">date_from_numeric</span> <span class="op">&lt;</span> <span class="fl">1900</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Number of milestones from 1800-1899:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">ms_1800s</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Number of milestones from 1800-1899: 98</span></span>
+<span><span class="co">#&gt; Number of milestones from 1800-1899: 97</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"First few:\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; First few:</span></span>
 <span><span class="va">ms_1800s</span> <span class="op">|&gt;</span></span>

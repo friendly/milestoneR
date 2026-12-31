@@ -13,7 +13,7 @@ rows are subset with [ or subset(); it gives these methods:'><meta property="og:
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,10 +117,10 @@ prints the data frame as usual; <code><a href="https://rdrr.io/r/base/summary.ht
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">ms</span> <span class="op">&lt;-</span> <span class="fu"><a href="milestone.html">milestone</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ms</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # 297 milestones, 6200 BC to 2009</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # 296 milestones, 11710 BC to 2009</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1  6200 BC  Oldest known map?</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   2  550 BC   1st world map?</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3  366 BC   1st route map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3  335      1st route map</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   4  240 BC   Diameter of earth measured</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   5  170 BC   Invention of parchment</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   6  134 BC   Star chart</span>
@@ -128,23 +128,23 @@ prints the data frame as usual; <code><a href="https://rdrr.io/r/base/summary.ht
 <span class="r-out co"><span class="r-pr">#&gt;</span>   8  90       Latitude/longitude</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   9  950      Diagram: planetary movements</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  10  1280     Diagram: paired comparisons</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # ... and 287 more. Full entries: print_milestone(); the table: as.data.frame().</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # ... and 286 more. Full entries: print_milestone(); the table: as.data.frame().</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">ms</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # 297 milestones, 6200 BC to 2009</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # 296 milestones, 11710 BC to 2009</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1  6200 BC  Oldest known map?</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   2  550 BC   1st world map?</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3  366 BC   1st route map</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # ... and 294 more. Full entries: print_milestone(); the table: as.data.frame().</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3  335      1st route map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # ... and 293 more. Full entries: print_milestone(); the table: as.data.frame().</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># a subset keeps the class</span></span></span>
 <span class="r-in"><span><span class="va">maps</span> <span class="op">&lt;-</span> <span class="fu"><a href="search_keywords.html">search_keywords</a></span><span class="op">(</span><span class="st">"map"</span>, output <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">maps</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "milestones" "tbl_df"     "tbl"        "data.frame"</span>
 <span class="r-in"><span><span class="va">maps</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # 34 milestones, 6200 BC to 1991</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # 33 milestones, 11710 BC to 1991</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   1  6200 BC  Oldest known map?</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   2  550 BC   1st world map?</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   3  366 BC   1st route map</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3  335      1st route map</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   8  90       Latitude/longitude</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  49  1686     1st weather map</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  53  1701     1st contour map?</span>
@@ -152,16 +152,16 @@ prints the data frame as usual; <code><a href="https://rdrr.io/r/base/summary.ht
 <span class="r-out co"><span class="r-pr">#&gt;</span>  74  1778     Geological map</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  76  1782     1st thematic map?</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  77  1782     First topographical map</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # ... and 24 more. Full entries: print_milestone(); the table: as.data.frame().</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # ... and 23 more. Full entries: print_milestone(); the table: as.data.frame().</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">maps</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # 34 milestones, 6200 BC to 1991</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # 33 milestones, 11710 BC to 1991</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> By epoch:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Prehistory               5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Early maps &amp; diagrams    0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Measurement &amp; theory     1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   New graphic forms        6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Modern age               9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Modern age               8</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Golden Age               9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Dark age                 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Re-birth                 1</span>
@@ -171,20 +171,19 @@ prints the data frame as usual; <code><a href="https://rdrr.io/r/base/summary.ht
 <span class="r-out co"><span class="r-pr">#&gt;</span> By subject:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Physical       19</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Mathematical    1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Human          14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Human          13</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Other           0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> By aspect:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Cartography             27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Cartography             26</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Statistics &amp; Graphics    7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Technology               0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Other                    0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> By region:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Europe          24</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   N. America       3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Other            2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (no location)    5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Europe       26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   N. America    4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Other         3</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">maps</span>, by <span class="op">=</span> <span class="st">"subject"</span>, type <span class="op">=</span> <span class="st">"binned"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="milestones-1.png" alt="" width="700" height="433"></span>
 </code></pre></div>

@@ -13,7 +13,7 @@ year) and as each group's share of all milestones in that year."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -170,20 +170,20 @@ Society, Series B</em>, <strong>53</strong>, 683–690.</p>
 <span class="r-in"><span><span class="va">dens</span> <span class="op">&lt;-</span> <span class="fu">milestone_density</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">dens</span>, <span class="st">"bw"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Physical Mathematical        Human        Other </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     15.32438     15.32438     15.32438     15.32438 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     15.29145     15.29145     15.29145     15.29145 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">dens</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      group     year      density       count      share  n       bw</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Physical 1500.000 8.574619e-05 0.005916487 0.08978933 69 15.32438</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 Physical 1500.996 8.649964e-05 0.005968475 0.09058415 69 15.32438</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 Physical 1501.992 8.875206e-05 0.006123892 0.09296794 69 15.32438</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 Physical 1502.988 9.250615e-05 0.006382924 0.09693712 69 15.32438</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 Physical 1503.984 9.776782e-05 0.006745979 0.10250019 69 15.32438</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 Physical 1504.980 1.046123e-04 0.007218252 0.10970512 69 15.32438</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Physical 1500.000 8.498092e-05 0.005863683 0.08897978 69 15.29145</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 Physical 1500.996 8.573403e-05 0.005915648 0.08977488 69 15.29145</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 Physical 1501.992 8.798521e-05 0.006070980 0.09215698 69 15.29145</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 Physical 1502.988 9.173731e-05 0.006329874 0.09613071 69 15.29145</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 Physical 1503.984 9.699646e-05 0.006692756 0.10169685 69 15.29145</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 Physical 1504.980 1.038366e-04 0.007164725 0.10890554 69 15.29145</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Each subject's own bandwidth: these differ a lot</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="fu">milestone_density</span><span class="op">(</span><span class="va">d</span>, bw_by <span class="op">=</span> <span class="st">"group"</span><span class="op">)</span>, <span class="st">"bw"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Physical Mathematical        Human        Other </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     31.78160     10.62943     26.92876     33.79273 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     31.78160     10.62943     26.32653     33.79273 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Milestones per year, in base graphics</span></span></span>
 <span class="r-in"><span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#999999"</span><span class="op">)</span></span></span>

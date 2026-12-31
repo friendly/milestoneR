@@ -268,8 +268,10 @@ if (interactive() && requireNamespace("ggiraph", quietly = TRUE)) {
   plot_milestone(by = "aspect", type = "dots", interactive = TRUE)
 }
 
-# Europe and North America since 1700, without the epochs
+# Europe and North America since 1700, without the epochs (with a warning that the only
+# milestone from elsewhere is left out)
 plot_milestone(by = "region", from = 1700, epochs = NULL)
+#> Warning: Left out, with fewer than two milestones: Other
 
 
 # Subject and aspect together, with patchwork

@@ -51,8 +51,8 @@ across edits.
 ``` r
 dir <- file.path(tempdir(), "milestones-yaml")
 export_milestones_yaml(dir, overwrite = TRUE)
-#> Wrote 297 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/milestones
-#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml
+#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml
 tabs <- read_milestones_yaml(dir)
 names(tabs)
 #>  [1] "milestone"           "author"              "reference"          
@@ -64,7 +64,7 @@ head(tabs$milestone)
 #>   mid              slug date_from_numeric date_from date_to_numeric    date_to
 #> 1   1     6200BCUnknown             -6200     -6200           -6200 c. 6200 BC
 #> 2   2      550BCMiletus              -550    550 BC            -550 ca. 550 BC
-#> 3   3    335BCPeutinger              -366    366 BC            -335     335 BC
+#> 3   3      335Peutinger               335       335             366        366
 #> 4   4 240BCEratosthenes              -240      -240            -240     240 BC
 #> 5   5    170BCparchment              -170    170 BC            -170     170 BC
 #> 6   6   134BCHipparchus              -134      -134            -134     134 BC
@@ -85,7 +85,7 @@ head(tabs$milestone)
 #>                    location   add_date modified_date    status
 #> 1   Museum at Konya, Turkey 2005-10-01    2008-10-01 published
 #> 2                    Turkey 2007-02-01    2009-10-13 published
-#> 3                      <NA> 2007-02-01    2009-07-07 published
+#> 3                    Europe 2007-02-01    2009-07-07 published
 #> 4                     Libya 2007-02-01    2008-07-17 published
 #> 5 Pergamon, Bergama, Turkey 2007-02-01    2009-11-09 published
 #> 6                    Turkey 2007-02-01    2008-07-17 published

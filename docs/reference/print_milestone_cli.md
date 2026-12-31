@@ -75,6 +75,7 @@ print_milestone_cli(53)
 #> magnetic declination for the world, possibly the first contour map of a
 #> data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -114,6 +115,7 @@ print_milestone_cli(c(53, 54, 55))
 #> magnetic declination for the world, possibly the first contour map of a
 #> data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -149,6 +151,7 @@ print_milestone_cli(c(53, 54, 55))
 #> 
 #> Invention of three-color printing
 #> 
+#> Location: Amsterdam, Netherlands
 #> Keywords: printing!three-color
 #> Subjects: Other
 #> Aspects: Technology
@@ -206,6 +209,7 @@ print_milestone_cli(53, include = c("authors", "references"))
 #> magnetic declination for the world, possibly the first contour map of a
 #> data-based variable)
 #> 
+#> Location: London, England, UK
 #> 
 #> 
 #> ── References ──
@@ -227,6 +231,7 @@ print_milestone(53, result = "cli")
 #> magnetic declination for the world, possibly the first contour map of a
 #> data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics

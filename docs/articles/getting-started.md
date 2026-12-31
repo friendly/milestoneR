@@ -15,6 +15,7 @@ of data visualization. This vignette demonstrates how to:
 ## Loading the package
 
 ``` r
+
 library(milestoneR)
 ```
 
@@ -23,10 +24,11 @@ library(milestoneR)
 The package provides accessor functions for all main database tables:
 
 ``` r
+
 # Get all milestones
 ms <- milestone()
 cat("Total milestones:", nrow(ms), "\n")
-#> Total milestones: 297
+#> Total milestones: 296
 
 # Get all authors
 aut <- authors()
@@ -36,7 +38,7 @@ cat("Total authors:", nrow(aut), "\n")
 # Get all references
 refs <- reference()
 cat("Total references:", nrow(refs), "\n")
-#> Total references: 351
+#> Total references: 353
 
 # Get keywords, subjects, and aspects
 kw <- keyword()
@@ -56,6 +58,7 @@ cat("Aspects:", nrow(asp), "\n")
 Let’s look at the structure of the milestone data:
 
 ``` r
+
 # View column names
 names(ms)
 #>  [1] "mid"               "slug"              "date_from_numeric"
@@ -73,12 +76,12 @@ ms |>
 #>    <dbl> <chr>     <chr>                        <chr>                    
 #>  1     1 -6200     Oldest known map?            Museum at Konya, Turkey  
 #>  2     2 550 BC    1st world map?               Turkey                   
-#>  3     3 366 BC    1st route map                NA                       
+#>  3     3 335       1st route map                Europe                   
 #>  4     4 -240      Diameter of earth measured   Libya                    
 #>  5     5 170 BC    Invention of parchment       Pergamon, Bergama, Turkey
 #>  6     6 -134      Star chart                   Turkey                   
 #>  7     7 105       Invention of paper           China                    
-#>  8     8 90        Latitude/longitude           NA                       
+#>  8     8 90        Latitude/longitude           Alexandria, Egypt        
 #>  9     9 950       Diagram: planetary movements Europe                   
 #> 10    10 1280      Diagram: paired comparisons  Spain
 ```
@@ -86,9 +89,10 @@ ms |>
 ### Date range coverage
 
 ``` r
+
 # Date range of milestones
 cat("Earliest milestone:", min(ms$date_from_numeric, na.rm = TRUE), "\n")
-#> Earliest milestone: -6200
+#> Earliest milestone: -11710
 cat("Most recent milestone:", max(ms$date_from_numeric, na.rm = TRUE), "\n")
 #> Most recent milestone: 2009
 
@@ -98,10 +102,10 @@ ms$century |>
   table() |>
   print()
 #> 
-#> -6200  -600  -400  -300  -200  -100     0   100   900  1200  1300  1400  1500 
-#>     1     1     1     1     2     1     2     1     1     1     3     2    11 
-#>  1600  1700  1800  1900  2000 
-#>    27    34    98   105     5
+#> -11800  -6200   -600   -300   -200   -100      0    100    300    900   1200 
+#>      1      1      1      1      2      1      1      1      1      1      1 
+#>   1300   1400   1500   1600   1700   1800   1900   2000 
+#>      3      2     11     27     34     97    105      5
 ```
 
 ## Searching milestones
@@ -113,14 +117,15 @@ The package provides three specialized search functions.
 Search across milestone fields (description, tag, note):
 
 ``` r
+
 # Find milestones mentioning "statistical"
 stat_ids <- search_milestones("statistical")
 cat("Found", length(stat_ids), "milestones mentioning 'statistical'\n")
-#> Found 51 milestones mentioning 'statistical'
+#> Found 50 milestones mentioning 'statistical'
 
 # Show the first few
 head(stat_ids)
-#> [1] 36 38 55 76 94 99
+#> [1]  36  38  55  76  99 123
 
 # Use regex to find "chart" OR "graph"
 chart_ids <- search_milestones("chart|graph", fields = c("description", "tag"))
@@ -138,6 +143,7 @@ cat("\nFound", length(first_ids), "milestone tags starting with '1st'\n")
 ### Search by keywords
 
 ``` r
+
 # Find milestones tagged with "contour"
 contour_ids <- search_keywords("contour")
 cat("Milestones with 'contour' keyword:", paste(contour_ids, collapse = ", "), "\n")
@@ -153,6 +159,7 @@ cat("\nMilestones with statistical keywords:", length(stat_kw_ids), "\n")
 ### Search by author
 
 ``` r
+
 # Find William Playfair's milestones
 playfair_ids <- search_authors("Playfair")
 cat("William Playfair's milestones:", paste(playfair_ids, collapse = ", "), "\n")
@@ -176,11 +183,12 @@ cat("\nMilestones by Nightingale:", paste(nightingale_ids, collapse = ", "), "\n
 Combine direct data frame operations with search functions:
 
 ``` r
+
 # Milestones from the 1800s
 ms_1800s <- ms |>
   subset(date_from_numeric >= 1800 & date_from_numeric < 1900)
 cat("Milestones from 1800-1899:", nrow(ms_1800s), "\n")
-#> Milestones from 1800-1899: 98
+#> Milestones from 1800-1899: 97
 
 # Early milestones (before 1700)
 early <- ms |>
@@ -192,7 +200,7 @@ cat("Milestones before 1700:", nrow(early), "\n")
 france <- ms |>
   subset(!is.na(location) & grepl("France", location, ignore.case = TRUE))
 cat("Milestones in France:", nrow(france), "\n")
-#> Milestones in France: 45
+#> Milestones in France: 47
 ```
 
 ### Filtering by subject and aspect
@@ -200,6 +208,7 @@ cat("Milestones in France:", nrow(france), "\n")
 Using the linking tables:
 
 ``` r
+
 # Get milestones by subject
 m2subj <- milestone2subject()
 
@@ -218,7 +227,7 @@ carto_mids <- m2asp |>
   subset(aspect == "Cartography") |>
   getElement("mid")
 cat("Milestones with 'Cartography' aspect:", length(carto_mids), "\n")
-#> Milestones with 'Cartography' aspect: 44
+#> Milestones with 'Cartography' aspect: 43
 
 # Combine: Cartography AND Physical
 combined <- intersect(physical_mids, carto_mids)
@@ -236,6 +245,7 @@ described in Friendly et al. (2015).
 ### Default epochs
 
 ``` r
+
 # Get default epoch definitions
 epochs <- define_epochs()
 print(epochs)
@@ -263,6 +273,7 @@ Attach epoch labels to milestones to analyze their distribution across
 historical periods:
 
 ``` r
+
 # Extend epochs to cover all milestones (including prehistoric ones)
 extended_epochs <- define_epochs(extend = "before")
 
@@ -275,7 +286,7 @@ table(ms$epoch)
 #>              Dark age Early maps & diagrams            Golden Age 
 #>                    43                    11                    59 
 #>            Hi-Dim Vis  Measurement & theory            Modern age 
-#>                    40                    27                    39 
+#>                    40                    27                    38 
 #>     New graphic forms            Prehistory              Re-birth 
 #>                    34                    17                    22
 
@@ -288,7 +299,7 @@ print(epoch_counts)
 #> 3            Golden Age   59
 #> 4            Hi-Dim Vis   40
 #> 5  Measurement & theory   27
-#> 6            Modern age   39
+#> 6            Modern age   38
 #> 7     New graphic forms   34
 #> 8            Prehistory   17
 #> 9              Re-birth   22
@@ -312,6 +323,7 @@ output).
 ### Printing individual milestones
 
 ``` r
+
 # Print Halley's 1701 contour map in text format
 halley <- ms |>
   subset(date_from_numeric == 1701)
@@ -321,6 +333,7 @@ print_milestone(halley$mid)
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -339,6 +352,7 @@ print_milestone(halley$mid)
 ### Different output formats
 
 ``` r
+
 # HTML format (useful for R Markdown documents)
 print_milestone(53, result = "html")
 
@@ -352,6 +366,7 @@ print_milestone_cli(53)
 ### Printing multiple milestones
 
 ``` r
+
 # Print Playfair's milestones
 print_milestone_cli(playfair_ids)
 ```
@@ -361,6 +376,7 @@ print_milestone_cli(playfair_ids)
 You can control which sections to display:
 
 ``` r
+
 # Show only authors, media, and references
 print_milestone(53, include = c("authors", "media", "references"))
 ```
@@ -370,6 +386,7 @@ print_milestone(53, include = c("authors", "media", "references"))
 Combine search with immediate formatted display:
 
 ``` r
+
 # Find and print Florence Nightingale's work
 search_milestones("Florence Nightingale",
                   fields = "description",
@@ -401,6 +418,7 @@ Use helper functions to get related data for milestones.
 ### Getting authors
 
 ``` r
+
 # Get authors for Halley's milestone
 halley_authors <- get_milestone_authors(53)
 halley_authors |>
@@ -422,6 +440,7 @@ playfair_authors |>
 ### Getting references
 
 ``` r
+
 # Get references for a milestone
 halley_refs <- get_milestone_references(53)
 halley_refs |>
@@ -442,6 +461,7 @@ print_reference(halley_refs[1, ])
 ### Getting keywords
 
 ``` r
+
 # Get keywords for a milestone
 halley_kw <- get_milestone_keywords(53)
 print(halley_kw)
@@ -464,6 +484,7 @@ playfair_kw$keyword |>
 ### Getting media items
 
 ``` r
+
 # Get media items for a milestone
 halley_media <- get_milestone_media(53)
 halley_media |>
@@ -482,7 +503,7 @@ all_media <- get_milestone_media(ms$mid)
 cat("Total media items:", nrow(all_media), "\n")
 #> Total media items: 808
 cat("Milestones with media:", length(unique(all_media$mid)), "\n")
-#> Milestones with media: 256
+#> Milestones with media: 255
 ```
 
 ## Printing references and authors
@@ -490,6 +511,7 @@ cat("Milestones with media:", length(unique(all_media$mid)), "\n")
 ### References
 
 ``` r
+
 # Print a reference in text format
 print_reference(halley_refs[1, ])
 #> Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author
@@ -517,6 +539,7 @@ print_reference(halley_refs)
 ### Authors
 
 ``` r
+
 # Print author information
 print_author(halley_authors[1, ])
 #> Edmond Halley; born: Haggerston, Shoreditch, England (1656-11-08); died: Greenwich, England (1742-01-14)
@@ -535,6 +558,7 @@ Here’s a complete example of researching “contour maps” in the history
 of data visualization:
 
 ``` r
+
 # 1. Search for contour-related milestones
 contour_text <- search_milestones("contour", fields = c("description", "tag"))
 contour_kw <- search_keywords("contour")
@@ -593,6 +617,7 @@ print_milestone(contour_ms$mid[1])
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -613,6 +638,7 @@ print_milestone(contour_ms$mid[1])
 Create complex queries by combining multiple search strategies:
 
 ``` r
+
 # Find statistical graphics in the 1800s
 stat_ids <- search_milestones("statistical")
 stat_1800s <- ms |>
@@ -620,7 +646,7 @@ stat_1800s <- ms |>
   subset(date_from_numeric >= 1800 & date_from_numeric < 1900)
 
 cat("Statistical graphics milestones in the 1800s:", nrow(stat_1800s), "\n")
-#> Statistical graphics milestones in the 1800s: 17
+#> Statistical graphics milestones in the 1800s: 16
 
 # Show them
 stat_1800s |>
@@ -630,11 +656,11 @@ stat_1800s |>
 #> # A tibble: 5 × 3
 #>     mid date_from tag                      
 #>   <dbl> <chr>     <chr>                    
-#> 1    94 1819      Choropleth map           
-#> 2    99 1826      Choropleth map           
-#> 3   123 1851      Map with diagrams        
-#> 4   124 1852      Graphics in law          
-#> 5   127 1857      Standardization of graphs
+#> 1    99 1826      Choropleth map           
+#> 2   123 1851      Map with diagrams        
+#> 3   124 1852      Graphics in law          
+#> 4   127 1857      Standardization of graphs
+#> 5   128 1857      Exhibition
 ```
 
 ## Summary statistics
@@ -642,6 +668,7 @@ stat_1800s |>
 Get overview statistics about the database:
 
 ``` r
+
 # Count by subject
 m2subj <- milestone2subject()
 subj_counts <- table(m2subj$subject)
@@ -650,7 +677,7 @@ cat("Milestones by Subject:\n")
 print(subj_counts)
 #> 
 #>        Human Mathematical        Other     Physical 
-#>           62          128           30           77
+#>           61          128           30           77
 
 # Count by aspect
 m2asp <- milestone2aspect()
@@ -661,7 +688,7 @@ cat("\nMilestones by Aspect:\n")
 print(asp_counts)
 #> 
 #>           Cartography                 Other Statistics & Graphics 
-#>                    44                    11                   193 
+#>                    43                    11                   193 
 #>            Technology 
 #>                    49
 
@@ -681,7 +708,7 @@ print(head(kw_counts, 10))
 #>                    5                    5                    4 
 #>          contour map    coordinates!polar graphical perception 
 #>                    4                    4                    4 
-#>       map!choropleth 
+#>    multivariate data 
 #>                    4
 
 # Milestones per century
@@ -691,10 +718,10 @@ cat("\nMilestones per Century:\n")
 #> Milestones per Century:
 print(century_table)
 #> 
-#> -6200  -600  -400  -300  -200  -100     0   100   900  1200  1300  1400  1500 
-#>     1     1     1     1     2     1     2     1     1     1     3     2    11 
-#>  1600  1700  1800  1900  2000 
-#>    27    34    98   105     5
+#> -11800  -6200   -600   -300   -200   -100      0    100    300    900   1200 
+#>      1      1      1      1      2      1      1      1      1      1      1 
+#>   1300   1400   1500   1600   1700   1800   1900   2000 
+#>      3      2     11     27     34     97    105      5
 ```
 
 ## Next steps

@@ -149,13 +149,13 @@ summary(a$lifespan)
 # age at first milestone
 summary(a$first - a$birth)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
-#>     1.0    31.0    40.0    40.3    47.0    82.0      56 
+#>    1.00   31.00   40.00   40.34   47.00   82.00      56 
 
 # by country of birth
 table(author_dates(by = "country")$group)
 #> 
 #>          UK         USA      France     Germany       Italy Netherlands 
-#>          46          39          38          28          10           6 
-#>       Other 
-#>          39 
+#>          46          39          37          28          10           6 
+#>     Belgium       Other 
+#>           5          35 
 ```

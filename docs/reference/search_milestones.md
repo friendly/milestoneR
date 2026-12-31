@@ -77,9 +77,9 @@ flexible searching:
 ``` r
 # Find milestones mentioning "statistical"
 search_milestones("statistical")
-#>  [1]  36  38  55  76  94  99 123 124 127 128 133 139 140 144 145 152 157 160 165
-#> [20] 168 176 179 180 181 184 186 190 193 194 198 199 200 201 208 210 211 218 223
-#> [39] 228 233 241 245 247 259 262 264 268 282 290 299 301
+#>  [1]  36  38  55  76  99 123 124 127 128 133 139 140 144 145 152 157 160 165 168
+#> [20] 176 179 180 181 184 186 190 193 194 198 199 200 201 208 210 211 218 223 228
+#> [39] 233 241 245 247 259 262 264 268 282 290 299 301
 
 # Search in specific fields
 search_milestones("Halley", fields = c("description", "note"))
@@ -104,6 +104,7 @@ search_milestones("contour", output = "print")
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -140,6 +141,7 @@ search_milestones("contour", output = "print")
 #> 
 #> Multi-number graphical calculation (proto-nomogram: contours applied to multiplication table, later rectified by Lalanne [1846])
 #> 
+#> Location: Rouen, France
 #> Keywords: contour, nomogram, table!multiplication
 #> Subjects: Mathematical
 #> Aspects: Statistics & Graphics

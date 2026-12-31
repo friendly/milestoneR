@@ -30,7 +30,7 @@ for each row of `x`.
 The country is taken as the last part of the `location`, after the last
 comma. Locations in the UK and the rest of Europe (including Russia)
 count as `"Europe"`, those in the USA and Canada as `"N. America"`.
-Other locations (e.g. China, Israel, Libya, New Zealand and Turkey) are
+Other locations (e.g. China, Egypt, Israel, Libya and Turkey) are
 `"Other"`; milestones without a location are `NA`.
 
 ## References
@@ -56,5 +56,5 @@ ms <- milestone()
 table(milestone_region(ms), useNA = "ifany")
 #> 
 #>     Europe N. America      Other       <NA> 
-#>        171         89          8         29 
+#>        196         91          8          1 
 ```

@@ -119,7 +119,7 @@ rec
 #> -- 1786Playfair (id 80) --------------------------------------------------------
 #> date         1786
 #> tag          Bar chart, line graph invented
-#> location     -
+#> location     London, England, UK
 #> aspect       Statistics & Graphics
 #> subject      Human
 #> status       published, added 2008-07-17, modified 2009-07-08
@@ -134,18 +134,17 @@ rec
 #>   3. image icons/isis/fg4-t.gif  "Playfair line graph: chart of national debt"
 #>   4. image icons/playfair1.gif  "Playfair bar/line chart: price of wheat and ...
 #> credit       -
-#> flags (1):
-#>   ! no location
+#> flags: none
 #> -- from package data -----------------------------------------------------------
 rec$flags
-#> [1] "no location"
+#> character(0)
 
 # by id
 milestone_record(53)
 #> -- 1701Halley (id 53) ----------------------------------------------------------
 #> date         1701
 #> tag          1st contour map?
-#> location     -
+#> location     London, England, UK
 #> aspect       Statistics & Graphics
 #> subject      Physical
 #> status       published, added 2008-07-17, modified 2009-11-10
@@ -162,20 +161,19 @@ milestone_record(53)
 #>   3. link  http://galileo.rice.edu/Catalog/NewFiles/halley.html  "Halley biog...
 #>   4. link  http://gsc.nrcan.gc.ca/geomag/nmp/early_nmp_e.php  "Geomagnetism: ...
 #> credit       -
-#> flags (1):
-#>   ! no location
+#> flags: none
 #> -- from package data -----------------------------------------------------------
 
 # from a folder of YAML files, here exported to a temporary folder
 dir <- file.path(tempdir(), "milestones-yaml")
 export_milestones_yaml(dir, overwrite = TRUE)
-#> Wrote 297 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/milestones
-#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml
+#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml
 milestone_record("1786Playfair", dir = dir)
 #> -- 1786Playfair (id 80) --------------------------------------------------------
 #> date         1786
 #> tag          Bar chart, line graph invented
-#> location     -
+#> location     London, England, UK
 #> aspect       Statistics & Graphics
 #> subject      Human
 #> status       published, added 2008-07-17, modified 2009-07-08
@@ -190,7 +188,6 @@ milestone_record("1786Playfair", dir = dir)
 #>   3. image icons/isis/fg4-t.gif  "Playfair line graph: chart of national debt"
 #>   4. image icons/playfair1.gif  "Playfair bar/line chart: price of wheat and ...
 #> credit       -
-#> flags (1):
-#>   ! no location
-#> -- from C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/m...----
+#> flags: none
+#> -- from C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml/m...----
 ```

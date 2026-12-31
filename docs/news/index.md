@@ -1,5 +1,34 @@
 # Changelog
 
+## Version 0.5.0.9000
+
+Development version, after 0.5.0 was submitted to CRAN on 2026-12-29.
+
+### Data fixes
+
+- The palaeolithic map of Abauntz was dated 0; now 11710 BC (13,660
+  calBP), which makes it the earliest milestone. Its slug is now
+  “11710BCUtrilla”.
+
+- Settings pasted from Word removed from the description of the
+  Antikythera mechanism.
+
+- Chladni’s place of death, “Wrocław”, was garbled.
+
+- Dupin’s choropleth map was included twice, under 1819 and 1826. The
+  1819 entry, which was marked as deprecated, is removed, leaving 296
+  milestones.
+
+- Locations added for 28 of the 29 milestones that had none, so that
+  [`milestone_region()`](https://friendly.github.io/milestoneR/reference/milestone_region.md)
+  and the plots by region include them. The Phillips curve (1958) is now
+  in London, not New Zealand.
+
+- Ortelius was born and died in Antwerp, Belgium, not France.
+
+- The Peutinger map was dated 366-335 BC; it is AD 335-366. Its slug is
+  now “335Peutinger”.
+
 ## Version 0.5.0
 
 First CRAN release. 0.4.2, submitted to CRAN on 2026-12-01 and tagged

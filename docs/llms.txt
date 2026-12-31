@@ -1,6 +1,6 @@
 # milestoneR
 
-Version 0.5.0; documentation built for `pkgdown` 2026-12-29
+Version 0.5.0.9000; documentation built for `pkgdown` 2026-12-31
 
 ## An R Companion to Milestones in the History of Data Visualization and Thematic Cartography
 
@@ -91,12 +91,14 @@ This package is not yet on CRAN. You can install it from
 [R-universe](https://friendly.r-universe.dev/milestoneR):
 
 ``` r
+
 install.packages("milestoneR", repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
 or the development version from GitHub with:
 
 ``` r
+
 remotes::install_github("friendly/milestoneR")
 ```
 
@@ -140,7 +142,7 @@ The `milestoneR` package provides three main categories of functions:
 These functions retrieve the main tables from the package:
 
 - [`milestone()`](https://friendly.github.io/milestoneR/reference/milestone.md) -
-  Get the main milestone table (297 milestones)
+  Get the main milestone table (296 milestones)
 - [`authors()`](https://friendly.github.io/milestoneR/reference/authors.md) -
   Get the author table (268 authors)
 - [`reference()`](https://friendly.github.io/milestoneR/reference/reference.md) -
@@ -223,12 +225,13 @@ Functions for searching and filtering milestones:
 ## Example
 
 ``` r
+
 library(milestoneR)
 
 # Get all milestones
 ms <- milestone()
 cat("Total milestones:", nrow(ms), "\n")
-#> Total milestones: 297
+#> Total milestones: 296
 
 # Look at Halley's 1701 contour map milestone
 halley <- ms |>
@@ -259,6 +262,7 @@ print_milestone(halley$mid)
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -277,6 +281,7 @@ print_milestone(halley$mid)
 ### Working with references
 
 ``` r
+
 # Get references for a milestone
 refs <- get_milestone_references(53)
 cat("References for milestone 53:\n")
@@ -316,12 +321,13 @@ text, keywords, or authors. The search term can be a regular expression
 (via [`grepl()`](https://rdrr.io/r/base/grep.html)).
 
 ``` r
+
 # Full-text search for "statistical" in descriptions, tags, and notes
 stat_ids <- search_milestones("statistical")
 cat("Found", length(stat_ids), "milestones mentioning 'statistical'\n")
-#> Found 51 milestones mentioning 'statistical'
+#> Found 50 milestones mentioning 'statistical'
 cat("First 5:", paste(head(stat_ids, 5), collapse = ", "), "\n")
-#> First 5: 36, 38, 55, 76, 94
+#> First 5: 36, 38, 55, 76, 99
 
 # Use regex to find "chart" OR "graph"
 chart_ids <- search_milestones("chart|graph", fields = c("description", "tag"))
@@ -369,11 +375,12 @@ search_milestones("Florence Nightingale", fields = "description", output = "prin
 ### Filtering by date
 
 ``` r
+
 # Find milestones from a specific time period
 ms_1800s <- ms |>
   subset(date_from_numeric >= 1800 & date_from_numeric < 1900)
 cat("Number of milestones from 1800-1899:", nrow(ms_1800s), "\n")
-#> Number of milestones from 1800-1899: 98
+#> Number of milestones from 1800-1899: 97
 cat("First few:\n")
 #> First few:
 ms_1800s |>

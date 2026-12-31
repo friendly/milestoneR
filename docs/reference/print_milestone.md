@@ -90,6 +90,7 @@ print_milestone(53)
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -111,6 +112,7 @@ print_milestone(c(53, 54, 55))
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -130,6 +132,7 @@ print_milestone(c(53, 54, 55))
 #> 
 #> Invention of three-color printing
 #> 
+#> Location: Amsterdam, Netherlands
 #> Keywords: printing!three-color
 #> Subjects: Other
 #> Aspects: Technology
@@ -166,6 +169,7 @@ print_milestone(53, result = "html")
 #>   </div>
 #>   <div class="milestone-detail">
 #>     <p>Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)</p>
+#>     <p><strong>Location:</strong> London, England, UK</p>
 #>     <p><strong>Keywords:</strong> contour map, isogonic</p>
 #>     <p><strong>Subjects:</strong> Physical</p>
 #>     <p><strong>Aspects:</strong> Statistics &amp; Graphics</p>
@@ -198,6 +202,8 @@ print_milestone(53, result = "md")
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> **Location:** London, England, UK
+#> 
 #> **Keywords:** contour map, isogonic
 #> 
 #> **Subjects:** Physical
@@ -224,6 +230,7 @@ print_milestone(53, result = "cli")
 #> magnetic declination for the world, possibly the first contour map of a
 #> data-based variable)
 #> 
+#> Location: London, England, UK
 #> Keywords: contour map, isogonic
 #> Subjects: Physical
 #> Aspects: Statistics & Graphics
@@ -260,6 +267,7 @@ print_milestone(53, include = c("authors", "references"))
 #> 
 #> Contour maps showing curves of equal value (an isogonic map, lines of equal magnetic declination for the world, possibly the first contour map of a data-based variable)
 #> 
+#> Location: London, England, UK
 #> 
 #> References:
 #>   - Halley, Edmund. (1701). "The Description and Uses of a New, and Correct Sea-Chart of the Whole World, Shewing Variations of the Compass". London: Author

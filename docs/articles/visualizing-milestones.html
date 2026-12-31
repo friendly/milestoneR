@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,7 @@
                         <h4 data-toc-skip class="author">Michael
 Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-29</h4>
+            <h4 data-toc-skip class="date">2026-12-31</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/visualizing-milestones.Rmd" class="external-link"><code>vignettes/visualizing-milestones.Rmd</code></a></small>
       <div class="d-none name"><code>visualizing-milestones.Rmd</code></div>
@@ -132,16 +132,16 @@ recent epochs don’t overlap.</p>
 </h2>
 <p>Here we use <code>date_from_numeric</code>, the start date of each
 milestone, and keep the items from 1500 on, as in the paper. (The
-earliest items, back to 6200 BC, would stretch the scale and say little
+earliest items, back to 11710 BC, would stretch the scale and say little
 about trends.)</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">yr</span> <span class="op">&lt;-</span> <span class="va">ms</span><span class="op">$</span><span class="va">date_from_numeric</span></span>
 <span><span class="va">yr</span> <span class="op">&lt;-</span> <span class="va">yr</span><span class="op">[</span><span class="va">yr</span> <span class="op">&gt;=</span> <span class="fl">1500</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 280</span></span>
+<span><span class="co">#&gt; [1] 279</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;    1500    1798    1874    1852    1938    2009</span></span></code></pre></div>
+<span><span class="co">#&gt;    1500    1797    1874    1852    1938    2009</span></span></code></pre></div>
 <p>A kernel density estimate shows the distribution of these dates, and
 a rug plot the individual items. The choice of bandwidth matters: R’s
 default, <code><a href="https://rdrr.io/r/stats/bandwidth.html" class="external-link">bw.nrd0()</a></code>, is designed for roughly normal data and
@@ -151,7 +151,7 @@ closer to the paper’s figure.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>nrd0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/bandwidth.html" class="external-link">bw.nrd0</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span>, SJ <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/bandwidth.html" class="external-link">bw.SJ</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     nrd0       SJ </span></span>
-<span><span class="co">#&gt; 30.46731 15.32438</span></span></code></pre></div>
+<span><span class="co">#&gt; 30.70690 15.29145</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d_sj</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/density.html" class="external-link">density</a></span><span class="op">(</span><span class="va">yr</span>, bw <span class="op">=</span> <span class="st">"SJ"</span>,   from <span class="op">=</span> <span class="fl">1500</span>, to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">d_nrd0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/density.html" class="external-link">density</a></span><span class="op">(</span><span class="va">yr</span>, bw <span class="op">=</span> <span class="st">"nrd0"</span>, from <span class="op">=</span> <span class="fl">1500</span>, to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span><span class="op">)</span></span>
@@ -201,7 +201,7 @@ the fairer comparison.</p>
 <span><span class="co">#&gt; Early maps &amp; diagrams 11        1.1</span></span>
 <span><span class="co">#&gt; Measurement &amp; theory  27        2.7</span></span>
 <span><span class="co">#&gt; New graphic forms     34        3.4</span></span>
-<span><span class="co">#&gt; Modern age            39        7.8</span></span>
+<span><span class="co">#&gt; Modern age            38        7.6</span></span>
 <span><span class="co">#&gt; Golden Age            59       11.8</span></span>
 <span><span class="co">#&gt; Dark age              43        8.6</span></span>
 <span><span class="co">#&gt; Re-birth              22        8.8</span></span>
@@ -236,20 +236,21 @@ region.</p>
 <span><span class="va">europe</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"UK"</span>, <span class="st">"England"</span>, <span class="st">"Scotland"</span>, <span class="st">"Ireland"</span>, <span class="st">"London"</span>, <span class="st">"France"</span>, <span class="st">"Germany"</span>,</span>
 <span>            <span class="st">"Italy"</span>, <span class="st">"Netherlands"</span>, <span class="st">"Belgium"</span>, <span class="st">"Austria"</span>, <span class="st">"Switzerland"</span>, <span class="st">"Spain"</span>,</span>
 <span>            <span class="st">"Russia"</span>, <span class="st">"Denmark"</span>, <span class="st">"Sweden"</span>, <span class="st">"Hungary"</span>, <span class="st">"Greece"</span>, <span class="st">"Rhone Valley"</span>, <span class="st">"Europe"</span><span class="op">)</span></span>
-<span><span class="va">n_america</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"USA"</span>, <span class="st">"Canada"</span>, <span class="st">"Iowa"</span>, <span class="st">"American Statistical Association"</span><span class="op">)</span></span>
+<span><span class="va">n_america</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"USA"</span>, <span class="st">"Canada"</span>, <span class="st">"Iowa"</span>, <span class="st">"American Statistical Association"</span>,</span>
+<span>               <span class="st">"North America"</span><span class="op">)</span></span>
 <span><span class="va">ms</span><span class="op">$</span><span class="va">region</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">country</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">europe</span>, <span class="st">"Europe"</span>,</span>
 <span>                    <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">country</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">n_america</span>, <span class="st">"N. America"</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">region</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     Europe N. America       &lt;NA&gt; </span></span>
-<span><span class="co">#&gt;        171         89         37</span></span></code></pre></div>
-<p>The few remaining items are either missing a location or are from
-elsewhere (China, Israel, Libya, New Zealand, Turkey):</p>
+<span><span class="co">#&gt;        196         91          9</span></span></code></pre></div>
+<p>The few remaining items are from elsewhere (China, Egypt, Israel,
+Libya, Turkey), and one has no location:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">country</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">region</span><span class="op">)</span><span class="op">]</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  China Israel  Libya     NZ Turkey   &lt;NA&gt; </span></span>
-<span><span class="co">#&gt;      1      1      1      1      4     29</span></span></code></pre></div>
+<span><span class="co">#&gt;  China  Egypt Israel  Libya Turkey   &lt;NA&gt; </span></span>
+<span><span class="co">#&gt;      1      1      1      1      4      1</span></span></code></pre></div>
 <p>We estimate a density for each region separately, again with the SJ
 bandwidth, for the items from 1500 on.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -257,11 +258,11 @@ bandwidth, for the items from 1500 on.</p>
 <span><span class="va">by_region</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">date_from_numeric</span>, <span class="va">m</span><span class="op">$</span><span class="va">region</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lengths.html" class="external-link">lengths</a></span><span class="op">(</span><span class="va">by_region</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     Europe N. America </span></span>
-<span><span class="co">#&gt;        162         89</span></span>
+<span><span class="co">#&gt;        186         91</span></span>
 <span><span class="va">dens</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">by_region</span>, <span class="va">density</span>, bw <span class="op">=</span> <span class="st">"SJ"</span>, from <span class="op">=</span> <span class="fl">1500</span>, to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">date_from_numeric</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">dens</span>, <span class="va">`[[`</span>, <span class="st">"bw"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     Europe N. America </span></span>
-<span><span class="co">#&gt;  18.430580   6.741702</span></span></code></pre></div>
+<span><span class="co">#&gt;  21.519636   6.756061</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Europe"</span> <span class="op">=</span> <span class="st">"blue"</span>, <span class="st">"N. America"</span> <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span></span>
 <span><span class="va">ytop</span> <span class="op">&lt;-</span> <span class="fl">1.3</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">dens</span>, <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">y</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -286,8 +287,9 @@ point:</p>
 <ul>
 <li>Developments in Europe rise steadily to a peak in the Golden Age,
 then decline.</li>
-<li>North America has almost nothing before 1850, apart from one item:
-Jean Talon’s census of New France in 1666, the small bump in the red
+<li>North America has almost nothing before 1850, apart from two items:
+Jean Talon’s census of New France in 1666, and Valentine Seaman’s maps
+of yellow fever in New York in 1798, the small bumps in the red
 curve.</li>
 <li>That rise in North America comes in three waves: around 1870, around
 1920, when graphical methods were popularized in textbooks and applied

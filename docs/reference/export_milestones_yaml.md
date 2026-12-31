@@ -82,18 +82,19 @@ Some cleaning is applied on export:
 ``` r
 dir <- file.path(tempdir(), "milestones-yaml")
 export_milestones_yaml(dir, overwrite = TRUE)
-#> Wrote 297 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml/milestones
-#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpS68eNm/milestones-yaml
+#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpSCxvRQ/milestones-yaml
 list.files(dir, recursive = TRUE)[1:5]
-#> [1] "authors.yaml"                 "milestones/0Utrilla.yaml"    
-#> [3] "milestones/100BCUnknown.yaml" "milestones/105Lun.yaml"      
-#> [5] "milestones/1280Llull.yaml"   
+#> [1] "authors.yaml"                   "milestones/100BCUnknown.yaml"  
+#> [3] "milestones/105Lun.yaml"         "milestones/11710BCUtrilla.yaml"
+#> [5] "milestones/1280Llull.yaml"     
 cat(readLines(file.path(dir, "milestones", "1786Playfair.yaml")), sep = "\n")
 #> slug: 1786Playfair
 #> id: 80
 #> date: 1786
 #> tag: Bar chart, line graph invented
 #> description: Bar chart, line graphs of economic data
+#> location: London, England, UK
 #> aspect: Statistics & Graphics
 #> subject: Human
 #> keywords:
