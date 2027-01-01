@@ -1,38 +1,36 @@
 # Themes in the History of Data Visualization
 
-> The 296 milestones were first given themes by Claude, from their tag
-> lines and descriptions. I then checked them all, and changed the main
-> theme of 12.
-
 ## Introduction
 
 This article is another short study in methods to **curate, tabulate and
 visualize** the history of data visualization and thematic cartography
-through the data recorded for the *Milestones Project*.
+using the data recorded for the *Milestones Project* as a concrete test
+case.
 
 It is also another example of *statistical historiography* (Friendly,
 2005), here relating to questions of how **events in this history should
-be coded** to allow scholarly analysis to:
+be coded**. The purpose is to allow scholarly analysis to:
 
 - capture **trends**: usually over time, but potentially also over space
   (location) and circumstance (here: theme);
 - identify **anomalies**: some events that stand out as highly unusual
-  in some way;
-- suggest new methods of historiography based on this framework;
+  in some way in relation to their context;
+- suggest new methods of historiography based on this framework, a form
+  of learning methods by example;
 - provide some novel graphic displays for historical analysis. And
   hopefully:
-- lead to new insights about how, when, where, this field led to, or
-  informed the graphical practice of today.
+- lead to new insights about how, when and where this field led to, or
+  informed, the graphical practice of today.
 
 ### Current Milestones database
 
 Aside from the usual, necessary descriptors of a milestone’s
-development, each item in the Milestones database is classified by its
+development, each item in the Milestones database is classified by two
+content features:
 
-- `subject` (Physical, Mathematical, Human, Other) and its
+- `subject` (Physical, Mathematical, Human, Other) and
 - `aspect` (Cartography, Statistics & Graphics, Technology, Other).
 
-The
 [`vignette("visualizing-milestones")`](https://friendly.github.io/milestoneR/articles/visualizing-milestones.md)
 and [Visualizing History: Details
 Matter](https://friendly.github.io/milestoneR/articles/details-matter.md)
@@ -109,9 +107,10 @@ these **theme categories** were never recorded in the database.
 | Dissemination | Software, textbooks, courses, albums, exhibitions, wide use |
 | Standards | Perception of graphs, graphical standards, theories of graphs |
 
-To do this, I reviewed the Milestones items with this in mind and
+To record them, I reviewed the Milestones items with this in mind and
 enlisted Claude to do an initial classification, based on all the data
-available, followed by a case-by-case review where there was any doubt.
+available. I then reviewed all 296 of them, case by case, and changed
+the main theme of 12.
 
 Consequently, each milestone was given one main theme, and some a second
 one when it was arguable that another one applied. Only the main theme
@@ -198,11 +197,11 @@ addmargins(tab)
 #>   Sum                   296
 ```
 
-In the mosaic display (Figure 1), the height of each row shows the
-number of milestones in that epoch, and the widths show how they divide
-among the themes. Shading shows the residuals from independence: blue
-for more milestones than expected if the mix of themes had never
-changed, and red for fewer.
+In the mosaic display (Figure [1](#fig:mosaic)), the height of each row
+shows the number of milestones in that epoch, and the widths show how
+they divide among the themes. Shading shows the residuals from
+independence: blue for more milestones than expected if the mix of
+themes had never changed, and red for fewer.
 
 First, a copy of the table with shorter labels, to fit the plot:
 
@@ -245,8 +244,8 @@ shows the number of milestones, and the widths of its tiles the share of
 each theme. Blue: more milestones than expected if the mix of themes had
 never changed; red: fewer.
 
-The mix of themes did change (chi-squared = 102, simulated *p* \<
-0.001):
+The mix of themes did change over epochs (chi-squared = 102, simulated
+*p* \< 0.001):
 
 - **Collecting data** comes first. Measuring the earth and the heavens,
   and then counting people, stand out up to 1700.
@@ -256,11 +255,15 @@ The mix of themes did change (chi-squared = 102, simulated *p* \<
 - **Graphic forms** are the largest theme in nearly every epoch, and are
   31 of the 45 milestones from 1975 on.
 
-The last point depends on how software is coded. Interactive systems
-that gave a new way to see data, such as PRIM-9 and linked graphics, are
-counted here as forms, and general tools, such as S and ggplot2, as
-dissemination. If the interactive systems were counted as dissemination
-too, that theme would stand out from 1975 on.
+The last point depends on **how software is coded** in this rubric.
+Interactive systems that gave a new way to see data, such as PRIM-9 and
+linked graphics, are counted here as **forms**, and general tools, such
+as S and ggplot2, as **dissemination**.
+
+If the interactive systems were counted as dissemination too, that theme
+would stand out from 1975 on. Looking at \#dataviz \#history through
+this lens also suggests another label for this time period: “Age of
+Statistical Computing & Graphics”.
 
 The first half of the 20th century has been called the “modern dark
 ages” of data visualization (Friendly & Denis, 2000). The themes qualify
@@ -315,9 +318,9 @@ earlier to later themes, in one direction.
 ## The path of history: correspondence analysis
 
 Correspondence analysis places the epochs and themes in the same plot
-(Figure 2), so that epochs with a similar mix of themes are close
-together. The analysis doesn’t know the order of the epochs; the line
-joining them in order is added afterwards.
+(Figure [2](#fig:ca)), so that epochs with a similar mix of themes are
+close together. The analysis doesn’t know the order of the epochs; the
+line joining them in order is added afterwards.
 
 [`ca()`](https://rdrr.io/pkg/ca/man/ca.html) analyzes the table of epoch
 by theme. In the call to
@@ -398,8 +401,8 @@ not firm findings.
 
 ## Europe and North America
 
-Where milestones took place changed even more than what they were about
-(Figure 3).
+Where milestones took place changed even more than what they were about,
+as shown in another mosaic plot (Figure [3](#fig:region)).
 
 To show this, we select the milestones from 1800 on that took place in
 Europe or North America, since there are few elsewhere.
@@ -441,13 +444,16 @@ are from Europe, and most since then from North
 America.](themes_files/figure-html/region-1.png)
 
 Figure 3: Milestones in Europe and North America in each epoch from 1800
-on. The shading has the same meaning as in Figure 1.
+on. The shading has the same meaning as in Figure [1](#fig:mosaic).
+
+### Understanding several factors together: loglinear models
 
 Did the two regions also contribute different *kinds* of milestones?
-Taken together over the years since 1800, it seems so. But an American
-milestone is also likely to be a later one. Loglinear models separate
-the two. All of these allow region to change over time, and differ in
-what they let theme depend on:
+Taken together over the years since 1800, there is only a hint of it.
+But an American milestone is also likely to be a later one (Figure
+[3](#fig:region)). Loglinear models separate the two. All of these allow
+the share of milestones from each region to change over time, and differ
+in what they let theme depend on:
 
 - `nothing`: the mix of themes is always the same;
 - `region`: it differs between the regions, but doesn’t change over
@@ -494,16 +500,22 @@ each parameter, is lowest for `nothing`. Much of the change came before
 1800, which these models leave out. The tables are also sparse, so this
 is a description more than a test.
 
-## What the picture depends on
+## Conclusion: What the picture depends on
 
-- **The codes.** A theme is a judgment, and many items could have
-  another.
+The overarching idea here is that what we can study, analyze and
+visualize about a history—of data visualization here—depends on the
+details of how the events in this history are coded:
+
+- **The codes.** A theme, as I defined them here, is an expert judgment.
+  Coding them turned up a need to provide a secondary theme, in cases
+  where another one arguably applied.
 - **The epochs.** Their boundaries were chosen by people who knew this
   history, and other boundaries would give other tables. See [Details
   Matter](https://friendly.github.io/milestoneR/articles/details-matter.md).
-- **The collection.** The milestones are not a random sample of history.
-  They are what one project thought worth recording, and coverage is
-  thin after about 1990.
+- **The collection.** The milestones are not a random sample of history,
+  but most importantly, they are incomplete. They are what one project,
+  conceived around 2000, thought worth recording, from a Euro-centric
+  view of well-known instances, and coverage is thin after about 1990.
 - **Regions.** These come from the location of each milestone: where the
   work was most likely done, rather than where it was published. Some of
   the older entries in the data give where the author was born instead,

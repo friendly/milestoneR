@@ -13,7 +13,7 @@ source of the data. read_milestones_yaml() reads them back into the package's ta
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -116,8 +116,8 @@ path relative to that folder.</p></li>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"milestones-yaml"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">export_milestones_yaml</span><span class="op">(</span><span class="va">dir</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml/milestones</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml/milestones</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">dir</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "authors.yaml"                   "milestones/100BCUnknown.yaml"  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [3] "milestones/105Lun.yaml"         "milestones/11710BCUtrilla.yaml"</span>

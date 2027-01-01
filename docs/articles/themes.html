@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,15 +64,12 @@
 </nav><div class="container template-article">
 
 
-
-
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Themes in the History of Data Visualization</h1>
-                        <h4 data-toc-skip class="author">Michael
-Friendly</h4>
+                        <h4 data-toc-skip class="author">Michael Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-31</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/articles/themes.Rmd" class="external-link"><code>vignettes/articles/themes.Rmd</code></a></small>
       <div class="d-none name"><code>themes.Rmd</code></div>
@@ -80,78 +77,56 @@ Friendly</h4>
 
     
     
-<blockquote>
-<p>The 296 milestones were first given themes by Claude, from their tag
-lines and descriptions. I then checked them all, and changed the main
-theme of 12.</p>
-</blockquote>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>This article is another short study in methods to <strong>curate,
-tabulate and visualize</strong> the history of data visualization and
-thematic cartography through the data recorded for the <em>Milestones
-Project</em>.</p>
-<p>It is also another example of <em>statistical historiography</em>
-(Friendly, 2005), here relating to questions of how <strong>events in
-this history should be coded</strong> to allow scholarly analysis
-to:</p>
+<p>This article is another short study in methods to <strong>curate, tabulate and visualize</strong> the history of
+data visualization and thematic cartography using the data recorded for the <em>Milestones Project</em> as
+a concrete test case.</p>
+<p>It is also another example of <em>statistical historiography</em> (Friendly, 2005), here relating to questions of
+how <strong>events in this history should be coded</strong>. The purpose is to allow scholarly analysis to:</p>
 <ul>
-<li>capture <strong>trends</strong>: usually over time, but potentially
-also over space (location) and circumstance (here: theme);</li>
-<li>identify <strong>anomalies</strong>: some events that stand out as
-highly unusual in some way;</li>
-<li>suggest new methods of historiography based on this framework;</li>
-<li>provide some novel graphic displays for historical analysis. And
-hopefully:</li>
-<li>lead to new insights about how, when, where, this field led to, or
-informed the graphical practice of today.</li>
+<li>capture <strong>trends</strong>: usually over time, but potentially also over space (location) and circumstance (here: theme);</li>
+<li>identify <strong>anomalies</strong>: some events that stand out as highly unusual in some way in relation to their context;</li>
+<li>suggest new methods of historiography based on this framework, a form of learning methods by example;</li>
+<li>provide some novel graphic displays for historical analysis. And hopefully:</li>
+<li>lead to new insights about how, when and where this field led to, or informed, the graphical practice of today.</li>
 </ul>
 <div class="section level3">
 <h3 id="current-milestones-database">Current Milestones database<a class="anchor" aria-label="anchor" href="#current-milestones-database"></a>
 </h3>
-<p>Aside from the usual, necessary descriptors of a milestone’s
-development, each item in the Milestones database is classified by
-its</p>
+<p>Aside from the usual, necessary descriptors of a milestone’s development,
+each item in the Milestones database is classified by two content features:</p>
 <ul>
 <li>
-<code>subject</code> (Physical, Mathematical, Human, Other) and
-its</li>
+<code>subject</code> (Physical, Mathematical, Human, Other) and</li>
 <li>
-<code>aspect</code> (Cartography, Statistics &amp; Graphics,
-Technology, Other).</li>
+<code>aspect</code> (Cartography, Statistics &amp; Graphics, Technology, Other).</li>
 </ul>
-<p>The <code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code> and <a href="details-matter.html">Visualizing History: Details Matter</a> show
-how these changed over time, treating time as
-<strong>continuous</strong>.</p>
-<p>Here we do two things differently to extend the scope of this type of
-analysis:</p>
+<p><code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code> and
+<a href="details-matter.html">Visualizing History: Details Matter</a> show how these changed over time,
+treating time as <strong>continuous</strong>.</p>
+<p>Here we do two things differently to extend the scope of this type of analysis:</p>
 <ul>
-<li>we add a third classification, by the broader <em>theme</em> of a
-milestone event, and</li>
-<li>we <em>treat time as a category too</em>, using the epochs of
-<code><a href="../reference/epochs.html">define_epochs()</a></code>, in order, as an ordered factor.</li>
+<li>we add a third classification, by the broader <em>theme</em> of a milestone event, and</li>
+<li>we <em>treat time as a category too</em>, using the epochs of <code><a href="../reference/epochs.html">define_epochs()</a></code>, in order, as an ordered
+factor.</li>
 </ul>
-<p>Some part of this history then becomes a set of <strong>frequency
-tables</strong>. The wide range of methods for categorical data then
-apply: mosaic displays, correspondence analysis and loglinear
-models.</p>
-<p>This closes a circle, because the Milestones Project itself began
-with a question about the history of mosaic displays (Friendly,
-2002).</p>
+<p>Some part of this history then becomes a set
+of <strong>frequency tables</strong>. The wide range of methods for categorical data then apply: mosaic displays,
+correspondence analysis and loglinear models.</p>
+<p>This closes a circle, because the Milestones
+Project itself began with a question about the history of mosaic displays (Friendly, 2002).</p>
 </div>
 <div class="section level3">
 <h3 id="why-another-classification">Why another classification?<a class="anchor" aria-label="anchor" href="#why-another-classification"></a>
 </h3>
-<p>The code below loads the packages used in this article:
-<code>milestoneR</code> for the data, <code>vcd</code> for mosaic
-displays, <code>ca</code> for correspondence analysis and
-<code>vcdExtra</code> for tests and loglinear models.</p>
-<p>The milestones and their aspects are in two tables,
-<code><a href="../reference/milestone.html">milestone()</a></code> and <code><a href="../reference/milestone2aspect.html">milestone2aspect()</a></code>. Both have
-the milestone’s id, <code>mid</code>, so <code><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge()</a></code> can put
-them together, to give one row for each milestone, with its aspect. We
-then count how many there are of each aspect.</p>
+<p>The code below loads the packages used in this article: <code>milestoneR</code> for the data, <code>vcd</code> for
+mosaic displays, <code>ca</code> for correspondence analysis and <code>vcdExtra</code> for tests and loglinear
+models.</p>
+<p>The milestones and their aspects are in two tables, <code><a href="../reference/milestone.html">milestone()</a></code> and <code><a href="../reference/milestone2aspect.html">milestone2aspect()</a></code>. Both
+have the milestone’s id, <code>mid</code>, so <code><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge()</a></code> can put them together, to give one row for each
+milestone, with its aspect. We then count how many there are of each aspect.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/friendly/milestoneR" class="external-link">milestoneR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">vcd</span><span class="op">)</span></span>
@@ -167,20 +142,18 @@ then count how many there are of each aspect.</p>
 <span><span class="co">#&gt;                   193                    49                    43 </span></span>
 <span><span class="co">#&gt;                 Other </span></span>
 <span><span class="co">#&gt;                    11</span></span></code></pre></div>
-<p>One aspect, <strong>Statistics &amp; Graphics</strong>, has 65% of
-the milestones. It puts the invention of the bar chart, the theory of
-probability, the first modern census and a college course on graphs in
-the same class. That finding could be an argument for splitting this
-category into its separate labels, but that would affect the entire
-database and all the work that already uses it.</p>
+<p>One aspect, <strong>Statistics &amp; Graphics</strong>, has 65%
+of the milestones. It puts the invention of the bar chart, the theory of probability, the
+first modern census and a college course on graphs in the same class. That finding could be an argument
+for splitting this category into its separate labels, but that would affect the entire database
+and all the work that already uses it.</p>
 </div>
 <div class="section level3">
 <h3 id="defining-themes">Defining themes<a class="anchor" aria-label="anchor" href="#defining-themes"></a>
 </h3>
-<p>Friendly (2005), in “What counts as a milestone?”, described six
-<strong>themes</strong> (or criteria) that guided which items were
-included. But these <strong>theme categories</strong> were never
-recorded in the database.</p>
+<p>Friendly (2005), in “What counts as a milestone?”, described six <strong>themes</strong> (or criteria)
+that guided which items were included.
+But these <strong>theme categories</strong> were never recorded in the database.</p>
 <table class="table">
 <colgroup>
 <col width="30%">
@@ -193,13 +166,11 @@ recorded in the database.</p>
 <tbody>
 <tr class="odd">
 <td align="left">Content</td>
-<td align="left">Data collection and recording: measurement, census,
-vital and social statistics</td>
+<td align="left">Data collection and recording: measurement, census, vital and social statistics</td>
 </tr>
 <tr class="even">
 <td align="left">Theory</td>
-<td align="left">Probability, errors, estimation, modelling, exploratory
-data analysis</td>
+<td align="left">Probability, errors, estimation, modelling, exploratory data analysis</td>
 </tr>
 <tr class="odd">
 <td align="left">Technology</td>
@@ -207,47 +178,39 @@ data analysis</td>
 </tr>
 <tr class="even">
 <td align="left">Forms</td>
-<td align="left">New or extended graphic forms: charts, diagrams,
-thematic maps</td>
+<td align="left">New or extended graphic forms: charts, diagrams, thematic maps</td>
 </tr>
 <tr class="odd">
 <td align="left">Dissemination</td>
-<td align="left">Software, textbooks, courses, albums, exhibitions, wide
-use</td>
+<td align="left">Software, textbooks, courses, albums, exhibitions, wide use</td>
 </tr>
 <tr class="even">
 <td align="left">Standards</td>
-<td align="left">Perception of graphs, graphical standards, theories of
-graphs</td>
+<td align="left">Perception of graphs, graphical standards, theories of graphs</td>
 </tr>
 </tbody>
 </table>
-<p>To do this, I reviewed the Milestones items with this in mind and
-enlisted Claude to do an initial classification, based on all the data
-available, followed by a case-by-case review where there was any
-doubt.</p>
-<p>Consequently, each milestone was given one main theme, and some a
-second one when it was arguable that another one applied. Only the main
-theme is used here, so that each milestone is counted once.</p>
+<p>To record them, I reviewed the Milestones items with this in mind and enlisted Claude to do an initial classification,
+based on all the data available. I then reviewed all 296 of them, case by case, and changed the main
+theme of 12.</p>
+<p>Consequently, each milestone was given one main theme, and some a second one when it was arguable that another one applied.
+Only the main theme is used
+here, so that each milestone is counted once.</p>
 </div>
 <div class="section level3">
 <h3 id="adding-theme-and-region-variables">Adding theme and region variables<a class="anchor" aria-label="anchor" href="#adding-theme-and-region-variables"></a>
 </h3>
-<p>The next step adds the theme and region of each milestone. They come
-from <code>codes</code>, a working table that is not yet part of the
-package, which is merged in the same way. The themes are put in the
+<p>The next step adds the theme and region of each milestone. They come from <code>codes</code>, a working table
+that is not yet part of the package, which is merged in the same way. The themes are put in the
 order of the table above, instead of alphabetical order.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">ms</span>, <span class="va">codes</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"theme"</span>, <span class="st">"region"</span><span class="op">)</span><span class="op">]</span>, by <span class="op">=</span> <span class="st">"mid"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">ms</span><span class="op">$</span><span class="va">theme</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">theme</span>,</span>
 <span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Content"</span>, <span class="st">"Theory"</span>, <span class="st">"Technology"</span>, <span class="st">"Forms"</span>, <span class="st">"Dissemination"</span>, <span class="st">"Standards"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>Then we find the epoch of each milestone.
-<code><a href="../reference/epochs.html">define_epochs()</a></code> gives the epochs, from 1500 to 2000, and
-<code><a href="../reference/get_epoch.html">get_epoch()</a></code> finds the one that a year belongs to.
-Milestones before 1500 are counted in the first epoch, and those from
-2000 on in the last, by treating them as if they were from 1500 and
-1999.</p>
+<p>Then we find the epoch of each milestone. <code><a href="../reference/epochs.html">define_epochs()</a></code> gives the epochs, from 1500 to 2000, and
+<code><a href="../reference/get_epoch.html">get_epoch()</a></code> finds the one that a year belongs to. Milestones before 1500 are counted in the first
+epoch, and those from 2000 on in the last, by treating them as if they were from 1500 and 1999.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">epochs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/epochs.html">define_epochs</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -260,21 +223,18 @@ Milestones before 1500 are counted in the first epoch, and those from
 <span><span class="co">#&gt; [1] "Early maps &amp; diagrams" "Measurement &amp; theory"  "New graphic forms"    </span></span>
 <span><span class="co">#&gt; [4] "Modern age"            "Golden Age"            "Dark age"             </span></span>
 <span><span class="co">#&gt; [7] "Re-birth"              "Hi-Dim Vis"</span></span></code></pre></div>
-<p>The epochs are an <em>ordered</em> factor, because they follow each
-other in time. This keeps them in order in the tables and plots. But
-most of the methods used here don’t make use of the order: they would
-give the same results if the epochs were shuffled. That makes it more
-telling when time shows up in the results, as it does below. The
-exception is a test of whether the themes differ in their average
-epoch.</p>
+<p>The epochs are an <em>ordered</em> factor, because they follow each other in time. This keeps them in
+order in the tables and plots. But most of the methods used here don’t make use of the order: they
+would give the same results if the epochs were shuffled. That makes it more telling when time shows
+up in the results, as it does below. The exception is a test of whether the themes differ in their
+average epoch.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="themes-by-epoch">Themes by epoch<a class="anchor" aria-label="anchor" href="#themes-by-epoch"></a>
 </h2>
-<p>We start with the frequency table of epoch by theme.
-<code><a href="https://rdrr.io/r/stats/xtabs.html" class="external-link">xtabs()</a></code> counts the milestones in each combination, and
-<code><a href="https://rdrr.io/r/stats/addmargins.html" class="external-link">addmargins()</a></code> adds the row and column totals.</p>
+<p>We start with the frequency table of epoch by theme. <code><a href="https://rdrr.io/r/stats/xtabs.html" class="external-link">xtabs()</a></code> counts the milestones in each
+combination, and <code><a href="https://rdrr.io/r/stats/addmargins.html" class="external-link">addmargins()</a></code> adds the row and column totals.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/xtabs.html" class="external-link">xtabs</a></span><span class="op">(</span><span class="op">~</span> <span class="va">epoch</span> <span class="op">+</span> <span class="va">theme</span>, data <span class="op">=</span> <span class="va">ms</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/addmargins.html" class="external-link">addmargins</a></span><span class="op">(</span><span class="va">tab</span><span class="op">)</span></span>
@@ -300,21 +260,18 @@ epoch.</p>
 <span><span class="co">#&gt;   Re-birth               22</span></span>
 <span><span class="co">#&gt;   Hi-Dim Vis             45</span></span>
 <span><span class="co">#&gt;   Sum                   296</span></span></code></pre></div>
-<p>In the mosaic display (Figure 1), the height of each row shows the
-number of milestones in that epoch, and the widths show how they divide
-among the themes. Shading shows the residuals from independence: blue
-for more milestones than expected if the mix of themes had never
-changed, and red for fewer.</p>
+<p>In the mosaic display (Figure <a href="#fig:mosaic">1</a>), the height of each row shows the number of milestones in that epoch,
+and the widths show how they divide among the themes. Shading shows the residuals from
+independence: blue for more milestones than expected if the mix of themes had never changed,
+and red for fewer.</p>
 <p>First, a copy of the table with shorter labels, to fit the plot:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">short</span> <span class="op">&lt;-</span> <span class="va">tab</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dimnames.html" class="external-link">dimnames</a></span><span class="op">(</span><span class="va">short</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  epoch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"-1599"</span>, <span class="st">"1600-99"</span>, <span class="st">"1700-99"</span>, <span class="st">"1800-49"</span>, <span class="st">"1850-99"</span>, <span class="st">"1900-49"</span>, <span class="st">"1950-74"</span>, <span class="st">"1975-"</span><span class="op">)</span>,</span>
 <span>  theme <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Content"</span>, <span class="st">"Theory"</span>, <span class="st">"Techn."</span>, <span class="st">"Forms"</span>, <span class="st">"Dissem."</span>, <span class="st">"Stand."</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="https://rdrr.io/pkg/vcd/man/mosaic.html" class="external-link">mosaic()</a></code> draws the plot, and <code>shade = TRUE</code>
-with <code>gp = shading_Friendly</code> gives the shading. All the rest
-is only for looks: it turns the labels at the top and makes room for
-them.</p>
+<p><code><a href="https://rdrr.io/pkg/vcd/man/mosaic.html" class="external-link">mosaic()</a></code> draws the plot, and <code>shade = TRUE</code> with <code>gp = shading_Friendly</code> gives the shading. All the
+rest is only for looks: it turns the labels at the top and makes room for them.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">label_style</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  rot_labels      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>top <span class="op">=</span> <span class="fl">35</span>, left <span class="op">=</span> <span class="fl">0</span><span class="op">)</span>,</span>
@@ -330,50 +287,44 @@ them.</p>
 <span>       labeling_args <span class="op">=</span> <span class="va">label_style</span>,</span>
 <span>       margins <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>top <span class="op">=</span> <span class="fl">6</span>, right <span class="op">=</span> <span class="fl">1</span>, bottom <span class="op">=</span> <span class="fl">1</span>, left <span class="op">=</span> <span class="fl">7</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="themes_files/figure-html/mosaic-1.png" class="r-plt" alt="Mosaic display of epoch by theme, shaded by residuals from independence. Content stands out before 1700, theory in the 1700s and dissemination in 1900-1949." width="100%"><p class="caption">
-Figure 1: Themes of the milestones in each epoch. The height of a row
-shows the number of milestones, and the widths of its tiles the share of
-each theme. Blue: more milestones than expected if the mix of themes had
-never changed; red: fewer.
+<span style="display:block;" id="fig:mosaic"></span>
+<img src="themes_files/figure-html/mosaic-1.png" alt="Mosaic display of epoch by theme, shaded by residuals from independence. Content stands out before 1700, theory in the 1700s and dissemination in 1900-1949." width="100%"><p class="caption">
+Figure 1: Themes of the milestones in each epoch. The height of a row shows the number of milestones, and the widths of its tiles the share of each theme. Blue: more milestones than expected if the mix of themes had never changed; red: fewer.
 </p>
 </div>
-<p>The mix of themes did change (chi-squared = 102, simulated <em>p</em>
-&lt; 0.001):</p>
+<p>The mix of themes did change over epochs (chi-squared = 102, simulated
+<em>p</em> &lt; 0.001):</p>
 <ul>
 <li>
-<strong>Collecting data</strong> comes first. Measuring the earth
-and the heavens, and then counting people, stand out up to 1700.</li>
+<strong>Collecting data</strong> comes first. Measuring the earth and the heavens, and then counting
+people, stand out up to 1700.</li>
 <li>
-<strong>Theory</strong> stands out in the 1700s: probability, errors
-of measurement, estimation.</li>
+<strong>Theory</strong> stands out in the 1700s: probability, errors of measurement, estimation.</li>
 <li>
-<strong>Dissemination</strong> begins only after 1800, and stands
-out in 1900–1949.</li>
+<strong>Dissemination</strong> begins only after 1800, and stands out in 1900–1949.</li>
 <li>
-<strong>Graphic forms</strong> are the largest theme in nearly every
-epoch, and are 31 of the 45 milestones from 1975 on.</li>
+<strong>Graphic forms</strong> are the largest theme in nearly every epoch, and are
+31 of the 45 milestones from 1975 on.</li>
 </ul>
-<p>The last point depends on how software is coded. Interactive systems
-that gave a new way to see data, such as PRIM-9 and linked graphics, are
-counted here as forms, and general tools, such as S and ggplot2, as
-dissemination. If the interactive systems were counted as dissemination
-too, that theme would stand out from 1975 on.</p>
-<p>The first half of the 20th century has been called the “modern dark
-ages” of data visualization (Friendly &amp; Denis, 2000). The themes
-qualify that name. The epoch has fewer new forms than expected, but more
-work that spread the use of graphs (textbooks, courses, exhibitions)
-than any before it. In this view it was a time when graphs were taught
-and put to use, more than invented.</p>
-<p>With 48 cells for 296 milestones, 67% of the expected frequencies are
-below 5, so single cells should not be taken too seriously.</p>
+<p>The last point depends on <strong>how software is coded</strong> in this rubric.
+Interactive systems that gave a new way to see
+data, such as PRIM-9 and linked graphics, are counted here as <strong>forms</strong>, and general tools, such as S
+and ggplot2, as <strong>dissemination</strong>.</p>
+<p>If the interactive systems were counted as dissemination too, that theme would stand out from 1975 on.
+Looking at #dataviz #history through this lens also suggests another label for this time period:
+“Age of Statistical Computing &amp; Graphics”.</p>
+<p>The first half of the 20th century has been called the “modern dark ages” of data
+visualization (Friendly &amp; Denis, 2000). The themes qualify that name. The epoch has fewer new
+forms than expected, but more work that spread the use of graphs (textbooks, courses,
+exhibitions) than any before it. In this view it was a time when graphs were taught and put to use, more than invented.</p>
+<p>With 48 cells for 296 milestones, 67% of the expected
+frequencies are below 5, so single cells should not be taken too seriously.</p>
 <div class="section level3">
 <h3 id="using-the-order-of-the-epochs">Using the order of the epochs<a class="anchor" aria-label="anchor" href="#using-the-order-of-the-epochs"></a>
 </h3>
-<p>The chi-squared test asks only whether the mix of themes changed in
-<em>any</em> way. Since the epochs are ordered, we can ask a more
-specific question: did some themes come earlier, on average, than
-others? Number the epochs from 1 to 8, and find the average for each
-theme:</p>
+<p>The chi-squared test asks only whether the mix of themes changed in <em>any</em> way. Since the epochs are
+ordered, we can ask a more specific question: did some themes come earlier, on average, than others?
+Number the epochs from 1 to 8, and find the average for each theme:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">epoch</span><span class="op">)</span>, <span class="va">ms</span><span class="op">$</span><span class="va">theme</span>, <span class="va">mean</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -382,11 +333,9 @@ theme:</p>
 <span><span class="co">#&gt;           2.7           3.7           3.9           5.0           6.0 </span></span>
 <span><span class="co">#&gt;     Standards </span></span>
 <span><span class="co">#&gt;           6.2</span></span></code></pre></div>
-<p>The themes follow each other much as in the bullet points above, from
-collecting data to dissemination and standards. A
-Cochran-Mantel-Haenszel test compares these averages. The themes are the
-columns of the table, so this is the test for column means,
-<code>"cmeans"</code>:</p>
+<p>The themes follow each other much as in the bullet points above, from collecting data to
+dissemination and standards. A Cochran-Mantel-Haenszel test compares these averages. The themes are
+the columns of the table, so this is the test for column means, <code>"cmeans"</code>:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cmh</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://friendly.github.io/vcdExtra/reference/CMHtest.html" class="external-link">CMHtest</a></span><span class="op">(</span><span class="va">tab</span>, types <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cmeans"</span>, <span class="st">"general"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">cmh</span></span>
@@ -395,27 +344,24 @@ columns of the table, so this is the test for column means,
 <span><span class="co">#&gt;                  AltHypothesis   Chisq Df       Prob</span></span>
 <span><span class="co">#&gt; cmeans  Col mean scores differ  59.376  5 1.6356e-11</span></span>
 <span><span class="co">#&gt; general    General association 101.542 35 2.1161e-08</span></span></code></pre></div>
-<p>The averages clearly differ. The second line is the test for any kind
-of association, as in the chi-squared test. The differences between the
-averages account for 58% of that association, with only 5 of its 35
-degrees of freedom. So more than half of the change in themes was from
-earlier to later themes, in one direction.</p>
+<p>The averages clearly differ. The second line is the test for any kind of association, as in the
+chi-squared test. The differences between the averages account for
+58% of that association,
+with only 5 of its 35 degrees of freedom. So
+more than half of the change in themes was from earlier to later themes, in one direction.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="the-path-of-history-correspondence-analysis">The path of history: correspondence analysis<a class="anchor" aria-label="anchor" href="#the-path-of-history-correspondence-analysis"></a>
 </h2>
-<p>Correspondence analysis places the epochs and themes in the same plot
-(Figure 2), so that epochs with a similar mix of themes are close
-together. The analysis doesn’t know the order of the epochs; the line
-joining them in order is added afterwards.</p>
-<p><code><a href="https://rdrr.io/pkg/ca/man/ca.html" class="external-link">ca()</a></code> analyzes the table of epoch by theme. In the call
-to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code>lines = c(TRUE, FALSE)</code> joins the
-points for the rows (epochs) but not those for the columns (themes), and
-<code>labels = c(0, 0)</code> leaves out the labels. <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text()</a></code>
-then adds our own, with the name and the years of each epoch. The
-numbers for <code>pos</code> say on which side of its point each label
-goes: 1 = below, 2 = left, 3 = above, 4 = right.</p>
+<p>Correspondence analysis places the epochs and themes in the same plot (Figure <a href="#fig:ca">2</a>), so that epochs with
+a similar mix of themes are close together. The analysis doesn’t know the order of the epochs;
+the line joining them in order is added afterwards.</p>
+<p><code><a href="https://rdrr.io/pkg/ca/man/ca.html" class="external-link">ca()</a></code> analyzes the table of epoch by theme. In the call to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code>lines = c(TRUE, FALSE)</code>
+joins the points for the rows (epochs) but not those for the columns (themes), and
+<code>labels = c(0, 0)</code> leaves out the labels. <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text()</a></code> then adds our own, with the name and the years of
+each epoch. The numbers for <code>pos</code> say on which side of its point each label goes: 1 = below,
+2 = left, 3 = above, 4 = right.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ca/man/ca.html" class="external-link">ca</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">unclass</a></span><span class="op">(</span><span class="va">tab</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -426,24 +372,22 @@ goes: 1 = below, 2 = left, 3 = above, 4 = right.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">points</span><span class="op">$</span><span class="va">rows</span>, <span class="va">epoch_labels</span>, col <span class="op">=</span> <span class="st">"blue"</span>, cex <span class="op">=</span> <span class="fl">0.8</span>, pos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">points</span><span class="op">$</span><span class="va">cols</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">tab</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"red"</span>, font <span class="op">=</span> <span class="fl">2</span>, pos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="themes_files/figure-html/ca-1.png" class="r-plt" alt="Correspondence analysis plot. From left to right along the first dimension, the epochs run from Measurement &amp; theory (1600s) and Early maps &amp; diagrams (to 1599) to Hi-Dim Vis (from 1975), and the themes from Content to Dissemination and Standards." width="100%"><p class="caption">
-Figure 2: Correspondence analysis of themes (red) by epoch (blue). The
-line joins the epochs in order of time. Dimension 1 is close to time,
-but the first two epochs are in the wrong order.
+<span style="display:block;" id="fig:ca"></span>
+<img src="themes_files/figure-html/ca-1.png" alt="Correspondence analysis plot. From left to right along the first dimension, the epochs run from Measurement &amp; theory (1600s) and Early maps &amp; diagrams (to 1599) to Hi-Dim Vis (from 1975), and the themes from Content to Dissemination and Standards." width="100%"><p class="caption">
+Figure 2: Correspondence analysis of themes (red) by epoch (blue). The line joins the epochs in order of time. Dimension 1 is close to time, but the first two epochs are in the wrong order.
 </p>
 </div>
-<p>The first dimension has 66% of the association, and it is close to
-time itself (rank correlation of the epochs’ positions with their order:
-0.95). It runs from collecting data and theory to dissemination and
-standards. Forms are near the center, because they were invented in all
-epochs.</p>
+<p>The first dimension has 66% of the association, and it is close to time itself (rank
+correlation of the epochs’ positions with their order:
+0.95).
+It runs from collecting data and theory to dissemination and standards. Forms are near the
+center, because they were invented in all epochs.</p>
 <div class="section level3">
 <h3 id="an-anomaly-the-earliest-milestones">An anomaly: the earliest milestones<a class="anchor" aria-label="anchor" href="#an-anomaly-the-earliest-milestones"></a>
 </h3>
-<p>If the first dimension were simply time, the earliest epoch would be
-at the far left. But <em>Early maps &amp; diagrams</em> is to the right
-of <em>Measurement &amp; theory</em>, as if it came later. To see why,
-we divide this epoch at 1500:</p>
+<p>If the first dimension were simply time, the earliest epoch would be at the far left. But <em>Early maps
+&amp; diagrams</em> is to the right of <em>Measurement &amp; theory</em>, as if it came later. To see why, we divide
+this epoch at 1500:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">early</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">ms</span>, <span class="va">date_from_numeric</span> <span class="op">&lt;</span> <span class="fl">1600</span><span class="op">)</span></span>
 <span><span class="va">early</span><span class="op">$</span><span class="va">period</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">early</span><span class="op">$</span><span class="va">date_from_numeric</span> <span class="op">&lt;</span> <span class="fl">1500</span>, <span class="st">"before 1500"</span>, <span class="st">"1500s"</span><span class="op">)</span></span>
@@ -455,33 +399,26 @@ we divide this epoch at 1500:</p>
 <span><span class="co">#&gt; period        Content Theory Technology Forms Dissemination Standards</span></span>
 <span><span class="co">#&gt;   before 1500       2      0          4    11             0         0</span></span>
 <span><span class="co">#&gt;   1500s             5      3          1     2             0         0</span></span></code></pre></div>
-<p>The epoch joins two quite different periods. Of the 17 milestones
-before 1500, 11 are graphic forms: the first maps, and the first
-diagrams. They span more than 13,000 years, and are what survived and
-was thought worth recording. The 11 from the 1500s are mostly about
-measuring the earth and the heavens, or theory, as in the next
-century.</p>
-<p>If the two periods are analyzed as separate epochs, the 1500s move to
-the far left, before the 1600s, where they belong in time. The
-milestones before 1500 move the other way, to between the 1700s and the
-early 1800s. So the first dimension isn’t time as such, but the change
-from collecting data to spreading the use of graphs, which began in the
-1500s. The earliest milestones came before that story.</p>
-<p>There is a smaller reversal later: <em>Re-birth</em> is slightly to
-the left of the <em>Dark age</em>, which had more dissemination and
-standards. Both reversals rest on few milestones, so they are hints for
-a closer look, not firm findings.</p>
+<p>The epoch joins two quite different periods. Of the 17 milestones before 1500,
+11 are graphic forms: the first maps, and the first diagrams. They span more than
+13,000 years, and are what survived and was thought worth recording. The 11 from the
+1500s are mostly about measuring the earth and the heavens, or theory, as in the next century.</p>
+<p>If the two periods are analyzed as separate epochs, the 1500s move to the far left, before the 1600s,
+where they belong in time. The milestones before 1500 move the other way, to between the 1700s and
+the early 1800s. So the first dimension isn’t time as such, but the change from collecting data to
+spreading the use of graphs, which began in the 1500s. The earliest milestones came before that story.</p>
+<p>There is a smaller reversal later: <em>Re-birth</em> is slightly to the left of the <em>Dark age</em>, which had
+more dissemination and standards. Both reversals rest on few milestones, so they are hints for a
+closer look, not firm findings.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="europe-and-north-america">Europe and North America<a class="anchor" aria-label="anchor" href="#europe-and-north-america"></a>
 </h2>
-<p>Where milestones took place changed even more than what they were
-about (Figure 3).</p>
-<p>To show this, we select the milestones from 1800 on that took place
-in Europe or North America, since there are few elsewhere.
-<code><a href="https://rdrr.io/r/base/droplevels.html" class="external-link">droplevels()</a></code> removes the epochs before 1800, which are now
-empty, and the others get shorter labels.</p>
+<p>Where milestones took place changed even more than what they were about, as shown in another mosaic plot (Figure <a href="#fig:region">3</a>).</p>
+<p>To show this, we select the milestones from 1800 on that took place in Europe or North America,
+since there are few elsewhere. <code><a href="https://rdrr.io/r/base/droplevels.html" class="external-link">droplevels()</a></code> removes the epochs before 1800, which are now empty,
+and the others get shorter labels.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">late</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">ms</span>, <span class="va">date_from_numeric</span> <span class="op">&gt;=</span> <span class="fl">1800</span> <span class="op">&amp;</span> <span class="va">region</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Europe"</span>, <span class="st">"N. America"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">late</span><span class="op">$</span><span class="va">epoch</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/droplevels.html" class="external-link">droplevels</a></span><span class="op">(</span><span class="va">late</span><span class="op">$</span><span class="va">epoch</span><span class="op">)</span></span>
@@ -505,34 +442,32 @@ empty, and the others get shorter labels.</p>
 <span>                            offset_varnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>left <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>       margins <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>top <span class="op">=</span> <span class="fl">3</span>, right <span class="op">=</span> <span class="fl">1</span>, bottom <span class="op">=</span> <span class="fl">1</span>, left <span class="op">=</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="themes_files/figure-html/region-1.png" class="r-plt" alt="Mosaic display of epoch by region. Nearly all milestones before 1900 are from Europe, and most since then from North America." width="100%"><p class="caption">
-Figure 3: Milestones in Europe and North America in each epoch from 1800
-on. The shading has the same meaning as in Figure 1.
+<span style="display:block;" id="fig:region"></span>
+<img src="themes_files/figure-html/region-1.png" alt="Mosaic display of epoch by region. Nearly all milestones before 1900 are from Europe, and most since then from North America." width="100%"><p class="caption">
+Figure 3: Milestones in Europe and North America in each epoch from 1800 on. The shading has the same meaning as in Figure <a href="#fig:mosaic">1</a>.
 </p>
 </div>
-<p>Did the two regions also contribute different <em>kinds</em> of
-milestones? Taken together over the years since 1800, it seems so. But
-an American milestone is also likely to be a later one. Loglinear models
-separate the two. All of these allow region to change over time, and
-differ in what they let theme depend on:</p>
+<div class="section level3">
+<h3 id="understanding-several-factors-together-loglinear-models">Understanding several factors together: loglinear models<a class="anchor" aria-label="anchor" href="#understanding-several-factors-together-loglinear-models"></a>
+</h3>
+<p>Did the two regions also contribute different <em>kinds</em> of milestones? Taken together over the
+years since 1800, there is only a hint of it. But an American milestone is also likely to be a later one (Figure <a href="#fig:region">3</a>).
+Loglinear models separate the two. All of these allow the share of milestones from each region to change over time, and differ in
+what they let theme depend on:</p>
 <ul>
 <li>
 <code>nothing</code>: the mix of themes is always the same;</li>
 <li>
-<code>region</code>: it differs between the regions, but doesn’t
-change over time;</li>
+<code>region</code>: it differs between the regions, but doesn’t change over time;</li>
 <li>
-<code>epoch</code>: it changes over time, in the same way in both
-regions;</li>
+<code>epoch</code>: it changes over time, in the same way in both regions;</li>
 <li>
 <code>both</code>: it depends on both.</li>
 </ul>
-<p><code><a href="https://rdrr.io/pkg/MASS/man/loglm.html" class="external-link">MASS::loglm()</a></code> fits each model to the three-way table of
-theme, region and epoch. In the formulas, <code>*</code> means that two
-variables are associated. <code><a href="https://friendly.github.io/vcdExtra/reference/LRstats.html" class="external-link">LRstats()</a></code> then compares the
-models: <code>LR Chisq</code> is the likelihood ratio statistic, G², and
-a small one, for its degrees of freedom, means that the model fits
-well.</p>
+<p><code><a href="https://rdrr.io/pkg/MASS/man/loglm.html" class="external-link">MASS::loglm()</a></code> fits each model to the three-way table of theme, region and epoch. In the formulas,
+<code>*</code> means that two variables are associated. <code><a href="https://friendly.github.io/vcdExtra/reference/LRstats.html" class="external-link">LRstats()</a></code> then compares the models: <code>LR Chisq</code> is the
+likelihood ratio statistic, G², and a small one, for its degrees of freedom, means that the model
+fits well.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tab3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/xtabs.html" class="external-link">xtabs</a></span><span class="op">(</span><span class="op">~</span> <span class="va">theme</span> <span class="op">+</span> <span class="va">region</span> <span class="op">+</span> <span class="va">epoch</span>, data <span class="op">=</span> <span class="va">late</span><span class="op">)</span></span>
 <span></span>
@@ -550,51 +485,51 @@ well.</p>
 <span><span class="co">#&gt; both    213.97 297.74    9.340 20    0.97863  </span></span>
 <span><span class="co">#&gt; ---</span></span>
 <span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre></div>
-<p>Letting theme depend on the epoch improves the fit by G² = 41.9 on 20
-df. Adding region after that improves it by only 8.9 on 5 df. As far as
-these data can show, the regions differ in their themes mainly because
-their milestones belong to different periods.</p>
-<p>But the evidence that the themes changed since 1800 is modest. AIC is
-lowest for the model <code>epoch</code>, while BIC, which has a larger
-penalty for each parameter, is lowest for <code>nothing</code>. Much of
-the change came before 1800, which these models leave out. The tables
-are also sparse, so this is a description more than a test.</p>
+<p>Letting theme depend on the epoch improves the fit by
+G² = 41.9 on 20 df. Adding region
+after that improves it by only 8.9 on
+5 df. As far as these data can show, the regions differ in their
+themes mainly because their milestones belong to different periods.</p>
+<p>But the evidence that the themes changed since 1800 is modest. AIC is lowest for the model <code>epoch</code>,
+while BIC, which has a larger penalty for each parameter, is lowest for <code>nothing</code>. Much of the change
+came before 1800, which these models leave out. The tables are also sparse, so this is a description
+more than a test.</p>
+</div>
 </div>
 <div class="section level2">
-<h2 id="what-the-picture-depends-on">What the picture depends on<a class="anchor" aria-label="anchor" href="#what-the-picture-depends-on"></a>
+<h2 id="conclusion-what-the-picture-depends-on">Conclusion: What the picture depends on<a class="anchor" aria-label="anchor" href="#conclusion-what-the-picture-depends-on"></a>
 </h2>
+<p>The overarching idea here is that what we can study, analyze and visualize about a history—of data
+visualization here—depends on the details of how the events in this history are coded:</p>
 <ul>
 <li>
-<strong>The codes.</strong> A theme is a judgment, and many items
-could have another.</li>
+<strong>The codes.</strong> A theme, as I defined them here, is an expert judgment. Coding them turned up a need
+to provide a secondary theme, in cases where another one arguably applied.</li>
 <li>
-<strong>The epochs.</strong> Their boundaries were chosen by people
-who knew this history, and other boundaries would give other tables. See
-<a href="details-matter.html">Details Matter</a>.</li>
+<strong>The epochs.</strong> Their boundaries were chosen by people who knew this history, and other
+boundaries would give other tables. See <a href="details-matter.html">Details Matter</a>.</li>
 <li>
-<strong>The collection.</strong> The milestones are not a random
-sample of history. They are what one project thought worth recording,
+<strong>The collection.</strong> The milestones are not a random sample of history, but most importantly, they are
+incomplete.
+They are what one project, conceived around 2000, thought worth recording, from a Euro-centric view
+of well-known instances,
 and coverage is thin after about 1990.</li>
 <li>
-<strong>Regions.</strong> These come from the location of each
-milestone: where the work was most likely done, rather than where it was
-published. Some of the older entries in the data give where the author
+<strong>Regions.</strong> These come from the location of each milestone: where the work was most likely done,
+rather than where it was published. Some of the older entries in the data give where the author
 was born instead, and one milestone has no place.</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Friendly, M. (2002). A brief history of the mosaic display.
-<em>Journal of Computational and Graphical Statistics</em>, 11(1),
-89–107. <a href="https://doi.org/10.1198/106186002317375631" class="external-link">doi:10.1198/106186002317375631</a></p>
-<p>Friendly, M. (2005). Milestones in the history of data visualization:
-A case study in statistical historiography. In C. Weihs &amp; W. Gaul
-(Eds.), <em>Classification: The Ubiquitous Challenge</em> (pp. 34–52).
-Springer. <a href="https://doi.org/10.1007/3-540-28084-7_4" class="external-link">doi:10.1007/3-540-28084-7_4</a></p>
-<p>Friendly, M. &amp; Denis, D. (2000). The roots and branches of
-statistical graphics. <em>Journal de la Société Française de
-Statistique</em>, 141(4), 51–60.</p>
+<p>Friendly, M. (2002). A brief history of the mosaic display. <em>Journal of Computational and
+Graphical Statistics</em>, 11(1), 89–107. <a href="https://doi.org/10.1198/106186002317375631" class="external-link">doi:10.1198/106186002317375631</a></p>
+<p>Friendly, M. (2005). Milestones in the history of data visualization: A case study in
+statistical historiography. In C. Weihs &amp; W. Gaul (Eds.), <em>Classification: The Ubiquitous
+Challenge</em> (pp. 34–52). Springer. <a href="https://doi.org/10.1007/3-540-28084-7_4" class="external-link">doi:10.1007/3-540-28084-7_4</a></p>
+<p>Friendly, M. &amp; Denis, D. (2000). The roots and branches of statistical graphics. <em>Journal de
+la Société Française de Statistique</em>, 141(4), 51–60.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

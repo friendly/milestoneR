@@ -423,7 +423,7 @@ the milestones of the Golden Age, and when did they live?
 golden <- au[!is.na(au$first) & au$first >= 1850 & au$first < 1900, ]
 plot_author(golden, from = 1770,
             title = "Authors whose first milestone was in 1850-1899")
-#> 1 author not shown (unknown years, or outside 1770-2026).
+#> 1 author not shown (unknown years, or outside 1770-2027).
 ```
 
 ![](details-matter_files/figure-html/golden-1.png)
@@ -439,7 +439,7 @@ between about 1780 and 1880, the period of thematic mapping:
 carto <- author_dates(by = "aspect")
 carto <- carto[carto$group == "Cartography", ]
 plot_author(carto, title = "Authors of milestones in cartography")
-#> 10 authors not shown (unknown years, or outside 1500-2026).
+#> 10 authors not shown (unknown years, or outside 1500-2027).
 ```
 
 ![](details-matter_files/figure-html/carto-1.png)
@@ -453,7 +453,7 @@ over time:
 ``` r
 
 plot_author(by = "subject", type = "distribution")
-#> 69 authors not shown (unknown years, still living, or outside 1500-2026).
+#> 69 authors not shown (unknown years, still living, or outside 1500-2027).
 #> 10 authors with no subject not shown.
 ```
 
@@ -462,7 +462,7 @@ plot_author(by = "subject", type = "distribution")
 ``` r
 
 plot_author(type = "age")
-#> 58 authors not shown (unknown years, or outside 1500-2026).
+#> 58 authors not shown (unknown years, or outside 1500-2027).
 ```
 
 ![](details-matter_files/figure-html/ages-milestones-1.png)

@@ -13,7 +13,7 @@ your own). It goes with plot_milestone(): the same epochs, colours and axis of y
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -173,7 +173,7 @@ about 9 to 12 inches.</p>
 <span class="r-in"><span><span class="va">human</span> <span class="op">&lt;-</span> <span class="va">human</span><span class="op">[</span><span class="va">human</span><span class="op">$</span><span class="va">group</span> <span class="op">==</span> <span class="st">"Human"</span>, <span class="op">]</span></span></span>
 <span class="r-in"><span><span class="fu">plot_author</span><span class="op">(</span><span class="va">human</span>, from <span class="op">=</span> <span class="fl">1700</span>,</span></span>
 <span class="r-in"><span>            title <span class="op">=</span> <span class="st">"Lives of authors of milestones on human subjects"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 4 authors not shown (unknown years, or outside 1700-2026).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 4 authors not shown (unknown years, or outside 1700-2027).</span>
 <span class="r-plt img"><img src="plot_author-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A few authors, one row each</span></span></span>
@@ -181,16 +181,16 @@ about 9 to 12 inches.</p>
 <span class="r-in"><span><span class="va">some</span> <span class="op">&lt;-</span> <span class="va">au</span><span class="op">$</span><span class="va">aid</span><span class="op">[</span><span class="va">au</span><span class="op">$</span><span class="va">lname</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Priestley"</span>, <span class="st">"Playfair"</span>, <span class="st">"Minard"</span>, <span class="st">"Nightingale"</span>,</span></span>
 <span class="r-in"><span>                               <span class="st">"Galton"</span>, <span class="st">"Tukey"</span>, <span class="st">"Tufte"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="fu">plot_author</span><span class="op">(</span><span class="va">some</span>, pack <span class="op">=</span> <span class="cn">FALSE</span>, from <span class="op">=</span> <span class="fl">1700</span>, label_size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 1 author not shown (unknown years, or outside 1700-2026).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 1 author not shown (unknown years, or outside 1700-2027).</span>
 <span class="r-plt img"><img src="plot_author-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># How long did they live? How old were they at their milestones?</span></span></span>
 <span class="r-in"><span><span class="fu">plot_author</span><span class="op">(</span>by <span class="op">=</span> <span class="st">"region"</span>, type <span class="op">=</span> <span class="st">"distribution"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 27 authors not shown (unknown years, still living, or outside 1500-2026).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 27 authors not shown (unknown years, still living, or outside 1500-2027).</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 55 authors with no region not shown.</span>
 <span class="r-plt img"><img src="plot_author-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">plot_author</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"age"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 58 authors not shown (unknown years, or outside 1500-2026).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 58 authors not shown (unknown years, or outside 1500-2027).</span>
 <span class="r-plt img"><img src="plot_author-4.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

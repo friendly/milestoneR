@@ -176,7 +176,7 @@ extended <- define_epochs(extend = TRUE)
 print(extended)
 #> Milestone Epochs
 #> Number of epochs: 10
-#> Time range: ... to 2026
+#> Time range: ... to 2027
 #> 
 #>  1 ...-1500: Prehistory
 #>  2 1500-1600: Early maps & diagrams
@@ -187,7 +187,7 @@ print(extended)
 #>  7 1900-1950: Dark age
 #>  8 1950-1975: Re-birth
 #>  9 1975-2000: Hi-Dim Vis
-#> 10 2000-2026: Digital Age
+#> 10 2000-2027: Digital Age
 
 # Extend only before
 with_prehistory <- define_epochs(extend = "before")

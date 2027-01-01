@@ -150,7 +150,7 @@ human <- author_dates(by = "subject")
 human <- human[human$group == "Human", ]
 plot_author(human, from = 1700,
             title = "Lives of authors of milestones on human subjects")
-#> 4 authors not shown (unknown years, or outside 1700-2026).
+#> 4 authors not shown (unknown years, or outside 1700-2027).
 
 
 # A few authors, one row each
@@ -158,14 +158,14 @@ au <- authors()
 some <- au$aid[au$lname %in% c("Priestley", "Playfair", "Minard", "Nightingale",
                                "Galton", "Tukey", "Tufte")]
 plot_author(some, pack = FALSE, from = 1700, label_size = 3)
-#> 1 author not shown (unknown years, or outside 1700-2026).
+#> 1 author not shown (unknown years, or outside 1700-2027).
 
 
 # How long did they live? How old were they at their milestones?
 plot_author(by = "region", type = "distribution")
-#> 27 authors not shown (unknown years, still living, or outside 1500-2026).
+#> 27 authors not shown (unknown years, still living, or outside 1500-2027).
 #> 55 authors with no region not shown.
 
 plot_author(type = "age")
-#> 58 authors not shown (unknown years, or outside 1500-2026).
+#> 58 authors not shown (unknown years, or outside 1500-2027).
 ```

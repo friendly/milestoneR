@@ -1,8 +1,9 @@
 # Changelog
 
-## Version 0.5.0.9000
+## Version 0.5.1
 
-Development version, after 0.5.0 was submitted to CRAN on 2026-12-29.
+To be the first CRAN release. 0.5.0, sent to CRAN on 2026-12-29, did not
+go through; this version has all of its changes, and those below.
 
 ### Documentation
 
@@ -37,7 +38,7 @@ Development version, after 0.5.0 was submitted to CRAN on 2026-12-29.
 
 ## Version 0.5.0
 
-First CRAN release. 0.4.2, submitted to CRAN on 2026-12-01 and tagged
+Not released on CRAN. 0.4.2, submitted to CRAN on 2026-12-01 and tagged
 `v0.4.2`, was not accepted; this version includes the changes since
 then.
 

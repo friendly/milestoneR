@@ -167,8 +167,8 @@ milestone_record(53)
 # from a folder of YAML files, here exported to a temporary folder
 dir <- file.path(tempdir(), "milestones-yaml")
 export_milestones_yaml(dir, overwrite = TRUE)
-#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml/milestones
-#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml
+#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml
 milestone_record("1786Playfair", dir = dir)
 #> -- 1786Playfair (id 80) --------------------------------------------------------
 #> date         1786
@@ -189,5 +189,5 @@ milestone_record("1786Playfair", dir = dir)
 #>   4. image icons/playfair1.gif  "Playfair bar/line chart: price of wheat and ...
 #> credit       -
 #> flags: none
-#> -- from C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml/m...----
+#> -- from C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml/m...----
 ```

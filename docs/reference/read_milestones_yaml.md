@@ -51,8 +51,8 @@ across edits.
 ``` r
 dir <- file.path(tempdir(), "milestones-yaml")
 export_milestones_yaml(dir, overwrite = TRUE)
-#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml/milestones
-#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml
+#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml
 tabs <- read_milestones_yaml(dir)
 names(tabs)
 #>  [1] "milestone"           "author"              "reference"          

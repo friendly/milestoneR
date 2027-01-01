@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,7 +72,7 @@
                         <h4 data-toc-skip class="author">Michael
 Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-31</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/milestoneR/blob/HEAD/vignettes/articles/details-matter.Rmd" class="external-link"><code>vignettes/articles/details-matter.Rmd</code></a></small>
       <div class="d-none name"><code>details-matter.Rmd</code></div>
@@ -455,7 +455,7 @@ the milestones of the Golden Age, and when did they live?</p>
 <code class="sourceCode R"><span><span class="va">golden</span> <span class="op">&lt;-</span> <span class="va">au</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">au</span><span class="op">$</span><span class="va">first</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">au</span><span class="op">$</span><span class="va">first</span> <span class="op">&gt;=</span> <span class="fl">1850</span> <span class="op">&amp;</span> <span class="va">au</span><span class="op">$</span><span class="va">first</span> <span class="op">&lt;</span> <span class="fl">1900</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span><span class="va">golden</span>, from <span class="op">=</span> <span class="fl">1770</span>,</span>
 <span>            title <span class="op">=</span> <span class="st">"Authors whose first milestone was in 1850-1899"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 1 author not shown (unknown years, or outside 1770-2026).</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 author not shown (unknown years, or outside 1770-2027).</span></span></code></pre></div>
 <p><img src="details-matter_files/figure-html/golden-1.png" class="r-plt" alt="" width="100%"></p>
 <p>They were born between about 1810 and 1865, and most made their
 milestone in their 30s to 50s; a few, such as Galton, Marey and
@@ -466,7 +466,7 @@ between about 1780 and 1880, the period of thematic mapping:</p>
 <code class="sourceCode R"><span><span class="va">carto</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/author_dates.html">author_dates</a></span><span class="op">(</span>by <span class="op">=</span> <span class="st">"aspect"</span><span class="op">)</span></span>
 <span><span class="va">carto</span> <span class="op">&lt;-</span> <span class="va">carto</span><span class="op">[</span><span class="va">carto</span><span class="op">$</span><span class="va">group</span> <span class="op">==</span> <span class="st">"Cartography"</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span><span class="va">carto</span>, title <span class="op">=</span> <span class="st">"Authors of milestones in cartography"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 10 authors not shown (unknown years, or outside 1500-2026).</span></span></code></pre></div>
+<span><span class="co">#&gt; 10 authors not shown (unknown years, or outside 1500-2027).</span></span></code></pre></div>
 <p><img src="details-matter_files/figure-html/carto-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
 <div class="section level3">
@@ -477,12 +477,12 @@ between about 1780 and 1880, the period of thematic mapping:</p>
 ages at their milestones, over time:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span>by <span class="op">=</span> <span class="st">"subject"</span>, type <span class="op">=</span> <span class="st">"distribution"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 69 authors not shown (unknown years, still living, or outside 1500-2026).</span></span>
+<span><span class="co">#&gt; 69 authors not shown (unknown years, still living, or outside 1500-2027).</span></span>
 <span><span class="co">#&gt; 10 authors with no subject not shown.</span></span></code></pre></div>
 <p><img src="details-matter_files/figure-html/ages-death-1.png" class="r-plt" alt="" width="100%"></p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_author.html">plot_author</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"age"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 58 authors not shown (unknown years, or outside 1500-2026).</span></span></code></pre></div>
+<span><span class="co">#&gt; 58 authors not shown (unknown years, or outside 1500-2027).</span></span></code></pre></div>
 <p><img src="details-matter_files/figure-html/ages-milestones-1.png" class="r-plt" alt="" width="100%"></p>
 <p>The median age at death is about 74 for Physical and Mathematical
 authors, and a little less for the others. The median age at a milestone

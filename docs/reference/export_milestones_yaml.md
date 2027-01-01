@@ -82,8 +82,8 @@ Some cleaning is applied on export:
 ``` r
 dir <- file.path(tempdir(), "milestones-yaml")
 export_milestones_yaml(dir, overwrite = TRUE)
-#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml/milestones
-#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpqIphBl/milestones-yaml
+#> Wrote 296 milestone files to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml/milestones
+#>   and authors.yaml (269), references.yaml (353), vocabulary.yaml to C:\Users\friendly\AppData\Local\Temp\RtmpymTM5P/milestones-yaml
 list.files(dir, recursive = TRUE)[1:5]
 #> [1] "authors.yaml"                   "milestones/100BCUnknown.yaml"  
 #> [3] "milestones/105Lun.yaml"         "milestones/11710BCUtrilla.yaml"

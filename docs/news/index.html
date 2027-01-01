@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">milestoneR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,14 +41,14 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.5.0.9000" id="version-0509000">Version 0.5.0.9000<a class="anchor" aria-label="anchor" href="#version-0509000"></a></h2>
-<p>Development version, after 0.5.0 was submitted to CRAN on 2026-12-29.</p>
+<h2 class="pkg-version" data-toc-text="0.5.1" id="version-051">Version 0.5.1<a class="anchor" aria-label="anchor" href="#version-051"></a></h2>
+<p>To be the first CRAN release. 0.5.0, sent to CRAN on 2026-12-29, did not go through; this version has all of its changes, and those below.</p>
 <div class="section level3">
-<h3 id="documentation-0-5-0-9000">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-5-0-9000"></a></h3>
+<h3 id="documentation-0-5-1">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-5-1"></a></h3>
 <ul><li>New article on the website, “Themes in the History of Data Visualization”: a classification of the milestones by theme, and how the themes changed over time.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="data-fixes-0-5-0-9000">Data fixes<a class="anchor" aria-label="anchor" href="#data-fixes-0-5-0-9000"></a></h3>
+<h3 id="data-fixes-0-5-1">Data fixes<a class="anchor" aria-label="anchor" href="#data-fixes-0-5-1"></a></h3>
 <ul><li><p>The palaeolithic map of Abauntz was dated 0; now 11710 BC (13,660 calBP), which makes it the earliest milestone. Its slug is now “11710BCUtrilla”.</p></li>
 <li><p>Settings pasted from Word removed from the description of the Antikythera mechanism.</p></li>
 <li><p>Chladni’s place of death, “Wrocław”, was garbled.</p></li>
@@ -60,7 +60,7 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="version-050">Version 0.5.0<a class="anchor" aria-label="anchor" href="#version-050"></a></h2>
-<p>First CRAN release. 0.4.2, submitted to CRAN on 2026-12-01 and tagged <code>v0.4.2</code>, was not accepted; this version includes the changes since then.</p>
+<p>Not released on CRAN. 0.4.2, submitted to CRAN on 2026-12-01 and tagged <code>v0.4.2</code>, was not accepted; this version includes the changes since then.</p>
 <ul><li><p>The examples now run: none is wrapped in <code>\dontrun{}</code>. The example of reading a folder of YAML files with <code><a href="../reference/milestone_record.html">milestone_record()</a></code> exports one to a temporary folder first. <code>export_milestones_yaml(dir)</code> in the examples has <code>overwrite = TRUE</code>, so they can be run again.</p></li>
 <li><p><code><a href="../articles/visualizing-milestones.html">vignette("visualizing-milestones")</a></code>: the dot plot by subject and aspect restores the graphical parameters (<code><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par()</a></code>) it changes.</p></li>
 <li><p>New <code><a href="../reference/plot_milestone.html">plot_milestone()</a></code>: milestones over time, for all milestones or by subject, aspect, region or a grouping of your own, as ggplot2 plots, of six types: <code>"lines"</code> (densities overlaid, as milestones per year), <code>"density"</code> (one density per group, in rows), <code>"dots"</code> (every milestone, jittered), <code>"binned"</code> (every milestone, stacked in bins), <code>"raincloud"</code> (density above binned dots) and <code>"share"</code> (each group’s share over time, faded where it rests on few milestones). Densities are scaled by count, as densities, or to their own maximum (<code>scale</code>), with one bandwidth for all groups by default. Several bandwidths can be compared in one plot (<code>bw_by = c("group", "common")</code>, <code>bw = c(10, 30)</code>). The epochs are marked, with their names along the top.</p></li>
