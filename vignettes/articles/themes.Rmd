@@ -2,6 +2,12 @@
 title: "Themes in the History of Data Visualization"
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
+output:
+  bookdown::html_document2:
+    number_sections: false
+    theme: null
+pkgdown:
+  as_is: true
 ---
 
 ```{r setup, include = FALSE}
@@ -22,32 +28,31 @@ codes <- read.csv("../../dev/categories-themes/themes.csv", encoding = "UTF-8", 
 n_changed <- sum(codes$theme_source == "MF")
 ```
 
-> The `r nrow(codes)` milestones were first given themes by Claude, from their tag
-> lines and descriptions. I then checked them all, and changed the main theme of `r n_changed`.
 
 ## Introduction
 
 This article is another short study in methods to **curate, tabulate and visualize** the history of
-data visualization and thematic cartography through the data recorded for the _Milestones Project_.
+data visualization and thematic cartography using the data recorded for the _Milestones Project_ as 
+a concrete test case.
 
 It is also another example of _statistical historiography_ (Friendly, 2005), here relating to questions of
-how **events in this history should be coded** to allow scholarly analysis to:
+how **events in this history should be coded**. The purpose is to allow scholarly analysis to:
 
 * capture **trends**: usually over time, but potentially also over space (location) and circumstance (here: theme);
-* identify **anomalies**: some events that stand out as highly unusual in some way;
-* suggest new methods of historiography based on this framework;
+* identify **anomalies**: some events that stand out as highly unusual in some way in relation to their context;
+* suggest new methods of historiography based on this framework, a form of learning methods by example;
 * provide some novel graphic displays for historical analysis. And hopefully:
-* lead to new insights about how, when, where, this field led to, or informed the graphical practice of today.
+* lead to new insights about how, when and where this field led to, or informed, the graphical practice of today.
 
 ### Current Milestones database
 
 Aside from the usual, necessary descriptors of a milestone's development, 
-each item in the Milestones database is classified by its 
+each item in the Milestones database is classified by two content features:
 
-* `subject` (Physical, Mathematical, Human, Other) and its 
+* `subject` (Physical, Mathematical, Human, Other) and
 * `aspect` (Cartography, Statistics & Graphics, Technology, Other).
 
-The `vignette("visualizing-milestones")` and
+`vignette("visualizing-milestones")` and
 [Visualizing History: Details Matter](details-matter.html) show how these changed over time,
 treating time as **continuous**.
 
@@ -107,8 +112,9 @@ But these **theme categories** were never recorded in the database.
 | Dissemination | Software, textbooks, courses, albums, exhibitions, wide use |
 | Standards | Perception of graphs, graphical standards, theories of graphs |
 
-To do this, I reviewed the Milestones items with this in mind and enlisted Claude to do an initial classification,
-based on all the data available, followed by a case-by-case review where there was any doubt.
+To record them, I reviewed the Milestones items with this in mind and enlisted Claude to do an initial classification,
+based on all the data available. I then reviewed all `r nrow(codes)` of them, case by case, and changed the main
+theme of `r n_changed`.
 
 Consequently, each milestone was given one main theme, and some a second one when it was arguable that another one applied.
 Only the main theme is used
@@ -158,7 +164,7 @@ tab <- xtabs(~ epoch + theme, data = ms)
 addmargins(tab)
 ```
 
-In the mosaic display (Figure 1), the height of each row shows the number of milestones in that epoch,
+In the mosaic display (Figure \@ref(fig:mosaic)), the height of each row shows the number of milestones in that epoch,
 and the widths show how they divide among the themes. Shading shows the residuals from
 independence: blue for more milestones than expected if the mix of themes had never changed,
 and red for fewer.
@@ -176,7 +182,7 @@ dimnames(short) <- list(
 rest is only for looks: it turns the labels at the top and makes room for them.
 
 ```{r mosaic, fig.height = 6.5}
-#| fig.cap: "Figure 1: Themes of the milestones in each epoch. The height of a row shows the number of milestones, and the widths of its tiles the share of each theme. Blue: more milestones than expected if the mix of themes had never changed; red: fewer."
+#| fig.cap: "Themes of the milestones in each epoch. The height of a row shows the number of milestones, and the widths of its tiles the share of each theme. Blue: more milestones than expected if the mix of themes had never changed; red: fewer."
 #| fig.alt: "Mosaic display of epoch by theme, shaded by residuals from independence. Content stands out before 1700, theory in the 1700s and dissemination in 1900-1949."
 label_style <- list(
   rot_labels      = c(top = 35, left = 0),
@@ -199,7 +205,7 @@ test <- chisq.test(tab, simulate.p.value = TRUE, B = 9999)
 small <- mean(chisq.test(tab)$expected < 5)
 ```
 
-The mix of themes did change (chi-squared = `r round(test$statistic)`, simulated
+The mix of themes did change over epochs (chi-squared = `r round(test$statistic)`, simulated
 *p* `r if (test$p.value < 0.001) "< 0.001" else sprintf("= %.3f", test$p.value)`):
 
 * **Collecting data** comes first. Measuring the earth and the heavens, and then counting
@@ -209,10 +215,14 @@ The mix of themes did change (chi-squared = `r round(test$statistic)`, simulated
 * **Graphic forms** are the largest theme in nearly every epoch, and are
   `r sum(tab[nrow(tab), "Forms"])` of the `r sum(tab[nrow(tab), ])` milestones from 1975 on.
 
-The last point depends on how software is coded. Interactive systems that gave a new way to see
-data, such as PRIM-9 and linked graphics, are counted here as forms, and general tools, such as S
-and ggplot2, as dissemination. If the interactive systems were counted as dissemination too, that
-theme would stand out from 1975 on.
+The last point depends on **how software is coded** in this rubric.
+Interactive systems that gave a new way to see
+data, such as PRIM-9 and linked graphics, are counted here as **forms**, and general tools, such as S
+and ggplot2, as **dissemination**. 
+
+If the interactive systems were counted as dissemination too, that theme would stand out from 1975 on.
+Looking at #dataviz #history through this lens also suggests another label for this time period:
+"Age of Statistical Computing & Graphics".
 
 The first half of the 20th century has been called the "modern dark ages" of data
 visualization (Friendly & Denis, 2000). The themes qualify that name. The epoch has fewer new
@@ -251,7 +261,7 @@ more than half of the change in themes was from earlier to later themes, in one 
 
 ## The path of history: correspondence analysis
 
-Correspondence analysis places the epochs and themes in the same plot (Figure 2), so that epochs with
+Correspondence analysis places the epochs and themes in the same plot (Figure \@ref(fig:ca)), so that epochs with
 a similar mix of themes are close together. The analysis doesn't know the order of the epochs;
 the line joining them in order is added afterwards.
 
@@ -262,7 +272,7 @@ each epoch. The numbers for `pos` say on which side of its point each label goes
 2 = left, 3 = above, 4 = right.
 
 ```{r ca, fig.height = 6}
-#| fig.cap: "Figure 2: Correspondence analysis of themes (red) by epoch (blue). The line joins the epochs in order of time. Dimension 1 is close to time, but the first two epochs are in the wrong order."
+#| fig.cap: "Correspondence analysis of themes (red) by epoch (blue). The line joins the epochs in order of time. Dimension 1 is close to time, but the first two epochs are in the wrong order."
 #| fig.alt: "Correspondence analysis plot. From left to right along the first dimension, the epochs run from Measurement & theory (1600s) and Early maps & diagrams (to 1599) to Hi-Dim Vis (from 1975), and the themes from Content to Dissemination and Standards."
 fit <- ca(unclass(tab))
 
@@ -325,7 +335,7 @@ closer look, not firm findings.
 
 ## Europe and North America
 
-Where milestones took place changed even more than what they were about (Figure 3).
+Where milestones took place changed even more than what they were about, as shown in another mosaic plot (Figure \@ref(fig:region)).
 
 To show this, we select the milestones from 1800 on that took place in Europe or North America,
 since there are few elsewhere. `droplevels()` removes the epochs before 1800, which are now empty,
@@ -343,7 +353,7 @@ tab_region
 The mosaic display of this table is drawn as before:
 
 ```{r region, fig.height = 5}
-#| fig.cap: "Figure 3: Milestones in Europe and North America in each epoch from 1800 on. The shading has the same meaning as in Figure 1."
+#| fig.cap: 'Milestones in Europe and North America in each epoch from 1800 on. The shading has the same meaning as in Figure \@ref(fig:mosaic).'
 #| fig.alt: "Mosaic display of epoch by region. Nearly all milestones before 1900 are from Europe, and most since then from North America."
 mosaic(tab_region, shade = TRUE, gp = shading_Friendly, legend = FALSE,
        labeling_args = list(rot_labels      = c(top = 0, left = 0),
@@ -353,9 +363,11 @@ mosaic(tab_region, shade = TRUE, gp = shading_Friendly, legend = FALSE,
        margins = c(top = 3, right = 1, bottom = 1, left = 6))
 ```
 
+### Understanding several factors together: loglinear models
+
 Did the two regions also contribute different *kinds* of milestones? Taken together over the
-years since 1800, it seems so. But an American milestone is also likely to be a later one.
-Loglinear models separate the two. All of these allow region to change over time, and differ in
+years since 1800, there is only a hint of it. But an American milestone is also likely to be a later one (Figure \@ref(fig:region)).
+Loglinear models separate the two. All of these allow the share of milestones from each region to change over time, and differ in
 what they let theme depend on:
 
 * `nothing`: the mix of themes is always the same;
@@ -390,13 +402,20 @@ while BIC, which has a larger penalty for each parameter, is lowest for `nothing
 came before 1800, which these models leave out. The tables are also sparse, so this is a description
 more than a test.
 
-## What the picture depends on
+## Conclusion: What the picture depends on
 
-* **The codes.** A theme is a judgment, and many items could have another.
+The overarching idea here is that what we can study, analyze and visualize about a history---of data
+visualization here---depends on the details of how the events in this history are coded: 
+
+* **The codes.** A theme, as I defined them here, is an expert judgment. Coding them turned up a need
+  to provide a secondary theme, in cases where another one arguably applied.
 * **The epochs.** Their boundaries were chosen by people who knew this history, and other
   boundaries would give other tables. See [Details Matter](details-matter.html).
-* **The collection.** The milestones are not a random sample of history. They are what one
-  project thought worth recording, and coverage is thin after about 1990.
+* **The collection.** The milestones are not a random sample of history, but most importantly, they are
+  incomplete. 
+  They are what one project, conceived around 2000, thought worth recording, from a Euro-centric view
+  of well-known instances,
+  and coverage is thin after about 1990.
 * **Regions.** These come from the location of each milestone: where the work was most likely done,
   rather than where it was published. Some of the older entries in the data give where the author
   was born instead, and one milestone has no place.
