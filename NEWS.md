@@ -2,6 +2,11 @@
 
 Development version, after 0.5.0 was submitted to CRAN on 2026-12-29.
 
+### Documentation
+
+* New article on the website, "Themes in the History of Data Visualization": a classification of the
+  milestones by theme, and how the themes changed over time.
+
 ### Data fixes
 
 * The palaeolithic map of Abauntz was dated 0; now 11710 BC (13,660 calBP), which makes it the

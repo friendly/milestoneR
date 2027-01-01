@@ -57,6 +57,10 @@ The package has two main goals:
     shows how the details of a plot (dots or densities, bandwidth,
     scaling, epochs) change what it says, and what plots of the authors’
     lives reveal.
+  - [Themes in the History of Data
+    Visualization](https://friendly.github.io/milestoneR/articles/themes.html)
+    classifies the milestones by theme, and shows how the themes changed
+    over time, with methods for categorical data.
   - [Exploring
     Interactivity](https://friendly.github.io/milestoneR/articles/exploring-interactivity.html)
     gives a first look at an interactive plot of the milestones.
@@ -418,6 +422,11 @@ ms_1800s |>
   (on the website only; a draft): how the details of a plot (dots or
   densities, bandwidth, scaling, epochs) change what it says, and plots
   of the authors of the milestones with `plot_author()`.
+- [Themes in the History of Data
+  Visualization](https://friendly.github.io/milestoneR/articles/themes.html)
+  (on the website only): a classification of the milestones by theme,
+  and how the themes changed over time, using mosaic displays,
+  correspondence analysis and loglinear models.
 - [Exploring
   Interactivity](https://friendly.github.io/milestoneR/articles/exploring-interactivity.html)
   (on the website only): a first look at an interactive plot of the
