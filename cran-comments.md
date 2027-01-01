@@ -1,6 +1,7 @@
 ## Resubmission
 
-This is a resubmission of milestoneR (0.4.2, submitted 2026-12-01), now version 0.5.0.
+This is a resubmission of milestoneR (0.4.2, submitted 2026-12-01), now version 0.5.1.
+Version 0.5.0, sent on 2026-12-29, did not go through; this version replaces it.
 In response to the review (Leonie Gamer):
 
 * `\dontrun{}` is removed from all examples. They all run, each in well under 5 seconds.
@@ -12,7 +13,7 @@ In response to the review (Leonie Gamer):
   `par()`, `options()` or the working directory.
 
 The version also has new functions developed since the first submission (plots of
-milestones over time and of authors' lives) and corrections to the data; see NEWS.md.
+milestones over time and of authors' lives) and corrections to the data, some of them since 0.5.0; see NEWS.md.
 
 ## Test environments
 

@@ -13,7 +13,7 @@ Commit](https://img.shields.io/github/last-commit/friendly/milestoneR)](https://
 
 <!-- explicit version number now dynamic -->
 
-Version 0.5.0.9000; documentation built for `pkgdown` 2026-12-31
+Version 0.5.1; documentation built for `pkgdown` 2026-12-31
 
 ## An R Companion to Milestones in the History of Data Visualization and Thematic Cartography
 
@@ -92,9 +92,8 @@ Milestones website. When it is back online, these include:
 
 ### Dev Note
 
-Version 0.5.0 was submitted to CRAN on 2026-12-29 and is awaiting manual
-checks as a new (“newbie”) package. It replaces 0.4.2, which was not
-accepted, and adds plots of the milestones and their authors
+Version 0.5.1 is being prepared for CRAN, to be submitted after its
+holiday break. It replaces 0.4.2, which was not accepted, and adds plots of the milestones and their authors
 (`plot_milestone()`, `plot_author()`), tests, and a number of fixes to
 the data; see
 [NEWS.md](https://github.com/friendly/milestoneR/blob/master/NEWS.md).
@@ -419,7 +418,7 @@ ms_1800s |>
   references.
 - [Visualizing History: Details
   Matter](https://friendly.github.io/milestoneR/articles/details-matter.html)
-  (on the website only; a draft): how the details of a plot (dots or
+  (on the website only): how the details of a plot (dots or
   densities, bandwidth, scaling, epochs) change what it says, and plots
   of the authors of the milestones with `plot_author()`.
 - [Themes in the History of Data
