@@ -40,6 +40,12 @@ has all of its changes, and those below.
 * The formula for Verhulst's logistic curve (1839) had the wrong sign in the exponent, and the note
   on Herschel (1832) had lost its citation, to Brock & Price (1980).
 
+* The first international statistics conference (1853) is now credited to the International
+  Statistical Congress, not the International Statistical Institute, which was founded in 1885.
+
+* The designer of the Russian train schedule (1854) is now always spelled Serjev. Typos corrected in
+  eight milestones of 1850-1899, and in the keyword "projection!axonometric".
+
 ## Version 0.5.0
 
 Not released on CRAN. 0.4.2, submitted to CRAN on 2026-12-01 and tagged `v0.4.2`, was not

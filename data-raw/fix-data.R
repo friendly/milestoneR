@@ -981,6 +981,55 @@ for (f in text_fixes20) {
 }
 
 
+# 21. The 1853 conference was the Congress, not the Institute; typos in 1850-1899 ---------
+# Found 2027-01-02 while reviewing the 1850-1899 page of the Milestones site.
+# 21a. 1853ISI was credited to the International Statistical Institute (aid 155), founded in
+#      1885. It was the first International Statistical Congress (aid 354), as in 1857ISI and
+#      1857aISI. The slug is unchanged. 1872Schwabe had the same mix-up in its text.
+# 21b. The designer of the Russian train schedule was spelled three ways; now always Serjev (MF).
+# 21c. Typos.
+
+row <- which(d$milestone2author$mid == 125 & d$milestone2author$aid == 155)
+if (length(row)) {
+  d$milestone2author$aid[row] <- 354
+  log_fix("21. 1853 Congress", "milestone2author", length(row))
+}
+stopifnot(any(d$milestone2author$mid == 125 & d$milestone2author$aid == 354))
+
+text_fixes21 <- list(
+  list("milestone", 140, "description", "8th ISI meetings",
+       "8th International Statistical Congress", "21a: Congress"),
+  list("milestone", 292, "description", "Lt. Sergev", "Lt. Serjev", "21b: Serjev"),
+  list("milestone", 169, "description", "Lt. Sergeev", "Lt. Serjev", "21b: Serjev"),
+  list("milestone", 292, "description", "35 railways stations", "35 railway stations", "21c: typo"),
+  list("milestone", 290, "description", "inventedto", "invented to", "21c: space"),
+  list("milestone", 152, "description", "regresions", "regressions", "21c: typo"),
+  list("milestone", 158, "description", "Liebnitz", "Leibnitz", "21c: typo"),
+  list("milestone", 159, "description", "fight of birds", "flight of birds", "21c: typo"),
+  list("milestone", 166, "description", "possibile", "possible", "21c: typo"),
+  list("milestone", 174, "description", "arrondisements", "arrondissements", "21c: typo"),
+  list("milestone", 143, "note", "arrondisement", "arrondissement", "21c: typo"),
+  list("keyword", 220, "name", "anonometric", "axonometric", "21c: typo")
+)
+for (f in text_fixes21) {
+  row <- which(d[[f[[1]]]][[1]] == f[[2]])
+  stopifnot(length(row) == 1)
+  x <- d[[f[[1]]]][[f[[3]]]][row]
+  if (grepl(f[[5]], x, fixed = TRUE)) next              # already fixed
+  if (!grepl(f[[4]], x, fixed = TRUE))
+    stop(f[[1]], " ", f[[2]], " ", f[[3]], ": '", f[[4]], "' not found")
+  d[[f[[1]]]][[f[[3]]]][row] <- sub(f[[4]], f[[5]], x, fixed = TRUE)
+  log_fix("21. 1850-99 text", paste0(f[[1]], "$", f[[3]]), 1)
+}
+
+# milestone2keyword has a copy of the keyword's name
+hit <- which(d$milestone2keyword$keyword == "projection!anonometric")
+if (length(hit)) {
+  d$milestone2keyword$keyword[hit] <- "projection!axonometric"
+  log_fix("21. 1850-99 text", "milestone2keyword", length(hit))
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

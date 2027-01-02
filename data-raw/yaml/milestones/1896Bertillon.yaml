@@ -3,7 +3,7 @@ id: 174
 date: 1896
 tag: Area rectangles
 description: Use of area rectangles on a map to display two variables and their product
-  (population of arrondisements in Paris, percent foreigners; area = absolute number
+  (population of arrondissements in Paris, percent foreigners; area = absolute number
   of foreigners)
 location: France
 aspect: Cartography
