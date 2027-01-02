@@ -893,6 +893,28 @@ for (i in seq_len(nrow(cell_fixes17))) {
 }
 
 
+# 18. Typos in four descriptions of the 1600s ------------------------------------------
+# Found 2027-01-02 while reviewing the 1600s page of the Milestones site.
+
+text_fixes18 <- list(
+  c("1610Galilei", "staelites", "satellites"),
+  c("1620Gunter",  "trigonomic", "trigonometric"),
+  c("1662Graunt",  "65\\%", "65%"),
+  c("1669Huygens", "Gaunt's", "Graunt's"))
+
+for (f in text_fixes18) {
+  row <- which(d$milestone$slug == f[1])
+  stopifnot(length(row) == 1)
+  x <- d$milestone$description[row]
+  if (grepl(f[2], x, fixed = TRUE)) {
+    d$milestone$description[row] <- sub(f[2], f[3], x, fixed = TRUE)
+    log_fix("18. typos, 1600s", f[1], 1)
+  } else if (!grepl(f[3], x, fixed = TRUE)) {
+    stop("milestone ", f[1], ": neither '", f[2], "' nor '", f[3], "' found")
+  }
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

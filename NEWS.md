@@ -27,6 +27,9 @@ has all of its changes, and those below.
 
 * The Peutinger map was dated 366-335 BC; it is AD 335-366. Its slug is now "335Peutinger".
 
+* Typos corrected in the descriptions of four milestones of the 1600s (Galileo 1610, Gunter 1620,
+  Graunt 1662, Huygens 1669).
+
 ## Version 0.5.0
 
 Not released on CRAN. 0.4.2, submitted to CRAN on 2026-12-01 and tagged `v0.4.2`, was not
