@@ -46,6 +46,13 @@ has all of its changes, and those below.
 * The designer of the Russian train schedule (1854) is now always spelled Serjev. Typos corrected in
   eight milestones of 1850-1899, and in the keyword "projection!axonometric".
 
+* Ellwood Cubberley's and Mordecai Ezekiel's names were misspelled; the slugs of their milestones are
+  now "1918Cubberley" and "1924Ezekiel".
+
+* Zworykin's television camera tube (1923) is now in Pittsburgh, not Russia. The Harvard Mark I (1944)
+  is now "one of the first" digital computers, not the first. The description of the
+  Hertzsprung-Russell diagram (1911) was cut off. Typos corrected in three more milestones.
+
 ## Version 0.5.0
 
 Not released on CRAN. 0.4.2, submitted to CRAN on 2026-12-01 and tagged `v0.4.2`, was not

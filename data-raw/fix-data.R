@@ -1030,6 +1030,50 @@ if (length(hit)) {
 }
 
 
+# 22. Names, a place, and text in 1900-1949 ---------------------------------------------
+# Found 2027-01-02 while reviewing the 1900-1949 page of the Milestones site.
+# 22a. Ellwood P. Cubberley (Stanford) was spelled "Cubberly", and Mordecai Ezekiel "Ezekial":
+#      names, text, and the slugs (and YAML file names).
+# 22b. Zworykin filed his 1923 patent while at Westinghouse, Pittsburgh (NAS memoir), not in Russia.
+# 22c. The Mark I was not the first digital computer: Zuse's Z3 was running in 1941.
+# 22d. A sentence cut off (1911Hertzsprung), and typos.
+
+text_fixes22 <- list(
+  list("author", 69, "lname", "Cubberly", "Cubberley", "22a"),
+  list("author", 69, "lnames", "Cubberly", "Cubberley", "22a"),
+  list("milestone", 193, "slug", "1918Cubberly", "1918Cubberley", "22a"),
+  list("author", 339, "lname", "Ezekial", "Ezekiel", "22a"),
+  list("author", 339, "lnames", "Ezekial", "Ezekiel", "22a"),
+  list("milestone", 293, "slug", "1924Ezekial", "1924Ezekiel", "22a"),
+  list("milestone", 293, "description", "Ezekial's", "Ezekiel's", "22a"),
+  list("milestone", 197, "location", "Russia", "Pittsburgh, Pennsylvania, USA", "22b"),
+  list("milestone", 213, "tag", "1st digital computer", "Harvard Mark I computer", "22c"),
+  list("milestone", 213, "description", "the first digital computer,",
+       "one of the first digital computers,", "22c"),
+  list("milestone", 191, "description", "entended", "extended", "22d"),
+  list("milestone", 205, "description", "the the amplitude", "the amplitude", "22d"),
+  list("mediaitem", 2173, "title", "the the countries", "the countries", "22d")
+)
+for (f in text_fixes22) {
+  row <- which(d[[f[[1]]]][[1]] == f[[2]])
+  stopifnot(length(row) == 1)
+  x <- d[[f[[1]]]][[f[[3]]]][row]
+  if (grepl(f[[4]], x, fixed = TRUE)) {
+    d[[f[[1]]]][[f[[3]]]][row] <- sub(f[[4]], f[[5]], x, fixed = TRUE)
+    log_fix("22. 1900-49", paste0(f[[1]], "$", f[[3]]), 1)
+  } else if (!grepl(f[[5]], x, fixed = TRUE)) {
+    stop(f[[1]], " ", f[[2]], " ", f[[3]], ": '", f[[4]], "' not found")
+  }
+}
+
+row <- which(d$milestone$mid == 182)
+if (grepl("developed independently by\\s*$", d$milestone$description[row])) {
+  d$milestone$description[row] <- sub("independently by\\s*$", "independently by Hertzsprung and Russell.",
+                                      d$milestone$description[row])
+  log_fix("22. 1900-49", "milestone$description", 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

@@ -1,9 +1,9 @@
-slug: 1924Ezekial
+slug: 1924Ezekiel
 id: 293
 date: 1924
 tag: First discovery of partial residual plots
 description: 'The essential idea behind what are now called partial residual plots
-  are discussed in Ezekial''s paper: "A method of handling curvilinear correlation
+  are discussed in Ezekiel''s paper: "A method of handling curvilinear correlation
   for any number of variables". Later in history, this is rediscovered by Larsen and
   McCleary (1972).'
 location: American Statistical Association
@@ -12,7 +12,7 @@ subject: Mathematical
 keywords:
   - '[partial residual plot]'
 authors:
-  - Ezekial, Mordecai J. B.
+  - Ezekiel, Mordecai J. B.
 references:
   - LarsenMcCleary:72
   - Ezekiel:1924
