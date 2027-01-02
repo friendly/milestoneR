@@ -191,4 +191,4 @@ Friendly, M., Sigal, M., & Harnanansingh, D. (2015). The Milestones
 Project: A database for the history of data visualization. In C.
 Kostelnick & M. Kimball (Eds.), *Visible Numbers: Essays on the History
 of Statistical Graphics* (chap. 10). Ashgate Press / Routledge.
-<https://www.datavis.ca/papers/MilestonesProject.pdf>
+<https://datavis.ca/papers/MilestonesProject.pdf>

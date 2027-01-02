@@ -3,8 +3,8 @@
 ## The Milestones website
 
 The main way to explore the Milestones Project is its
-[website](https://www.datavis.ca/milestones/). It is a PHP application
-on top of the MySQL database whose tables are in this package. Its home
+[website](https://datavis.ca/milestones/). It is a PHP application on
+top of the MySQL database whose tables are in this package. Its home
 page is an interactive **timeline**, built with the SIMILE Timeline
 widget developed at MIT:
 

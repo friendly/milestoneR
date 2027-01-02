@@ -6,7 +6,7 @@ about a particular graph, person, kind of chart or period: who did it
 first, when and where, what it looked like, and what to read or cite
 about it.
 
-The [Milestones Project website](https://www.datavis.ca/milestones/) was
+The [Milestones Project website](https://datavis.ca/milestones/) was
 designed for this. It has a search box (a full-text index of all
 milestones, sorted by relevance or by date) and a Google search of the
 site. All of its content is also in this package. This guide shows how
@@ -256,28 +256,28 @@ med[, c("type", "title")]
 The `url` field gives the address of each image or link. The images are
 on the datavis.ca server; the addresses are stored as
 `http://datavis.ca/...`, and it is best to use the secure form,
-`https://www.datavis.ca/...`:
+`https://datavis.ca/...`:
 
 ``` r
 
 img <- subset(med, type == "image")
-img$url <- sub("^http://datavis.ca/", "https://www.datavis.ca/", img$url)
+img$url <- sub("^http://datavis.ca/", "https://datavis.ca/", img$url)
 img[, c("title", "url")]
 #> # A tibble: 6 × 2
 #>   title                                     url                                 
 #>   <chr>                                     <chr>                               
-#> 1 re-creation of a coxcomb                  https://www.datavis.ca/milestones/u…
-#> 2 Nightingale coxcomb                       https://www.datavis.ca/milestones/u…
-#> 3 Nightingale portrait                      https://www.datavis.ca/milestones/u…
-#> 4 Coxcomb of Cholera deaths by William Farr https://www.datavis.ca/milestones/u…
-#> 5 Coxcomb of London Plague by William Farr  https://www.datavis.ca/milestones/u…
-#> 6 William Farr portrait                     https://www.datavis.ca/milestones/u…
+#> 1 re-creation of a coxcomb                  https://datavis.ca/milestones/uploa…
+#> 2 Nightingale coxcomb                       https://datavis.ca/milestones/uploa…
+#> 3 Nightingale portrait                      https://datavis.ca/milestones/uploa…
+#> 4 Coxcomb of Cholera deaths by William Farr https://datavis.ca/milestones/uploa…
+#> 5 Coxcomb of London Plague by William Farr  https://datavis.ca/milestones/uploa…
+#> 6 William Farr portrait                     https://datavis.ca/milestones/uploa…
 ```
 
 For example, here is the image titled “Nightingale coxcomb”:
 
 ![Nightingale
-coxcomb](https://www.datavis.ca/milestones/uploads/images/coxcomb3.jpg)
+coxcomb](https://datavis.ca/milestones/uploads/images/coxcomb3.jpg)
 
 Nightingale coxcomb
 

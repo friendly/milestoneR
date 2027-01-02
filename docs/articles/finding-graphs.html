@@ -85,7 +85,7 @@ about the history of graphs, maps and data visualization, and want to
 find out about a particular graph, person, kind of chart or period: who
 did it first, when and where, what it looked like, and what to read or
 cite about it.</p>
-<p>The <a href="https://www.datavis.ca/milestones/" class="external-link">Milestones Project
+<p>The <a href="https://datavis.ca/milestones/" class="external-link">Milestones Project
 website</a> was designed for this. It has a search box (a full-text
 index of all milestones, sorted by relevance or by date) and a Google
 search of the site. All of its content is also in this package. This
@@ -328,23 +328,23 @@ them for one or more milestones:</p>
 <p>The <code>url</code> field gives the address of each image or link.
 The images are on the datavis.ca server; the addresses are stored as
 <code>http://datavis.ca/...</code>, and it is best to use the secure
-form, <code>https://www.datavis.ca/...</code>:</p>
+form, <code>https://datavis.ca/...</code>:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">med</span>, <span class="va">type</span> <span class="op">==</span> <span class="st">"image"</span><span class="op">)</span></span>
-<span><span class="va">img</span><span class="op">$</span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^http://datavis.ca/"</span>, <span class="st">"https://www.datavis.ca/"</span>, <span class="va">img</span><span class="op">$</span><span class="va">url</span><span class="op">)</span></span>
+<span><span class="va">img</span><span class="op">$</span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^http://datavis.ca/"</span>, <span class="st">"https://datavis.ca/"</span>, <span class="va">img</span><span class="op">$</span><span class="va">url</span><span class="op">)</span></span>
 <span><span class="va">img</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"title"</span>, <span class="st">"url"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
 <span><span class="co">#&gt;   title                                     url                                 </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> re-creation of a coxcomb                  https://www.datavis.ca/milestones/u…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Nightingale coxcomb                       https://www.datavis.ca/milestones/u…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Nightingale portrait                      https://www.datavis.ca/milestones/u…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Coxcomb of Cholera deaths by William Farr https://www.datavis.ca/milestones/u…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Coxcomb of London Plague by William Farr  https://www.datavis.ca/milestones/u…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> William Farr portrait                     https://www.datavis.ca/milestones/u…</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> re-creation of a coxcomb                  https://datavis.ca/milestones/uploa…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Nightingale coxcomb                       https://datavis.ca/milestones/uploa…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Nightingale portrait                      https://datavis.ca/milestones/uploa…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Coxcomb of Cholera deaths by William Farr https://datavis.ca/milestones/uploa…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Coxcomb of London Plague by William Farr  https://datavis.ca/milestones/uploa…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> William Farr portrait                     https://datavis.ca/milestones/uploa…</span></span></code></pre></div>
 <p>For example, here is the image titled “Nightingale coxcomb”:</p>
 <div class="float">
-<img src="https://www.datavis.ca/milestones/uploads/images/coxcomb3.jpg" style="width:60.0%" alt="Nightingale coxcomb"><div class="figcaption">Nightingale coxcomb</div>
+<img src="https://datavis.ca/milestones/uploads/images/coxcomb3.jpg" style="width:60.0%" alt="Nightingale coxcomb"><div class="figcaption">Nightingale coxcomb</div>
 </div>
 <p>Before reproducing an image in print, check its source and rights:
 many are from library and museum collections. The <code>source</code>
