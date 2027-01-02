@@ -25,7 +25,7 @@ to search the collection, read about each milestone, find historical
 graphs, and explore and visualize this history yourself.
 
 The project began as the [Milestones
-website](https://www.datavis.ca/milestones/), which is offline while it
+website](https://datavis.ca/milestones/), which is offline while it
 moves to a new home. It is described in [Friendly et
 al. (2015)](https://friendly.github.io/papers/MilestonesProject.pdf);
 earlier papers are Friendly (2005, 2008a).
@@ -74,20 +74,20 @@ No attempt is made here to replicate the interactive features of the
 Milestones website. When it is back online, these include:
 
 - overview pages for time periods, such as [“1700-1799: New graphic
-  forms”](https://www.datavis.ca/milestones/index.php?group=1700s),
+  forms”](https://datavis.ca/milestones/index.php?group=1700s),
   [“1850-1899: Golden Age of data
-  graphics”](https://www.datavis.ca/milestones/index.php?group=1850%2B),
+  graphics”](https://datavis.ca/milestones/index.php?group=1850%2B),
   or [“1900-1949: Modern Dark
-  Ages”](https://www.datavis.ca/milestones/index.php?group=1900%2B)
-- A [Milestones calendar](https://www.datavis.ca/milestones-cal/),
+  Ages”](https://datavis.ca/milestones/index.php?group=1900%2B)
+- A [Milestones calendar](https://datavis.ca/milestones-cal/),
   listing birthdays, death days and the days of significant events
   associated with individuals in the history of data visualization.
 - A [keyword
-  index](https://www.datavis.ca/milestones/index.php?page=keyword+index)
+  index](https://datavis.ca/milestones/index.php?page=keyword+index)
 - [Related
-  resources](https://www.datavis.ca/milestones/index.php?page=related)
+  resources](https://datavis.ca/milestones/index.php?page=related)
 - A search of the milestones, e.g. for
-  [Playfair](https://www.datavis.ca/milestones/index.php?query=Playfair)
+  [Playfair](https://datavis.ca/milestones/index.php?query=Playfair)
   (see `vignette("finding-graphs")` for how to do this in R)
 
 ### Dev Note
@@ -450,7 +450,7 @@ ms_1800s |>
 
 Friendly, M. & Denis, D. J. (2001). Milestones in the History of
 Thematic Cartography, Statistical Graphics, and Data Visualization.
-<https://www.datavis.ca/milestones/>
+<https://datavis.ca/milestones/>
 
 Friendly, M. (1994). Mosaic Displays for Multi-way Contingency Tables.
 *Journal of the American Statistical Association*, 89, 190–200.

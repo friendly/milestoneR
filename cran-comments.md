@@ -41,6 +41,5 @@ milestoneR provides the database of the Milestones Project, a collection of near
 events in the history of thematic cartography, statistical graphics and data
 visualization, with functions to search, print and classify them.
 
-The project's website, <https://www.datavis.ca/milestones/>, was down for a time after a
-server move. It is back online, and its URLs in the package pass the URL check (also with
-R's curl using OpenSSL).
+The project's website, <https://datavis.ca/milestones/>, is being rebuilt. Its URLs in the
+package pass the URL check.

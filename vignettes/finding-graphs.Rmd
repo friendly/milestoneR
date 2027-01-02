@@ -21,7 +21,7 @@ graphs, maps and data visualization, and want to find out about a particular gra
 kind of chart or period: who did it first, when and where, what it looked like, and what
 to read or cite about it.
 
-The [Milestones Project website](https://www.datavis.ca/milestones/) was designed for
+The [Milestones Project website](https://datavis.ca/milestones/) was designed for
 this. It has a search box (a full-text index of all milestones, sorted by relevance or by
 date) and a Google search of the site. All of its content is also in this package. This
 guide shows how to answer the same kinds of questions in R. It assumes only a little R; you can copy the
@@ -147,11 +147,11 @@ med[, c("type", "title")]
 
 The `url` field gives the address of each image or link. The images are on the
 datavis.ca server; the addresses are stored as `http://datavis.ca/...`, and it is best to
-use the secure form, `https://www.datavis.ca/...`:
+use the secure form, `https://datavis.ca/...`:
 
 ```{r media-url}
 img <- subset(med, type == "image")
-img$url <- sub("^http://datavis.ca/", "https://www.datavis.ca/", img$url)
+img$url <- sub("^http://datavis.ca/", "https://datavis.ca/", img$url)
 img[, c("title", "url")]
 ```
 
