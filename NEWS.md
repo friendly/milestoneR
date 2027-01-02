@@ -34,6 +34,9 @@ has all of its changes, and those below.
 * Du Carla-Boniface (1782) was called the "First topographical map"; now "Perhaps the first
   topographical map to show relief with contour lines".
 
+* James Cowles Prichard's name was misspelled; the slug of his milestone is now "1843Prichard".
+  Typos corrected in six more milestones, from 1801 to 1874.
+
 ## Version 0.5.0
 
 Not released on CRAN. 0.4.2, submitted to CRAN on 2026-12-01 and tagged `v0.4.2`, was not

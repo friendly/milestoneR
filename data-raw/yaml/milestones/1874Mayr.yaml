@@ -3,7 +3,7 @@ id: 146
 date: 1874
 tag: Two-variable color map
 description: Two-variable color map (showing the joint distribution of horses (red,
-  vertical bars) and cattle (green, horizontal bars) in Bavaria, widths of bars $sim$
+  vertical bars) and cattle (green, horizontal bars) in Bavaria, widths of bars ∼
   animals/km$^2$)
 location: Germany
 aspect: Statistics & Graphics

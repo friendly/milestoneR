@@ -3,8 +3,8 @@ id: 120
 date: 1844
 tag: Tableau-graphique
 description: '"Tableau-graphique" showing transportation of commercial traffic by
-  variable-width (distance), divided bars (height $sim$ amount), area $sim$ cost of
-  transport [An early form of the mosaic plot.]'
+  variable-width (distance), divided bars (height ∼ amount), area ∼ cost of transport
+  [An early form of the mosaic plot.]'
 location: France
 aspect: Statistics & Graphics
 subject: Physical
