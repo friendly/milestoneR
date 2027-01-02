@@ -915,6 +915,35 @@ for (f in text_fixes18) {
 }
 
 
+# 19. Typos in the 1700s; what du Carla's map was first to do ---------------------------
+# Found 2027-01-02 while reviewing the 1700s page of the Milestones site. "First topographical
+# map" (1782) was too broad: Cassini's survey of France is earlier. Du Carla's book proposed
+# contour lines as a method for showing heights on land. Wording agreed with MF.
+
+text_fixes19 <- list(
+  list("milestone", 55, "description", "devine being", "divine being"),
+  list("milestone", 63, "description", "emipirical", "empirical"),
+  list("milestone", 59, "note", "Laplacelater", "Laplace later"),
+  list("milestone", 59, "note", "Probabilities.A", "Probabilities. A"),
+  list("milestone", 77, "tag", "First topographical map", "Topographical map with contours"),
+  list("milestone", 77, "description", "First topographical map",
+       "Perhaps the first topographical map to show relief with contour lines"),
+  list("author", 41, "givennames", "Phillippe", "Philippe"),
+  list("reference", 546, "author", "Buache, Phillippe", "Buache, Philippe"))
+
+for (f in text_fixes19) {
+  tab <- f[[1]]; field <- f[[3]]
+  row <- which(d[[tab]][[1]] == f[[2]])
+  stopifnot(length(row) == 1, field %in% names(d[[tab]]))
+  x <- d[[tab]][[field]][row]
+  if (grepl(f[[5]], x, fixed = TRUE)) next              # already fixed
+  if (!grepl(f[[4]], x, fixed = TRUE))
+    stop(tab, " ", f[[2]], " ", field, ": '", f[[4]], "' not found")
+  d[[tab]][[field]][row] <- sub(f[[4]], f[[5]], x, fixed = TRUE)
+  log_fix("19. 1700s text", paste0(tab, "$", field), 1)
+}
+
+
 # Save the tables that changed ---------------------------------------------------------
 
 for (tab in tables) {

@@ -4,7 +4,7 @@ date:
   - 1750
   - 1755
 tag: Empirical estimation
-description: Beginnings of the estimation of $m$ unknown quantities from $n$ emipirical
+description: Beginnings of the estimation of $m$ unknown quantities from $n$ empirical
   equations (where $n > m$), taking account of the possibility of errors in the observations
   (later supplanted by the method of least squares)
 location: Germany

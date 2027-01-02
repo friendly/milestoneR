@@ -28,7 +28,11 @@ has all of its changes, and those below.
 * The Peutinger map was dated 366-335 BC; it is AD 335-366. Its slug is now "335Peutinger".
 
 * Typos corrected in the descriptions of four milestones of the 1600s (Galileo 1610, Gunter 1620,
-  Graunt 1662, Huygens 1669).
+  Graunt 1662, Huygens 1669), and of three of the 1700s (Arbuthnot 1711, de Moivre 1733, Boscovich
+  1750). Philippe Buache's name was misspelled.
+
+* Du Carla-Boniface (1782) was called the "First topographical map"; now "Perhaps the first
+  topographical map to show relief with contour lines".
 
 ## Version 0.5.0
 
