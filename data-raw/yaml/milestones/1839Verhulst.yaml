@@ -2,7 +2,7 @@ slug: 1839Verhulst
 id: 115
 date: 1839
 tag: Logistic curve
-description: Development of the logistic curve, $ y = k / (1 + C e^{rt})$, to describe
+description: Development of the logistic curve, $ y = k / (1 + C e^{-rt})$, to describe
   the growth of human populations
 location: Belgium
 aspect: Statistics & Graphics

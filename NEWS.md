@@ -37,6 +37,9 @@ has all of its changes, and those below.
 * James Cowles Prichard's name was misspelled; the slug of his milestone is now "1843Prichard".
   Typos corrected in six more milestones, from 1801 to 1874.
 
+* The formula for Verhulst's logistic curve (1839) had the wrong sign in the exponent, and the note
+  on Herschel (1832) had lost its citation, to Brock & Price (1980).
+
 ## Version 0.5.0
 
 Not released on CRAN. 0.4.2, submitted to CRAN on 2026-12-01 and tagged `v0.4.2`, was not

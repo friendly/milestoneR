@@ -948,6 +948,9 @@ for (f in text_fixes19) {
 # Found 2027-01-02 while reviewing the 1800-1849 page of the Milestones site.
 # 20a. James Cowles Prichard was spelled "Pritchard": his name, the milestone's slug (and YAML
 #      file name) and the title of a link. His reference, Prichard:1843, was already right.
+# 20c. Verhulst's logistic curve had e^{rt}; growth toward the limit k needs e^{-rt}.
+# 20d. The note on Herschel had lost its citation: Brock & Price (1980), already among the
+#      milestone's references (MF).
 # 20b. Typos, and "$sim$" left from LaTeX's \sim (also in 1874Mayr).
 
 text_fixes20 <- list(
@@ -961,7 +964,10 @@ text_fixes20 <- list(
   list("milestone", 120, "description", "height $sim$ amount", "height ∼ amount", "20b: sim"),
   list("milestone", 120, "description", "area $sim$", "area ∼", "20b: sim"),
   list("milestone", 146, "description", "bars $sim$", "bars ∼", "20b: sim"),
-  list("milestone", 295, "description", "machanical", "mechanical", "20b: typo")
+  list("milestone", 295, "description", "machanical", "mechanical", "20b: typo"),
+  list("milestone", 115, "description", "C e^{rt}", "C e^{-rt}", "20c: sign"),
+  list("milestone", 106, "note", "See for some history", "See Brock & Price (1980) for some history",
+       "20d: citation")
 )
 for (f in text_fixes20) {
   row <- which(d[[f[[1]]]][[1]] == f[[2]])
